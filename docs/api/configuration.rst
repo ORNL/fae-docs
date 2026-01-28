@@ -4,127 +4,55 @@ Configuration
 FAE uses two configuration locations: a local repository configuration and
 a global user configuration.
 
-Repository Configuration
-------------------------
-
-Location: ``.fae/config.yaml`` in each repository.
-
-.. code-block:: yaml
-
-   # Repository-specific configuration
-   repository:
-     # Repository name (optional, for display purposes)
-     name: my_experiment_data
-     
-     # Default metadata applied to new files
-     defaults:
-       project: thermal_analysis
-       institution: ORNL
-     
-     # File patterns to ignore
-     ignore:
-       - "*.tmp"
-       - "*.log"
-       - ".git/*"
-     
-     # Required metadata keys (validation)
-     required_keys:
-       - author
-       - date
-
-Global Configuration
---------------------
-
-Location: ``~/.fae-global/config.yaml``
-
-.. code-block:: yaml
-
-   # Global FAE configuration
-   global:
-     # Default author for all repositories
-     default_author: "Jane Doe <jane.doe@example.com>"
-     
-     # Enable tab completion key caching
-     cache_keys: true
-     
-     # Maximum cached keys per repository
-     max_cached_keys: 1000
-     
-     # Default output format: text, json, table
-     output_format: text
-     
-     # Color output
-     color: true
-
-Service Configuration
----------------------
-
-Location: ``~/.fae-global/service.yaml``
-
-.. code-block:: yaml
-
-   # Background service configuration
-   service:
-     # Directories to monitor
-     watch_paths:
-       - /home/user/data
-       - /scratch/project
-     
-     # Event debounce interval (milliseconds)
-     debounce_ms: 100
-     
-     # Log level: debug, info, warning, error
-     log_level: info
-     
-     # Log file location
-     log_file: ~/.fae-global/service.log
-     
-     # PID file location
-     pid_file: ~/.fae-global/service.pid
-     
-     # Preserve metadata for deleted files
-     preserve_deleted: true
-     preserve_days: 30
-
-Integration Configuration
+CLI Environment Variables
 -------------------------
 
-Location: ``~/.fae-global/integrations.yaml``
+The following environment variables can be used to configure FAE from the command line:
 
-.. code-block:: yaml
-
-   # DataFed integration
-   datafed:
-     endpoint: https://datafed.ornl.gov
-     default_collection: c/my_project
-     auto_sync:
-       enabled: false
-       interval_minutes: 30
-   
-   # Constellation integration
-   constellation:
-     endpoint: https://constellation.ornl.gov
-     default_license: CC-BY-4.0
+- **`FAE_GLOBAL_STATE_ROOT`**: Specifies the location of the `.fae-global` configuration file. Both the daemon and CLI tool must use this path consistently.
+- **`FAE_REPO_EDITOR`**: Defines the preferred editor when running `fae <file> edit`.
 
 Plugin Configuration
 --------------------
 
-Location: ``~/.fae-global/plugins.yaml``
+Plugins in FAE are installed on a per-repository basis. Each plugin resides in the repository under:
 
-.. code-block:: yaml
+``.fae/plugins/ingest/``
 
-   # Installed plugins
-   plugins:
-     nwchem:
-       path: ~/.fae-global/plugins/nwchem
-       enabled: true
-       config:
-         extract_coordinates: true
-         parse_energies: true
-     
-     hdf5_extractor:
-       path: ~/.fae-global/plugins/hdf5_extractor
-       enabled: true
+Each plugin must include a JSON configuration file named plugins.json with the following required attributes:
+
+- name: A string used to identify the plugin.
+- version: A string specifying the plugin’s version.
+
+Optional Attributes:
+
+- description: A brief description of what the plugin does.
+- authors: A list of authors who created the plugin.
+- license: The license under which the plugin is released.
+- file_rules: Rules defining which files trigger the plugin:
+  - supported_extensions: List of file extensions that will trigger the plugin.
+  - unsupported_extensions: List of file extensions that should be ignored by the plugin.
+- custom: Additional configuration options specific to the plugin. Not used directly by FAE.
+
+Location: ``.fae/plugins/<plugin_name>/plugins.json``
+
+Example plugins.json:
+
+.. code-block:: json
+
+    {
+      "name": "fae-nwchem",
+      "version": "0.0.0",
+      "description": "A NWChem metadata ingestion engine",
+      "authors": ["Joshua Brown"],
+      "license": "MIT",
+      "file_rules": {
+        "supported_extensions": [".nw"],
+        "unsupported_extensions": []
+      },
+      "custom": {}
+    }
+
 
 Storage Structure
 -----------------
@@ -172,7 +100,7 @@ Global Directory (``~/.fae-global/``)
 Metadata File Format
 --------------------
 
-Individual metadata files are JSON, they can be list or dicts:
+Individual metadata files are JSON, they can be a list or dict:
 
 .. code-block:: json
 
@@ -199,7 +127,8 @@ Precedence
 Configuration values are resolved in this order (later overrides earlier):
 
 1. Built-in defaults
-2. Global configuration (``~/.fae-global/config.yaml``)
-3. Repository configuration (``.fae/config.yaml``)
-4. Environment variables
+2. Global configuration
+3. Repository configuration
+4. Default environment variables
+4. FAE specific environment variables FAE_<>
 5. Command-line options
