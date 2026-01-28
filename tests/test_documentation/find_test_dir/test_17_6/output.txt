@@ -1,0 +1,9 @@
+# Output for Test 17.6: Multiple bindings x and y
+
+$ fae /home/cloud/fae_test_suite/tests/find_test_dir/*.txt find 'teams[x].name=="Alpha" and teams[y].name=="Beta"'
+
+
+file1.txt
+
+Result: pass
+Output matched expected

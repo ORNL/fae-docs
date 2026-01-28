@@ -1,0 +1,8 @@
+{
+  "id": "16.1",
+  "name": "Nested array iteration",
+  "description": "Iterate through nested arrays with [][]",
+  "timestamp": "2026-01-27T15:01:46-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

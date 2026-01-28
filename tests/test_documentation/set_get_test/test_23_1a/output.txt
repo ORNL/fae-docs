@@ -1,0 +1,21 @@
+# Output for Test 23.1a: Document metadata - title
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/document.pdf" get "document"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/document.pdf" get "document"
+{
+    "title": "Annual Report 2024",
+    "author": "Jane Smith",
+    "created": "2024-01-15",
+    "tags": [
+        "finance",
+        "quarterly",
+        "public"
+    ],
+    "version": 2.1,
+    "draft": false
+}
+
+Result: pass
+Output contains expected substring

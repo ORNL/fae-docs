@@ -1,0 +1,10 @@
+# Output for Test 6.5: Negative index [-2]
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/array_index.txt" get "items[-2]"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/array_index.txt" get "items[-2]"
+"d"
+
+Result: pass
+JSON output matched expected

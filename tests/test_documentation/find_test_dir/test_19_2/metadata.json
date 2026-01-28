@@ -1,0 +1,8 @@
+{
+  "id": "19.2",
+  "name": "Deleted file findable",
+  "description": "Single deleted file's metadata remains findable",
+  "timestamp": "2026-01-27T15:02:07-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

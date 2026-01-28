@@ -1,0 +1,3 @@
+persist_test_dir/doc1.txt
+persist_test_dir/doc2.txt
+persist_test_dir/doc3.txt

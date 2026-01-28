@@ -1,0 +1,10 @@
+# Output for Test 2.7: Scientific notation
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/numbers.txt" get "scientific"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/numbers.txt" get "scientific"
+15000000000
+
+Result: pass
+Output contains expected substring

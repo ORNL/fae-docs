@@ -1,0 +1,14 @@
+# Output for Test 9.3: Set array element in object
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/arrays_in_objects.txt" set 'user.tags[1]="inactive"'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/arrays_in_objects.txt" set 'user.tags[1]="inactive"'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/arrays_in_objects.txt" get "user.tags[1]"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/arrays_in_objects.txt" get "user.tags[1]"
+"inactive"
+
+Result: pass
+JSON output matched expected

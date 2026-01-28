@@ -1,0 +1,8 @@
+{
+  "id": "18.1c",
+  "name": "File 3 has id=3",
+  "description": "Verify isolated metadata on file 3",
+  "timestamp": "2026-01-27T15:31:40-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

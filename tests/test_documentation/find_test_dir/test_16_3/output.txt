@@ -1,0 +1,9 @@
+# Output for Test 16.3: Iterate outer specific inner
+
+$ fae /home/cloud/fae_test_suite/tests/find_test_dir/*.txt find 'company.departments[].employees[0].level==3'
+
+
+file1.txt
+
+Result: pass
+Output matched expected

@@ -1,0 +1,8 @@
+{
+  "id": "15.11",
+  "name": "Negative index [-1]",
+  "description": "Negative index [-1] accesses last element",
+  "timestamp": "2026-01-27T15:01:44-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

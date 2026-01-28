@@ -1,0 +1,9 @@
+# Output for Test 24.5: Emoji in value
+
+$ fae utf8_test_dir/*.txt find 'mood=="😀"'
+
+
+utf8_test_dir/emoji.txt
+
+Result: pass
+Output matched expected

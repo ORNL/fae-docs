@@ -1,0 +1,8 @@
+{
+  "id": "10.1",
+  "name": "Missing query argument",
+  "description": "Find command without query argument should fail",
+  "timestamp": "2026-01-27T15:01:33-05:00",
+  "result": "pass",
+  "message": "Command failed as expected"
+}

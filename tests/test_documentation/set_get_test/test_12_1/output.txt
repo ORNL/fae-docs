@@ -1,0 +1,14 @@
+# Output for Test 12.1: Key with underscore
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/special_keys.txt" set 'first_name="John"'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/special_keys.txt" set 'first_name="John"'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/special_keys.txt" get "first_name"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/special_keys.txt" get "first_name"
+"John"
+
+Result: pass
+JSON output matched expected

@@ -1,0 +1,8 @@
+{
+  "id": "7.1",
+  "name": "Wildcard *.txt",
+  "description": "Shell glob *.txt expands to only .txt files before fae receives arguments",
+  "timestamp": "2026-01-27T15:01:25-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

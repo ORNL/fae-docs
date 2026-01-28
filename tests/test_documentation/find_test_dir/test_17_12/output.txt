@@ -1,0 +1,9 @@
+# Output for Test 17.12: Without binding separate iteration
+
+$ fae "/home/cloud/fae_test_suite/tests/find_test_dir/file3.json" find 'items[].color=="red" and items[].size==20'
+
+
+file3.json
+
+Result: pass
+Output matched expected

@@ -1,0 +1,14 @@
+# Output for Test 1.4: String with special characters
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/basic_strings.txt" set 'special="hello! @#$%^&*()"'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/basic_strings.txt" set 'special="hello! @#$%^&*()"'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/basic_strings.txt" get "special"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/basic_strings.txt" get "special"
+"hello! @#$%^&*()"
+
+Result: pass
+JSON output matched expected

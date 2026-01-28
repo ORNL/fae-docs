@@ -1,0 +1,8 @@
+{
+  "id": "20.4",
+  "name": "After project removal",
+  "description": "Metadata persists after entire project directory removed",
+  "timestamp": "2026-01-27T15:02:14-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

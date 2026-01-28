@@ -1,0 +1,9 @@
+# Output for Test 9.1: Query with spaces
+
+$ fae "/home/cloud/fae_test_suite/tests/find_test_dir/file1.txt" find 'description=="a red apple"'
+
+
+file1.txt
+
+Result: pass
+Output matched expected

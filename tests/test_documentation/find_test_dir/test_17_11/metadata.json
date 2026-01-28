@@ -1,0 +1,8 @@
+{
+  "id": "17.11",
+  "name": "Binding enforces same element",
+  "description": "Binding prevents match when conditions true for DIFFERENT elements",
+  "timestamp": "2026-01-27T15:01:54-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}

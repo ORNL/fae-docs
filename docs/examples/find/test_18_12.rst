@@ -1,0 +1,19 @@
+.. _example_find_test_dir_test_18_12:
+
+Example: After fae rm metadata gone
+-----------------------------------
+
+fae rm permanently removes metadata from .fae directory
+
+**Find files:**
+
+.. code-block:: bash
+
+   $ fae "persist_test_dir" -r find 'status=="archived"'
+   (Expected: empty)
+   Correctly returned empty
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_18_12`` in the FAE test suite.

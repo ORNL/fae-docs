@@ -1,0 +1,8 @@
+{
+  "id": "6.2",
+  "name": "Get middle element [2]",
+  "description": "Access middle array element using index 2",
+  "timestamp": "2026-01-27T15:31:00-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

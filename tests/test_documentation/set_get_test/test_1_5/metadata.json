@@ -1,0 +1,8 @@
+{
+  "id": "1.5",
+  "name": "String with escaped quotes",
+  "description": "Set and retrieve a string containing escaped quotes",
+  "timestamp": "2026-01-27T15:33:09-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

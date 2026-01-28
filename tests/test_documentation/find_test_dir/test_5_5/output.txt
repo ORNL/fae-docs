@@ -1,0 +1,9 @@
+# Output for Test 5.5: AND with nested keys
+
+$ fae /home/cloud/fae_test_suite/tests/find_test_dir/*.txt /home/cloud/fae_test_suite/tests/find_test_dir/*.json find 'details.color=="red" and price==10'
+
+
+file1.txt
+
+Result: pass
+Output matched expected

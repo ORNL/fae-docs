@@ -1,0 +1,8 @@
+{
+  "id": "1.1",
+  "name": "Simple string equality",
+  "description": "Find files where name equals 'apple' using glob pattern",
+  "timestamp": "2026-01-27T15:01:16-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

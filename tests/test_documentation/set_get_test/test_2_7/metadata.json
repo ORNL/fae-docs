@@ -1,0 +1,8 @@
+{
+  "id": "2.7",
+  "name": "Scientific notation",
+  "description": "Set and retrieve a number in scientific notation",
+  "timestamp": "2026-01-27T15:30:49-05:00",
+  "result": "pass",
+  "message": "Output contains expected substring"
+}

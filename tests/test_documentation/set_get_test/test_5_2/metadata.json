@@ -1,0 +1,8 @@
+{
+  "id": "5.2",
+  "name": "Array of numbers",
+  "description": "Set and retrieve an array of integers",
+  "timestamp": "2026-01-27T15:30:55-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "5.5",
+  "name": "Single element array",
+  "description": "Set and retrieve a single-element array",
+  "timestamp": "2026-01-27T15:30:57-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

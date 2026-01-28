@@ -1,0 +1,8 @@
+{
+  "id": "14.2",
+  "name": "Recursive from subdirectory",
+  "description": "Recursive search starting from a subdirectory",
+  "timestamp": "2026-01-27T15:01:39-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

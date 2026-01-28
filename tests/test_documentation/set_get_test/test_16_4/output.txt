@@ -1,0 +1,17 @@
+# Output for Test 16.4: Nested update preserves siblings
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/nested_update.txt" set 'parent.child1="ONE"'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/nested_update.txt" set 'parent.child1="ONE"'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/nested_update.txt" get "parent"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/nested_update.txt" get "parent"
+{
+    "child1": "ONE",
+    "child2": "two"
+}
+
+Result: pass
+JSON output matched expected

@@ -1,0 +1,14 @@
+# Output for Test 14.3: String with newlines
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/whitespace.txt" set 'multiline="line1\nline2"'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/whitespace.txt" set 'multiline="line1\nline2"'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/whitespace.txt" get "multiline"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/whitespace.txt" get "multiline"
+"line1\nline2"
+
+Result: pass
+Output contains expected substring

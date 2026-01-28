@@ -1,0 +1,10 @@
+# Output for Test 24.13: UTF-8 with OR operator
+
+$ fae utf8_test_dir/*.txt find 'author=="张三" or author=="田中太郎"'
+
+
+utf8_test_dir/chinese.txt
+utf8_test_dir/japanese.txt
+
+Result: pass
+Output matched expected

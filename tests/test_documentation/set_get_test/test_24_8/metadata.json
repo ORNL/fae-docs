@@ -1,0 +1,8 @@
+{
+  "id": "24.8",
+  "name": "Pipe key=value format",
+  "description": "Pipe simple key=value assignment",
+  "timestamp": "2026-01-27T15:32:25-05:00",
+  "result": "pass",
+  "message": "key=value pipe worked"
+}

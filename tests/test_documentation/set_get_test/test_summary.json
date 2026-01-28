@@ -1,0 +1,1258 @@
+{"tests": [
+{
+  "id": "1.1",
+  "name": "Simple string assignment",
+  "description": "Set and retrieve a simple string value",
+  "timestamp": "2026-01-27T15:33:06-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "1.2",
+  "name": "String with spaces",
+  "description": "Set and retrieve a string containing spaces",
+  "timestamp": "2026-01-27T15:33:07-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "1.3",
+  "name": "Empty string",
+  "description": "Set and retrieve an empty string value",
+  "timestamp": "2026-01-27T15:33:07-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "1.4",
+  "name": "String with special characters",
+  "description": "Set and retrieve a string with special characters",
+  "timestamp": "2026-01-27T15:33:08-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "1.5",
+  "name": "String with escaped quotes",
+  "description": "Set and retrieve a string containing escaped quotes",
+  "timestamp": "2026-01-27T15:33:09-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "1.6",
+  "name": "Overwrite existing value",
+  "description": "Overwrite an existing string value with a new value",
+  "timestamp": "2026-01-27T15:33:09-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "2.1",
+  "name": "Integer value",
+  "description": "Set and retrieve a positive integer",
+  "timestamp": "2026-01-27T15:30:44-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "2.2",
+  "name": "Negative integer",
+  "description": "Set and retrieve a negative integer",
+  "timestamp": "2026-01-27T15:30:45-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "2.3",
+  "name": "Zero value",
+  "description": "Set and retrieve zero",
+  "timestamp": "2026-01-27T15:30:46-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "2.4",
+  "name": "Float value",
+  "description": "Set and retrieve a floating point number",
+  "timestamp": "2026-01-27T15:30:46-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "2.5",
+  "name": "Negative float",
+  "description": "Set and retrieve a negative float",
+  "timestamp": "2026-01-27T15:30:47-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "2.6",
+  "name": "Large number",
+  "description": "Set and retrieve a large integer",
+  "timestamp": "2026-01-27T15:30:48-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "2.7",
+  "name": "Scientific notation",
+  "description": "Set and retrieve a number in scientific notation",
+  "timestamp": "2026-01-27T15:30:49-05:00",
+  "result": "pass",
+  "message": "Output contains expected substring"
+}
+,
+{
+  "id": "3.1",
+  "name": "Boolean true",
+  "description": "Set and retrieve boolean true",
+  "timestamp": "2026-01-27T15:30:50-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "3.2",
+  "name": "Boolean false",
+  "description": "Set and retrieve boolean false",
+  "timestamp": "2026-01-27T15:30:51-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "3.3",
+  "name": "Boolean True (capitalized)",
+  "description": "Set boolean with capitalized True",
+  "timestamp": "2026-01-27T15:30:51-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "3.4",
+  "name": "Boolean False (capitalized)",
+  "description": "Set boolean with capitalized False",
+  "timestamp": "2026-01-27T15:30:52-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "4.1",
+  "name": "Null value",
+  "description": "Set and retrieve null value",
+  "timestamp": "2026-01-27T15:30:53-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "4.2",
+  "name": "None value (Python style)",
+  "description": "Set None value (converts to null)",
+  "timestamp": "2026-01-27T15:30:54-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "5.1",
+  "name": "Array of strings",
+  "description": "Set and retrieve an array of strings",
+  "timestamp": "2026-01-27T15:30:55-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "5.2",
+  "name": "Array of numbers",
+  "description": "Set and retrieve an array of integers",
+  "timestamp": "2026-01-27T15:30:55-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "5.3",
+  "name": "Empty array",
+  "description": "Set and retrieve an empty array",
+  "timestamp": "2026-01-27T15:30:56-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "5.4",
+  "name": "Mixed type array",
+  "description": "Set and retrieve an array with mixed types",
+  "timestamp": "2026-01-27T15:30:57-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "5.5",
+  "name": "Single element array",
+  "description": "Set and retrieve a single-element array",
+  "timestamp": "2026-01-27T15:30:57-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "5.6",
+  "name": "Nested arrays",
+  "description": "Set and retrieve nested arrays",
+  "timestamp": "2026-01-27T15:30:58-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "6.1",
+  "name": "Get first element [0]",
+  "description": "Access first array element using index 0",
+  "timestamp": "2026-01-27T15:31:00-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "6.2",
+  "name": "Get middle element [2]",
+  "description": "Access middle array element using index 2",
+  "timestamp": "2026-01-27T15:31:00-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "6.3",
+  "name": "Get last element [4]",
+  "description": "Access last array element by explicit index",
+  "timestamp": "2026-01-27T15:31:00-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "6.4",
+  "name": "Negative index [-1]",
+  "description": "Access last element using negative index -1",
+  "timestamp": "2026-01-27T15:31:01-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "6.5",
+  "name": "Negative index [-2]",
+  "description": "Access second-to-last element using negative index -2",
+  "timestamp": "2026-01-27T15:31:01-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "6.6",
+  "name": "Set element by index",
+  "description": "Modify array element at specific index",
+  "timestamp": "2026-01-27T15:31:01-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "6.7",
+  "name": "Append to array",
+  "description": "Add element to array at new index",
+  "timestamp": "2026-01-27T15:31:02-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "7.1",
+  "name": "Simple object",
+  "description": "Set and retrieve a simple JSON object",
+  "timestamp": "2026-01-27T15:31:03-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "7.2",
+  "name": "Get object property",
+  "description": "Retrieve a specific property from object",
+  "timestamp": "2026-01-27T15:31:04-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "7.3",
+  "name": "Empty object",
+  "description": "Set and retrieve an empty object",
+  "timestamp": "2026-01-27T15:31:05-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "8.1",
+  "name": "Set nested value with dot notation",
+  "description": "Create nested object structure using dot notation",
+  "timestamp": "2026-01-27T15:31:06-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "8.2",
+  "name": "Deep nesting",
+  "description": "Access deeply nested object",
+  "timestamp": "2026-01-27T15:31:07-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "8.3",
+  "name": "Very deep nesting",
+  "description": "Create and access very deeply nested structure",
+  "timestamp": "2026-01-27T15:31:07-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "8.4",
+  "name": "Get entire nested structure",
+  "description": "Retrieve complete nested object hierarchy",
+  "timestamp": "2026-01-27T15:31:08-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "8.5",
+  "name": "Overwrite nested value",
+  "description": "Update existing nested value",
+  "timestamp": "2026-01-27T15:31:09-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "9.1",
+  "name": "Object with array property",
+  "description": "Set array as property of nested object",
+  "timestamp": "2026-01-27T15:31:10-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "9.2",
+  "name": "Access array element in object",
+  "description": "Access specific element of array within object",
+  "timestamp": "2026-01-27T15:31:10-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "9.3",
+  "name": "Set array element in object",
+  "description": "Modify specific element of array within object",
+  "timestamp": "2026-01-27T15:31:11-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "9.4",
+  "name": "Add to array in object",
+  "description": "Append element to array within object",
+  "timestamp": "2026-01-27T15:31:11-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "10.1",
+  "name": "Array of objects",
+  "description": "Set and retrieve an array of objects",
+  "timestamp": "2026-01-27T15:31:12-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "10.2",
+  "name": "Access object in array",
+  "description": "Access entire object at specific array index",
+  "timestamp": "2026-01-27T15:31:13-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "10.3",
+  "name": "Access property of object in array",
+  "description": "Access specific property of object in array",
+  "timestamp": "2026-01-27T15:31:14-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "10.4",
+  "name": "Set property of object in array",
+  "description": "Modify property of object at specific array index",
+  "timestamp": "2026-01-27T15:31:14-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "10.5",
+  "name": "Add new object to array",
+  "description": "Append new object to array",
+  "timestamp": "2026-01-27T15:31:15-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "11.1",
+  "name": "Complex nested structure",
+  "description": "Set and retrieve complex nested JSON structure",
+  "timestamp": "2026-01-27T15:31:16-05:00",
+  "result": "pass",
+  "message": "Complex JSON structure set correctly"
+}
+,
+{
+  "id": "11.2",
+  "name": "Access deeply nested value",
+  "description": "Navigate through complex nested structure",
+  "timestamp": "2026-01-27T15:31:16-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "11.3",
+  "name": "Set deeply nested value",
+  "description": "Modify value deep within nested structure",
+  "timestamp": "2026-01-27T15:31:17-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "11.4",
+  "name": "Access nested array",
+  "description": "Retrieve array from within nested structure",
+  "timestamp": "2026-01-27T15:31:17-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "12.1",
+  "name": "Key with underscore",
+  "description": "Use underscore in key name",
+  "timestamp": "2026-01-27T15:31:18-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "12.2",
+  "name": "Key with hyphen",
+  "description": "Use hyphen in key name (requires quotes)",
+  "timestamp": "2026-01-27T15:31:19-05:00",
+  "result": "pass",
+  "message": "Output contains expected substring"
+}
+,
+{
+  "id": "12.3",
+  "name": "Key starting with number",
+  "description": "Use number at start of key name (requires quotes)",
+  "timestamp": "2026-01-27T15:31:19-05:00",
+  "result": "pass",
+  "message": "Output contains expected substring"
+}
+,
+{
+  "id": "12.4",
+  "name": "Key with dots",
+  "description": "Use dots in key name (requires bracket notation)",
+  "timestamp": "2026-01-27T15:31:20-05:00",
+  "result": "pass",
+  "message": "Output contains expected substring"
+}
+,
+{
+  "id": "13.1",
+  "name": "Japanese characters",
+  "description": "Set and retrieve Japanese Unicode string",
+  "timestamp": "2026-01-27T15:31:21-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "13.2",
+  "name": "Emoji characters",
+  "description": "Set and retrieve emoji characters",
+  "timestamp": "2026-01-27T15:31:22-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "13.3",
+  "name": "Chinese characters",
+  "description": "Set and retrieve Chinese Unicode string",
+  "timestamp": "2026-01-27T15:31:23-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "13.4",
+  "name": "Mixed Unicode",
+  "description": "Set and retrieve mixed Unicode content",
+  "timestamp": "2026-01-27T15:31:23-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "13.5",
+  "name": "Accented characters",
+  "description": "Set and retrieve accented Latin characters",
+  "timestamp": "2026-01-27T15:31:24-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "14.1",
+  "name": "String with leading/trailing spaces",
+  "description": "Preserve spaces in string values",
+  "timestamp": "2026-01-27T15:31:25-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "14.2",
+  "name": "String with tabs",
+  "description": "Set string containing tab character",
+  "timestamp": "2026-01-27T15:31:26-05:00",
+  "result": "pass",
+  "message": "Output contains expected substring"
+}
+,
+{
+  "id": "14.3",
+  "name": "String with newlines",
+  "description": "Set string containing newline character",
+  "timestamp": "2026-01-27T15:31:27-05:00",
+  "result": "pass",
+  "message": "Output contains expected substring"
+}
+,
+{
+  "id": "15.1",
+  "name": "Get all metadata",
+  "description": "Retrieve all metadata properties at once",
+  "timestamp": "2026-01-27T15:31:29-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "15.2",
+  "name": "Get all with nested",
+  "description": "Retrieve all metadata including nested structures",
+  "timestamp": "2026-01-27T15:31:30-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "16.1",
+  "name": "Initial structure",
+  "description": "Set initial object structure",
+  "timestamp": "2026-01-27T15:31:31-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "16.2",
+  "name": "Update preserves other properties",
+  "description": "Update single property without affecting others",
+  "timestamp": "2026-01-27T15:31:32-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "16.3",
+  "name": "Add property preserves existing",
+  "description": "Add new property without affecting existing ones",
+  "timestamp": "2026-01-27T15:31:32-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "16.4",
+  "name": "Nested update preserves siblings",
+  "description": "Update nested property without affecting siblings",
+  "timestamp": "2026-01-27T15:31:34-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "17.1",
+  "name": "Unquoted keys",
+  "description": "Set JSON with unquoted keys (relaxed format)",
+  "timestamp": "2026-01-27T15:31:35-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "17.2",
+  "name": "Single quoted strings",
+  "description": "Set JSON with single-quoted string values",
+  "timestamp": "2026-01-27T15:31:36-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "17.3",
+  "name": "Trailing commas",
+  "description": "Set JSON with trailing commas (if supported)",
+  "timestamp": "2026-01-27T15:31:37-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "18.1a",
+  "name": "File 1 has id=1",
+  "description": "Verify isolated metadata on file 1",
+  "timestamp": "2026-01-27T15:31:39-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "18.1b",
+  "name": "File 2 has id=2",
+  "description": "Verify isolated metadata on file 2",
+  "timestamp": "2026-01-27T15:31:40-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "18.1c",
+  "name": "File 3 has id=3",
+  "description": "Verify isolated metadata on file 3",
+  "timestamp": "2026-01-27T15:31:40-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "18.2",
+  "name": "Files isolated",
+  "description": "Verify metadata doesn't leak between files",
+  "timestamp": "2026-01-27T15:31:41-05:00",
+  "result": "pass",
+  "message": "Output contains expected substring"
+}
+,
+{
+  "id": "19.1",
+  "name": "Very long string",
+  "description": "Set and retrieve a 1000-character string",
+  "timestamp": "2026-01-27T15:31:42-05:00",
+  "result": "pass",
+  "message": "Long string stored and retrieved"
+}
+,
+{
+  "id": "19.2",
+  "name": "Many keys (50)",
+  "description": "Set 50 different keys and retrieve one",
+  "timestamp": "2026-01-27T15:31:42-05:00",
+  "result": "pass",
+  "message": "50 keys handled correctly"
+}
+,
+{
+  "id": "19.3",
+  "name": "Deep nesting (10 levels)",
+  "description": "Create and access 10-level deep nesting",
+  "timestamp": "2026-01-27T15:32:00-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "19.4",
+  "name": "Large array (100 elements)",
+  "description": "Set and access element in 100-element array",
+  "timestamp": "2026-01-27T15:32:01-05:00",
+  "result": "pass",
+  "message": "Large array handled correctly"
+}
+,
+{
+  "id": "20.1",
+  "name": "Get non-existent key",
+  "description": "Attempt to get a key that doesn't exist",
+  "timestamp": "2026-01-27T15:32:03-05:00",
+  "result": "pass",
+  "message": "Info test - output: null"
+}
+,
+{
+  "id": "20.2",
+  "name": "Invalid JSON syntax",
+  "description": "Attempt to set invalid JSON",
+  "timestamp": "2026-01-27T15:32:03-05:00",
+  "result": "pass",
+  "message": "Info test - output: Unrecognized assignment syntax, missing ':' or '=' followed by value in invalid json {{{{"
+}
+,
+{
+  "id": "20.3",
+  "name": "Get from empty metadata",
+  "description": "Get from file with no metadata set",
+  "timestamp": "2026-01-27T15:32:04-05:00",
+  "result": "pass",
+  "message": "Info test - output: "
+}
+,
+{
+  "id": "20.4",
+  "name": "Array out of bounds",
+  "description": "Access array index beyond array length",
+  "timestamp": "2026-01-27T15:32:04-05:00",
+  "result": "pass",
+  "message": "Info test - output: null"
+}
+,
+{
+  "id": "21.1",
+  "name": "Number stored as number type",
+  "description": "Verify numbers are stored as numeric type, not string",
+  "timestamp": "2026-01-27T15:32:05-05:00",
+  "result": "pass",
+  "message": "Number stored correctly as numeric type"
+}
+,
+{
+  "id": "21.2",
+  "name": "Boolean stored as boolean type",
+  "description": "Verify booleans are stored as boolean type, not string",
+  "timestamp": "2026-01-27T15:32:06-05:00",
+  "result": "pass",
+  "message": "Boolean stored correctly as boolean type"
+}
+,
+{
+  "id": "21.3",
+  "name": "String preserved (zip code)",
+  "description": "Verify quoted string stays as string even if numeric-looking",
+  "timestamp": "2026-01-27T15:32:06-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "22.1",
+  "name": "Setup has all keys",
+  "description": "Verify all keys are present before deletion tests",
+  "timestamp": "2026-01-27T15:32:09-05:00",
+  "result": "pass",
+  "message": "Output contains expected substring"
+}
+,
+{
+  "id": "23.1a",
+  "name": "Document metadata - title",
+  "description": "Store and retrieve document title",
+  "timestamp": "2026-01-27T15:32:11-05:00",
+  "result": "pass",
+  "message": "Output contains expected substring"
+}
+,
+{
+  "id": "23.1b",
+  "name": "Document metadata - tags",
+  "description": "Store and retrieve document tags",
+  "timestamp": "2026-01-27T15:32:12-05:00",
+  "result": "pass",
+  "message": "Output contains expected substring"
+}
+,
+{
+  "id": "23.2",
+  "name": "Photo location metadata",
+  "description": "Store and retrieve photo location information",
+  "timestamp": "2026-01-27T15:32:14-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "23.3",
+  "name": "Config database port",
+  "description": "Store and retrieve configuration values",
+  "timestamp": "2026-01-27T15:32:17-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}
+,
+{
+  "id": "24.1",
+  "name": "Pipe simple JSON to set",
+  "description": "Pipe JSON object via stdin to set command",
+  "timestamp": "2026-01-27T15:32:18-05:00",
+  "result": "pass",
+  "message": "Piped JSON set correctly"
+}
+,
+{
+  "id": "24.2",
+  "name": "Pipe complex JSON to set",
+  "description": "Pipe nested JSON object via stdin",
+  "timestamp": "2026-01-27T15:32:19-05:00",
+  "result": "pass",
+  "message": "Complex piped JSON set correctly"
+}
+,
+{
+  "id": "24.3",
+  "name": "Pipe from cat command",
+  "description": "Pipe JSON from file via cat",
+  "timestamp": "2026-01-27T15:32:20-05:00",
+  "result": "pass",
+  "message": "Cat pipe worked correctly"
+}
+,
+{
+  "id": "24.4",
+  "name": "Pipe with shell variables",
+  "description": "Pipe JSON containing shell variable expansion",
+  "timestamp": "2026-01-27T15:32:21-05:00",
+  "result": "pass",
+  "message": "Variable expansion worked"
+}
+,
+{
+  "id": "24.5",
+  "name": "Pipe multiline JSON",
+  "description": "Pipe formatted multiline JSON",
+  "timestamp": "2026-01-27T15:32:22-05:00",
+  "result": "pass",
+  "message": "Multiline JSON parsed correctly"
+}
+,
+{
+  "id": "24.6",
+  "name": "Pipe array data",
+  "description": "Pipe JSON with array and access element",
+  "timestamp": "2026-01-27T15:32:23-05:00",
+  "result": "pass",
+  "message": "Piped array accessible"
+}
+,
+{
+  "id": "24.7",
+  "name": "Pipe from jq transformation",
+  "description": "Transform JSON with jq before piping to set",
+  "timestamp": "2026-01-27T15:32:24-05:00",
+  "result": "pass",
+  "message": "jq transformation piped correctly"
+}
+,
+{
+  "id": "24.8",
+  "name": "Pipe key=value format",
+  "description": "Pipe simple key=value assignment",
+  "timestamp": "2026-01-27T15:32:25-05:00",
+  "result": "pass",
+  "message": "key=value pipe worked"
+}
+,
+{
+  "id": "24.9",
+  "name": "Pipe with command substitution",
+  "description": "Pipe JSON containing command output",
+  "timestamp": "2026-01-27T15:32:26-05:00",
+  "result": "pass",
+  "message": "Command substitution worked"
+}
+,
+{
+  "id": "24.10",
+  "name": "Pipe empty object",
+  "description": "Pipe empty JSON object",
+  "timestamp": "2026-01-27T15:32:27-05:00",
+  "result": "pass",
+  "message": "Empty object piped correctly"
+}
+,
+{
+  "id": "25.1",
+  "name": "Pipe get to jq",
+  "description": "Pipe get output through jq for processing",
+  "timestamp": "2026-01-27T15:32:29-05:00",
+  "result": "pass",
+  "message": "jq processed get output correctly"
+}
+,
+{
+  "id": "25.2",
+  "name": "Pipe get to grep",
+  "description": "Pipe get output through grep for searching",
+  "timestamp": "2026-01-27T15:32:29-05:00",
+  "result": "pass",
+  "message": "grep found pattern in get output"
+}
+,
+{
+  "id": "25.3",
+  "name": "Pipe get to wc",
+  "description": "Pipe get output through wc for counting",
+  "timestamp": "2026-01-27T15:32:29-05:00",
+  "result": "pass",
+  "message": "wc counted characters correctly"
+}
+,
+{
+  "id": "25.4",
+  "name": "Pipe get array to jq",
+  "description": "Pipe array from get through jq to access element",
+  "timestamp": "2026-01-27T15:32:30-05:00",
+  "result": "pass",
+  "message": "Array element accessed via jq"
+}
+,
+{
+  "id": "25.5",
+  "name": "Pipe get to file",
+  "description": "Redirect get output to a file",
+  "timestamp": "2026-01-27T15:32:31-05:00",
+  "result": "pass",
+  "message": "Output redirected to file successfully"
+}
+,
+{
+  "id": "25.6",
+  "name": "Pipe get to sed",
+  "description": "Transform get output with sed",
+  "timestamp": "2026-01-27T15:32:31-05:00",
+  "result": "pass",
+  "message": "sed transformation worked"
+}
+,
+{
+  "id": "25.7",
+  "name": "Pipe get to awk",
+  "description": "Process get numeric output with awk",
+  "timestamp": "2026-01-27T15:32:31-05:00",
+  "result": "pass",
+  "message": "awk calculation correct"
+}
+,
+{
+  "id": "25.8",
+  "name": "Chain get to another set",
+  "description": "Copy metadata from one file to another via pipe",
+  "timestamp": "2026-01-27T15:32:32-05:00",
+  "result": "pass",
+  "message": "Metadata copied via pipe"
+}
+,
+{
+  "id": "26.1",
+  "name": "Pipe through jq transformation",
+  "description": "Transform data with jq calculations",
+  "timestamp": "2026-01-27T15:32:33-05:00",
+  "result": "pass",
+  "message": "jq sum calculation correct"
+}
+,
+{
+  "id": "26.2",
+  "name": "Build JSON from commands",
+  "description": "Construct JSON from shell command outputs",
+  "timestamp": "2026-01-27T15:32:34-05:00",
+  "result": "pass",
+  "message": "Command output JSON built correctly"
+}
+,
+{
+  "id": "26.3",
+  "name": "Round-trip transformation",
+  "description": "Get, transform, and set back to same file",
+  "timestamp": "2026-01-27T15:32:35-05:00",
+  "result": "pass",
+  "message": "Round-trip doubled value correctly"
+}
+,
+{
+  "id": "26.4",
+  "name": "Merge two files via pipe",
+  "description": "Combine metadata from two files into one",
+  "timestamp": "2026-01-27T15:32:37-05:00",
+  "result": "pass",
+  "message": "Files merged correctly"
+}
+,
+{
+  "id": "26.5",
+  "name": "Filter array via pipe",
+  "description": "Use jq to filter array elements",
+  "timestamp": "2026-01-27T15:32:39-05:00",
+  "result": "pass",
+  "message": "Array filtered correctly"
+}
+,
+{
+  "id": "26.6",
+  "name": "Extract and reformat via pipe",
+  "description": "Restructure data using jq",
+  "timestamp": "2026-01-27T15:32:41-05:00",
+  "result": "pass",
+  "message": "Data reformatted correctly"
+}
+,
+{
+  "id": "27.1",
+  "name": "Pipe unicode content",
+  "description": "Pipe JSON containing Unicode characters",
+  "timestamp": "2026-01-27T15:32:43-05:00",
+  "result": "pass",
+  "message": "Unicode piped correctly"
+}
+,
+{
+  "id": "27.2",
+  "name": "Pipe escaped content",
+  "description": "Pipe JSON with escaped characters",
+  "timestamp": "2026-01-27T15:32:44-05:00",
+  "result": "pass",
+  "message": "Escaped content piped correctly"
+}
+,
+{
+  "id": "27.3",
+  "name": "Pipe content with newlines",
+  "description": "Pipe JSON string containing newline escapes",
+  "timestamp": "2026-01-27T15:32:45-05:00",
+  "result": "pass",
+  "message": "Newline content piped correctly"
+}
+,
+{
+  "id": "27.4",
+  "name": "Pipe large JSON array",
+  "description": "Pipe JSON with 100-element array",
+  "timestamp": "2026-01-27T15:32:46-05:00",
+  "result": "pass",
+  "message": "Large array piped and accessible"
+}
+,
+{
+  "id": "27.5",
+  "name": "Pipe with shell special chars",
+  "description": "Pipe JSON containing shell metacharacters",
+  "timestamp": "2026-01-27T15:32:47-05:00",
+  "result": "pass",
+  "message": "Shell chars preserved"
+}
+,
+{
+  "id": "28.1",
+  "name": "Pipe invalid JSON",
+  "description": "Attempt to pipe invalid JSON to set",
+  "timestamp": "2026-01-27T15:32:49-05:00",
+  "result": "pass",
+  "message": "Info test - output: Unrecognized assignment syntax, missing ':' or '=' followed by value in not valid json {{{"
+}
+,
+{
+  "id": "28.2",
+  "name": "Pipe empty input",
+  "description": "Pipe empty string to set (should handle gracefully)",
+  "timestamp": "2026-01-27T15:32:50-05:00",
+  "result": "pass",
+  "message": "Info test - output: Metadata arguments are missing.\nfae /home/cloud/fae_test_suite/tests/set_get_test/pipe_empty_input.txt set <metadata_args>\n\"data\""
+}
+,
+{
+  "id": "28.3",
+  "name": "Pipe to invalid path",
+  "description": "Attempt to pipe to non-existent path",
+  "timestamp": "2026-01-27T15:32:50-05:00",
+  "result": "pass",
+  "message": "Info test - output: File is not in a fae repo /nonexistent/path/file.txt"
+}
+,
+{
+  "id": "28.4",
+  "name": "Pipe get from empty metadata",
+  "description": "Pipe output from file with no metadata",
+  "timestamp": "2026-01-27T15:32:51-05:00",
+  "result": "pass",
+  "message": "Info test - output: "
+}
+,
+{
+  "id": "29.1",
+  "name": "Process substitution input",
+  "description": "Use process substitution for input",
+  "timestamp": "2026-01-27T15:32:52-05:00",
+  "result": "pass",
+  "message": "Process substitution worked"
+}
+,
+{
+  "id": "29.2",
+  "name": "Process substitution for diff",
+  "description": "Use process substitution to compare outputs",
+  "timestamp": "2026-01-27T15:32:53-05:00",
+  "result": "pass",
+  "message": "Diff detected difference"
+}
+,
+{
+  "id": "29.3",
+  "name": "Combine inputs with process substitution",
+  "description": "Merge JSON from multiple sources",
+  "timestamp": "2026-01-27T15:32:54-05:00",
+  "result": "pass",
+  "message": "Inputs combined correctly"
+}
+,
+{
+  "id": "30.1",
+  "name": "Here document input",
+  "description": "Use here document for JSON input",
+  "timestamp": "2026-01-27T15:32:55-05:00",
+  "result": "pass",
+  "message": "Here document parsed correctly"
+}
+,
+{
+  "id": "30.2",
+  "name": "Here document with expansion",
+  "description": "Use here document with variable expansion",
+  "timestamp": "2026-01-27T15:32:56-05:00",
+  "result": "pass",
+  "message": "Variable expanded in here doc"
+}
+,
+{
+  "id": "30.3",
+  "name": "Here string input",
+  "description": "Use here string for simple JSON input",
+  "timestamp": "2026-01-27T15:32:57-05:00",
+  "result": "pass",
+  "message": "Here string parsed correctly"
+}
+,
+{
+  "id": "30.4",
+  "name": "Complex here document",
+  "description": "Use here document for complex nested JSON",
+  "timestamp": "2026-01-27T15:32:58-05:00",
+  "result": "pass",
+  "message": "Complex here doc parsed correctly"
+}
+,
+{
+  "id": "31.1",
+  "name": "Read, modify, save scenario",
+  "description": "Complete workflow: read JSON file, modify, save to metadata",
+  "timestamp": "2026-01-27T15:33:00-05:00",
+  "result": "pass",
+  "message": "Workflow completed successfully"
+}
+,
+{
+  "id": "31.2",
+  "name": "Backup metadata via pipe",
+  "description": "Export metadata to backup file",
+  "timestamp": "2026-01-27T15:33:01-05:00",
+  "result": "pass",
+  "message": "Backup created successfully"
+}
+,
+{
+  "id": "31.3",
+  "name": "Batch set from file",
+  "description": "Load metadata from JSON file",
+  "timestamp": "2026-01-27T15:33:02-05:00",
+  "result": "pass",
+  "message": "Batch load successful"
+}
+,
+{
+  "id": "31.4",
+  "name": "Export to CSV-like format",
+  "description": "Transform metadata to CSV via jq",
+  "timestamp": "2026-01-27T15:33:03-05:00",
+  "result": "pass",
+  "message": "CSV export successful"
+}
+,
+{
+  "id": "31.5",
+  "name": "Conditional update via pipe",
+  "description": "Update value only if condition is met",
+  "timestamp": "2026-01-27T15:33:04-05:00",
+  "result": "pass",
+  "message": "Conditional update worked"
+}
+],
+"summary": {
+    "total": 145,
+    "passed": 145,
+    "failed": 0,
+    "generated": "2026-01-27T15:33:16-05:00"
+}}

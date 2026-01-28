@@ -1,0 +1,14 @@
+# Output for Test 8.3: Very deep nesting
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/nested.txt" set 'a.b.c.d.e.f="deep"'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/nested.txt" set 'a.b.c.d.e.f="deep"'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/nested.txt" get "a.b.c.d.e.f"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/nested.txt" get "a.b.c.d.e.f"
+"deep"
+
+Result: pass
+JSON output matched expected

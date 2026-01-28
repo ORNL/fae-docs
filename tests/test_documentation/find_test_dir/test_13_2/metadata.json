@@ -1,0 +1,8 @@
+{
+  "id": "13.2",
+  "name": "Recursive with AND",
+  "description": "Recursive search combined with AND operator",
+  "timestamp": "2026-01-27T15:01:37-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

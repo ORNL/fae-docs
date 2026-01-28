@@ -1,0 +1,8 @@
+{
+  "id": "18.8",
+  "name": "Updated metadata",
+  "description": "Metadata can be updated after file recreation",
+  "timestamp": "2026-01-27T15:02:02-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

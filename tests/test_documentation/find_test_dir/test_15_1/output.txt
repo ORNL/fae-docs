@@ -1,0 +1,9 @@
+# Output for Test 15.1: Array iteration any > 40
+
+$ fae /home/cloud/fae_test_suite/tests/find_test_dir/*.txt /home/cloud/fae_test_suite/tests/find_test_dir/*.json find 'people[].age>40'
+
+
+file2.txt
+
+Result: pass
+Output matched expected

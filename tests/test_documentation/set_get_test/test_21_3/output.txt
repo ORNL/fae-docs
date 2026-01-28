@@ -1,0 +1,14 @@
+# Output for Test 21.3: String preserved (zip code)
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/types.txt" set 'zip="00123"'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/types.txt" set 'zip="00123"'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/types.txt" get "zip"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/types.txt" get "zip"
+"00123"
+
+Result: pass
+JSON output matched expected

@@ -1,0 +1,9 @@
+# Output for Test 12.2: Deep nesting numeric
+
+$ fae "/home/cloud/fae_test_suite/tests/find_test_dir/file1.txt" find 'stats.sales.q1.total>=1000'
+
+
+file1.txt
+
+Result: pass
+Output matched expected

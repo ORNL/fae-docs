@@ -1,0 +1,8 @@
+{
+  "id": "24.1",
+  "name": "Chinese string equality",
+  "description": "Find file by Chinese string value",
+  "timestamp": "2026-01-27T15:02:32-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

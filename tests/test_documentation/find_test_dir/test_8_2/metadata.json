@@ -1,0 +1,8 @@
+{
+  "id": "8.2",
+  "name": "Recursive subdirectory",
+  "description": "Use -r on subdirectory to search it and all nested directories",
+  "timestamp": "2026-01-27T15:01:27-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

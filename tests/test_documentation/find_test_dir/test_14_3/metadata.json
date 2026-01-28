@@ -1,0 +1,8 @@
+{
+  "id": "14.3",
+  "name": "Subdirectory glob no match",
+  "description": "Glob at subdirectory level where no files match at that depth",
+  "timestamp": "2026-01-27T15:01:39-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}

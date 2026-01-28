@@ -1,0 +1,8 @@
+{
+  "id": "16.5",
+  "name": "Nested array string",
+  "description": "String comparison on nested array property",
+  "timestamp": "2026-01-27T15:01:47-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

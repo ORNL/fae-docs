@@ -1,0 +1,14 @@
+# Output for Test 15.1: Get all metadata
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/get_all.txt" get
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/get_all.txt" get
+{
+    "name": "test",
+    "value": 123,
+    "active": true
+}
+
+Result: pass
+JSON output matched expected

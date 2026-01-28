@@ -1,0 +1,8 @@
+{
+  "id": "3.4",
+  "name": "Boolean False (capitalized)",
+  "description": "Set boolean with capitalized False",
+  "timestamp": "2026-01-27T15:30:52-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

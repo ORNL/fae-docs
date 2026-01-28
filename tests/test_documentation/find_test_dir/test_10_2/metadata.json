@@ -1,0 +1,8 @@
+{
+  "id": "10.2",
+  "name": "Invalid query syntax",
+  "description": "Malformed query syntax should fail gracefully",
+  "timestamp": "2026-01-27T15:01:34-05:00",
+  "result": "pass",
+  "message": "Command failed as expected"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "12.4",
+  "name": "Key with dots",
+  "description": "Use dots in key name (requires bracket notation)",
+  "timestamp": "2026-01-27T15:31:20-05:00",
+  "result": "pass",
+  "message": "Output contains expected substring"
+}

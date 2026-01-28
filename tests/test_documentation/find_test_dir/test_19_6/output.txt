@@ -1,0 +1,10 @@
+# Output for Test 19.6: All files deleted
+
+$ fae "orphan_test_dir" -r find 'type=="temporary" or type=="permanent"'
+
+
+orphan_test_dir/temp1.txt
+orphan_test_dir/temp2.txt
+
+Result: pass
+Output matched expected

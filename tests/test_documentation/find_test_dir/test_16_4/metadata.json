@@ -1,0 +1,8 @@
+{
+  "id": "16.4",
+  "name": "Specific both indices",
+  "description": "Specific indices on both outer and inner arrays",
+  "timestamp": "2026-01-27T15:01:47-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

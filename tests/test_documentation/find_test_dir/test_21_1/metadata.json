@@ -1,0 +1,8 @@
+{
+  "id": "21.1",
+  "name": "Find deep category",
+  "description": "Find files at deepest nesting levels",
+  "timestamp": "2026-01-27T15:02:21-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

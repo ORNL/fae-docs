@@ -1,0 +1,10 @@
+# Output for Test 11.1: Complex nested structure
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/complex.txt" set '<complex_json>'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/complex.txt" get
+
+
+Result: pass
+Complex JSON structure set correctly

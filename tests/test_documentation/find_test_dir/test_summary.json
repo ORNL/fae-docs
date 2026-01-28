@@ -1,0 +1,1123 @@
+{"tests": [
+{
+  "id": "1.1",
+  "name": "Simple string equality",
+  "description": "Find files where name equals 'apple' using glob pattern",
+  "timestamp": "2026-01-27T15:01:16-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "1.2",
+  "name": "String equality different value",
+  "description": "Find files where name equals 'banana'",
+  "timestamp": "2026-01-27T15:01:16-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "1.3",
+  "name": "String equality no match",
+  "description": "Search for non-existent name returns empty result",
+  "timestamp": "2026-01-27T15:01:17-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+,
+{
+  "id": "1.4",
+  "name": "Multiple matches",
+  "description": "Find all files with category 'fruit' - returns multiple matches",
+  "timestamp": "2026-01-27T15:01:17-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "2.1",
+  "name": "Greater than",
+  "description": "Find files where price is greater than 8",
+  "timestamp": "2026-01-27T15:01:18-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "2.2",
+  "name": "Greater than or equal",
+  "description": "Find files where price >= 10",
+  "timestamp": "2026-01-27T15:01:18-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "2.3",
+  "name": "Less than",
+  "description": "Find files where price < 5",
+  "timestamp": "2026-01-27T15:01:18-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "2.4",
+  "name": "Less than or equal",
+  "description": "Find files where price <= 5",
+  "timestamp": "2026-01-27T15:01:19-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "2.5",
+  "name": "Not equal",
+  "description": "Find files where price is not 10",
+  "timestamp": "2026-01-27T15:01:19-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "3.1",
+  "name": "Nested key string equality",
+  "description": "Query nested object property details.color",
+  "timestamp": "2026-01-27T15:01:20-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "3.2",
+  "name": "Nested key numeric comparison",
+  "description": "Find files where nested details.weight > 100",
+  "timestamp": "2026-01-27T15:01:20-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "3.3",
+  "name": "Nested key different value",
+  "description": "Query for details.color equals yellow",
+  "timestamp": "2026-01-27T15:01:20-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "4.1",
+  "name": "Array contains value",
+  "description": "Find files where tags array contains 'red' using [] iterator syntax",
+  "timestamp": "2026-01-27T15:01:21-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "4.2",
+  "name": "Array contains multiple matches",
+  "description": "Find files where tags array contains 'sweet' - matches multiple files",
+  "timestamp": "2026-01-27T15:01:21-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "4.3",
+  "name": "Array contains no match",
+  "description": "Search for value not in any array returns empty",
+  "timestamp": "2026-01-27T15:01:21-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+,
+{
+  "id": "5.1",
+  "name": "AND operator",
+  "description": "Combine conditions with 'and': category=fruit AND price>8",
+  "timestamp": "2026-01-27T15:01:22-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "5.2",
+  "name": "AND operator multiple matches",
+  "description": "AND with broader conditions returns multiple files",
+  "timestamp": "2026-01-27T15:01:22-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "5.3",
+  "name": "OR operator",
+  "description": "Use 'or' to match either condition: name=apple OR name=banana",
+  "timestamp": "2026-01-27T15:01:23-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "5.4",
+  "name": "OR with different fields",
+  "description": "OR can combine conditions on different fields",
+  "timestamp": "2026-01-27T15:01:23-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "5.5",
+  "name": "AND with nested keys",
+  "description": "Combine nested key conditions with AND",
+  "timestamp": "2026-01-27T15:01:23-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "6.1",
+  "name": "Recursive search",
+  "description": "Use -r flag to recursively search all files in directory tree",
+  "timestamp": "2026-01-27T15:01:24-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "6.2",
+  "name": "Recursive with comparison",
+  "description": "Recursive search with numeric comparison finds nested files",
+  "timestamp": "2026-01-27T15:01:24-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "6.3",
+  "name": "Recursive search vegetables",
+  "description": "Find all vegetables recursively including deeply nested files",
+  "timestamp": "2026-01-27T15:01:24-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "6.4",
+  "name": "Recursive with nested key",
+  "description": "Recursive search using nested object property",
+  "timestamp": "2026-01-27T15:01:25-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "7.1",
+  "name": "Wildcard *.txt",
+  "description": "Shell glob *.txt expands to only .txt files before fae receives arguments",
+  "timestamp": "2026-01-27T15:01:25-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "7.2",
+  "name": "Wildcard *.json",
+  "description": "Search only JSON files using glob pattern",
+  "timestamp": "2026-01-27T15:01:26-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "7.3",
+  "name": "Wildcard with query",
+  "description": "Combine glob pattern with numeric query",
+  "timestamp": "2026-01-27T15:01:26-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "7.4",
+  "name": "Wildcard skips directories",
+  "description": "When * includes directories, they are skipped without -r flag",
+  "timestamp": "2026-01-27T15:01:26-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "8.1",
+  "name": "Directory without -r skipped",
+  "description": "Passing a directory path without -r flag results in directory being skipped",
+  "timestamp": "2026-01-27T15:01:27-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+,
+{
+  "id": "8.2",
+  "name": "Recursive subdirectory",
+  "description": "Use -r on subdirectory to search it and all nested directories",
+  "timestamp": "2026-01-27T15:01:27-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "8.3",
+  "name": "Subdirectory glob",
+  "description": "Use glob to search immediate contents of subdirectory",
+  "timestamp": "2026-01-27T15:01:27-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "8.4",
+  "name": "Explicit nested file",
+  "description": "Directly specify a deeply nested file path",
+  "timestamp": "2026-01-27T15:01:28-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "8.5",
+  "name": "Multiple directories skipped",
+  "description": "Multiple directory arguments without -r are all skipped",
+  "timestamp": "2026-01-27T15:01:28-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+,
+{
+  "id": "8.6",
+  "name": "Mix file and directory",
+  "description": "When mixing files and directories, only files are searched without -r",
+  "timestamp": "2026-01-27T15:01:29-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "9.1",
+  "name": "Query with spaces",
+  "description": "String values can contain spaces when properly quoted",
+  "timestamp": "2026-01-27T15:01:31-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "9.2",
+  "name": "Query for zero",
+  "description": "Numeric comparison works correctly with zero value",
+  "timestamp": "2026-01-27T15:01:31-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "9.3",
+  "name": "Query for negative",
+  "description": "Numeric comparison works with negative values",
+  "timestamp": "2026-01-27T15:01:31-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "9.4",
+  "name": "Boolean true",
+  "description": "Query for boolean true value",
+  "timestamp": "2026-01-27T15:01:32-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "9.5",
+  "name": "Boolean false",
+  "description": "Query for boolean false value",
+  "timestamp": "2026-01-27T15:01:32-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "9.6",
+  "name": "Single file match",
+  "description": "Search single explicit file that matches",
+  "timestamp": "2026-01-27T15:01:32-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "9.7",
+  "name": "Single file no match",
+  "description": "Search single explicit file that doesn't match returns empty",
+  "timestamp": "2026-01-27T15:01:33-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+,
+{
+  "id": "10.1",
+  "name": "Missing query argument",
+  "description": "Find command without query argument should fail",
+  "timestamp": "2026-01-27T15:01:33-05:00",
+  "result": "pass",
+  "message": "Command failed as expected"
+}
+,
+{
+  "id": "10.2",
+  "name": "Invalid query syntax",
+  "description": "Malformed query syntax should fail gracefully",
+  "timestamp": "2026-01-27T15:01:34-05:00",
+  "result": "pass",
+  "message": "Command failed as expected"
+}
+,
+{
+  "id": "11.1",
+  "name": "Multiple explicit files",
+  "description": "Specify multiple file paths directly",
+  "timestamp": "2026-01-27T15:01:34-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "11.2",
+  "name": "Multiple files partial match",
+  "description": "Only matching files are returned when querying multiple",
+  "timestamp": "2026-01-27T15:01:34-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "11.3",
+  "name": "Files from different subdirs",
+  "description": "Specify files from different subdirectories",
+  "timestamp": "2026-01-27T15:01:35-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "12.1",
+  "name": "Deep nesting query",
+  "description": "Query deeply nested object path with multiple levels",
+  "timestamp": "2026-01-27T15:01:36-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "12.2",
+  "name": "Deep nesting numeric",
+  "description": "Numeric comparison on deeply nested property",
+  "timestamp": "2026-01-27T15:01:36-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "13.1",
+  "name": "Multiple nested AND",
+  "description": "AND with multiple nested key conditions",
+  "timestamp": "2026-01-27T15:01:36-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "13.2",
+  "name": "Recursive with AND",
+  "description": "Recursive search combined with AND operator",
+  "timestamp": "2026-01-27T15:01:37-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "13.3",
+  "name": "Wildcard with AND",
+  "description": "Glob pattern combined with AND conditions",
+  "timestamp": "2026-01-27T15:01:37-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "13.4",
+  "name": "Recursive with OR",
+  "description": "Recursive search combined with OR operator",
+  "timestamp": "2026-01-27T15:01:38-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "14.1a",
+  "name": "Without -r top-level only",
+  "description": "Without -r flag, only top-level files matching glob are searched",
+  "timestamp": "2026-01-27T15:01:38-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "14.1b",
+  "name": "With -r includes nested",
+  "description": "With -r flag, nested files are included in search",
+  "timestamp": "2026-01-27T15:01:38-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "14.2",
+  "name": "Recursive from subdirectory",
+  "description": "Recursive search starting from a subdirectory",
+  "timestamp": "2026-01-27T15:01:39-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "14.3",
+  "name": "Subdirectory glob no match",
+  "description": "Glob at subdirectory level where no files match at that depth",
+  "timestamp": "2026-01-27T15:01:39-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+,
+{
+  "id": "15.1",
+  "name": "Array iteration any > 40",
+  "description": "Array iteration [] matches if ANY element satisfies condition",
+  "timestamp": "2026-01-27T15:01:40-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "15.2",
+  "name": "Array iteration any > 20",
+  "description": "Multiple files can match when any element satisfies condition",
+  "timestamp": "2026-01-27T15:01:41-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "15.3",
+  "name": "Array iteration all match",
+  "description": "All files match when condition is broad enough",
+  "timestamp": "2026-01-27T15:01:41-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "15.4",
+  "name": "Specific index [0]",
+  "description": "Access specific array index with [0] for first element",
+  "timestamp": "2026-01-27T15:01:42-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "15.5",
+  "name": "Specific index [1]",
+  "description": "Access second element with [1] index",
+  "timestamp": "2026-01-27T15:01:42-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "15.6",
+  "name": "Specific index [3]",
+  "description": "Access fourth element - only exists in file1",
+  "timestamp": "2026-01-27T15:01:42-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "15.7",
+  "name": "Index out of bounds",
+  "description": "Index beyond array length returns no matches",
+  "timestamp": "2026-01-27T15:01:43-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+,
+{
+  "id": "15.8",
+  "name": "Array iteration string",
+  "description": "Array iteration works with string comparison",
+  "timestamp": "2026-01-27T15:01:43-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "15.9",
+  "name": "Specific index string",
+  "description": "Specific index with string comparison",
+  "timestamp": "2026-01-27T15:01:43-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "15.10",
+  "name": "Array with AND binding",
+  "description": "Name binding [x] ensures same element satisfies both conditions",
+  "timestamp": "2026-01-27T15:01:44-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "15.11",
+  "name": "Negative index [-1]",
+  "description": "Negative index [-1] accesses last element",
+  "timestamp": "2026-01-27T15:01:44-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "15.12",
+  "name": "Negative index multiple",
+  "description": "Negative index can match multiple files",
+  "timestamp": "2026-01-27T15:01:45-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "16.1",
+  "name": "Nested array iteration",
+  "description": "Iterate through nested arrays with [][]",
+  "timestamp": "2026-01-27T15:01:46-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "16.2",
+  "name": "Specific outer iterate inner",
+  "description": "Specific index on outer array, iterate inner array",
+  "timestamp": "2026-01-27T15:01:46-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "16.3",
+  "name": "Iterate outer specific inner",
+  "description": "Iterate outer array, specific index on inner",
+  "timestamp": "2026-01-27T15:01:46-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "16.4",
+  "name": "Specific both indices",
+  "description": "Specific indices on both outer and inner arrays",
+  "timestamp": "2026-01-27T15:01:47-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "16.5",
+  "name": "Nested array string",
+  "description": "String comparison on nested array property",
+  "timestamp": "2026-01-27T15:01:47-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "16.6",
+  "name": "Nested array no match",
+  "description": "Query on nested array with no matches",
+  "timestamp": "2026-01-27T15:01:48-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+,
+{
+  "id": "17.1",
+  "name": "Name binding same element",
+  "description": "Name binding [x] ensures SAME element satisfies all conditions",
+  "timestamp": "2026-01-27T15:01:49-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.2",
+  "name": "Name binding strict match",
+  "description": "Name binding prevents false positives from different elements",
+  "timestamp": "2026-01-27T15:01:49-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.3",
+  "name": "Name binding strings",
+  "description": "Name binding works with string comparisons on both sides",
+  "timestamp": "2026-01-27T15:01:50-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.4",
+  "name": "Name binding no single match",
+  "description": "Returns empty when no single element satisfies both conditions",
+  "timestamp": "2026-01-27T15:01:50-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+,
+{
+  "id": "17.5",
+  "name": "Name binding with OR",
+  "description": "Name binding works with OR operator",
+  "timestamp": "2026-01-27T15:01:51-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.6",
+  "name": "Multiple bindings x and y",
+  "description": "Different variable names [x] and [y] bind to different elements",
+  "timestamp": "2026-01-27T15:01:52-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.7",
+  "name": "Name binding range",
+  "description": "Name binding for range query (between values)",
+  "timestamp": "2026-01-27T15:01:52-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.8",
+  "name": "Three conditions binding",
+  "description": "Name binding with three conditions on same element",
+  "timestamp": "2026-01-27T15:01:52-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.9",
+  "name": "Binding with recursive",
+  "description": "Name binding works with recursive search",
+  "timestamp": "2026-01-27T15:01:53-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.10",
+  "name": "Nested array binding",
+  "description": "Name binding in nested array context",
+  "timestamp": "2026-01-27T15:01:53-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.11",
+  "name": "Binding enforces same element",
+  "description": "Binding prevents match when conditions true for DIFFERENT elements",
+  "timestamp": "2026-01-27T15:01:54-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+,
+{
+  "id": "17.12",
+  "name": "Without binding separate iteration",
+  "description": "Without binding, separate [] iterations match independently",
+  "timestamp": "2026-01-27T15:01:54-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.13",
+  "name": "Binding with inequality",
+  "description": "Name binding works with != operator",
+  "timestamp": "2026-01-27T15:01:55-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.14",
+  "name": "Binding preserves context",
+  "description": "Binding preserves element context across complex expressions",
+  "timestamp": "2026-01-27T15:01:56-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.15a",
+  "name": "Variable name i",
+  "description": "Binding works with variable name 'i'",
+  "timestamp": "2026-01-27T15:01:56-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.15b",
+  "name": "Variable name item",
+  "description": "Binding works with variable name 'item'",
+  "timestamp": "2026-01-27T15:01:56-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "17.15c",
+  "name": "Variable name elem",
+  "description": "Binding works with variable name 'elem'",
+  "timestamp": "2026-01-27T15:01:57-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "18.1",
+  "name": "Initial persistence state",
+  "description": "Verify metadata is findable with files present",
+  "timestamp": "2026-01-27T15:02:00-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "18.3",
+  "name": "Deleted files metadata persists",
+  "description": "Metadata remains findable after files are deleted (no fae rm called)",
+  "timestamp": "2026-01-27T15:02:00-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "18.4",
+  "name": "All deleted findable",
+  "description": "All deleted files' metadata remains in .fae directory",
+  "timestamp": "2026-01-27T15:02:01-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "18.5",
+  "name": "Complex query deleted",
+  "description": "Complex queries work on orphaned metadata",
+  "timestamp": "2026-01-27T15:02:01-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "18.7",
+  "name": "Recreated files metadata",
+  "description": "Metadata still accessible after recreating files",
+  "timestamp": "2026-01-27T15:02:02-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "18.8",
+  "name": "Updated metadata",
+  "description": "Metadata can be updated after file recreation",
+  "timestamp": "2026-01-27T15:02:02-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "18.9",
+  "name": "Old value overwritten",
+  "description": "Old metadata value no longer matches after update",
+  "timestamp": "2026-01-27T15:02:03-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+,
+{
+  "id": "18.10",
+  "name": "Deleted again findable",
+  "description": "Updated metadata still findable after second deletion",
+  "timestamp": "2026-01-27T15:02:03-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "18.12",
+  "name": "After fae rm metadata gone",
+  "description": "fae rm permanently removes metadata from .fae directory",
+  "timestamp": "2026-01-27T15:02:04-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+,
+{
+  "id": "18.13",
+  "name": "Other metadata unaffected",
+  "description": "fae rm only affects specified file's metadata",
+  "timestamp": "2026-01-27T15:02:04-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "19.1",
+  "name": "Initial orphan find",
+  "description": "Verify initial metadata is findable",
+  "timestamp": "2026-01-27T15:02:06-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "19.2",
+  "name": "Deleted file findable",
+  "description": "Single deleted file's metadata remains findable",
+  "timestamp": "2026-01-27T15:02:07-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "19.3",
+  "name": "Existing file still works",
+  "description": "Query on existing file unaffected by orphaned metadata",
+  "timestamp": "2026-01-27T15:02:07-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "19.4",
+  "name": "Both existing and orphaned",
+  "description": "Recursive search finds both existing files and orphaned metadata",
+  "timestamp": "2026-01-27T15:02:07-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "19.6",
+  "name": "All files deleted",
+  "description": "All metadata remains after all files deleted",
+  "timestamp": "2026-01-27T15:02:08-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "19.7",
+  "name": "Numeric query orphaned",
+  "description": "Numeric queries work on orphaned metadata",
+  "timestamp": "2026-01-27T15:02:08-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "20.1",
+  "name": "Initial directory find",
+  "description": "Recursive find in nested directory structure",
+  "timestamp": "2026-01-27T15:02:13-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "20.2",
+  "name": "Find source files",
+  "description": "Find all source files across project directories",
+  "timestamp": "2026-01-27T15:02:14-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "20.4",
+  "name": "After project removal",
+  "description": "Metadata persists after entire project directory removed",
+  "timestamp": "2026-01-27T15:02:14-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "20.5",
+  "name": "Alpha project persists",
+  "description": "All alpha project metadata accessible after directory deletion",
+  "timestamp": "2026-01-27T15:02:14-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "20.6",
+  "name": "Python language persists",
+  "description": "Language metadata persists after directory deletion",
+  "timestamp": "2026-01-27T15:02:15-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "21.1",
+  "name": "Find deep category",
+  "description": "Find files at deepest nesting levels",
+  "timestamp": "2026-01-27T15:02:21-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "21.2",
+  "name": "Find by depth range",
+  "description": "Find files within specific depth range",
+  "timestamp": "2026-01-27T15:02:21-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "21.4",
+  "name": "Deep removal persists",
+  "description": "All metadata persists after removing middle of tree",
+  "timestamp": "2026-01-27T15:02:21-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "23.1",
+  "name": "Parentheses OR before AND",
+  "description": "Use parentheses to group OR: (red OR blue) AND large",
+  "timestamp": "2026-01-27T15:02:28-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "23.2",
+  "name": "Parentheses AND before OR",
+  "description": "Use parentheses to group AND: red OR (blue AND small)",
+  "timestamp": "2026-01-27T15:02:28-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "23.4",
+  "name": "Nested parentheses",
+  "description": "Nested parentheses: ((red AND large) OR (blue AND small))",
+  "timestamp": "2026-01-27T15:02:28-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "23.11",
+  "name": "Parentheses narrow to empty",
+  "description": "Parentheses can narrow results to empty set",
+  "timestamp": "2026-01-27T15:02:29-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+,
+{
+  "id": "24.1",
+  "name": "Chinese string equality",
+  "description": "Find file by Chinese string value",
+  "timestamp": "2026-01-27T15:02:32-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "24.3",
+  "name": "Japanese string equality",
+  "description": "Find file by Japanese string value",
+  "timestamp": "2026-01-27T15:02:33-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "24.5",
+  "name": "Emoji in value",
+  "description": "Find file with emoji in string value",
+  "timestamp": "2026-01-27T15:02:33-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "24.13",
+  "name": "UTF-8 with OR operator",
+  "description": "Combine UTF-8 queries with OR",
+  "timestamp": "2026-01-27T15:02:33-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}
+,
+{
+  "id": "24.15",
+  "name": "UTF-8 no match",
+  "description": "UTF-8 query with no matches",
+  "timestamp": "2026-01-27T15:02:34-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}
+],
+"summary": {
+    "total": 125,
+    "passed": 125,
+    "failed": 0,
+    "generated": "2026-01-27T15:02:40-05:00"
+}}

@@ -1,0 +1,10 @@
+# Output for Test 24.15: UTF-8 no match
+
+$ fae utf8_test_dir/*.txt find 'title=="不存在的标题"'
+
+
+
+(Expected: empty)
+
+Result: pass
+Correctly returned empty

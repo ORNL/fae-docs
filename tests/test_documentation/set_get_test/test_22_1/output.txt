@@ -1,0 +1,17 @@
+# Output for Test 22.1: Setup has all keys
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/delete.txt" get
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/delete.txt" get
+{
+    "keep": "stays",
+    "remove": "goes",
+    "nested": {
+        "keep": "stays",
+        "remove": "goes"
+    }
+}
+
+Result: pass
+Output contains expected substring

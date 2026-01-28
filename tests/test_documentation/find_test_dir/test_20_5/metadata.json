@@ -1,0 +1,8 @@
+{
+  "id": "20.5",
+  "name": "Alpha project persists",
+  "description": "All alpha project metadata accessible after directory deletion",
+  "timestamp": "2026-01-27T15:02:14-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

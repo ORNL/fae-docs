@@ -1,0 +1,10 @@
+# Output for Test 20.3: Get from empty metadata
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/no_metadata.txt" get 2>&1
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/no_metadata.txt" get 2>&1
+
+
+Result: pass
+Info test - output: 

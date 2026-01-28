@@ -1,0 +1,10 @@
+# Output for Test 7.1: Wildcard *.txt
+
+$ fae /home/cloud/fae_test_suite/tests/find_test_dir/*.txt find 'category=="fruit"'
+
+
+file1.txt
+file2.txt
+
+Result: pass
+Output matched expected

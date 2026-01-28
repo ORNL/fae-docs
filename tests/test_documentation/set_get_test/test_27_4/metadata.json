@@ -1,0 +1,8 @@
+{
+  "id": "27.4",
+  "name": "Pipe large JSON array",
+  "description": "Pipe JSON with 100-element array",
+  "timestamp": "2026-01-27T15:32:46-05:00",
+  "result": "pass",
+  "message": "Large array piped and accessible"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "7.4",
+  "name": "Wildcard skips directories",
+  "description": "When * includes directories, they are skipped without -r flag",
+  "timestamp": "2026-01-27T15:01:26-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

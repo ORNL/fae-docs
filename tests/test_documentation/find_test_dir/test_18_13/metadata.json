@@ -1,0 +1,8 @@
+{
+  "id": "18.13",
+  "name": "Other metadata unaffected",
+  "description": "fae rm only affects specified file's metadata",
+  "timestamp": "2026-01-27T15:02:04-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

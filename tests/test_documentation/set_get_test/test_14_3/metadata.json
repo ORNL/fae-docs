@@ -1,0 +1,8 @@
+{
+  "id": "14.3",
+  "name": "String with newlines",
+  "description": "Set string containing newline character",
+  "timestamp": "2026-01-27T15:31:27-05:00",
+  "result": "pass",
+  "message": "Output contains expected substring"
+}

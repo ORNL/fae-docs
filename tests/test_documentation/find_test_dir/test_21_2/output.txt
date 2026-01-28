@@ -1,0 +1,10 @@
+# Output for Test 21.2: Find by depth range
+
+$ fae "deep_nest_test" -r find 'depth>=3 and depth<=4'
+
+
+deep_nest_test/a/b/c/level3.txt
+deep_nest_test/a/b/c/d/level4.txt
+
+Result: pass
+Output matched expected

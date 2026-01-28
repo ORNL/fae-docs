@@ -1,0 +1,8 @@
+{
+  "id": "5.1",
+  "name": "AND operator",
+  "description": "Combine conditions with 'and': category=fruit AND price>8",
+  "timestamp": "2026-01-27T15:01:22-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

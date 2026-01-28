@@ -1,0 +1,8 @@
+{
+  "id": "10.3",
+  "name": "Access property of object in array",
+  "description": "Access specific property of object in array",
+  "timestamp": "2026-01-27T15:31:14-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

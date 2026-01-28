@@ -1,0 +1,8 @@
+{
+  "id": "13.3",
+  "name": "Wildcard with AND",
+  "description": "Glob pattern combined with AND conditions",
+  "timestamp": "2026-01-27T15:01:37-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

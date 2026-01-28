@@ -1,0 +1,8 @@
+{
+  "id": "9.4",
+  "name": "Add to array in object",
+  "description": "Append element to array within object",
+  "timestamp": "2026-01-27T15:31:11-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

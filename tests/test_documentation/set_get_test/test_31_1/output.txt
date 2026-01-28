@@ -1,0 +1,7 @@
+# Output for Test 31.1: Read, modify, save scenario
+
+$ cat file.json | jq 'modify' | fae set
+
+
+Result: pass
+Workflow completed successfully

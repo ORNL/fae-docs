@@ -1,0 +1,8 @@
+{
+  "id": "15.1",
+  "name": "Get all metadata",
+  "description": "Retrieve all metadata properties at once",
+  "timestamp": "2026-01-27T15:31:29-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

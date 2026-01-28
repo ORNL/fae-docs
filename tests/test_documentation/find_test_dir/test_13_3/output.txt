@@ -1,0 +1,9 @@
+# Output for Test 13.3: Wildcard with AND
+
+$ fae /home/cloud/fae_test_suite/tests/find_test_dir/*.txt find 'category=="fruit" and price<8'
+
+
+file2.txt
+
+Result: pass
+Output matched expected

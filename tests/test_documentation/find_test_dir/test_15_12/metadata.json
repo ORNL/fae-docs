@@ -1,0 +1,8 @@
+{
+  "id": "15.12",
+  "name": "Negative index multiple",
+  "description": "Negative index can match multiple files",
+  "timestamp": "2026-01-27T15:01:45-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

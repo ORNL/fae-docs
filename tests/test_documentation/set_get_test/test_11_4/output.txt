@@ -1,0 +1,19 @@
+# Output for Test 11.4: Access nested array
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/complex.txt" get "company.departments[0].employees"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/complex.txt" get "company.departments[0].employees"
+[
+    {
+        "name": "Alice",
+        "level": 3
+    },
+    {
+        "name": "Bob",
+        "level": 6
+    }
+]
+
+Result: pass
+JSON output matched expected

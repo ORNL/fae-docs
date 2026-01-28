@@ -1,0 +1,10 @@
+# Output for Test 23.2: Photo location metadata
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/photo.jpg" get "photo.location.name"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/photo.jpg" get "photo.location.name"
+"New York City"
+
+Result: pass
+JSON output matched expected

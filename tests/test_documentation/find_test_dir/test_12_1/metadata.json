@@ -1,0 +1,8 @@
+{
+  "id": "12.1",
+  "name": "Deep nesting query",
+  "description": "Query deeply nested object path with multiple levels",
+  "timestamp": "2026-01-27T15:01:36-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

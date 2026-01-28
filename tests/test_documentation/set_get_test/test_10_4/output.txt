@@ -1,0 +1,14 @@
+# Output for Test 10.4: Set property of object in array
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/objects_in_arrays.txt" set 'people[1].age=26'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/objects_in_arrays.txt" set 'people[1].age=26'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/objects_in_arrays.txt" get "people[1].age"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/objects_in_arrays.txt" get "people[1].age"
+26
+
+Result: pass
+JSON output matched expected

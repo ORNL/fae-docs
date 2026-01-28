@@ -1,0 +1,8 @@
+{
+  "id": "6.2",
+  "name": "Recursive with comparison",
+  "description": "Recursive search with numeric comparison finds nested files",
+  "timestamp": "2026-01-27T15:01:24-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

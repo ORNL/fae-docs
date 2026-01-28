@@ -1,0 +1,7 @@
+# Output for Test 26.3: Round-trip transformation
+
+$ fae get | jq '.value *= 2' | fae set
+
+
+Result: pass
+Round-trip doubled value correctly

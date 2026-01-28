@@ -1,0 +1,8 @@
+{
+  "id": "5.3",
+  "name": "OR operator",
+  "description": "Use 'or' to match either condition: name=apple OR name=banana",
+  "timestamp": "2026-01-27T15:01:23-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

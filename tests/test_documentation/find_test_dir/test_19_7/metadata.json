@@ -1,0 +1,8 @@
+{
+  "id": "19.7",
+  "name": "Numeric query orphaned",
+  "description": "Numeric queries work on orphaned metadata",
+  "timestamp": "2026-01-27T15:02:08-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

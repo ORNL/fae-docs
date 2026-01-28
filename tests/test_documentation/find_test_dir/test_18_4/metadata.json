@@ -1,0 +1,8 @@
+{
+  "id": "18.4",
+  "name": "All deleted findable",
+  "description": "All deleted files' metadata remains in .fae directory",
+  "timestamp": "2026-01-27T15:02:01-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

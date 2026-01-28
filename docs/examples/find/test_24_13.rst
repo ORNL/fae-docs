@@ -1,0 +1,20 @@
+.. _example_find_test_dir_test_24_13:
+
+Example: UTF-8 with OR operator
+-------------------------------
+
+Combine UTF-8 queries with OR
+
+**Find files:**
+
+.. code-block:: bash
+
+   $ fae utf8_test_dir/*.txt find 'author=="张三" or author=="田中太郎"'
+   utf8_test_dir/chinese.txt
+   utf8_test_dir/japanese.txt
+   Output matched expected
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_24_13`` in the FAE test suite.

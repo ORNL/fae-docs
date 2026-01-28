@@ -1,0 +1,8 @@
+{
+  "id": "13.3",
+  "name": "Chinese characters",
+  "description": "Set and retrieve Chinese Unicode string",
+  "timestamp": "2026-01-27T15:31:23-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

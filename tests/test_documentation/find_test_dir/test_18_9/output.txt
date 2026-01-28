@@ -1,0 +1,10 @@
+# Output for Test 18.9: Old value overwritten
+
+$ fae "persist_test_dir/doc1.txt" find 'status=="active"'
+
+
+
+(Expected: empty)
+
+Result: pass
+Correctly returned empty

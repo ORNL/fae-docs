@@ -1,0 +1,10 @@
+# Output for Test 17.11: Binding enforces same element
+
+$ fae "/home/cloud/fae_test_suite/tests/find_test_dir/file3.json" find 'items[x].color=="red" and items[x].size==20'
+
+
+
+(Expected: empty)
+
+Result: pass
+Correctly returned empty

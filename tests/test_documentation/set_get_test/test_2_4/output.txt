@@ -1,0 +1,14 @@
+# Output for Test 2.4: Float value
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/numbers.txt" set 'price=19.99'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/numbers.txt" set 'price=19.99'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/numbers.txt" get "price"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/numbers.txt" get "price"
+19.99
+
+Result: pass
+JSON output matched expected

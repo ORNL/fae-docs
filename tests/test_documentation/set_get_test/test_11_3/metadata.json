@@ -1,0 +1,8 @@
+{
+  "id": "11.3",
+  "name": "Set deeply nested value",
+  "description": "Modify value deep within nested structure",
+  "timestamp": "2026-01-27T15:31:17-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

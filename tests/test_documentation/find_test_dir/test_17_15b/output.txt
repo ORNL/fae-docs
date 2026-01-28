@@ -1,0 +1,9 @@
+# Output for Test 17.15b: Variable name item
+
+$ fae /home/cloud/fae_test_suite/tests/find_test_dir/*.txt /home/cloud/fae_test_suite/tests/find_test_dir/*.json find 'people[item].age>30 and people[item].department=="Engineering"'
+
+
+file1.txt
+
+Result: pass
+Output matched expected

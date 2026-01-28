@@ -1,0 +1,8 @@
+{
+  "id": "14.1b",
+  "name": "With -r includes nested",
+  "description": "With -r flag, nested files are included in search",
+  "timestamp": "2026-01-27T15:01:38-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

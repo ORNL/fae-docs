@@ -1,0 +1,10 @@
+# Output for Test 13.2: Recursive with AND
+
+$ fae "/home/cloud/fae_test_suite/tests/find_test_dir" -r find 'category=="fruit" and price>12'
+
+
+subdir1/file4.txt
+subdir2/file6.txt
+
+Result: pass
+Output matched expected

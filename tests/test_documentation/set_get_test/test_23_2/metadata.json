@@ -1,0 +1,8 @@
+{
+  "id": "23.2",
+  "name": "Photo location metadata",
+  "description": "Store and retrieve photo location information",
+  "timestamp": "2026-01-27T15:32:14-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

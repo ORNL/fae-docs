@@ -1,0 +1,8 @@
+{
+  "id": "2.2",
+  "name": "Negative integer",
+  "description": "Set and retrieve a negative integer",
+  "timestamp": "2026-01-27T15:30:45-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

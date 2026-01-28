@@ -1,0 +1,8 @@
+{
+  "id": "5.5",
+  "name": "AND with nested keys",
+  "description": "Combine nested key conditions with AND",
+  "timestamp": "2026-01-27T15:01:23-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "14.1a",
+  "name": "Without -r top-level only",
+  "description": "Without -r flag, only top-level files matching glob are searched",
+  "timestamp": "2026-01-27T15:01:38-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

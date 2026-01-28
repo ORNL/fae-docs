@@ -1,0 +1,10 @@
+# Output for Test 28.3: Pipe to invalid path
+
+$ echo '{"test": 1}' | fae "/nonexistent/path/file.txt" set 2>&1
+
+
+$ echo '{"test": 1}' | fae "/nonexistent/path/file.txt" set 2>&1
+File is not in a fae repo /nonexistent/path/file.txt
+
+Result: pass
+Info test - output: File is not in a fae repo /nonexistent/path/file.txt

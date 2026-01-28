@@ -1,0 +1,8 @@
+{
+  "id": "11.2",
+  "name": "Multiple files partial match",
+  "description": "Only matching files are returned when querying multiple",
+  "timestamp": "2026-01-27T15:01:34-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

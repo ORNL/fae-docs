@@ -1,0 +1,8 @@
+{
+  "id": "30.1",
+  "name": "Here document input",
+  "description": "Use here document for JSON input",
+  "timestamp": "2026-01-27T15:32:55-05:00",
+  "result": "pass",
+  "message": "Here document parsed correctly"
+}

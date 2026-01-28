@@ -1,0 +1,10 @@
+# Output for Test 10.3: Access property of object in array
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/objects_in_arrays.txt" get "people[0].name"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/objects_in_arrays.txt" get "people[0].name"
+"Alice"
+
+Result: pass
+JSON output matched expected

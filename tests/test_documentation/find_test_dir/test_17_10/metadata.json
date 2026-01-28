@@ -1,0 +1,8 @@
+{
+  "id": "17.10",
+  "name": "Nested array binding",
+  "description": "Name binding in nested array context",
+  "timestamp": "2026-01-27T15:01:53-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

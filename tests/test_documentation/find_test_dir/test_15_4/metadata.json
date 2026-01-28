@@ -1,0 +1,8 @@
+{
+  "id": "15.4",
+  "name": "Specific index [0]",
+  "description": "Access specific array index with [0] for first element",
+  "timestamp": "2026-01-27T15:01:42-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

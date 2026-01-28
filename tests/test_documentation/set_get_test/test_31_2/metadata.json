@@ -1,0 +1,8 @@
+{
+  "id": "31.2",
+  "name": "Backup metadata via pipe",
+  "description": "Export metadata to backup file",
+  "timestamp": "2026-01-27T15:33:01-05:00",
+  "result": "pass",
+  "message": "Backup created successfully"
+}

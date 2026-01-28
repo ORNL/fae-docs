@@ -1,0 +1,8 @@
+{
+  "id": "17.3",
+  "name": "Name binding strings",
+  "description": "Name binding works with string comparisons on both sides",
+  "timestamp": "2026-01-27T15:01:50-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

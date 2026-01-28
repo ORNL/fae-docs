@@ -1,0 +1,7 @@
+# Output for Test 27.1: Pipe unicode content
+
+$ echo '{"greeting": "こんにちは"...}' | fae "/home/cloud/fae_test_suite/tests/set_get_test/pipe_special.txt" set
+
+
+Result: pass
+Unicode piped correctly

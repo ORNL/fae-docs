@@ -1,0 +1,10 @@
+# Output for Test 7.2: Get object property
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/objects.txt" get "name"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/objects.txt" get "name"
+"John"
+
+Result: pass
+JSON output matched expected

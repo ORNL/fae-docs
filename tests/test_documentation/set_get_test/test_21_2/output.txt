@@ -1,0 +1,4 @@
+# Output for Test 21.2: Boolean stored as boolean type
+
+Result: pass
+Boolean stored correctly as boolean type

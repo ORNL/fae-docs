@@ -1,0 +1,8 @@
+{
+  "id": "5.2",
+  "name": "AND operator multiple matches",
+  "description": "AND with broader conditions returns multiple files",
+  "timestamp": "2026-01-27T15:01:22-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

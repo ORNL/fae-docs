@@ -1,0 +1,8 @@
+{
+  "id": "8.5",
+  "name": "Overwrite nested value",
+  "description": "Update existing nested value",
+  "timestamp": "2026-01-27T15:31:09-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

@@ -1,0 +1,9 @@
+# Output for Test 8.6: Mix file and directory
+
+$ fae "/home/cloud/fae_test_suite/tests/find_test_dir/file1.txt" "/home/cloud/fae_test_suite/tests/find_test_dir/subdir1" find 'category=="fruit"'
+
+
+file1.txt
+
+Result: pass
+Output matched expected

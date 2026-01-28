@@ -1,0 +1,14 @@
+# Output for Test 14.1: String with leading/trailing spaces
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/whitespace.txt" set 'padded="  spaces  "'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/whitespace.txt" set 'padded="  spaces  "'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/whitespace.txt" get "padded"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/whitespace.txt" get "padded"
+"  spaces  "
+
+Result: pass
+JSON output matched expected

@@ -1,0 +1,18 @@
+# Output for Test 5.1: Array of strings
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/arrays.txt" set 'colors=["red", "green", "blue"]'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/arrays.txt" set 'colors=["red", "green", "blue"]'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/arrays.txt" get "colors"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/arrays.txt" get "colors"
+[
+    "red",
+    "green",
+    "blue"
+]
+
+Result: pass
+JSON output matched expected

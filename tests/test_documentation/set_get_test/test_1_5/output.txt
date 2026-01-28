@@ -1,0 +1,14 @@
+# Output for Test 1.5: String with escaped quotes
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/basic_strings.txt" set 'quoted="she said \"hello\""'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/basic_strings.txt" set 'quoted="she said \"hello\""'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/basic_strings.txt" get "quoted"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/basic_strings.txt" get "quoted"
+"she said \"hello\""
+
+Result: pass
+JSON output matched expected

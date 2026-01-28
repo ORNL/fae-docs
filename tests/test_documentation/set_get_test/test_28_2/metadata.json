@@ -1,0 +1,8 @@
+{
+  "id": "28.2",
+  "name": "Pipe empty input",
+  "description": "Pipe empty string to set (should handle gracefully)",
+  "timestamp": "2026-01-27T15:32:50-05:00",
+  "result": "pass",
+  "message": "Info test - output: Metadata arguments are missing.\nfae /home/cloud/fae_test_suite/tests/set_get_test/pipe_empty_input.txt set <metadata_args>\n\"data\""
+}

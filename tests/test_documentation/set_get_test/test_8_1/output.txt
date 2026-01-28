@@ -1,0 +1,14 @@
+# Output for Test 8.1: Set nested value with dot notation
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/nested.txt" set 'user.name="Alice"'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/nested.txt" set 'user.name="Alice"'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/nested.txt" get "user.name"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/nested.txt" get "user.name"
+"Alice"
+
+Result: pass
+JSON output matched expected

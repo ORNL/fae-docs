@@ -1,0 +1,7 @@
+# Output for Test 29.3: Combine inputs with process substitution
+
+$ jq -s 'add' <(echo '{a:1}') <(echo '{b:2}') | set
+
+
+Result: pass
+Inputs combined correctly

@@ -1,0 +1,82 @@
+Basic Usage
+===========
+
+This section covers the fundamental operations for managing metadata with FAE.
+
+.. note::
+
+   Examples in this documentation are automatically generated from FAE's test suite
+   to ensure accuracy and correctness.
+
+Setting Metadata
+----------------
+
+The ``set`` command assigns metadata to files. Metadata values can be strings, numbers, booleans, arrays, or nested objects.
+
+Simple String Assignment
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. include:: ../examples/test_1_1.rst
+
+Nested Metadata
+^^^^^^^^^^^^^^^
+
+Use dot notation to create nested metadata structures:
+
+.. code-block:: bash
+
+   fae data.csv set 'experiment.name="thermal_analysis"'
+   fae data.csv set 'experiment.parameters.temperature=450.0'
+   fae data.csv set 'experiment.parameters.pressure=101.325'
+
+Arrays and Lists
+^^^^^^^^^^^^^^^^
+
+Assign array values using JSON syntax:
+
+.. code-block:: bash
+
+   fae results.h5 set 'tags=["simulation", "validated", "published"]'
+   fae results.h5 set 'authors=["Smith, J.", "Doe, A."]'
+
+Getting Metadata
+----------------
+
+The ``get`` command retrieves metadata values.
+
+Single Values
+^^^^^^^^^^^^^
+
+.. code-block:: bash
+
+   fae myfile.txt get name
+   fae myfile.txt get experiment.temperature
+
+All Metadata
+^^^^^^^^^^^^
+
+Retrieve all metadata for a file:
+
+.. code-block:: bash
+
+   fae myfile.txt get
+
+Removing Metadata
+-----------------
+
+The ``rm`` command removes metadata keys:
+
+.. code-block:: bash
+
+   fae myfile.txt rm name
+   fae myfile.txt rm experiment.temperature
+
+Listing Files
+-------------
+
+List files tracked by FAE in the current repository:
+
+.. code-block:: bash
+
+   fae list
+   fae . -r list  # Recursive listing

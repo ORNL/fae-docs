@@ -1,0 +1,8 @@
+{
+  "id": "20.3",
+  "name": "Get from empty metadata",
+  "description": "Get from file with no metadata set",
+  "timestamp": "2026-01-27T15:32:04-05:00",
+  "result": "pass",
+  "message": "Info test - output: "
+}

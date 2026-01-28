@@ -1,0 +1,8 @@
+{
+  "id": "24.7",
+  "name": "Pipe from jq transformation",
+  "description": "Transform JSON with jq before piping to set",
+  "timestamp": "2026-01-27T15:32:24-05:00",
+  "result": "pass",
+  "message": "jq transformation piped correctly"
+}

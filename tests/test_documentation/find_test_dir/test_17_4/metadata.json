@@ -1,0 +1,8 @@
+{
+  "id": "17.4",
+  "name": "Name binding no single match",
+  "description": "Returns empty when no single element satisfies both conditions",
+  "timestamp": "2026-01-27T15:01:50-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}

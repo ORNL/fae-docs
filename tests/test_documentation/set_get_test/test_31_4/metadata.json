@@ -1,0 +1,8 @@
+{
+  "id": "31.4",
+  "name": "Export to CSV-like format",
+  "description": "Transform metadata to CSV via jq",
+  "timestamp": "2026-01-27T15:33:03-05:00",
+  "result": "pass",
+  "message": "CSV export successful"
+}

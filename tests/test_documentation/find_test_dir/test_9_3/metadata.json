@@ -1,0 +1,8 @@
+{
+  "id": "9.3",
+  "name": "Query for negative",
+  "description": "Numeric comparison works with negative values",
+  "timestamp": "2026-01-27T15:01:31-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

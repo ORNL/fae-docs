@@ -1,0 +1,14 @@
+# Output for Test 2.6: Large number
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/numbers.txt" set 'big=9999999999'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/numbers.txt" set 'big=9999999999'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/numbers.txt" get "big"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/numbers.txt" get "big"
+9999999999
+
+Result: pass
+JSON output matched expected

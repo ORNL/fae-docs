@@ -1,0 +1,8 @@
+{
+  "id": "24.5",
+  "name": "Pipe multiline JSON",
+  "description": "Pipe formatted multiline JSON",
+  "timestamp": "2026-01-27T15:32:22-05:00",
+  "result": "pass",
+  "message": "Multiline JSON parsed correctly"
+}

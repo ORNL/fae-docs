@@ -1,0 +1,18 @@
+# Output for Test 16.2: Update preserves other properties
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/updates.txt" set 'b=20'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/updates.txt" set 'b=20'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/updates.txt" get
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/updates.txt" get
+{
+    "a": 1,
+    "b": 20,
+    "c": 3
+}
+
+Result: pass
+JSON output matched expected

@@ -1,0 +1,10 @@
+# Output for Test 9.7: Single file no match
+
+$ fae "file1.txt" find 'name=="banana"'
+
+
+
+(Expected: empty)
+
+Result: pass
+Correctly returned empty

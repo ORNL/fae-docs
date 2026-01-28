@@ -1,0 +1,8 @@
+{
+  "id": "19.3",
+  "name": "Existing file still works",
+  "description": "Query on existing file unaffected by orphaned metadata",
+  "timestamp": "2026-01-27T15:02:07-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

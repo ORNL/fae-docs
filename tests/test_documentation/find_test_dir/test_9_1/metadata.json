@@ -1,0 +1,8 @@
+{
+  "id": "9.1",
+  "name": "Query with spaces",
+  "description": "String values can contain spaces when properly quoted",
+  "timestamp": "2026-01-27T15:01:31-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

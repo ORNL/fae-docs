@@ -1,0 +1,8 @@
+{
+  "id": "8.5",
+  "name": "Multiple directories skipped",
+  "description": "Multiple directory arguments without -r are all skipped",
+  "timestamp": "2026-01-27T15:01:28-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}

@@ -1,0 +1,10 @@
+# Output for Test 6.3: Recursive search vegetables
+
+$ fae "/home/cloud/fae_test_suite/tests/find_test_dir" -r find 'category=="vegetable"'
+
+
+file3.json
+subdir1/nested/file5.txt
+
+Result: pass
+Output matched expected

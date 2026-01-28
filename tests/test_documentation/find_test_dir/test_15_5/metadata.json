@@ -1,0 +1,8 @@
+{
+  "id": "15.5",
+  "name": "Specific index [1]",
+  "description": "Access second element with [1] index",
+  "timestamp": "2026-01-27T15:01:42-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

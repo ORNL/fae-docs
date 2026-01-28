@@ -1,0 +1,8 @@
+{
+  "id": "20.1",
+  "name": "Initial directory find",
+  "description": "Recursive find in nested directory structure",
+  "timestamp": "2026-01-27T15:02:13-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

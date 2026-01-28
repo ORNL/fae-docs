@@ -1,0 +1,8 @@
+{
+  "id": "23.11",
+  "name": "Parentheses narrow to empty",
+  "description": "Parentheses can narrow results to empty set",
+  "timestamp": "2026-01-27T15:02:29-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}

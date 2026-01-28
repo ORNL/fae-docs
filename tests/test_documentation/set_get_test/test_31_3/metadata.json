@@ -1,0 +1,8 @@
+{
+  "id": "31.3",
+  "name": "Batch set from file",
+  "description": "Load metadata from JSON file",
+  "timestamp": "2026-01-27T15:33:02-05:00",
+  "result": "pass",
+  "message": "Batch load successful"
+}

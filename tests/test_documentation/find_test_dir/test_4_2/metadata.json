@@ -1,0 +1,8 @@
+{
+  "id": "4.2",
+  "name": "Array contains multiple matches",
+  "description": "Find files where tags array contains 'sweet' - matches multiple files",
+  "timestamp": "2026-01-27T15:01:21-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

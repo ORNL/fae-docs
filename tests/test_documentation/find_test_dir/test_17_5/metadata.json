@@ -1,0 +1,8 @@
+{
+  "id": "17.5",
+  "name": "Name binding with OR",
+  "description": "Name binding works with OR operator",
+  "timestamp": "2026-01-27T15:01:51-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

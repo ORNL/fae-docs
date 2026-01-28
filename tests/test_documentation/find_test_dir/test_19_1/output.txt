@@ -1,0 +1,9 @@
+# Output for Test 19.1: Initial orphan find
+
+$ fae orphan_test_dir/*.txt find 'type=="temporary"'
+
+
+orphan_test_dir/temp1.txt
+
+Result: pass
+Output matched expected

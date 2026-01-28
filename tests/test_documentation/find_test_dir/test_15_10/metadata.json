@@ -1,0 +1,8 @@
+{
+  "id": "15.10",
+  "name": "Array with AND binding",
+  "description": "Name binding [x] ensures same element satisfies both conditions",
+  "timestamp": "2026-01-27T15:01:44-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

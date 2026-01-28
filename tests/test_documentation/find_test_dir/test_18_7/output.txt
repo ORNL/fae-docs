@@ -1,0 +1,10 @@
+# Output for Test 18.7: Recreated files metadata
+
+$ fae persist_test_dir/*.txt find 'project=="alpha"'
+
+
+persist_test_dir/doc1.txt
+persist_test_dir/doc3.txt
+
+Result: pass
+Output matched expected

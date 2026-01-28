@@ -1,0 +1,8 @@
+{
+  "id": "23.2",
+  "name": "Parentheses AND before OR",
+  "description": "Use parentheses to group AND: red OR (blue AND small)",
+  "timestamp": "2026-01-27T15:02:28-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

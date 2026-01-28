@@ -1,0 +1,8 @@
+{
+  "id": "17.2",
+  "name": "Single quoted strings",
+  "description": "Set JSON with single-quoted string values",
+  "timestamp": "2026-01-27T15:31:36-05:00",
+  "result": "pass",
+  "message": "JSON output matched expected"
+}

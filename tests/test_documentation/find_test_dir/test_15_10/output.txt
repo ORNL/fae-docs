@@ -1,0 +1,10 @@
+# Output for Test 15.10: Array with AND binding
+
+$ fae /home/cloud/fae_test_suite/tests/find_test_dir/*.txt /home/cloud/fae_test_suite/tests/find_test_dir/*.json find 'people[x].age>10 and people[x].age<30'
+
+
+file1.txt
+file3.json
+
+Result: pass
+Output matched expected

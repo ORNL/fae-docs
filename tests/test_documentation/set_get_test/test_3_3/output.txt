@@ -1,0 +1,14 @@
+# Output for Test 3.3: Boolean True (capitalized)
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/booleans.txt" set 'enabled=True'
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/booleans.txt" set 'enabled=True'
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/booleans.txt" get "enabled"
+
+
+$ fae "/home/cloud/fae_test_suite/tests/set_get_test/booleans.txt" get "enabled"
+true
+
+Result: pass
+JSON output matched expected

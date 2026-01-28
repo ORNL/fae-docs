@@ -1,0 +1,8 @@
+{
+  "id": "4.1",
+  "name": "Array contains value",
+  "description": "Find files where tags array contains 'red' using [] iterator syntax",
+  "timestamp": "2026-01-27T15:01:21-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

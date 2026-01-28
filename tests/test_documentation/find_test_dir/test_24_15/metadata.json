@@ -1,0 +1,8 @@
+{
+  "id": "24.15",
+  "name": "UTF-8 no match",
+  "description": "UTF-8 query with no matches",
+  "timestamp": "2026-01-27T15:02:34-05:00",
+  "result": "pass",
+  "message": "Correctly returned empty"
+}

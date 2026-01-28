@@ -1,0 +1,8 @@
+{
+  "id": "26.4",
+  "name": "Merge two files via pipe",
+  "description": "Combine metadata from two files into one",
+  "timestamp": "2026-01-27T15:32:37-05:00",
+  "result": "pass",
+  "message": "Files merged correctly"
+}

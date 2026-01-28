@@ -1,0 +1,8 @@
+{
+  "id": "9.2",
+  "name": "Query for zero",
+  "description": "Numeric comparison works correctly with zero value",
+  "timestamp": "2026-01-27T15:01:31-05:00",
+  "result": "pass",
+  "message": "Output matched expected"
+}

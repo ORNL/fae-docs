@@ -1,0 +1,8 @@
+{
+  "id": "28.3",
+  "name": "Pipe to invalid path",
+  "description": "Attempt to pipe to non-existent path",
+  "timestamp": "2026-01-27T15:32:50-05:00",
+  "result": "pass",
+  "message": "Info test - output: File is not in a fae repo /nonexistent/path/file.txt"
+}
