@@ -16,28 +16,28 @@ The ``set`` command assigns metadata to files. Metadata values can be strings, n
 Simple String Assignment
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. include:: ../examples/test_1_1.rst
+.. include:: ../api/snippets/set_get/test_1_1.rst
 
 Nested Metadata
 ^^^^^^^^^^^^^^^
 
 Use dot notation to create nested metadata structures:
 
-.. code-block:: bash
+.. code-block:: console
 
-   fae data.csv set 'experiment.name="thermal_analysis"'
-   fae data.csv set 'experiment.parameters.temperature=450.0'
-   fae data.csv set 'experiment.parameters.pressure=101.325'
+   $ fae data.csv set 'experiment.name="thermal_analysis"'
+   $ fae data.csv set 'experiment.parameters.temperature=450.0'
+   $ fae data.csv set 'experiment.parameters.pressure=101.325'
 
 Arrays and Lists
 ^^^^^^^^^^^^^^^^
 
 Assign array values using JSON syntax:
 
-.. code-block:: bash
+.. code-block:: console
 
-   fae results.h5 set 'tags=["simulation", "validated", "published"]'
-   fae results.h5 set 'authors=["Smith, J.", "Doe, A."]'
+   $ fae results.h5 set 'tags=["simulation", "validated", "published"]'
+   $ fae results.h5 set 'authors=["Smith, J.", "Doe, A."]'
 
 Getting Metadata
 ----------------
@@ -47,36 +47,38 @@ The ``get`` command retrieves metadata values.
 Single Values
 ^^^^^^^^^^^^^
 
-.. code-block:: bash
+.. code-block:: console
 
-   fae myfile.txt get name
-   fae myfile.txt get experiment.temperature
+   $ fae myfile.txt get name
+   $ fae myfile.txt get experiment.temperature
 
 All Metadata
 ^^^^^^^^^^^^
 
 Retrieve all metadata for a file:
 
-.. code-block:: bash
+.. code-block:: console
 
-   fae myfile.txt get
+   $ fae myfile.txt get
 
 Removing Metadata
 -----------------
 
 The ``rm`` command removes metadata keys:
 
-.. code-block:: bash
+.. code-block:: console
 
-   fae myfile.txt rm name
-   fae myfile.txt rm experiment.temperature
+   $ fae myfile.txt rm name
+   $ fae myfile.txt rm experiment.temperature
 
-Listing Files
--------------
+Finding Files and Directories Matching Metadata
+-----------------------------------------------
 
-List files tracked by FAE in the current repository:
+The ``find`` command searches throught the FAE user metadata and returns paths matching the criteria.
 
-.. code-block:: bash
+Simple Equality Search
+^^^^^^^^^^^^^^^^^^^^^^
 
-   fae list
-   fae . -r list  # Recursive listing
+.. include:: ../api/snippets/find/test_1_1.rst
+
+

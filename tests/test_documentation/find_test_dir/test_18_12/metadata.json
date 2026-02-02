@@ -1,8 +1,0 @@
-{
-  "id": "18.12",
-  "name": "After fae rm metadata gone",
-  "description": "fae rm permanently removes metadata from .fae directory",
-  "timestamp": "2026-01-27T15:02:04-05:00",
-  "result": "pass",
-  "message": "Correctly returned empty"
-}

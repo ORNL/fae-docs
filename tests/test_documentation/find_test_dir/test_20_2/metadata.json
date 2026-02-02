@@ -1,8 +1,0 @@
-{
-  "id": "20.2",
-  "name": "Find source files",
-  "description": "Find all source files across project directories",
-  "timestamp": "2026-01-27T15:02:14-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

@@ -1,2 +1,0 @@
-file1.txt
-subdir2/file6.txt

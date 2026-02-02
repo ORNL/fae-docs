@@ -1,8 +1,0 @@
-{
-  "id": "7.2",
-  "name": "Get object property",
-  "description": "Retrieve a specific property from object",
-  "timestamp": "2026-01-27T15:31:04-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

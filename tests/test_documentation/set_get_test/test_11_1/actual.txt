@@ -1,1 +1,0 @@
-{"company":{"name":"Acme Corp","departments":[{"name":"Engineering","employees":[{"name":"Alice","level":3},{"name":"Bob","level":5}]},{"name":"Sales","employees":[{"name":"Charlie","level":2}]}]}}

@@ -1,8 +1,0 @@
-{
-  "id": "13.1",
-  "name": "Japanese characters",
-  "description": "Set and retrieve Japanese Unicode string",
-  "timestamp": "2026-01-27T15:31:21-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

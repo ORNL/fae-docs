@@ -1,8 +1,0 @@
-{
-  "id": "7.3",
-  "name": "Wildcard with query",
-  "description": "Combine glob pattern with numeric query",
-  "timestamp": "2026-01-27T15:01:26-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

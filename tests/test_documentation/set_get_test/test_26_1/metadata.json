@@ -1,8 +1,0 @@
-{
-  "id": "26.1",
-  "name": "Pipe through jq transformation",
-  "description": "Transform data with jq calculations",
-  "timestamp": "2026-01-27T15:32:33-05:00",
-  "result": "pass",
-  "message": "jq sum calculation correct"
-}

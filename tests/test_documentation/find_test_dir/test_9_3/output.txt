@@ -1,9 +1,0 @@
-# Output for Test 9.3: Query for negative
-
-$ fae "/home/cloud/fae_test_suite/tests/find_test_dir/file2.txt" find 'discount<0'
-
-
-file2.txt
-
-Result: pass
-Output matched expected

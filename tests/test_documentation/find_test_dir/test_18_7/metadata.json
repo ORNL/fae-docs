@@ -1,8 +1,0 @@
-{
-  "id": "18.7",
-  "name": "Recreated files metadata",
-  "description": "Metadata still accessible after recreating files",
-  "timestamp": "2026-01-27T15:02:02-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

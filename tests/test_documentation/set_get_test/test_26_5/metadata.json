@@ -1,8 +1,0 @@
-{
-  "id": "26.5",
-  "name": "Filter array via pipe",
-  "description": "Use jq to filter array elements",
-  "timestamp": "2026-01-27T15:32:39-05:00",
-  "result": "pass",
-  "message": "Array filtered correctly"
-}

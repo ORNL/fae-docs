@@ -1,60 +1,144 @@
 Core Concepts
 =============
 
-FAE is built around several key concepts that distinguish it from other metadata management tools.
+FAE (File Attribute Extensions) is a lightweight, Python-based command-line tool and background daemon for managing file metadata on POSIX filesystems. It operates entirely locally without network dependencies, making it suitable for secure or air-gapped HPC environments.
+
+→ See `About <about.html>`_ for background on the project and its goals.
 
 Decoupled Metadata
 ------------------
 
-Unlike tools that embed metadata within files (like ExifTool), FAE stores metadata separately in a ``.fae`` directory. This approach provides several advantages:
+Traditional metadata tools (ExifTool, eyeD3, kid3-cli) embed metadata within files. FAE stores metadata separately in a ``.fae`` directory alongside your data.
 
-* **Format agnostic**: Works with any file format, including custom scientific codes
-* **Fast queries**: No need to read through large data files to access metadata
-* **Scalable**: At petabyte scale, searching embedded metadata becomes untenable
+**Why decouple metadata from files?**
+
+- **Format agnostic**: Works with any file format, including custom scientific codes with no metadata support
+- **Domain agnostic**: No assumptions about scientific discipline or metadata schema
+- **Fast queries**: Metadata can be searched without reading large data files
+- **Scalable**: At petabyte scale, scanning embedded metadata becomes untenable
+- **Versionable**: Metadata can be tracked in git separately from large data files
+- **Transparent**: All metadata is stored as human-readable JSON—no special tooling required to inspect or parse
+
+**Tradeoffs to understand:**
+
+- Metadata does not travel with files automatically when copied outside a FAE repository
+- Orphaned metadata can occur if the daemon isn't running during file moves, or if files are moved outside the repository (detected by ``fae status``)
 
 Repository Structure
 --------------------
 
-FAE uses a two-tier storage architecture inspired by distributed version control systems:
+FAE uses a two-tier architecture inspired by distributed version control systems:
 
 **Local Repository** (``.fae/``)
-   Created in each working directory, stores metadata and file associations for that directory tree.
+
+Created in each directory tree where you want to track metadata. Contains:
+
+- A mapping file associating filesystem paths with FAE's internal UUIDs
+- JSON metadata files (one per tracked file), separated into user-defined and FAE-internal metadata
+- A SQLite cache for fast queries (non-versioned, regenerable)
+- Installed plugins for domain-specific metadata ingestion
 
 **Global Configuration** (``~/.fae-global/``)
-   Stores user-wide settings, cached keys for tab completion, and plugin configurations.
 
-Metadata Storage Format
------------------------
+Stores user-wide state: daemon logs, lock files, and a registry of repositories the daemon is watching.
 
-Metadata is stored as JSON files, which provides:
+Both tiers use human-readable formats (JSON, plain text) that can be inspected without FAE tooling and versioned with git.
 
-* Easy integration with Python workflows
-* Human-readable format for debugging
-* Compatibility with git for versioning metadata separately from large data files
+→ See `Configuration <../api/configuration.html>`_ for the complete directory layout and file format specifications.
 
-Observer Pattern
+File Identification and Tracking
+--------------------------------
+
+FAE associates metadata with files using UUIDs stored in a mapping file. How files are identified depends on context:
+
+**For stationary files**: Identification is based on relative path within the repository.
+
+**For moved files**: The daemon uses multiple signals to track identity across moves:
+
+- Content hash (SHA256) for files with content
+- Filename matching for empty files
+- Hash of immediate children for directories
+- Inode comparison when available
+
+**When files are modified**: Changing a file's contents does not affect its metadata association—only the stored hash is updated.
+
+**Limitations**: Cross-filesystem moves of empty files or directories rely solely on name matching, which can produce incorrect associations. See `Roadmap <roadmap.html>`_ for planned improvements using extended attributes.
+
+Background Daemon
+-----------------
+
+FAE includes a background daemon that monitors filesystem events using the observer pattern. It automatically detects file moves made with standard POSIX commands (``mv``) and updates metadata associations without manual intervention.
+
+The ``fae setup`` command configures the daemon to start automatically. Use ``fae status`` to check daemon health and detect orphaned metadata.
+
+→ See `Background Daemon <daemon.html>`_ for details on how the daemon works, supported events, and troubleshooting.
+
+Concurrency
+-----------
+
+FAE uses ``fcntl`` locking on files within the ``.fae`` directory. Other processes accessing the same repository must respect these locks to avoid conflicts.
+
+Metadata Queries
 ----------------
 
-FAE's background service implements the observer pattern to monitor filesystem events:
+FAE supports complex queries over metadata using a SQL-like syntax:
 
-* File moves are detected automatically
-* Metadata associations are preserved without manual intervention
-* Works with standard POSIX commands (``mv``, ``cp``, etc.)
+.. code-block:: console
+
+   $ fae find . -r '.model.convergence < 1.0e-4 and .scf.method == "b3lyp"'
+
+**Query features:**
+
+- Dot and bracket notation for nested keys (``.model.parameters.basis``)
+- Comparison operators (``<``, ``>``, ``==``, ``!=``, etc.)
+- Logical operators (``and``, ``or``, ``not``)
+- Parentheses for grouping
+- Named bind parameters for complex list/array operations
+
+**Key caching**: FAE caches metadata keys as they're used, enabling tab completion. Consistent key naming improves both discoverability and query effectiveness.
+
+**Offline search**: The ``find`` command works even when the referenced data files are not present on the local filesystem. This enables a workflow where users download only the ``.fae`` repository from a large published dataset, query it locally to identify files of interest, and selectively download only what they need.
 
 Plugin Architecture
 -------------------
 
-FAE supports modular plugins for domain-specific metadata ingestion:
+FAE supports modular plugins for domain-specific metadata extraction. Plugins are installed per-repository in ``.fae/plugins/ingest/<name>/`` and can:
 
-* Plugins can extract intrinsic parameters from data files
-* AI-driven plugins can classify datasets automatically
-* Users can write custom plugins for their specific workflows
+- Parse intrinsic parameters from domain-specific file formats
+- Extract environmental context automatically
+- Incorporate AI-driven classification
+
+.. code-block:: console
+
+   $ fae plugin install <path-to-plugin>
+   $ fae *.nwout -r ingest
+
+Plugins run in isolated virtual environments and are configured via a ``plugin.json`` manifest specifying supported file extensions and dependencies.
+
+Global plugin installation is not currently supported—each repository maintains its own plugin set.
+
+→ See `Configuration <../api/configuration.html>`_ for plugin structure and configuration details.
 
 Integration with OLCF Ecosystem
 -------------------------------
 
-FAE is designed to complement existing OLCF data management systems:
+FAE complements existing OLCF data management systems, providing the local, network-independent layer they lack:
 
-* **DataFed**: Federated scientific data management with fine-grained access control
-* **Constellation**: Data publishing platform for curated datasets
-* **DataFlow**: Automated data movement and ingestion triggers
+.. list-table::
+   :header-rows: 1
+   :widths: 20 40 40
+
+   * - System
+     - Role
+     - FAE Integration
+   * - **DataFlow**
+     - Browser-based gateway for data transfer from isolated systems
+     - Provides ingestion pathway; FAE annotates data once transferred
+   * - **DataFed**
+     - Federated data management with access control
+     - Manages curated data; FAE provides local metadata layer
+   * - **Constellation**
+     - Data publishing platform
+     - Datasets can include ``.fae`` repositories, enabling metadata search before download
+
+→ See `About <about.html>`_ for more on how these systems work together.

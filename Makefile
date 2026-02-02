@@ -41,8 +41,7 @@ doctest:
 
 # Generate examples from test suite
 generate-examples:
-	python scripts/generate_examples.py tests/test_documentation/set_get_test docs/examples/set_get
-	python scripts/generate_examples.py tests/test_documentation/find_test_dir docs/examples/find
+	python scripts/generate_examples.py tests/test_documentation/ docs/api/
 	@echo "Examples generated from test suite."
 
 # Build with fresh examples

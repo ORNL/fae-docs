@@ -1,8 +1,0 @@
-{
-  "id": "18.3",
-  "name": "Deleted files metadata persists",
-  "description": "Metadata remains findable after files are deleted (no fae rm called)",
-  "timestamp": "2026-01-27T15:02:00-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

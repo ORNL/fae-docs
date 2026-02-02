@@ -1,8 +1,0 @@
-{
-  "id": "9.1",
-  "name": "Object with array property",
-  "description": "Set array as property of nested object",
-  "timestamp": "2026-01-27T15:31:10-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

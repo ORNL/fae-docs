@@ -1,8 +1,0 @@
-{
-  "id": "25.4",
-  "name": "Pipe get array to jq",
-  "description": "Pipe array from get through jq to access element",
-  "timestamp": "2026-01-27T15:32:30-05:00",
-  "result": "pass",
-  "message": "Array element accessed via jq"
-}

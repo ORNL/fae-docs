@@ -1,8 +1,0 @@
-{
-  "id": "30.4",
-  "name": "Complex here document",
-  "description": "Use here document for complex nested JSON",
-  "timestamp": "2026-01-27T15:32:58-05:00",
-  "result": "pass",
-  "message": "Complex here doc parsed correctly"
-}

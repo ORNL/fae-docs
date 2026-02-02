@@ -1,9 +1,0 @@
-# Output for Test 16.4: Specific both indices
-
-$ fae /home/cloud/fae_test_suite/tests/find_test_dir/*.txt find 'company.departments[0].employees[1].level==5'
-
-
-file1.txt
-
-Result: pass
-Output matched expected

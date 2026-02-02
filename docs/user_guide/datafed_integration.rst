@@ -50,7 +50,7 @@ Exporting Metadata
 
 FAE can export metadata in DataFed-compatible JSON format:
 
-.. code-block:: bash
+.. code-block:: console
 
    # Export single file metadata
    fae export --format datafed myfile.h5
@@ -65,7 +65,7 @@ Importing from DataFed
 
 Import metadata from DataFed records into FAE:
 
-.. code-block:: bash
+.. code-block:: console
 
    # Import from DataFed JSON
    datafed get d/12345678 --metadata-only > datafed_meta.json
@@ -76,7 +76,7 @@ Bi-directional Sync
 
 For ongoing synchronization between local and federated metadata:
 
-.. code-block:: bash
+.. code-block:: console
 
    # Push local changes to DataFed
    fae sync push --target datafed:collection/mycollection
@@ -90,7 +90,7 @@ Schema Compatibility
 DataFed supports JSON Schema validation. FAE can validate local metadata against
 DataFed schemas before export:
 
-.. code-block:: bash
+.. code-block:: console
 
    # Download schema from DataFed
    datafed schema get s/myschema > schema.json
@@ -131,7 +131,7 @@ Failed Experiment Recovery
 FAE captures metadata for all experiments, including failed ones. This metadata
 can later be exported to DataFed for analysis of failure patterns:
 
-.. code-block:: bash
+.. code-block:: console
 
    # Find all failed experiments
    fae . -r find '.status == "failed"'
@@ -144,7 +144,7 @@ Collaborative Analysis
 
 Export curated datasets with full metadata for team collaboration:
 
-.. code-block:: bash
+.. code-block:: console
 
    # Mark files for publication
    fae . -r find '.validated == true' | xargs -I {} fae {} set 'share=true'

@@ -1,8 +1,0 @@
-{
-  "id": "3.1",
-  "name": "Nested key string equality",
-  "description": "Query nested object property details.color",
-  "timestamp": "2026-01-27T15:01:20-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

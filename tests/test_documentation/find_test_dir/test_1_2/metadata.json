@@ -1,8 +1,0 @@
-{
-  "id": "1.2",
-  "name": "String equality different value",
-  "description": "Find files where name equals 'banana'",
-  "timestamp": "2026-01-27T15:01:16-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

@@ -1,8 +1,0 @@
-{
-  "id": "8.4",
-  "name": "Get entire nested structure",
-  "description": "Retrieve complete nested object hierarchy",
-  "timestamp": "2026-01-27T15:31:08-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

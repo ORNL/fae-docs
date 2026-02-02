@@ -1,8 +1,0 @@
-{
-  "id": "26.6",
-  "name": "Extract and reformat via pipe",
-  "description": "Restructure data using jq",
-  "timestamp": "2026-01-27T15:32:41-05:00",
-  "result": "pass",
-  "message": "Data reformatted correctly"
-}

@@ -1,7 +1,0 @@
-# Output for Test 26.6: Extract and reformat via pipe
-
-$ get person | jq '{fullName: ...}' | set
-
-
-Result: pass
-Data reformatted correctly

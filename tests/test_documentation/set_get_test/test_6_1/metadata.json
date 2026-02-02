@@ -1,8 +1,0 @@
-{
-  "id": "6.1",
-  "name": "Get first element [0]",
-  "description": "Access first array element using index 0",
-  "timestamp": "2026-01-27T15:31:00-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

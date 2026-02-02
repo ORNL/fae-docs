@@ -1,8 +1,0 @@
-{
-    "keep": "stays",
-    "remove": "goes",
-    "nested": {
-        "keep": "stays",
-        "remove": "goes"
-    }
-}

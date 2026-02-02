@@ -1,8 +1,0 @@
-{
-  "id": "11.3",
-  "name": "Files from different subdirs",
-  "description": "Specify files from different subdirectories",
-  "timestamp": "2026-01-27T15:01:35-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

@@ -1,8 +1,0 @@
-{
-  "id": "30.3",
-  "name": "Here string input",
-  "description": "Use here string for simple JSON input",
-  "timestamp": "2026-01-27T15:32:57-05:00",
-  "result": "pass",
-  "message": "Here string parsed correctly"
-}

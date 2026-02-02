@@ -1,2 +1,0 @@
-subdir1/nested/file5.txt
-subdir2/file6.txt

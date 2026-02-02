@@ -1,8 +1,0 @@
-{
-  "id": "21.1",
-  "name": "Number stored as number type",
-  "description": "Verify numbers are stored as numeric type, not string",
-  "timestamp": "2026-01-27T15:32:05-05:00",
-  "result": "pass",
-  "message": "Number stored correctly as numeric type"
-}

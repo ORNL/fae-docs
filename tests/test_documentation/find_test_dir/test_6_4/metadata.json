@@ -1,8 +1,0 @@
-{
-  "id": "6.4",
-  "name": "Recursive with nested key",
-  "description": "Recursive search using nested object property",
-  "timestamp": "2026-01-27T15:01:25-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

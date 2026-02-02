@@ -1,8 +1,0 @@
-{
-  "id": "16.2",
-  "name": "Specific outer iterate inner",
-  "description": "Specific index on outer array, iterate inner array",
-  "timestamp": "2026-01-27T15:01:46-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

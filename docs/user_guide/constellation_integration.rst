@@ -23,7 +23,7 @@ Preparing Data for Publication
 
 Before publishing to Constellation, ensure comprehensive metadata:
 
-.. code-block:: bash
+.. code-block:: console
 
    # Add publication metadata
    fae . -r set 'publication.status="ready"'
@@ -38,7 +38,7 @@ Packaging with Metadata
 
 Include the ``.fae`` repository when packaging datasets:
 
-.. code-block:: bash
+.. code-block:: console
 
    # Create dataset archive with metadata
    tar -cvf my_dataset.tar \
@@ -54,7 +54,7 @@ Constellation Metadata Export
 
 Export metadata in Constellation-compatible format:
 
-.. code-block:: bash
+.. code-block:: console
 
    fae . -r export --format constellation > constellation_metadata.json
 
@@ -75,7 +75,7 @@ The Solution
 
 Download only the ``.fae`` metadata repository and query locally:
 
-.. code-block:: bash
+.. code-block:: console
 
    # Download just the metadata (megabytes instead of terabytes)
    globus transfer <endpoint>:/dataset/.fae ~/local/.fae
@@ -92,7 +92,7 @@ queries the metadata to return file paths that can then be selectively downloade
 Metadata Search Example
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-.. code-block:: bash
+.. code-block:: console
 
    # Search published dataset metadata
    fae /path/to/downloaded/.fae find '.experiment.type == "neutron_diffraction"'
@@ -113,7 +113,7 @@ W3C PROV Support
 FAE's roadmap includes W3C PROV (Provenance) standard support for tracking
 data lineage. This integrates with Constellation's provenance requirements:
 
-.. code-block:: bash
+.. code-block:: console
 
    # Future: Record provenance
    fae output.h5 prov:wasGeneratedBy 'activity:simulation_run_001'
@@ -125,7 +125,7 @@ Schema Support
 Constellation datasets often follow community schemas. FAE will support
 schema validation:
 
-.. code-block:: bash
+.. code-block:: console
 
    # Future: Validate against schema
    fae . -r validate --schema constellation_neutron_v2.json
@@ -138,7 +138,7 @@ Metadata Completeness
 
 Ensure files have sufficient metadata before publication:
 
-.. code-block:: bash
+.. code-block:: console
 
    # Check for missing required fields
    fae . -r find 'not .author'
@@ -151,7 +151,7 @@ Consistent Key Usage
 Use consistent metadata keys across your dataset. FAE's tab completion
 (populated from cached keys) helps maintain consistency:
 
-.. code-block:: bash
+.. code-block:: console
 
    # Good: consistent keys
    fae file1.h5 set 'experiment.temperature=300'
@@ -166,7 +166,7 @@ Versioning Metadata
 
 Since ``.fae`` contains plain text JSON, version it separately from large data:
 
-.. code-block:: bash
+.. code-block:: console
 
    cd .fae
    git init

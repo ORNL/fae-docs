@@ -1,1 +1,0 @@
-No query was specified, find expects a query i.e. foo == 'bar' .

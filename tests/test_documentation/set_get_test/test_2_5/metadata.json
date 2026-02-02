@@ -1,8 +1,0 @@
-{
-  "id": "2.5",
-  "name": "Negative float",
-  "description": "Set and retrieve a negative float",
-  "timestamp": "2026-01-27T15:30:47-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

@@ -1,8 +1,0 @@
-{
-  "id": "12.1",
-  "name": "Key with underscore",
-  "description": "Use underscore in key name",
-  "timestamp": "2026-01-27T15:31:18-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

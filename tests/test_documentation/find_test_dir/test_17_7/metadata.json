@@ -1,8 +1,0 @@
-{
-  "id": "17.7",
-  "name": "Name binding range",
-  "description": "Name binding for range query (between values)",
-  "timestamp": "2026-01-27T15:01:52-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

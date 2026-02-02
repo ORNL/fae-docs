@@ -1,8 +1,0 @@
-{
-  "id": "8.6",
-  "name": "Mix file and directory",
-  "description": "When mixing files and directories, only files are searched without -r",
-  "timestamp": "2026-01-27T15:01:29-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

@@ -1,8 +1,0 @@
-{
-  "id": "18.5",
-  "name": "Complex query deleted",
-  "description": "Complex queries work on orphaned metadata",
-  "timestamp": "2026-01-27T15:02:01-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

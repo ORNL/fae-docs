@@ -1,8 +1,0 @@
-{
-  "id": "17.2",
-  "name": "Name binding strict match",
-  "description": "Name binding prevents false positives from different elements",
-  "timestamp": "2026-01-27T15:01:49-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

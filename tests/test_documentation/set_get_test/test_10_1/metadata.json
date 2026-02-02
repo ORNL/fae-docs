@@ -1,8 +1,0 @@
-{
-  "id": "10.1",
-  "name": "Array of objects",
-  "description": "Set and retrieve an array of objects",
-  "timestamp": "2026-01-27T15:31:12-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

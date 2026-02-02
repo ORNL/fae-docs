@@ -1,2 +1,0 @@
-utf8_test_dir/chinese.txt
-utf8_test_dir/japanese.txt

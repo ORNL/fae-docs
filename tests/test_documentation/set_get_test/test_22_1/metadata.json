@@ -1,8 +1,0 @@
-{
-  "id": "22.1",
-  "name": "Setup has all keys",
-  "description": "Verify all keys are present before deletion tests",
-  "timestamp": "2026-01-27T15:32:09-05:00",
-  "result": "pass",
-  "message": "Output contains expected substring"
-}

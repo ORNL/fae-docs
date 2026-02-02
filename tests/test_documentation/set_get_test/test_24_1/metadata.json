@@ -1,8 +1,0 @@
-{
-  "id": "24.1",
-  "name": "Pipe simple JSON to set",
-  "description": "Pipe JSON object via stdin to set command",
-  "timestamp": "2026-01-27T15:32:18-05:00",
-  "result": "pass",
-  "message": "Piped JSON set correctly"
-}

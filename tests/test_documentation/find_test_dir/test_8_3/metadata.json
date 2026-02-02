@@ -1,8 +1,0 @@
-{
-  "id": "8.3",
-  "name": "Subdirectory glob",
-  "description": "Use glob to search immediate contents of subdirectory",
-  "timestamp": "2026-01-27T15:01:27-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

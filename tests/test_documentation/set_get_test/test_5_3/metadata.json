@@ -1,8 +1,0 @@
-{
-  "id": "5.3",
-  "name": "Empty array",
-  "description": "Set and retrieve an empty array",
-  "timestamp": "2026-01-27T15:30:56-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

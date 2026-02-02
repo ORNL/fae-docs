@@ -1,9 +1,0 @@
-# Output for Test 9.6: Single file match
-
-$ fae "/home/cloud/fae_test_suite/tests/find_test_dir/file1.txt" find 'name=="apple"'
-
-
-file1.txt
-
-Result: pass
-Output matched expected

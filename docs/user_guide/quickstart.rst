@@ -6,13 +6,13 @@ This guide walks you through the basic operations of FAE.
 Setup Global Configuration and Daemon
 -------------------------------------
 
-FAE runs a background service to auto detect file movement across the
-fileystem. The setup command initializes this daemon as well as global
-configuration in $HOME/.fae-global.
+FAE runs a background daemon to auto detect file movement across the
+fileystem, within and between FAE repositories. The setup command initializes
+this daemon as well as global configuration in $HOME/.fae-global.
 
-.. code-block:: bash
+.. code-block:: console
 
-   fae setup
+   $ fae setup
 
 
 Initialize a Repository
@@ -20,10 +20,10 @@ Initialize a Repository
 
 FAE stores metadata in a ``.fae`` directory within your working directory. Initialize a repository:
 
-.. code-block:: bash
+.. code-block:: console
 
-   cd /path/to/your/data
-   fae init
+   $ cd /path/to/your/data
+   $ fae init
    
 
 Check the status of the Repository
@@ -32,9 +32,34 @@ Check the status of the Repository
 To ensure the repo and the FAE daemon process are running correctly run the
 status command.
 
-.. code-block:: bash
+.. code-block:: console
 
-   fae status
+   $ fae status
+   
+   Daemon Service Health
+        HEALTHY
+
+
+Install a Plugin
+----------------
+
+Plugins can be used in conjunction with the ingest command to automatically extract metadata from a file.
+
+.. code-block:: console
+
+   $ fae plugin install https://github.com/ORNL/fae-nwchem/archive/refs/tags/v0.0.0.zip
+
+
+Verify Plugin Installation
+--------------------------
+
+Once a plugin is installed you can verify it with the ls command.
+
+.. code-block:: console
+
+   $ fae plugin ls
+   Plugins:
+    - fae-nwchem : 0.0.0
 
 
 Setting Metadata
@@ -42,48 +67,38 @@ Setting Metadata
 
 Assign metadata to a file using the ``set`` command:
 
-.. code-block:: bash
+.. code-block:: console
 
-   fae myfile.txt set '.author="Jane Doe"'
-   fae myfile.txt set '.experiment.temperature=300.5'
-   fae myfile.txt set '.tags=["simulation", "validated"]'
+   $ fae myfile.txt set .author = "Jane Doe"
+   $ fae ./bam14.txt set .equipment[3].afm.resolution = "nm" 
 
-
-To utilize tab completion, avoid passing as single quoted string.
-
-.. code-block:: bash
-
-   fae myfile.txt set .author = "Jane Doe"
-   fae ./bam14.txt set .equipment[3].afm.resolution = "nm" 
 
 Retrieving Metadata
 -------------------
 
 Retrieve metadata with the ``get`` command:
 
-.. code-block:: bash
+.. code-block:: console
 
-   fae myfile.txt get author
-   fae myfile.txt get experiment.temperature
-   fae myfile.txt get .equipment[3].afm.resolution
+   $ fae books/the_shining get author
+   "Stephen King"
+   $ fae run1/afm.data get experiment.temperature
+   300
+   $ fae myfile.txt get .equipment[3].afm.resolution
+   20
+
 
 Finding Files
 -------------
 
 Search for files based on metadata criteria:
 
-.. code-block:: bash
+.. code-block:: console
 
-   fae . -r find '.experiment.temperature > 250'
-   fae . -r find '.author == "Jane Doe" and .validated == true'
+   $ fae . -r find .experiment.temperature \> 250
+   run1/afm.data
+   $ fae . -r find .author == "Stephen King" and .published == true
+   books/carrie.pdf
+   books/the_shining.pdf
 
-Background Service
-------------------
 
-Start the background service to automatically track file moves:
-
-.. code-block:: bash
-
-   fae service start
-
-The service monitors your repository and ensures metadata stays attached to files even when moved with standard ``mv`` commands.

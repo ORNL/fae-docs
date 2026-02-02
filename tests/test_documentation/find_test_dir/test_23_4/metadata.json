@@ -1,8 +1,0 @@
-{
-  "id": "23.4",
-  "name": "Nested parentheses",
-  "description": "Nested parentheses: ((red AND large) OR (blue AND small))",
-  "timestamp": "2026-01-27T15:02:28-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

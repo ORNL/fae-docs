@@ -1,4 +1,0 @@
-# Output for Test 21.1: Number stored as number type
-
-Result: pass
-Number stored correctly as numeric type

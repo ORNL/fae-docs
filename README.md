@@ -76,7 +76,7 @@ make generate-examples
 Or manually:
 
 ```bash
-python scripts/generate_examples.py tests/test_documentation docs/examples/
+python scripts/generate_examples.py tests/test_documentation docs/api/
 ```
 
 ### Build with Fresh Examples
@@ -86,33 +86,6 @@ make build
 ```
 
 This regenerates examples from tests and then builds the HTML documentation.
-
-## Documentation Structure
-
-```
-docs/
-├── index.rst                 # Main landing page
-├── conf.py                   # Sphinx configuration
-├── user_guide/
-│   ├── installation.rst
-│   ├── quickstart.rst
-│   ├── concepts.rst
-│   ├── basic_usage.rst
-│   ├── metadata_operations.rst
-│   ├── queries.rst
-│   ├── plugins.rst
-│   ├── background_service.rst
-│   ├── datafed_integration.rst
-│   └── constellation_integration.rst
-├── examples/
-│   ├── index.rst             # Examples index
-│   └── test_*.rst            # Generated from tests
-├── api/
-│   ├── cli_reference.rst
-│   └── configuration.rst
-├── _static/                  # Static assets
-└── _templates/               # Custom templates
-```
 
 ## Adding New Documentation
 

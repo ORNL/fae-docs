@@ -1,8 +1,0 @@
-{
-  "id": "7.2",
-  "name": "Wildcard *.json",
-  "description": "Search only JSON files using glob pattern",
-  "timestamp": "2026-01-27T15:01:26-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

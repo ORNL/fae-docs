@@ -1,8 +1,0 @@
-{
-  "id": "6.1",
-  "name": "Recursive search",
-  "description": "Use -r flag to recursively search all files in directory tree",
-  "timestamp": "2026-01-27T15:01:24-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

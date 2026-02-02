@@ -1,7 +1,0 @@
-# Output for Test 31.4: Export to CSV-like format
-
-$ fae get | jq -r 'to_entries | .[] | "\(.key),\(.value)"'
-
-
-Result: pass
-CSV export successful

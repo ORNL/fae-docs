@@ -1,8 +1,0 @@
-{
-  "id": "16.3",
-  "name": "Add property preserves existing",
-  "description": "Add new property without affecting existing ones",
-  "timestamp": "2026-01-27T15:31:32-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

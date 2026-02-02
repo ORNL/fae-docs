@@ -1,8 +1,0 @@
-{
-  "id": "1.4",
-  "name": "Multiple matches",
-  "description": "Find all files with category 'fruit' - returns multiple matches",
-  "timestamp": "2026-01-27T15:01:17-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

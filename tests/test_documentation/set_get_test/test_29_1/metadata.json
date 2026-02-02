@@ -1,8 +1,0 @@
-{
-  "id": "29.1",
-  "name": "Process substitution input",
-  "description": "Use process substitution for input",
-  "timestamp": "2026-01-27T15:32:52-05:00",
-  "result": "pass",
-  "message": "Process substitution worked"
-}

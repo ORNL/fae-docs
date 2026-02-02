@@ -1,8 +1,0 @@
-{
-  "id": "8.4",
-  "name": "Explicit nested file",
-  "description": "Directly specify a deeply nested file path",
-  "timestamp": "2026-01-27T15:01:28-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

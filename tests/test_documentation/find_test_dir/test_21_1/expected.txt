@@ -1,2 +1,0 @@
-deep_nest_test/a/b/c/d/e/level5.txt
-deep_nest_test/a/b/c/d/level4.txt

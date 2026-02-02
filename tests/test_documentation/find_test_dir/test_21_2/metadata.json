@@ -1,8 +1,0 @@
-{
-  "id": "21.2",
-  "name": "Find by depth range",
-  "description": "Find files within specific depth range",
-  "timestamp": "2026-01-27T15:02:21-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

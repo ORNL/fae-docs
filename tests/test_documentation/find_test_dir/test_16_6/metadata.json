@@ -1,8 +1,0 @@
-{
-  "id": "16.6",
-  "name": "Nested array no match",
-  "description": "Query on nested array with no matches",
-  "timestamp": "2026-01-27T15:01:48-05:00",
-  "result": "pass",
-  "message": "Correctly returned empty"
-}

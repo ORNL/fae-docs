@@ -1,8 +1,0 @@
-{
-  "id": "24.9",
-  "name": "Pipe with command substitution",
-  "description": "Pipe JSON containing command output",
-  "timestamp": "2026-01-27T15:32:26-05:00",
-  "result": "pass",
-  "message": "Command substitution worked"
-}

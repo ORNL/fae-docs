@@ -1,9 +1,0 @@
-# Output for Test 18.13: Other metadata unaffected
-
-$ fae "persist_test_dir" -r find 'project=="beta"'
-
-
-persist_test_dir/doc2.txt
-
-Result: pass
-Output matched expected

@@ -1,8 +1,0 @@
-{
-  "id": "15.9",
-  "name": "Specific index string",
-  "description": "Specific index with string comparison",
-  "timestamp": "2026-01-27T15:01:43-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

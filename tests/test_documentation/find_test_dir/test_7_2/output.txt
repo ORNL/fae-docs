@@ -1,9 +1,0 @@
-# Output for Test 7.2: Wildcard *.json
-
-$ fae /home/cloud/fae_test_suite/tests/find_test_dir/*.json find 'category=="vegetable"'
-
-
-file3.json
-
-Result: pass
-Output matched expected

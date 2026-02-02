@@ -1,8 +1,0 @@
-{
-  "id": "25.8",
-  "name": "Chain get to another set",
-  "description": "Copy metadata from one file to another via pipe",
-  "timestamp": "2026-01-27T15:32:32-05:00",
-  "result": "pass",
-  "message": "Metadata copied via pipe"
-}

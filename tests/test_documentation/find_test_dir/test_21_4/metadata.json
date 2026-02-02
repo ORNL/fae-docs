@@ -1,8 +1,0 @@
-{
-  "id": "21.4",
-  "name": "Deep removal persists",
-  "description": "All metadata persists after removing middle of tree",
-  "timestamp": "2026-01-27T15:02:21-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

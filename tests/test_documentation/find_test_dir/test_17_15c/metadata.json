@@ -1,8 +1,0 @@
-{
-  "id": "17.15c",
-  "name": "Variable name elem",
-  "description": "Binding works with variable name 'elem'",
-  "timestamp": "2026-01-27T15:01:57-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

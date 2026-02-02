@@ -1,5 +1,0 @@
-# Output for Test 19.1: Very long string
-
-Long string test
-Result: pass
-Long string stored and retrieved

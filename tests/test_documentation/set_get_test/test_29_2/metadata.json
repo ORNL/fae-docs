@@ -1,8 +1,0 @@
-{
-  "id": "29.2",
-  "name": "Process substitution for diff",
-  "description": "Use process substitution to compare outputs",
-  "timestamp": "2026-01-27T15:32:53-05:00",
-  "result": "pass",
-  "message": "Diff detected difference"
-}

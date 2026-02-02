@@ -1,4 +1,0 @@
-# Output for Test 19.4: Large array (100 elements)
-
-Result: pass
-Large array handled correctly

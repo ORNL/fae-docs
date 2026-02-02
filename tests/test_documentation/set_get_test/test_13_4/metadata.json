@@ -1,8 +1,0 @@
-{
-  "id": "13.4",
-  "name": "Mixed Unicode",
-  "description": "Set and retrieve mixed Unicode content",
-  "timestamp": "2026-01-27T15:31:23-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

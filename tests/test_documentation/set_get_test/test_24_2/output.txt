@@ -1,7 +1,0 @@
-# Output for Test 24.2: Pipe complex JSON to set
-
-$ echo '{"user": {"name": "Alice"...}}' | fae "/home/cloud/fae_test_suite/tests/set_get_test/pipe_complex.txt" set
-
-
-Result: pass
-Complex piped JSON set correctly

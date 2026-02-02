@@ -1,9 +1,0 @@
-# Output for Test 4.1: Array contains value
-
-$ fae /home/cloud/fae_test_suite/tests/find_test_dir/*.txt /home/cloud/fae_test_suite/tests/find_test_dir/*.json find 'tags[]=="red"'
-
-
-file1.txt
-
-Result: pass
-Output matched expected

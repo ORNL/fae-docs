@@ -1,8 +1,0 @@
-{
-  "id": "2.1",
-  "name": "Greater than",
-  "description": "Find files where price is greater than 8",
-  "timestamp": "2026-01-27T15:01:18-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

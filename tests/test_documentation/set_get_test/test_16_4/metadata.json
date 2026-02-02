@@ -1,8 +1,0 @@
-{
-  "id": "16.4",
-  "name": "Nested update preserves siblings",
-  "description": "Update nested property without affecting siblings",
-  "timestamp": "2026-01-27T15:31:34-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

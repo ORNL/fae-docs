@@ -1,8 +1,0 @@
-{
-  "id": "13.1",
-  "name": "Multiple nested AND",
-  "description": "AND with multiple nested key conditions",
-  "timestamp": "2026-01-27T15:01:36-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

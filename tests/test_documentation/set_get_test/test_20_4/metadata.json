@@ -1,8 +1,0 @@
-{
-  "id": "20.4",
-  "name": "Array out of bounds",
-  "description": "Access array index beyond array length",
-  "timestamp": "2026-01-27T15:32:04-05:00",
-  "result": "pass",
-  "message": "Info test - output: null"
-}

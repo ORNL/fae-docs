@@ -1,8 +1,0 @@
-{
-  "id": "26.3",
-  "name": "Round-trip transformation",
-  "description": "Get, transform, and set back to same file",
-  "timestamp": "2026-01-27T15:32:35-05:00",
-  "result": "pass",
-  "message": "Round-trip doubled value correctly"
-}

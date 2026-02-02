@@ -1,9 +1,0 @@
-# Output for Test 24.1: Chinese string equality
-
-$ fae utf8_test_dir/*.txt find 'title=="中文标题"'
-
-
-utf8_test_dir/chinese.txt
-
-Result: pass
-Output matched expected

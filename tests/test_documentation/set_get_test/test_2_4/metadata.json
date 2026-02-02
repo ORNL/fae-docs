@@ -1,8 +1,0 @@
-{
-  "id": "2.4",
-  "name": "Float value",
-  "description": "Set and retrieve a floating point number",
-  "timestamp": "2026-01-27T15:30:46-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

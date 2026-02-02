@@ -1,8 +1,0 @@
-{
-  "id": "11.4",
-  "name": "Access nested array",
-  "description": "Retrieve array from within nested structure",
-  "timestamp": "2026-01-27T15:31:17-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

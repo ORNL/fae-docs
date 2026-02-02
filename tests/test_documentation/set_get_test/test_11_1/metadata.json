@@ -1,8 +1,0 @@
-{
-  "id": "11.1",
-  "name": "Complex nested structure",
-  "description": "Set and retrieve complex nested JSON structure",
-  "timestamp": "2026-01-27T15:31:16-05:00",
-  "result": "pass",
-  "message": "Complex JSON structure set correctly"
-}

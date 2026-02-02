@@ -1,8 +1,0 @@
-{
-  "id": "18.1",
-  "name": "Initial persistence state",
-  "description": "Verify metadata is findable with files present",
-  "timestamp": "2026-01-27T15:02:00-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

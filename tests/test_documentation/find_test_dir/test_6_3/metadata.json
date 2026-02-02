@@ -1,8 +1,0 @@
-{
-  "id": "6.3",
-  "name": "Recursive search vegetables",
-  "description": "Find all vegetables recursively including deeply nested files",
-  "timestamp": "2026-01-27T15:01:24-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

@@ -1,8 +1,0 @@
-{
-  "id": "8.1",
-  "name": "Directory without -r skipped",
-  "description": "Passing a directory path without -r flag results in directory being skipped",
-  "timestamp": "2026-01-27T15:01:27-05:00",
-  "result": "pass",
-  "message": "Correctly returned empty"
-}

@@ -1,8 +1,0 @@
-{
-  "id": "1.3",
-  "name": "String equality no match",
-  "description": "Search for non-existent name returns empty result",
-  "timestamp": "2026-01-27T15:01:17-05:00",
-  "result": "pass",
-  "message": "Correctly returned empty"
-}

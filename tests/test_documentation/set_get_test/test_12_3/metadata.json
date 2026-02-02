@@ -1,8 +1,0 @@
-{
-  "id": "12.3",
-  "name": "Key starting with number",
-  "description": "Use number at start of key name (requires quotes)",
-  "timestamp": "2026-01-27T15:31:19-05:00",
-  "result": "pass",
-  "message": "Output contains expected substring"
-}

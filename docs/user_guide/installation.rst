@@ -6,30 +6,32 @@ Requirements
 
 * Python 3.12 or later
 * POSIX-compliant filesystem
+* BASH Shell
+* Linux OS
 
 Installation from PyPI
 ----------------------
 
-.. code-block:: bash
+.. code-block:: console
 
-   pip install fae
+   $ pip install fae
 
 Installation from Source
 ------------------------
 
 This is not the recommended approach. 
 
-.. code-block:: bash
+.. code-block:: console
 
-   git clone https://github.com/ORNL/fae.git
-   cd fae
-   bazel build :fae
-   python3 -m pip install ./bazel-bin/fae-<version number>-py3-none-any.whl
+   $ git clone https://github.com/ORNL/fae.git
+   $ cd fae
+   $ bazel build :fae
+   $ python3 -m pip install ./bazel-bin/fae-<version number>-py3-none-any.whl
 
 Verify Installation
 -------------------
 
-.. code-block:: bash
+.. code-block:: console
 
-   fae version
+   $ fae version
 

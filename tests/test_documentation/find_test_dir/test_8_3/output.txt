@@ -1,9 +1,0 @@
-# Output for Test 8.3: Subdirectory glob
-
-$ fae /home/cloud/fae_test_suite/tests/find_test_dir/subdir1/*.txt find 'category=="fruit"'
-
-
-subdir1/file4.txt
-
-Result: pass
-Output matched expected

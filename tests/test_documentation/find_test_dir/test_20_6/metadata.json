@@ -1,8 +1,0 @@
-{
-  "id": "20.6",
-  "name": "Python language persists",
-  "description": "Language metadata persists after directory deletion",
-  "timestamp": "2026-01-27T15:02:15-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

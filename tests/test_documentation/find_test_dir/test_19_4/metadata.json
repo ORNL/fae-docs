@@ -1,8 +1,0 @@
-{
-  "id": "19.4",
-  "name": "Both existing and orphaned",
-  "description": "Recursive search finds both existing files and orphaned metadata",
-  "timestamp": "2026-01-27T15:02:07-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

@@ -1,7 +1,0 @@
-# Output for Test 27.2: Pipe escaped content
-
-$ echo '{"path": "/usr/local/bin"...}' | fae "/home/cloud/fae_test_suite/tests/set_get_test/pipe_escaped.txt" set
-
-
-Result: pass
-Escaped content piped correctly

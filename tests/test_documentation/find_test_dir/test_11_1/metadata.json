@@ -1,8 +1,0 @@
-{
-  "id": "11.1",
-  "name": "Multiple explicit files",
-  "description": "Specify multiple file paths directly",
-  "timestamp": "2026-01-27T15:01:34-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

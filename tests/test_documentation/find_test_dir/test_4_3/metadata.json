@@ -1,8 +1,0 @@
-{
-  "id": "4.3",
-  "name": "Array contains no match",
-  "description": "Search for value not in any array returns empty",
-  "timestamp": "2026-01-27T15:01:21-05:00",
-  "result": "pass",
-  "message": "Correctly returned empty"
-}

@@ -1,8 +1,0 @@
-{
-  "id": "1.6",
-  "name": "Overwrite existing value",
-  "description": "Overwrite an existing string value with a new value",
-  "timestamp": "2026-01-27T15:33:09-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

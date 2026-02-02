@@ -2,25 +2,42 @@
 """
 Generate Sphinx documentation examples from FAE test suite.
 
-This script parses test files (commands.sh and output.txt) and generates
-RST documentation snippets that can be included in the main documentation.
+This script parses test files from the hierarchical test documentation structure
+and generates RST documentation organized by category and test group, plus
+standalone snippets for inclusion in other documentation.
+
+Structure expected:
+    tests/test_documentation/{category}/docs/{group_num}/test_{group}_{test}/
+
+Output structure:
+    docs/examples/
+    ├── index.rst
+    ├── {category}/
+    │   ├── index.rst
+    │   └── group_{num}.rst
+    └── snippets/
+        └── {category}/
+            └── test_{group}_{test}.rst
 
 Usage:
     python generate_examples.py /path/to/tests/test_documentation docs/examples/
 """
 
-import os
+import json
 import re
 import sys
 from pathlib import Path
 from typing import Optional
 
 
+CATEGORIES = ['rm', 'find', 'mv', 'set_get']
+
+
 def parse_commands_file(filepath: Path) -> dict:
     """Parse a commands.sh file and extract test metadata and commands."""
     content = filepath.read_text()
     lines = content.strip().split('\n')
-    
+
     result = {
         'test_id': '',
         'title': '',
@@ -28,29 +45,25 @@ def parse_commands_file(filepath: Path) -> dict:
         'commands': [],
         'passed': False,
     }
-    
+
     for line in lines:
         line = line.strip()
-        
-        # Extract test ID and title from first comment
+
         if match := re.match(r'^#\s*Test\s+([\d.]+):\s*(.+)$', line):
             result['test_id'] = match.group(1)
             result['title'] = match.group(2)
-        
-        # Extract description from second comment
+
         elif line.startswith('#') and not result['description'] and result['title']:
             desc = line.lstrip('# ').strip()
             if desc and not desc.startswith('Result:') and desc not in ('Set metadata', 'Get metadata'):
                 result['description'] = desc
-        
-        # Check for pass/fail status
+
         elif '# Result: pass' in line:
             result['passed'] = True
-        
-        # Extract actual commands (non-comment, non-empty lines)
+
         elif line and not line.startswith('#'):
             result['commands'].append(line)
-    
+
     return result
 
 
@@ -58,112 +71,212 @@ def parse_output_file(filepath: Path) -> list[dict]:
     """Parse an output.txt file and extract command/output pairs."""
     content = filepath.read_text()
     lines = content.strip().split('\n')
-    
+
     pairs = []
     current_command = None
     current_output = []
-    
+
     for line in lines:
-        # Skip comment lines
         if line.startswith('#'):
             continue
-        
-        # Command line starts with $
+
         if line.startswith('$ '):
-            # Save previous command/output pair
             if current_command:
                 pairs.append({
                     'command': current_command,
                     'output': '\n'.join(current_output).strip()
                 })
-            current_command = line[2:]  # Remove '$ ' prefix
+            current_command = line[2:]
             current_output = []
-        
-        # Skip result lines
+
         elif line.startswith('Result:') or line.startswith('JSON output'):
             continue
-        
-        # Output line - collect any non-command, non-skip line
+
         elif current_command:
-            # Include non-empty lines as output
             if line.strip():
                 current_output.append(line)
-    
-    # Don't forget the last pair
+
     if current_command:
         pairs.append({
             'command': current_command,
             'output': '\n'.join(current_output).strip()
         })
-    
+
     return pairs
 
 
-def generate_rst(test_dir: Path) -> Optional[str]:
-    """Generate RST documentation from a test directory."""
-    commands_file = test_dir / 'commands.sh'
-    output_file = test_dir / 'output.txt'
-    
-    if not commands_file.exists():
-        print(f"Warning: {commands_file} not found, skipping")
-        return None
-    
-    test_info = parse_commands_file(commands_file)
-    
-    # Parse output if available
-    output_pairs = []
-    if output_file.exists():
-        output_pairs = parse_output_file(output_file)
-    
-    # Generate RST content
-    test_id = test_info['test_id'] or test_dir.name
-    category = test_dir.parent.name
-    anchor = f"example_{category}_{test_dir.name}"
+def parse_metadata_file(filepath: Path) -> dict:
+    """Parse a metadata.json file."""
+    if not filepath.exists():
+        return {}
+    try:
+        return json.loads(filepath.read_text())
+    except (json.JSONDecodeError, IOError):
+        return {}
 
-    def rst_escape(text: str) -> str:
-        return (
-            text
-            .replace("\\", r"\\")
-            .replace("*", r"\*")
-            .replace("_", r"\_")
-            .replace("`", r"\`")
-        )
 
-    title_raw = test_info['title'] or test_dir.name
-    title = rst_escape(title_raw)
-    
-    rst_lines = [
-        f".. _{anchor}:",
-        "",
-        f"Example: {title}",
-        "-" * (9 + len(title)),
-        "",
-    ]
-    
-    if test_info['description']:
-        rst_lines.extend([rst_escape(test_info['description']), ""])
-    
-    # Deduplicate commands, keeping ones with output over ones without
+def parse_group_description(filepath: Path) -> tuple[str, str]:
+    """Parse a group_description.txt file, returning (title, description)."""
+    if not filepath.exists():
+        return '', ''
+
+    content = filepath.read_text().strip()
+    lines = content.split('\n')
+
+    if not lines:
+        return '', ''
+
+    title = lines[0].strip()
+    description = '\n'.join(lines[1:]).strip()
+
+    return title, description
+
+def rst_escape(text: str) -> str:
+    """Escape special RST characters."""
+    return (
+        text
+        .replace("\\", r"\\")
+        .replace("*", r"\*")
+        .replace("_", r"\_")
+        .replace("`", r"\`")
+    )
+
+
+def parse_test_name(name: str) -> tuple:
+    """Parse test name for sorting, handling non-numeric suffixes."""
+    parts = name.split('_')
+    result = []
+    for part in parts[1:]:  # Skip 'test' prefix
+        match = re.match(r'^(\d+)(.*)$', part)
+        if match:
+            result.append((int(match.group(1)), match.group(2)))
+        else:
+            result.append((0, part))
+    return tuple(result)
+
+
+def format_description_for_rst(text: str) -> str:
+    """Format description text for proper RST rendering."""
+    lines = text.strip().split('\n')
+    result = []
+    prev_was_list = False
+
+    for line in lines:
+        stripped = line.strip()
+        is_list_item = stripped.startswith('- ') or stripped.startswith('* ')
+
+        # Add blank line before first list item
+        if is_list_item and not prev_was_list and result and result[-1] != '':
+            result.append('')
+
+        result.append(line)
+        prev_was_list = is_list_item
+
+    return '\n'.join(result)
+
+
+def deduplicate_output_pairs(output_pairs: list[dict]) -> list[dict]:
+    """Deduplicate command/output pairs, preferring versions with output."""
     seen_commands = {}
     for pair in output_pairs:
-        # Normalize command for comparison
         cmd_normalized = pair['command'].strip()
         if cmd_normalized not in seen_commands:
             seen_commands[cmd_normalized] = pair
         elif pair['output'] and not seen_commands[cmd_normalized]['output']:
-            # Prefer the version with output
             seen_commands[cmd_normalized] = pair
-    
-    unique_pairs = list(seen_commands.values())
-    
-    # Generate command blocks
-    for i, pair in enumerate(unique_pairs):
-        # Simplify the file path for documentation
-        cmd = pair['command']
-        # Replace long test paths with simpler versions
+    return list(seen_commands.values())
+
+
+def format_command_block(pair: dict) -> list[str]:
+    """Format a single command/output pair as RST."""
+    rst_lines = []
+
+    cmd = clean_command_path(pair['command'])
+    cmd = re.sub(r'/home/\w+/fae_test_suite/tests/test_workspace/', '', cmd)
+
+    rst_lines.extend([
+        ".. code-block:: console",
+        "",
+        f"   $ {cmd}",
+    ])
+
+    if pair['output']:
+        for line in pair['output'].splitlines():
+            if not re.match(r'^(Output matched expected|Result:.*|JSON output matched.*)$', line):
+                rst_lines.append(f"   {line}")
+
+    rst_lines.append("")
+    return rst_lines
+
+
+def generate_test_snippet(test_dir: Path, category: str, output_dir: Path) -> Optional[Path]:
+    """Generate a standalone includable snippet for a single test."""
+    commands_file = test_dir / 'commands.sh'
+    output_file = test_dir / 'output.txt'
+
+    if not commands_file.exists():
+        return None
+
+    test_info = parse_commands_file(commands_file)
+
+    output_pairs = []
+    if output_file.exists():
+        output_pairs = parse_output_file(output_file)
+
+    rst_lines = []
+
+    if test_info['description']:
+        rst_lines.extend([rst_escape(test_info['description']), ""])
+
+    unique_pairs = deduplicate_output_pairs(output_pairs)
+
+    for pair in unique_pairs:
+        rst_lines.extend(format_command_block(pair))
+
+    snippet_file = output_dir / f"{test_dir.name}.rst"
+    snippet_file.write_text('\n'.join(rst_lines))
+    return snippet_file
+
+
+def generate_test_rst(test_dir: Path, category: str) -> Optional[str]:
+    """Generate RST snippet for a single test within a group page."""
+    commands_file = test_dir / 'commands.sh'
+    output_file = test_dir / 'output.txt'
+    metadata_file = test_dir / 'metadata.json'
+
+    if not commands_file.exists():
+        return None
+
+    test_info = parse_commands_file(commands_file)
+    metadata = parse_metadata_file(metadata_file)
+
+    output_pairs = []
+    if output_file.exists():
+        output_pairs = parse_output_file(output_file)
+
+    test_name = test_dir.name
+    anchor = f"example_{category}_{test_name}"
+
+    title_raw = test_info['title'] or test_name
+    title = rst_escape(title_raw)
+
+    rst_lines = [
+        f".. _{anchor}:",
+        "",
+        title,
+        "~" * len(title),
+        "",
+    ]
+
+    if test_info['description']:
+        rst_lines.extend([rst_escape(test_info['description']), ""])
+
+    unique_pairs = deduplicate_output_pairs(output_pairs)
+
+    for pair in unique_pairs:
+        cmd = clean_command_path(pair['command'])
         cmd = re.sub(r'/home/\w+/fae_test_suite/tests/test_workspace/', '', cmd)
-        
-        # Determine command type for labeling
+
         if ' set ' in cmd:
             rst_lines.append("**Set metadata:**")
         elif ' get ' in cmd:
@@ -172,59 +285,129 @@ def generate_rst(test_dir: Path) -> Optional[str]:
             rst_lines.append("**Find files:**")
         elif ' rm ' in cmd:
             rst_lines.append("**Remove metadata:**")
+        elif ' mv ' in cmd:
+            rst_lines.append("**Move metadata:**")
         else:
             rst_lines.append("**Command:**")
-        
-        rst_lines.extend([
-            "",
-            ".. code-block:: bash",
-            "",
-            f"   $ {cmd}",
-        ])
-        
-        if pair['output']:
-            for line in pair['output'].splitlines():
-                # Skip verification lines
-                if re.match(r'^(Output matched expected|Result:.*|JSON output matched.*)$', line):
-                    continue
-                rst_lines.append(f"   {line}")
-        
+
         rst_lines.append("")
-    
-    # Add test status badge
+        rst_lines.extend(format_command_block(pair))
+
     status_class = "tip" if test_info['passed'] else "warning"
     status_symbol = "✓" if test_info['passed'] else "✗"
     status_text = "verified" if test_info['passed'] else "failing"
-    
+
     rst_lines.extend([
         f".. admonition:: Test Status",
         f"   :class: {status_class}",
         "",
-        f"   {status_symbol} This example is {status_text} by test ``{test_dir.name}`` in the FAE test suite.",
+        f"   {status_symbol} This example is {status_text} by test ``{test_name}``.",
         "",
     ])
-    
+
     return '\n'.join(rst_lines)
 
 
-def generate_index(test_dirs: list[Path], output_dir: Path) -> str:
-    """Generate an index.rst file for all examples."""
-    title = output_dir.name.replace('_', ' ')
+def clean_command_path(cmd: str) -> str:
+    """Remove test suite paths from commands for cleaner documentation."""
+    # Remove various test directory patterns
+    cmd = re.sub(r'/home/\w+/fae_test_suite/tests/[^\s]+/', '', cmd)
+    # Also handle any remaining absolute paths to test dirs
+    cmd = re.sub(r'/home/\w+/[^\s]*test[^\s]*/[^\s]+/', '', cmd)
+    return cmd
+
+
+def generate_group_rst(group_dir: Path, category: str, group_num: str) -> Optional[str]:
+    """Generate RST for an entire test group."""
+    group_desc_file = group_dir / 'group_description.txt'
+    group_meta_file = group_dir / 'group_metadata.json'
+
+    group_metadata = parse_metadata_file(group_meta_file)
+    group_title_from_txt, group_desc_from_txt = parse_group_description(group_desc_file)
+
+    test_dirs = sorted([
+        d for d in group_dir.iterdir()
+        if d.is_dir() and d.name.startswith('test_')
+    ], key=lambda d: parse_test_name(d.name))
+
+    if not test_dirs:
+        return None
+
+    # Priority: JSON name > txt first line > fallback
+    title = group_metadata.get('name') or group_title_from_txt or f"Group {group_num}"
+    title = rst_escape(title)
+
+    # Priority: JSON description > txt content
+    description = group_metadata.get('description') or group_desc_from_txt or ''
+
     rst_lines = [
-        f"{title}",
+        f".. _examples_{category}_group_{group_num}:",
+        "",
+        title,
         "=" * len(title),
+        "",
+    ]
+
+    if description:
+        formatted_desc = format_description_for_rst(rst_escape(description))
+        rst_lines.extend([formatted_desc, "", ""])
+
+    for test_dir in test_dirs:
+        test_rst = generate_test_rst(test_dir, category)
+        if test_rst:
+            rst_lines.append(test_rst)
+            rst_lines.append("")
+
+    return '\n'.join(rst_lines)
+
+
+def generate_category_index(category: str, groups: list[tuple[str, str]]) -> str:
+    """Generate index.rst for a category.
+    
+    Args:
+        category: Category name
+        groups: List of (group_num, title) tuples
+    """
+    title = category.replace('_', ' ').title()
+
+    rst_lines = [
+        f".. _examples_{category}:",
+        "",
+        f"{title} Examples",
+        "-" * (len(title) + 9),
+        "",
+        f"Examples demonstrating the ``{category}`` command functionality.",
+        "",
+        ".. toctree::",
+        "   :maxdepth: 2",
+        "",
+    ]
+
+    for group_num, _ in sorted(groups, key=lambda x: int(x[0])):
+        rst_lines.append(f"   group_{group_num}")
+
+    return '\n'.join(rst_lines)
+
+
+def generate_main_index(categories: list[str]) -> str:
+    """Generate the main examples index.rst."""
+    rst_lines = [
+        ".. _examples:",
+        "",
+        "Examples",
+        "========",
         "",
         "The following examples are automatically generated from the FAE test suite.",
         "This ensures that all documented examples are verified and working.",
         "",
         ".. toctree::",
-        "   :maxdepth: 1",
+        "   :maxdepth: 2",
         "",
     ]
-    
-    for test_dir in sorted(test_dirs):
-        rst_lines.append(f"   {test_dir.name}")
-    
+
+    for category in sorted(categories):
+        rst_lines.append(f"   {category}/index")
+
     return '\n'.join(rst_lines)
 
 
@@ -233,43 +416,110 @@ def main():
         print("Usage: python generate_examples.py <tests_dir> <output_dir>")
         print("Example: python generate_examples.py tests/test_documentation docs/examples/")
         sys.exit(1)
-    
+
     tests_dir = Path(sys.argv[1])
     output_dir = Path(sys.argv[2])
-    
+
     if not tests_dir.exists():
         print(f"Error: Tests directory '{tests_dir}' does not exist")
         sys.exit(1)
-    
+
     output_dir.mkdir(parents=True, exist_ok=True)
-    
-    # Find all test directories
-    test_dirs = [d for d in tests_dir.iterdir() if d.is_dir() and d.name.startswith('test_')]
-    
-    if not test_dirs:
-        print(f"Warning: No test directories found in {tests_dir}")
-        sys.exit(0)
-    
-    print(f"Found {len(test_dirs)} test directories")
-    
-    # Generate RST for each test
-    generated = []
-    for test_dir in sorted(test_dirs):
-        rst_content = generate_rst(test_dir)
-        if rst_content:
-            output_file = output_dir / f"{test_dir.name}.rst"
-            output_file.write_text(rst_content)
-            print(f"Generated: {output_file}")
-            generated.append(test_dir)
-    
-    # Generate index
-    if generated:
-        index_content = generate_index(generated, output_dir)
-        index_file = output_dir / "index.rst"
-        index_file.write_text(index_content)
-        print(f"Generated: {index_file}")
-    
-    print(f"\nSuccessfully generated {len(generated)} example files")
+
+    # Create snippets directory
+    snippets_base_dir = output_dir / 'snippets'
+    snippets_base_dir.mkdir(parents=True, exist_ok=True)
+
+    categories_processed = []
+    total_snippets = 0
+
+    for category in CATEGORIES:
+        category_dir = tests_dir / category / 'docs'
+
+        if not category_dir.exists():
+            print(f"Warning: Category directory '{category_dir}' not found, skipping")
+            continue
+
+        group_dirs = sorted([
+            d for d in category_dir.iterdir()
+            if d.is_dir() and d.name.isdigit()
+        ], key=lambda d: int(d.name))
+
+        if not group_dirs:
+            print(f"Warning: No test groups found in {category_dir}")
+            continue
+
+        print(f"Processing category '{category}': {len(group_dirs)} groups")
+
+        category_output_dir = output_dir / category
+        category_output_dir.mkdir(parents=True, exist_ok=True)
+
+        # Create snippets directory for this category
+        snippets_dir = snippets_base_dir / category
+        snippets_dir.mkdir(parents=True, exist_ok=True)
+
+        group_nums = []
+        category_snippets = 0
+
+        for group_dir in group_dirs:
+            group_num = group_dir.name
+            
+            # Get title for index
+            group_metadata = parse_metadata_file(group_dir / 'group_metadata.json')
+            group_title_from_txt, _ = parse_group_description(group_dir / 'group_description.txt')
+            group_title = group_metadata.get('name') or group_title_from_txt or f"Group {group_num}"
+
+            # Generate group page
+            group_rst = generate_group_rst(group_dir, category, group_num)
+
+            if group_rst:
+                group_file = category_output_dir / f"group_{group_num}.rst"
+                group_file.write_text(group_rst)
+                print(f"  Generated: {group_file}")
+                group_nums.append((group_num, group_title))
+
+            # Generate individual snippets for each test in this group
+            test_dirs = [
+                d for d in group_dir.iterdir()
+                if d.is_dir() and d.name.startswith('test_')
+            ]
+
+            for test_dir in test_dirs:
+                snippet_file = generate_test_snippet(test_dir, category, snippets_dir)
+                if snippet_file:
+                    category_snippets += 1
+
+        print(f"  Generated {category_snippets} snippets in {snippets_dir}")
+        total_snippets += category_snippets
+
+        if group_nums:
+            index_content = generate_category_index(category, group_nums)
+            index_file = category_output_dir / "index.rst"
+            precursor_file = category_output_dir / "precursor_index.rst"
+        
+            # Read content from precursor_index.rst if it exists
+            if precursor_file.exists():
+                base_content = precursor_file.read_text()
+            else:
+                base_content = ""
+        
+            # Combine precursor content with generated content
+            full_content = base_content + "\n" + index_content
+        
+            # Write fresh index.rst each time
+            index_file.write_text(full_content)
+            print(f"  Generated: {index_file}")
+            categories_processed.append(category)
+
+
+    #if categories_processed:
+    #    main_index = generate_main_index(categories_processed)
+    #    main_index_file = output_dir / "index.rst"
+    #    main_index_file.write_text(main_index)
+    #    print(f"Generated: {main_index_file}")
+
+    print(f"\nProcessed {len(categories_processed)} categories")
+    print(f"Generated {total_snippets} includable snippets")
 
 
 if __name__ == '__main__':

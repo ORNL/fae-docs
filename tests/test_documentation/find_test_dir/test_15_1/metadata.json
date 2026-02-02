@@ -1,8 +1,0 @@
-{
-  "id": "15.1",
-  "name": "Array iteration any > 40",
-  "description": "Array iteration [] matches if ANY element satisfies condition",
-  "timestamp": "2026-01-27T15:01:40-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

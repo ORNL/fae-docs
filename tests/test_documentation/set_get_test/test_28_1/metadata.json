@@ -1,8 +1,0 @@
-{
-  "id": "28.1",
-  "name": "Pipe invalid JSON",
-  "description": "Attempt to pipe invalid JSON to set",
-  "timestamp": "2026-01-27T15:32:49-05:00",
-  "result": "pass",
-  "message": "Info test - output: Unrecognized assignment syntax, missing ':' or '=' followed by value in not valid json {{{"
-}

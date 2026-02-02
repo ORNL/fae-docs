@@ -1,8 +1,0 @@
-{
-  "id": "19.3",
-  "name": "Deep nesting (10 levels)",
-  "description": "Create and access 10-level deep nesting",
-  "timestamp": "2026-01-27T15:32:00-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

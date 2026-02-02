@@ -1,8 +1,0 @@
-{
-  "id": "2.1",
-  "name": "Integer value",
-  "description": "Set and retrieve a positive integer",
-  "timestamp": "2026-01-27T15:30:44-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

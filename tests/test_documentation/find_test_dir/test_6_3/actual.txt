@@ -1,2 +1,0 @@
-file3.json
-subdir1/nested/file5.txt

@@ -1,8 +1,0 @@
-{
-  "id": "6.3",
-  "name": "Get last element [4]",
-  "description": "Access last array element by explicit index",
-  "timestamp": "2026-01-27T15:31:00-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

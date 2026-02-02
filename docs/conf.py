@@ -26,6 +26,8 @@ extensions = [
 templates_path = ['_templates']
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 
+html_favicon = "_static/favicon.ico"
+
 # Source file suffixes
 source_suffix = {
     '.rst': 'restructuredtext',
@@ -38,8 +40,9 @@ master_doc = 'index'
 # -- Options for HTML output -------------------------------------------------
 html_theme = 'sphinx_rtd_theme'
 html_static_path = ['_static']
+html_css_files = ["fae.css"]
 html_title = 'FAE Documentation'
-
+html_logo = "_static/FAE_transparent_3.png"
 # Theme options
 html_theme_options = {
     'navigation_depth': 4,
@@ -61,3 +64,4 @@ intersphinx_mapping = {
 # Copy button settings
 copybutton_prompt_text = r">>> |\.\.\. |\$ "
 copybutton_prompt_is_regexp = True
+copybutton_only_copy_prompt_lines = True  # Add this

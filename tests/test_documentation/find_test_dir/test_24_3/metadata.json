@@ -1,8 +1,0 @@
-{
-  "id": "24.3",
-  "name": "Japanese string equality",
-  "description": "Find file by Japanese string value",
-  "timestamp": "2026-01-27T15:02:33-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

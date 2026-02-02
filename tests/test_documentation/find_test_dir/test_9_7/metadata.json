@@ -1,8 +1,0 @@
-{
-  "id": "9.7",
-  "name": "Single file no match",
-  "description": "Search single explicit file that doesn't match returns empty",
-  "timestamp": "2026-01-27T15:01:33-05:00",
-  "result": "pass",
-  "message": "Correctly returned empty"
-}

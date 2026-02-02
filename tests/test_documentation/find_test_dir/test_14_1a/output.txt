@@ -1,9 +1,0 @@
-# Output for Test 14.1a: Without -r top-level only
-
-$ fae /home/cloud/fae_test_suite/tests/find_test_dir/* find 'category=="vegetable"'
-
-
-file3.json
-
-Result: pass
-Output matched expected

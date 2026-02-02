@@ -1,9 +1,0 @@
-# Output for Test 7.3: Wildcard with query
-
-$ fae /home/cloud/fae_test_suite/tests/find_test_dir/*.txt find 'price<=5'
-
-
-file2.txt
-
-Result: pass
-Output matched expected

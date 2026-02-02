@@ -1,8 +1,0 @@
-{
-  "id": "9.4",
-  "name": "Boolean true",
-  "description": "Query for boolean true value",
-  "timestamp": "2026-01-27T15:01:32-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

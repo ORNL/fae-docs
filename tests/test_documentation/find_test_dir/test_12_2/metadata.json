@@ -1,8 +1,0 @@
-{
-  "id": "12.2",
-  "name": "Deep nesting numeric",
-  "description": "Numeric comparison on deeply nested property",
-  "timestamp": "2026-01-27T15:01:36-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

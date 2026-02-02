@@ -1,5 +1,0 @@
-{
-    "first_name": "John",
-    "last-name": "Doe",
-    "123key": "value"
-}

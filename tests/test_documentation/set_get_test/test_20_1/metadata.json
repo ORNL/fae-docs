@@ -1,8 +1,0 @@
-{
-  "id": "20.1",
-  "name": "Get non-existent key",
-  "description": "Attempt to get a key that doesn't exist",
-  "timestamp": "2026-01-27T15:32:03-05:00",
-  "result": "pass",
-  "message": "Info test - output: null"
-}

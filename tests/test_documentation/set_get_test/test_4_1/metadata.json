@@ -1,8 +1,0 @@
-{
-  "id": "4.1",
-  "name": "Null value",
-  "description": "Set and retrieve null value",
-  "timestamp": "2026-01-27T15:30:53-05:00",
-  "result": "pass",
-  "message": "JSON output matched expected"
-}

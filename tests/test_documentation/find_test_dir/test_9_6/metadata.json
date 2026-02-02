@@ -1,8 +1,0 @@
-{
-  "id": "9.6",
-  "name": "Single file match",
-  "description": "Search single explicit file that matches",
-  "timestamp": "2026-01-27T15:01:32-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}

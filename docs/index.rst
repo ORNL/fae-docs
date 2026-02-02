@@ -14,6 +14,12 @@ FAE complements existing systems like *Constellation* (data publishing) and *Dat
 
 .. toctree::
    :maxdepth: 2
+   :caption: About
+
+   user_guide/about
+
+.. toctree::
+   :maxdepth: 2
    :caption: Getting Started
 
    user_guide/installation
@@ -21,27 +27,12 @@ FAE complements existing systems like *Constellation* (data publishing) and *Dat
    user_guide/concepts
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 3
    :caption: User Guide
 
    user_guide/basic_usage
-   user_guide/metadata_operations
-   user_guide/queries
-   user_guide/plugins
-   user_guide/background_service
-
-.. toctree::
-   :maxdepth: 3
-   :caption: Examples
-
-   examples/index
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Integration
-
-   user_guide/datafed_integration
-   user_guide/constellation_integration
+   user_guide/custom_plugins
+   user_guide/daemon
 
 .. toctree::
    :maxdepth: 2
@@ -49,6 +40,12 @@ FAE complements existing systems like *Constellation* (data publishing) and *Dat
 
    api/cli_reference
    api/configuration
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Roadmap
+
+   user_guide/roadmap
 
 Indices and tables
 ==================

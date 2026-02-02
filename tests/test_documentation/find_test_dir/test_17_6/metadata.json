@@ -1,8 +1,0 @@
-{
-  "id": "17.6",
-  "name": "Multiple bindings x and y",
-  "description": "Different variable names [x] and [y] bind to different elements",
-  "timestamp": "2026-01-27T15:01:52-05:00",
-  "result": "pass",
-  "message": "Output matched expected"
-}
