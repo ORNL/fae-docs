@@ -29,7 +29,7 @@ Find files where price is greater than 8
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'price>8'
    file1.txt
@@ -49,7 +49,7 @@ Find files where price >= 10
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'price>=10'
    file1.txt
@@ -69,7 +69,7 @@ Find files where price < 5
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'price<5'
    file3.json
@@ -89,7 +89,7 @@ Find files where price <= 5
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'price<=5'
    file2.txt
@@ -110,7 +110,7 @@ Find files where price is not 10
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'price!=10'
    file2.txt

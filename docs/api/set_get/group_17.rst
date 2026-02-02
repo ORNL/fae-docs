@@ -26,13 +26,13 @@ Set JSON with unquoted keys (relaxed format)
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "json_formats.txt" set '{ name: "test", value: 42 }'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "json_formats.txt" get "name"
    "test"
@@ -52,13 +52,13 @@ Set JSON with single-quoted string values
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "json_formats.txt" set "{ flavor: 'vanilla' }"
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "json_formats.txt" get "flavor"
    "vanilla"
@@ -78,13 +78,13 @@ Set JSON with trailing commas (if supported)
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "json_formats.txt" set '{ "item1": 1, "item2": 2, }'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "json_formats.txt" get "item1"
    1

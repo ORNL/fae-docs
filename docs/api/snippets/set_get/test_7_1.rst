@@ -1,10 +1,10 @@
 Set and retrieve a simple JSON object
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "objects.txt" set '{ "name": "John", "age": 30 }'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "objects.txt" get
    {

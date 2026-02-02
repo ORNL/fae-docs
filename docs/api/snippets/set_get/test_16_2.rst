@@ -1,10 +1,10 @@
 Update single property without affecting others
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "updates.txt" set 'b=20'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "updates.txt" get
    {

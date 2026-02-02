@@ -28,7 +28,7 @@ String values can contain spaces when properly quoted
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file1.txt" find 'description=="a red apple"'
    file1.txt
@@ -48,7 +48,7 @@ Numeric comparison works correctly with zero value
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file1.txt" find 'quantity==0'
    file1.txt
@@ -68,7 +68,7 @@ Numeric comparison works with negative values
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file2.txt" find 'discount<0'
    file2.txt
@@ -88,7 +88,7 @@ Query for boolean true value
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file1.txt" find 'organic==true'
    file1.txt
@@ -108,7 +108,7 @@ Query for boolean false value
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file2.txt" find 'organic==false'
    file2.txt
@@ -128,7 +128,7 @@ Search single explicit file that matches
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file1.txt" find 'name=="apple"'
    file1.txt
@@ -148,7 +148,7 @@ Search single explicit file that doesn't match returns empty
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file1.txt" find 'name=="banana"'
    (Expected: empty)

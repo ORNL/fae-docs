@@ -1,6 +1,6 @@
 Transform metadata to CSV via jq
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae get | jq -r 'to_entries | .[] | "\(.key),\(.value)"'
    CSV export successful

@@ -26,7 +26,7 @@ Verify all keys are present before deletion tests
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "delete.txt" get
    {

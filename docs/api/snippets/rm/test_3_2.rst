@@ -1,6 +1,6 @@
 Remove a specific property from an object that is inside an array
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "arrays.txt" get)
    Expected:

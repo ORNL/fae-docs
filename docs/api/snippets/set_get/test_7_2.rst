@@ -1,6 +1,6 @@
 Retrieve a specific property from object
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "objects.txt" get "name"
    "John"

@@ -28,7 +28,7 @@ Name binding [x] ensures SAME element satisfies all conditions
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[x].age>30 and people[x].department=="Engineering"'
    file1.txt
@@ -48,7 +48,7 @@ Name binding prevents false positives from different elements
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[x].age>=35 and people[x].department=="Engineering"'
    file1.txt
@@ -68,7 +68,7 @@ Name binding works with string comparisons on both sides
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[x].name=="Frank" and people[x].department=="Management"'
    file2.txt
@@ -88,7 +88,7 @@ Returns empty when no single element satisfies both conditions
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[x].age>40 and people[x].department=="Engineering"'
    (Expected: empty)
@@ -109,7 +109,7 @@ Name binding works with OR operator
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[x].name=="Alice" or people[x].age>40'
    file1.txt
@@ -130,7 +130,7 @@ Different variable names [x] and [y] bind to different elements
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt find 'teams[x].name=="Alpha" and teams[y].name=="Beta"'
    file1.txt
@@ -150,7 +150,7 @@ Name binding for range query (between values)
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[x].age>=25 and people[x].age<=35'
    file1.txt
@@ -170,7 +170,7 @@ Name binding with three conditions on same element
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[x].age>20 and people[x].age<40 and people[x].department=="Engineering"'
    file1.txt
@@ -190,7 +190,7 @@ Name binding works with recursive search
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "find_test_dir" -r find 'people[x].age>30 and people[x].department=="Engineering"'
    file1.txt
@@ -210,7 +210,7 @@ Name binding in nested array context
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt find 'company.departments[d].employees[e].level>2 and company.departments[d].employees[e].name=="John"'
    file1.txt
@@ -230,7 +230,7 @@ Binding prevents match when conditions true for DIFFERENT elements
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file3.json" find 'items[x].color=="red" and items[x].size==20'
    (Expected: empty)
@@ -251,7 +251,7 @@ Without binding, separate [] iterations match independently
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file3.json" find 'items[].color=="red" and items[].size==20'
    file3.json
@@ -271,7 +271,7 @@ Name binding works with != operator
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[x].department!="Intern" and people[x].age<30'
    file1.txt
@@ -291,7 +291,7 @@ Binding preserves element context across complex expressions
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt find 'products[p].price>75 and products[p].stock>25'
    file1.txt
@@ -309,7 +309,7 @@ test\_17\_15a
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[i].age>30 and people[i].department=="Engineering"'
    file1.txt
@@ -327,7 +327,7 @@ test\_17\_15b
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[item].age>30 and people[item].department=="Engineering"'
    file1.txt
@@ -345,7 +345,7 @@ test\_17\_15c
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[elem].age>30 and people[elem].department=="Engineering"'
    file1.txt

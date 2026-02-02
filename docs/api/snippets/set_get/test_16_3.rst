@@ -1,10 +1,10 @@
 Add new property without affecting existing ones
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "updates.txt" set 'd=4'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "updates.txt" get
    {

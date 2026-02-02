@@ -29,13 +29,13 @@ Set and retrieve a positive integer
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" set 'count=42'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" get "count"
    42
@@ -55,13 +55,13 @@ Set and retrieve a negative integer
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" set 'temperature=-10'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" get "temperature"
    -10
@@ -81,13 +81,13 @@ Set and retrieve zero
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" set 'zero=0'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" get "zero"
    0
@@ -107,13 +107,13 @@ Set and retrieve a floating point number
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" set 'price=19.99'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" get "price"
    19.99
@@ -133,13 +133,13 @@ Set and retrieve a negative float
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" set 'loss=-123.45'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" get "loss"
    -123.45
@@ -159,13 +159,13 @@ Set and retrieve a large integer
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" set 'big=9999999999'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" get "big"
    9999999999
@@ -185,7 +185,7 @@ Set and retrieve a number in scientific notation
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" get "scientific"
    15000000000

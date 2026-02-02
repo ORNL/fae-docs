@@ -28,7 +28,7 @@ Remove element from array that is deeply nested in object hierarchy
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
    Expected:
@@ -51,7 +51,7 @@ Perform multiple rm operations on the same nested structure
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
    Expected:
@@ -74,7 +74,7 @@ Removing one key should not affect sibling keys
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
    Expected:

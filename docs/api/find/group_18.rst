@@ -29,7 +29,7 @@ Verify metadata is findable with files present
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae persist_test_dir/*.txt find 'project=="alpha"'
    persist_test_dir/doc1.txt
@@ -50,7 +50,7 @@ Metadata remains findable after files are deleted (no fae rm called)
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "persist_test_dir" -r find 'project=="alpha"'
    persist_test_dir/doc1.txt
@@ -71,7 +71,7 @@ All deleted files' metadata remains in .fae directory
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "persist_test_dir" -r find 'project=="alpha" or project=="beta"'
    persist_test_dir/doc1.txt
@@ -93,7 +93,7 @@ Complex queries work on orphaned metadata
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "persist_test_dir" -r find 'project=="alpha" and priority>1'
    persist_test_dir/doc3.txt
@@ -113,7 +113,7 @@ Metadata still accessible after recreating files
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae persist_test_dir/*.txt find 'project=="alpha"'
    persist_test_dir/doc1.txt
@@ -134,7 +134,7 @@ Metadata can be updated after file recreation
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "persist_test_dir/doc1.txt" find 'status=="archived"'
    persist_test_dir/doc1.txt
@@ -154,7 +154,7 @@ Old metadata value no longer matches after update
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "persist_test_dir/doc1.txt" find 'status=="active"'
    (Expected: empty)
@@ -175,7 +175,7 @@ Updated metadata still findable after second deletion
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "persist_test_dir" -r find 'status=="archived"'
    persist_test_dir/doc1.txt
@@ -195,7 +195,7 @@ fae rm permanently removes metadata from .fae directory
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "persist_test_dir" -r find 'status=="archived"'
    (Expected: empty)
@@ -216,7 +216,7 @@ fae rm only affects specified file's metadata
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "persist_test_dir" -r find 'project=="beta"'
    persist_test_dir/doc2.txt

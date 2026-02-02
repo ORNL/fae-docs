@@ -25,7 +25,7 @@ test\_14\_1a
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae * find 'category=="vegetable"'
    file3.json
@@ -43,7 +43,7 @@ test\_14\_1b
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "find_test_dir" -r find 'category=="vegetable"'
    file3.json
@@ -64,7 +64,7 @@ Recursive search starting from a subdirectory
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "subdir1" -r find 'category=="vegetable"'
    subdir1/nested/file5.txt
@@ -84,7 +84,7 @@ Glob at subdirectory level where no files match at that depth
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae * find 'category=="vegetable"'
    (Expected: empty)

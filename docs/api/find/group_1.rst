@@ -32,7 +32,7 @@ Find files where name equals 'apple' using glob pattern
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'name=="apple"'
    file1.txt
@@ -52,7 +52,7 @@ Find files where name equals 'banana'
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'name=="banana"'
    file2.txt
@@ -72,7 +72,7 @@ Search for non-existent name returns empty result
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'name=="nonexistent"'
    (Expected: empty)
@@ -93,7 +93,7 @@ Find all files with category 'fruit' - returns multiple matches
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'category=="fruit"'
    file1.txt

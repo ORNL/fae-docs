@@ -28,7 +28,7 @@ Pipe JSON object via stdin to set command
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '{"piped": "value"}' | fae "pipe_input.txt" set
    Piped JSON set correctly
@@ -48,7 +48,7 @@ Pipe nested JSON object via stdin
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '{"user": {"name": "Alice"...}}' | fae "pipe_complex.txt" set
    Complex piped JSON set correctly
@@ -68,7 +68,7 @@ Pipe JSON from file via cat
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ cat temp.json | fae "pipe_from_cat.txt" set
    Cat pipe worked correctly
@@ -88,7 +88,7 @@ Pipe JSON containing shell variable expansion
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo "{\"dynamic\": \"$myvar\"}" | fae "pipe_variables.txt" set
    Variable expansion worked
@@ -108,7 +108,7 @@ Pipe formatted multiline JSON
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ cat << 'EOF' | fae "pipe_multiline.txt" set
    Multiline JSON parsed correctly
@@ -128,7 +128,7 @@ Pipe JSON with array and access element
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '{"items": [1, 2, 3, 4, 5]}' | fae "pipe_array.txt" set
    Piped array accessible
@@ -148,7 +148,7 @@ Transform JSON with jq before piping to set
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '{...}' | jq '{transformed: .original}' | fae "pipe_from_jq.txt" set
    jq transformation piped correctly
@@ -168,7 +168,7 @@ Pipe simple key=value assignment
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo 'piped_key="piped_value"' | fae "pipe_keyvalue.txt" set
    key=value pipe worked
@@ -188,7 +188,7 @@ Pipe JSON containing command output
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo "{\"hostname\": \"$(hostname)\"}" | fae "pipe_cmd_sub.txt" set
    Command substitution worked
@@ -208,7 +208,7 @@ Pipe empty JSON object
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '{}' | fae "pipe_empty.txt" set
    Empty object piped correctly

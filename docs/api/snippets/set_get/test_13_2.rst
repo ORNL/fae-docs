@@ -1,10 +1,10 @@
 Set and retrieve emoji characters
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" set 'emoji="🎉🎊🎁"'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" get "emoji"
    "🎉🎊🎁"

@@ -28,7 +28,7 @@ Specify multiple file paths directly
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file1.txt" "file2.txt" find 'category=="fruit"'
    file1.txt
@@ -49,7 +49,7 @@ Only matching files are returned when querying multiple
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file1.txt" "file3.json" find 'category=="fruit"'
    file1.txt
@@ -69,7 +69,7 @@ Specify files from different subdirectories
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file4.txt" "file6.txt" find 'category=="fruit"'
    subdir1/file4.txt

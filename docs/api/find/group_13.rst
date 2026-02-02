@@ -28,7 +28,7 @@ AND with multiple nested key conditions
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'details.color=="red" and details.weight>100'
    file1.txt
@@ -48,7 +48,7 @@ Recursive search combined with AND operator
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "find_test_dir" -r find 'category=="fruit" and price>12'
    subdir1/file4.txt
@@ -69,7 +69,7 @@ Glob pattern combined with AND conditions
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt find 'category=="fruit" and price<8'
    file2.txt
@@ -89,7 +89,7 @@ Recursive search combined with OR operator
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "find_test_dir" -r find 'name=="apple" or name=="fig"'
    file1.txt

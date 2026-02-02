@@ -26,7 +26,7 @@ Retrieve all metadata properties at once
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "get_all.txt" get
    {
@@ -50,7 +50,7 @@ Retrieve all metadata including nested structures
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "get_all_nested.txt" get
    {

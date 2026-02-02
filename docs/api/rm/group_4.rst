@@ -27,7 +27,7 @@ Remove string element from array containing mixed types
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:
@@ -50,7 +50,7 @@ Remove false value from array of booleans
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:
@@ -73,7 +73,7 @@ Remove null value from array
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:

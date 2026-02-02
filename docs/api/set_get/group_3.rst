@@ -26,13 +26,13 @@ Set and retrieve boolean true
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "booleans.txt" set 'active=true'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "booleans.txt" get "active"
    true
@@ -52,13 +52,13 @@ Set and retrieve boolean false
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "booleans.txt" set 'deleted=false'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "booleans.txt" get "deleted"
    false
@@ -78,13 +78,13 @@ Set boolean with capitalized True
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "booleans.txt" set 'enabled=True'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "booleans.txt" get "enabled"
    true
@@ -104,13 +104,13 @@ Set boolean with capitalized False
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "booleans.txt" set 'disabled=False'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "booleans.txt" get "disabled"
    false

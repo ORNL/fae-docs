@@ -28,7 +28,7 @@ Use -r flag to recursively search all files in directory tree
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "find_test_dir" -r find 'category=="fruit"'
    file1.txt
@@ -51,7 +51,7 @@ Recursive search with numeric comparison finds nested files
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "find_test_dir" -r find 'price>10'
    subdir1/file4.txt
@@ -72,7 +72,7 @@ Find all vegetables recursively including deeply nested files
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "find_test_dir" -r find 'category=="vegetable"'
    file3.json
@@ -93,7 +93,7 @@ Recursive search using nested object property
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "find_test_dir" -r find 'details.color=="purple"'
    subdir1/nested/file5.txt

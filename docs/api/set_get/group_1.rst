@@ -30,13 +30,13 @@ Set and retrieve a simple string value
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "basic_strings.txt" set 'name="apple"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "basic_strings.txt" get "name"
    "apple"
@@ -56,13 +56,13 @@ Set and retrieve a string containing spaces
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "basic_strings.txt" set 'description="a red delicious apple"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "basic_strings.txt" get "description"
    "a red delicious apple"
@@ -82,13 +82,13 @@ Set and retrieve an empty string value
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "basic_strings.txt" set 'empty=""'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "basic_strings.txt" get "empty"
    ""
@@ -108,13 +108,13 @@ Set and retrieve a string with special characters
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "basic_strings.txt" set 'special="hello! @#$%^&*()"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "basic_strings.txt" get "special"
    "hello! @#$%^&*()"
@@ -134,13 +134,13 @@ Set and retrieve a string containing escaped quotes
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "basic_strings.txt" set 'quoted="she said \"hello\""'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "basic_strings.txt" get "quoted"
    "she said \"hello\""
@@ -160,13 +160,13 @@ Overwrite an existing string value with a new value
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "basic_strings.txt" set 'name="banana"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "basic_strings.txt" get "name"
    "banana"

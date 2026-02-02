@@ -1,6 +1,6 @@
 Using .array.0 instead of .array[0] should fail with helpful message
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae_rm_attr 'fruits.txt' '.numbers.0'
    Exit code: 1

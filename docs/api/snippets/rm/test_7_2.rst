@@ -1,6 +1,6 @@
 Attempting to remove at index beyond array length should fail
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae_rm_attr 'fruits.txt' '.items[10]'
    Exit code: 1

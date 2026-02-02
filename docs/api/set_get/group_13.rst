@@ -29,13 +29,13 @@ Set and retrieve Japanese Unicode string
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" set 'greeting="こんにちは"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" get "greeting"
    "こんにちは"
@@ -55,13 +55,13 @@ Set and retrieve emoji characters
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" set 'emoji="🎉🎊🎁"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" get "emoji"
    "🎉🎊🎁"
@@ -81,13 +81,13 @@ Set and retrieve Chinese Unicode string
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" set 'chinese="你好世界"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" get "chinese"
    "你好世界"
@@ -107,13 +107,13 @@ Set and retrieve mixed Unicode content
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" set 'mixed="Hello 世界 🌍"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" get "mixed"
    "Hello 世界 🌍"
@@ -133,13 +133,13 @@ Set and retrieve accented Latin characters
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" set 'french="café résumé naïve"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" get "french"
    "café résumé naïve"

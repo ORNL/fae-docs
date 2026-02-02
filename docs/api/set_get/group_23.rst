@@ -23,7 +23,7 @@ test\_23\_1a
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "document.pdf" get "document"
    {
@@ -53,7 +53,7 @@ test\_23\_1b
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "document.pdf" get "document"
    {
@@ -85,7 +85,7 @@ Store and retrieve photo location information
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "photo.jpg" get "photo.location.name"
    "New York City"
@@ -105,7 +105,7 @@ Store and retrieve configuration values
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "config.yaml" get "config.database.port"
    5432

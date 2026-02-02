@@ -1,6 +1,6 @@
 Negative index can match multiple files
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[-1].age<15'
    file1.txt

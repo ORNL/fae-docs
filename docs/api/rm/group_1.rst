@@ -30,7 +30,7 @@ Remove the first element from a simple array using index [0]
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:
@@ -53,7 +53,7 @@ Remove the last element from an array using its index
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:
@@ -76,7 +76,7 @@ Remove an element from the middle of an array
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:
@@ -99,7 +99,7 @@ After removing [0], the array shifts so removing [1] removes what was [2]
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:
@@ -122,7 +122,7 @@ Will remove an item from the end of the array.
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:
@@ -145,7 +145,7 @@ Will remove an item from the array and indexing backwards.
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:
@@ -168,7 +168,7 @@ Removing the only element from an array should leave an empty array
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:

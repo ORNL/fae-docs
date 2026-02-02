@@ -1,6 +1,6 @@
 Remove an entire nested object branch
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
    Expected:

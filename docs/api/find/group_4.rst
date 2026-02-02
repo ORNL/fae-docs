@@ -27,7 +27,7 @@ Find files where tags array contains 'red' using [] iterator syntax
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'tags[]=="red"'
    file1.txt
@@ -47,7 +47,7 @@ Find files where tags array contains 'sweet' - matches multiple files
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'tags[]=="sweet"'
    file1.txt
@@ -68,7 +68,7 @@ Search for value not in any array returns empty
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'tags[]=="sour"'
    (Expected: empty)

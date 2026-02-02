@@ -26,7 +26,7 @@ Pipe JSON containing Unicode characters
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '{"greeting": "こんにちは"...}' | fae "pipe_special.txt" set
    Unicode piped correctly
@@ -46,7 +46,7 @@ Pipe JSON with escaped characters
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '{"path": "/usr/local/bin"...}' | fae "pipe_escaped.txt" set
    Escaped content piped correctly
@@ -66,7 +66,7 @@ Pipe JSON string containing newline escapes
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '{"multiline": "line1\nline2\nline3"}' | fae "pipe_newlines.txt" set
    Newline content piped correctly
@@ -86,7 +86,7 @@ Pipe JSON with 100-element array
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '{"large": [1..100]}' | fae "pipe_large.txt" set
    Large array piped and accessible
@@ -106,7 +106,7 @@ Pipe JSON containing shell metacharacters
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '{"special": "test $VAR..."}' | fae "pipe_shell_chars.txt" set
    Shell chars preserved

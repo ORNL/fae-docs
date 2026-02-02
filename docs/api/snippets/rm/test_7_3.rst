@@ -1,6 +1,6 @@
 Attempting to remove from a path that doesn't exist should fail
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae_rm_attr 'fruits.txt' '.a.x.y'
    Exit code: 1

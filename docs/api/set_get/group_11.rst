@@ -29,13 +29,13 @@ Set and retrieve complex nested JSON structure
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "complex.txt" set '<complex_json>'
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "complex.txt" get
    Complex JSON structure set correctly
@@ -55,7 +55,7 @@ Navigate through complex nested structure
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "complex.txt" get "company.departments[0].employees[1].name"
    "Bob"
@@ -75,13 +75,13 @@ Modify value deep within nested structure
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "complex.txt" set 'company.departments[0].employees[1].level=6'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "complex.txt" get "company.departments[0].employees[1].level"
    6
@@ -101,7 +101,7 @@ Retrieve array from within nested structure
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "complex.txt" get "company.departments[0].employees"
    [

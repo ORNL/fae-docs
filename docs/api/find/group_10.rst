@@ -27,7 +27,7 @@ Find command without query argument should fail
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae 'file1.txt' find
    (Command failed as expected)
@@ -48,7 +48,7 @@ Malformed query syntax should fail gracefully
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae 'file1.txt' find 'invalid query >>>'
    (Command failed as expected)

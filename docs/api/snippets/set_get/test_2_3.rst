@@ -1,10 +1,10 @@
 Set and retrieve zero
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" set 'zero=0'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" get "zero"
    0

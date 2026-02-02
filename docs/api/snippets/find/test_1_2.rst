@@ -1,6 +1,6 @@
 Find files where name equals 'banana'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'name=="banana"'
    file2.txt

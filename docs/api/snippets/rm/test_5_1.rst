@@ -1,6 +1,6 @@
 Remove element from array that is deeply nested in object hierarchy
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
    Expected:

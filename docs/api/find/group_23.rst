@@ -32,7 +32,7 @@ Use parentheses to group OR: (red OR blue) AND large
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae precedence_test_dir/*.txt find '(color=="red" or color=="blue") and size=="large"'
    precedence_test_dir/item1.txt
@@ -53,7 +53,7 @@ Use parentheses to group AND: red OR (blue AND small)
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae precedence_test_dir/*.txt find 'color=="red" or (color=="blue" and size=="small")'
    precedence_test_dir/item1.txt
@@ -75,7 +75,7 @@ Nested parentheses: ((red AND large) OR (blue AND small))
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae precedence_test_dir/*.txt find '((color=="red" and size=="large") or (color=="blue" and size=="small"))'
    precedence_test_dir/item1.txt
@@ -96,7 +96,7 @@ Parentheses can narrow results to empty set
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae precedence_test_dir/*.txt find '(color=="red" and color=="blue") and size=="large"'
    (Expected: empty)

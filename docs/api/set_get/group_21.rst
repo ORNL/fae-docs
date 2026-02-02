@@ -53,13 +53,13 @@ Verify quoted string stays as string even if numeric-looking
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "types.txt" set 'zip="00123"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "types.txt" get "zip"
    "00123"

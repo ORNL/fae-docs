@@ -1,10 +1,10 @@
 Set and retrieve null value
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nulls.txt" set 'nothing=null'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nulls.txt" get "nothing"
    null

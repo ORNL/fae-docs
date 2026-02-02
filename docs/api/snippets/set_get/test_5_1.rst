@@ -1,10 +1,10 @@
 Set and retrieve an array of strings
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" set 'colors=["red", "green", "blue"]'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" get "colors"
    [

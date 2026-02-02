@@ -26,13 +26,13 @@ Preserve spaces in string values
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "whitespace.txt" set 'padded="  spaces  "'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "whitespace.txt" get "padded"
    "  spaces  "
@@ -52,13 +52,13 @@ Set string containing tab character
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "whitespace.txt" set 'tabbed="hello\tworld"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "whitespace.txt" get "tabbed"
    "hello\tworld"
@@ -79,13 +79,13 @@ Set string containing newline character
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "whitespace.txt" set 'multiline="line1\nline2"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "whitespace.txt" get "multiline"
    "line1\nline2"

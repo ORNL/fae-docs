@@ -1,6 +1,6 @@
 Retrieve all metadata properties at once
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "get_all.txt" get
    {

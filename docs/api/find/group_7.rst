@@ -28,7 +28,7 @@ Shell glob \*.txt expands to only .txt files before fae receives arguments
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt find 'category=="fruit"'
    file1.txt
@@ -49,7 +49,7 @@ Search only JSON files using glob pattern
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.json find 'category=="vegetable"'
    file3.json
@@ -69,7 +69,7 @@ Combine glob pattern with numeric query
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt find 'price<=5'
    file2.txt
@@ -89,7 +89,7 @@ When \* includes directories, they are skipped without -r flag
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae * find 'category=="fruit"'
    file1.txt

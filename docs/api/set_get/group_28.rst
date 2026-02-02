@@ -26,7 +26,7 @@ Attempt to pipe invalid JSON to set
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo 'not valid json {{{' | fae "pipe_errors.txt" set 2>&1
    Unrecognized assignment syntax, missing ':' or '=' followed by value in not valid json {{{
@@ -47,7 +47,7 @@ Pipe empty string to set (should handle gracefully)
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '' | fae "pipe_empty_input.txt" set 2>/dev/null; fae "pipe_empty_input.txt" get "existing" 2>/dev/null
    Metadata arguments are missing.
@@ -72,7 +72,7 @@ Attempt to pipe to non-existent path
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '{"test": 1}' | fae "/nonexistent/path/file.txt" set 2>&1
    File is not in a fae repo /nonexistent/path/file.txt
@@ -93,7 +93,7 @@ Pipe output from file with no metadata
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "pipe_no_meta.txt" get 2>&1 | cat
    Info test - output:

@@ -29,7 +29,7 @@ Remove a specific key from a deeply nested object
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
    Expected:
@@ -52,7 +52,7 @@ Remove an entire nested object branch
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
    Expected:
@@ -75,7 +75,7 @@ Remove a top-level key that contains nested children
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
    Expected:
@@ -98,7 +98,7 @@ Removing the only child key leaves an empty parent object
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
    Expected:

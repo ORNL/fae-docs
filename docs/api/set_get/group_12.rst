@@ -29,13 +29,13 @@ Use underscore in key name
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" set 'first_name="John"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" get "first_name"
    "John"
@@ -55,13 +55,13 @@ Use hyphen in key name (requires quotes)
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" set '{ "last-name": "Doe" }'
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" get
    {
@@ -85,13 +85,13 @@ Use number at start of key name (requires quotes)
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" set '{ "123key": "value" }'
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" get
    {
@@ -116,13 +116,13 @@ Use dots in key name (requires bracket notation)
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" set '{ "dotted.key": "value" }'
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" get
    {

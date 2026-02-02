@@ -28,7 +28,7 @@ Remove an entire object from an array of objects
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "arrays.txt" get)
    Expected:
@@ -51,7 +51,7 @@ Remove a specific property from an object that is inside an array
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "arrays.txt" get)
    Expected:
@@ -74,7 +74,7 @@ Remove element from array that is nested inside an object
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "arrays.txt" get)
    Expected:

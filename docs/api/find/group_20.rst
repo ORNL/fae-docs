@@ -27,7 +27,7 @@ Recursive find in nested directory structure
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "dir_persist_test" -r find 'project=="alpha"'
    dir_persist_test/project_a/README.md
@@ -50,7 +50,7 @@ Find all source files across project directories
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "dir_persist_test" -r find 'type=="source"'
    dir_persist_test/project_a/src/main.py
@@ -72,7 +72,7 @@ Metadata persists after entire project directory removed
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "dir_persist_test" -r find 'type=="source"'
    dir_persist_test/project_a/src/main.py
@@ -94,7 +94,7 @@ All alpha project metadata accessible after directory deletion
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "dir_persist_test" -r find 'project=="alpha"'
    dir_persist_test/project_a/README.md
@@ -117,7 +117,7 @@ Language metadata persists after directory deletion
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "dir_persist_test" -r find 'language=="python"'
    dir_persist_test/project_a/src/main.py

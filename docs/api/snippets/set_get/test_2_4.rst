@@ -1,10 +1,10 @@
 Set and retrieve a floating point number
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" set 'price=19.99'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "numbers.txt" get "price"
    19.99

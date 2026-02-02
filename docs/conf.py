@@ -65,3 +65,21 @@ intersphinx_mapping = {
 copybutton_prompt_text = r">>> |\.\.\. |\$ "
 copybutton_prompt_is_regexp = True
 copybutton_only_copy_prompt_lines = True  # Add this
+
+# -- Latex Build -------------------------------------------------------------
+latex_engine = 'xelatex'
+
+latex_elements = {
+    'preamble': r'''
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+
+% Fallback to Symbola for emoji and symbols
+\usepackage{newunicodechar}
+\newfontfamily{\symbola}{Symbola}
+\DeclareTextFontCommand{\textsymbola}{\symbola}
+''',
+}
+
+

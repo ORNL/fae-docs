@@ -1,4 +1,4 @@
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "document.pdf" get "document"
    {

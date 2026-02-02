@@ -28,7 +28,7 @@ Find file by Chinese string value
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae utf8_test_dir/*.txt find 'title=="中文标题"'
    utf8_test_dir/chinese.txt
@@ -48,7 +48,7 @@ Find file by Japanese string value
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae utf8_test_dir/*.txt find 'title=="日本語タイトル"'
    utf8_test_dir/japanese.txt
@@ -68,7 +68,7 @@ Find file with emoji in string value
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae utf8_test_dir/*.txt find 'mood=="😀"'
    utf8_test_dir/emoji.txt
@@ -88,7 +88,7 @@ Combine UTF-8 queries with OR
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae utf8_test_dir/*.txt find 'author=="张三" or author=="田中太郎"'
    utf8_test_dir/chinese.txt
@@ -109,7 +109,7 @@ UTF-8 query with no matches
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae utf8_test_dir/*.txt find 'title=="不存在的标题"'
    (Expected: empty)

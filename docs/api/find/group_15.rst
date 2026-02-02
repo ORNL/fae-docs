@@ -28,7 +28,7 @@ Array iteration [] matches if ANY element satisfies condition
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[].age>40'
    file2.txt
@@ -48,7 +48,7 @@ Multiple files can match when any element satisfies condition
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[].age>20'
    file1.txt
@@ -69,7 +69,7 @@ All files match when condition is broad enough
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[].age>0'
    file1.txt
@@ -91,7 +91,7 @@ Access specific array index with [0] for first element
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[0].age>20'
    file1.txt
@@ -111,7 +111,7 @@ Access second element with [1] index
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[1].age>30'
    file2.txt
@@ -131,7 +131,7 @@ Access fourth element - only exists in file1
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[3].age<20'
    file1.txt
@@ -151,7 +151,7 @@ Index beyond array length returns no matches
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[10].age>0'
    (Expected: empty)
@@ -172,7 +172,7 @@ Array iteration works with string comparison
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[].name=="Alice"'
    file1.txt
@@ -192,7 +192,7 @@ Specific index with string comparison
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[0].name=="Eve"'
    file2.txt
@@ -212,7 +212,7 @@ Name binding [x] ensures same element satisfies both conditions
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[x].age>10 and people[x].age<30'
    file1.txt
@@ -233,7 +233,7 @@ Negative index [-1] accesses last element
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[-1].age>40'
    file2.txt
@@ -253,7 +253,7 @@ Negative index can match multiple files
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[-1].age<15'
    file1.txt

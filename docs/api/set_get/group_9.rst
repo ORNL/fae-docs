@@ -27,13 +27,13 @@ Set array as property of nested object
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays_in_objects.txt" set 'user.tags=["admin", "active"]'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays_in_objects.txt" get "user.tags"
    [
@@ -56,7 +56,7 @@ Access specific element of array within object
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays_in_objects.txt" get "user.tags[0]"
    "admin"
@@ -76,13 +76,13 @@ Modify specific element of array within object
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays_in_objects.txt" set 'user.tags[1]="inactive"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays_in_objects.txt" get "user.tags[1]"
    "inactive"
@@ -102,13 +102,13 @@ Append element to array within object
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays_in_objects.txt" set 'user.tags[2]="verified"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays_in_objects.txt" get "user.tags"
    [

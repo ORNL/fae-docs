@@ -27,13 +27,13 @@ Set and retrieve null value
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nulls.txt" set 'nothing=null'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nulls.txt" get "nothing"
    null
@@ -53,13 +53,13 @@ Set None value (converts to null)
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nulls.txt" set 'none=None'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nulls.txt" get "none"
    null

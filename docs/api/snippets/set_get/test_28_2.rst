@@ -1,6 +1,6 @@
 Pipe empty string to set (should handle gracefully)
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '' | fae "pipe_empty_input.txt" set 2>/dev/null; fae "pipe_empty_input.txt" get "existing" 2>/dev/null
    Metadata arguments are missing.

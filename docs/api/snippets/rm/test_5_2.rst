@@ -1,6 +1,6 @@
 Perform multiple rm operations on the same nested structure
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
    Expected:

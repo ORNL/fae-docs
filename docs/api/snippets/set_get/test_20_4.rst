@@ -1,6 +1,6 @@
 Access array index beyond array length
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "errors.txt" get "arr[100]" 2>&1
    null

@@ -1,10 +1,10 @@
 Use hyphen in key name (requires quotes)
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" set '{ "last-name": "Doe" }'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" get
    {

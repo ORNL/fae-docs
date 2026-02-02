@@ -1,4 +1,4 @@
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "find_test_dir" -r find 'category=="vegetable"'
    file3.json

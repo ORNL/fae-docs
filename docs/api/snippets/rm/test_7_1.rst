@@ -1,6 +1,6 @@
 Attempting to remove a key that doesn't exist should fail
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae_rm_attr 'fruits.txt' '.nonexistent'
    Exit code: 1

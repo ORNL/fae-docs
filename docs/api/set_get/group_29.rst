@@ -25,7 +25,7 @@ Use process substitution for input
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "pipe_proc_sub.txt" set < <(echo '{...}')
    Process substitution worked
@@ -45,7 +45,7 @@ Use process substitution to compare outputs
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ diff <(fae file1 get key) <(fae file2 get key)
    Diff detected difference
@@ -65,7 +65,7 @@ Merge JSON from multiple sources
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ jq -s 'add' <(echo '{a:1}') <(echo '{b:2}') | set
    Inputs combined correctly

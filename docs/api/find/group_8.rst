@@ -28,7 +28,7 @@ Passing a directory path without -r flag results in directory being skipped
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "subdir1" find 'category=="fruit"'
    (Expected: empty)
@@ -49,7 +49,7 @@ Use -r on subdirectory to search it and all nested directories
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "subdir1" -r find 'price>5'
    subdir1/file4.txt
@@ -70,7 +70,7 @@ Use glob to search immediate contents of subdirectory
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt find 'category=="fruit"'
    subdir1/file4.txt
@@ -90,7 +90,7 @@ Directly specify a deeply nested file path
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file5.txt" find 'name=="eggplant"'
    subdir1/nested/file5.txt
@@ -110,7 +110,7 @@ Multiple directory arguments without -r are all skipped
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "subdir1" "subdir2" find 'category=="fruit"'
    (Expected: empty)
@@ -131,7 +131,7 @@ When mixing files and directories, only files are searched without -r
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file1.txt" "subdir1" find 'category=="fruit"'
    file1.txt

@@ -27,7 +27,7 @@ Attempt to get a key that doesn't exist
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "errors.txt" get "nonexistent" 2>&1
    null
@@ -48,7 +48,7 @@ Attempt to set invalid JSON
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "errors.txt" set 'invalid json {{{{' 2>&1
    Unrecognized assignment syntax, missing ':' or '=' followed by value in invalid json {{{{
@@ -69,7 +69,7 @@ Get from file with no metadata set
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "no_metadata.txt" get 2>&1
    Info test - output:
@@ -89,7 +89,7 @@ Access array index beyond array length
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "errors.txt" get "arr[100]" 2>&1
    null

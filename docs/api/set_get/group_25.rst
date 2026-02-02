@@ -25,7 +25,7 @@ Pipe get output through jq for processing
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "pipe_output.txt" get | jq -r '.name'
    jq processed get output correctly
@@ -45,7 +45,7 @@ Pipe get output through grep for searching
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "pipe_output.txt" get | grep -o '"name"'
    grep found pattern in get output
@@ -65,7 +65,7 @@ Pipe get output through wc for counting
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "pipe_output.txt" get "long_text" | tr -d '"' | wc -c
    wc counted characters correctly
@@ -85,7 +85,7 @@ Pipe array from get through jq to access element
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "pipe_output.txt" get "tags" | jq -r '.[1]'
    Array element accessed via jq
@@ -105,7 +105,7 @@ Redirect get output to a file
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "pipe_output.txt" get > output_file
    Output redirected to file successfully
@@ -125,7 +125,7 @@ Transform get output with sed
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "pipe_output.txt" get "name" | sed 's/test/modified/'
    sed transformation worked
@@ -145,7 +145,7 @@ Process get numeric output with awk
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "pipe_output.txt" get "number" | awk '{print $1 * 2}'
    awk calculation correct
@@ -165,7 +165,7 @@ Copy metadata from one file to another via pipe
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "pipe_output.txt" get | fae "pipe_chain_dest.txt" set
    Metadata copied via pipe

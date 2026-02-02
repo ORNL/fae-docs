@@ -28,7 +28,7 @@ Verify initial metadata is findable
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae orphan_test_dir/*.txt find 'type=="temporary"'
    orphan_test_dir/temp1.txt
@@ -48,7 +48,7 @@ Single deleted file's metadata remains findable
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "orphan_test_dir" -r find 'type=="temporary"'
    orphan_test_dir/temp1.txt
@@ -68,7 +68,7 @@ Query on existing file unaffected by orphaned metadata
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "orphan_test_dir/temp2.txt" find 'type=="permanent"'
    orphan_test_dir/temp2.txt
@@ -88,7 +88,7 @@ Recursive search finds both existing files and orphaned metadata
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "orphan_test_dir" -r find 'expire_days>=0'
    orphan_test_dir/temp1.txt
@@ -109,7 +109,7 @@ All metadata remains after all files deleted
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "orphan_test_dir" -r find 'type=="temporary" or type=="permanent"'
    orphan_test_dir/temp1.txt
@@ -130,7 +130,7 @@ Numeric queries work on orphaned metadata
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "orphan_test_dir" -r find 'expire_days>0'
    orphan_test_dir/temp1.txt

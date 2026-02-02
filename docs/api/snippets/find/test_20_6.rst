@@ -1,6 +1,6 @@
 Language metadata persists after directory deletion
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "dir_persist_test" -r find 'language=="python"'
    dir_persist_test/project_a/src/main.py

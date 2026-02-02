@@ -1,10 +1,10 @@
 Append element to array within object
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays_in_objects.txt" set 'user.tags[2]="verified"'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays_in_objects.txt" get "user.tags"
    [

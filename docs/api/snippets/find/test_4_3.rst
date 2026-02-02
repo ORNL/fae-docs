@@ -1,6 +1,6 @@
 Search for value not in any array returns empty
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'tags[]=="sour"'
    (Expected: empty)

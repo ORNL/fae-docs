@@ -1,10 +1,10 @@
 Set and retrieve an empty object
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "empty_obj.txt" set '{}'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "empty_obj.txt" get
    {

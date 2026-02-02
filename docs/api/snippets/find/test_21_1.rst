@@ -1,6 +1,6 @@
 Find files at deepest nesting levels
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "deep_nest_test" -r find 'category=="deep"'
    deep_nest_test/a/b/c/d/level4.txt

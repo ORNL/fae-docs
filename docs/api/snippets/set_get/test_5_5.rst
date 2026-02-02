@@ -1,10 +1,10 @@
 Set and retrieve a single-element array
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" set 'single=["only"]'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" get "single"
    [

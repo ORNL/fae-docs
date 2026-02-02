@@ -1,10 +1,10 @@
 Add element to array at new index
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "array_index.txt" set 'items[5]="f"'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "array_index.txt" get "items"
    [

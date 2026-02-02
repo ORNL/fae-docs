@@ -1,10 +1,10 @@
 Set JSON with single-quoted string values
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "json_formats.txt" set "{ flavor: 'vanilla' }"
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "json_formats.txt" get "flavor"
    "vanilla"

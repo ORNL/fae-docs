@@ -1,6 +1,6 @@
 Specify files from different subdirectories
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "file4.txt" "file6.txt" find 'category=="fruit"'
    subdir1/file4.txt

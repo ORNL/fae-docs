@@ -28,13 +28,13 @@ Create nested object structure using dot notation
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nested.txt" set 'user.name="Alice"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nested.txt" get "user.name"
    "Alice"
@@ -54,7 +54,7 @@ Access deeply nested object
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nested.txt" get "user.address"
    {
@@ -77,13 +77,13 @@ Create and access very deeply nested structure
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nested.txt" set 'a.b.c.d.e.f="deep"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nested.txt" get "a.b.c.d.e.f"
    "deep"
@@ -103,7 +103,7 @@ Retrieve complete nested object hierarchy
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nested.txt" get "a"
    {
@@ -133,13 +133,13 @@ Update existing nested value
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nested.txt" set 'user.name="Bob"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nested.txt" get "user.name"
    "Bob"

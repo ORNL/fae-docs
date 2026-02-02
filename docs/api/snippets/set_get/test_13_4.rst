@@ -1,10 +1,10 @@
 Set and retrieve mixed Unicode content
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" set 'mixed="Hello 世界 🌍"'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "unicode.txt" get "mixed"
    "Hello 世界 🌍"

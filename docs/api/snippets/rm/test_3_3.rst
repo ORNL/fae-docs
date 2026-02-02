@@ -1,6 +1,6 @@
 Remove element from array that is nested inside an object
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "arrays.txt" get)
    Expected:

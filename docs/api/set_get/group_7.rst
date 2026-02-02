@@ -27,13 +27,13 @@ Set and retrieve a simple JSON object
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "objects.txt" set '{ "name": "John", "age": 30 }'
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "objects.txt" get
    {
@@ -56,7 +56,7 @@ Retrieve a specific property from object
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "objects.txt" get "name"
    "John"
@@ -76,13 +76,13 @@ Set and retrieve an empty object
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "empty_obj.txt" set '{}'
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "empty_obj.txt" get
    {

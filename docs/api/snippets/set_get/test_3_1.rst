@@ -1,10 +1,10 @@
 Set and retrieve boolean true
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "booleans.txt" set 'active=true'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "booleans.txt" get "active"
    true

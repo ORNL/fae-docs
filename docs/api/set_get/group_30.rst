@@ -26,7 +26,7 @@ Use here document for JSON input
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "heredoc.txt" set << 'EOF'
    Here document parsed correctly
@@ -46,7 +46,7 @@ Use here document with variable expansion
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "heredoc_expand.txt" set << EOF (with $myvalue)
    Variable expanded in here doc
@@ -66,7 +66,7 @@ Use here string for simple JSON input
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "herestring.txt" set <<< '{"herestring": "test"}'
    Here string parsed correctly
@@ -86,7 +86,7 @@ Use here document for complex nested JSON
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "heredoc_complex.txt" set << 'EOF' (complex nested)
    Complex here doc parsed correctly

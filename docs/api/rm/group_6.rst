@@ -28,7 +28,7 @@ Remove Japanese text from array using index
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:
@@ -51,7 +51,7 @@ Remove emoji element from array
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:
@@ -74,7 +74,7 @@ Remove Chinese greeting from mixed content array by index
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:

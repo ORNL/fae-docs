@@ -1,10 +1,10 @@
 Set and retrieve an empty array
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" set 'empty=[]'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" get "empty"
    [

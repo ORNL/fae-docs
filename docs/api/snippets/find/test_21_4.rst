@@ -1,6 +1,6 @@
 All metadata persists after removing middle of tree
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "deep_nest_test" -r find 'depth>=0'
    deep_nest_test/root.txt

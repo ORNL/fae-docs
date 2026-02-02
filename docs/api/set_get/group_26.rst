@@ -26,7 +26,7 @@ Transform data with jq calculations
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ echo '{...}' | jq '{sum: (.a + .b + .c)}' | fae "pipe_chain.txt" set
    jq sum calculation correct
@@ -46,7 +46,7 @@ Construct JSON from shell command outputs
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ Build JSON with whoami, pwd, date | fae "pipe_build.txt" set
    Command output JSON built correctly
@@ -66,7 +66,7 @@ Get, transform, and set back to same file
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae get | jq '.value *= 2' | fae set
    Round-trip doubled value correctly
@@ -86,7 +86,7 @@ Combine metadata from two files into one
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ jq -s '.[0] * .[1]' <(get file1) <(get file2) | set file3
    Files merged correctly
@@ -106,7 +106,7 @@ Use jq to filter array elements
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ get numbers | jq '[.[] | select(. > 5)]' | set filtered
    Array filtered correctly
@@ -126,7 +126,7 @@ Restructure data using jq
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ get person | jq '{fullName: ...}' | set
    Data reformatted correctly

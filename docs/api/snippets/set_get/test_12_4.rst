@@ -1,10 +1,10 @@
 Use dots in key name (requires bracket notation)
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" set '{ "dotted.key": "value" }'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" get
    {

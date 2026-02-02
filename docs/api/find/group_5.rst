@@ -30,7 +30,7 @@ Combine conditions with 'and': category=fruit AND price>8
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'category=="fruit" and price>8'
    file1.txt
@@ -50,7 +50,7 @@ AND with broader conditions returns multiple files
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'category=="fruit" and price>=5'
    file1.txt
@@ -71,7 +71,7 @@ Use 'or' to match either condition: name=apple OR name=banana
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'name=="apple" or name=="banana"'
    file1.txt
@@ -92,7 +92,7 @@ OR can combine conditions on different fields
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'price<4 or name=="apple"'
    file1.txt
@@ -113,7 +113,7 @@ Combine nested key conditions with AND
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'details.color=="red" and price==10'
    file1.txt

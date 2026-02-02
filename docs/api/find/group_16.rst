@@ -28,7 +28,7 @@ Iterate through nested arrays with [][]
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt find 'company.departments[].employees[].level>4'
    file1.txt
@@ -48,7 +48,7 @@ Specific index on outer array, iterate inner array
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt find 'company.departments[0].employees[].level>=3'
    file1.txt
@@ -69,7 +69,7 @@ Iterate outer array, specific index on inner
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt find 'company.departments[].employees[0].level==3'
    file1.txt
@@ -89,7 +89,7 @@ Specific indices on both outer and inner arrays
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt find 'company.departments[0].employees[1].level==5'
    file1.txt
@@ -109,7 +109,7 @@ String comparison on nested array property
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt find 'company.departments[].name=="Sales"'
    file1.txt
@@ -129,7 +129,7 @@ Query on nested array with no matches
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt find 'company.departments[].employees[].level>10'
    (Expected: empty)

@@ -1,10 +1,10 @@
 Set boolean with capitalized True
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "booleans.txt" set 'enabled=True'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "booleans.txt" get "enabled"
    true

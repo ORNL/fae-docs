@@ -1,6 +1,6 @@
 Retrieve complete nested object hierarchy
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nested.txt" get "a"
    {

@@ -1,6 +1,6 @@
 Metadata persists after entire project directory removed
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "dir_persist_test" -r find 'type=="source"'
    dir_persist_test/project_a/src/main.py

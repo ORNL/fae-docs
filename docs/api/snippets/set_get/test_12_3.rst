@@ -1,10 +1,10 @@
 Use number at start of key name (requires quotes)
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" set '{ "123key": "value" }'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "special_keys.txt" get
    {

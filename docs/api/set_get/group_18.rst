@@ -24,7 +24,7 @@ test\_18\_1a
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "multi1.txt" get "id"
    1
@@ -42,7 +42,7 @@ test\_18\_1b
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "multi2.txt" get "id"
    2
@@ -60,7 +60,7 @@ test\_18\_1c
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "multi3.txt" get "id"
    3
@@ -80,7 +80,7 @@ Verify metadata doesn't leak between files
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "multi2.txt" get "unique" 2>&1 || echo ''
    null

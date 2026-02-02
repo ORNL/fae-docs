@@ -1,6 +1,6 @@
 Recursive search using nested object property
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "find_test_dir" -r find 'details.color=="purple"'
    subdir1/nested/file5.txt

@@ -28,7 +28,7 @@ Attempting to remove a key that doesn't exist should fail
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae_rm_attr 'fruits.txt' '.nonexistent'
    Exit code: 1
@@ -74,7 +74,7 @@ Attempting to remove at index beyond array length should fail
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae_rm_attr 'fruits.txt' '.items[10]'
    Exit code: 1
@@ -96,7 +96,7 @@ Attempting to remove from a path that doesn't exist should fail
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae_rm_attr 'fruits.txt' '.a.x.y'
    Exit code: 1
@@ -142,7 +142,7 @@ Using .array.0 instead of .array[0] should fail with helpful message
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae_rm_attr 'fruits.txt' '.numbers.0'
    Exit code: 1

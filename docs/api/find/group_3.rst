@@ -28,7 +28,7 @@ Query nested object property details.color
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'details.color=="red"'
    file1.txt
@@ -48,7 +48,7 @@ Find files where nested details.weight > 100
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'details.weight>100'
    file1.txt
@@ -69,7 +69,7 @@ Query for details.color equals yellow
 
 **Find files:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'details.color=="yellow"'
    file2.txt

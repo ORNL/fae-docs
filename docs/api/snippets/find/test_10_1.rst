@@ -1,6 +1,6 @@
 Find command without query argument should fail
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae 'file1.txt' find
    (Command failed as expected)

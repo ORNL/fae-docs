@@ -1,6 +1,6 @@
 fae rm permanently removes metadata from .fae directory
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "persist_test_dir" -r find 'status=="archived"'
    (Expected: empty)

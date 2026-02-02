@@ -28,13 +28,13 @@ Set and retrieve an array of strings
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" set 'colors=["red", "green", "blue"]'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" get "colors"
    [
@@ -58,13 +58,13 @@ Set and retrieve an array of integers
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" set 'numbers=[1, 2, 3, 4, 5]'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" get "numbers"
    [
@@ -90,13 +90,13 @@ Set and retrieve an empty array
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" set 'empty=[]'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" get "empty"
    [
@@ -117,13 +117,13 @@ Set and retrieve an array with mixed types
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" set 'mixed=["text", 42, true, null]'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" get "mixed"
    [
@@ -148,13 +148,13 @@ Set and retrieve a single-element array
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" set 'single=["only"]'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" get "single"
    [
@@ -176,13 +176,13 @@ Set and retrieve nested arrays
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" set 'nested=[[1, 2], [3, 4], [5, 6]]'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "arrays.txt" get "nested"
    [

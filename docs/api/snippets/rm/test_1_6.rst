@@ -1,6 +1,6 @@
 Will remove an item from the array and indexing backwards.
 
-.. code-block:: bash
+.. code-block:: console
 
    $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
    Expected:

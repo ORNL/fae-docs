@@ -27,13 +27,13 @@ Set initial object structure
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "updates.txt" set '{"a": 1, "b": 2, "c": 3}'
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "updates.txt" get
    {
@@ -57,13 +57,13 @@ Update single property without affecting others
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "updates.txt" set 'b=20'
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "updates.txt" get
    {
@@ -87,13 +87,13 @@ Add new property without affecting existing ones
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "updates.txt" set 'd=4'
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "updates.txt" get
    {
@@ -118,13 +118,13 @@ Update nested property without affecting siblings
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nested_update.txt" set 'parent.child1="ONE"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nested_update.txt" get "parent"
    {

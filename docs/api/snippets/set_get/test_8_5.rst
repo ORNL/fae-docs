@@ -1,10 +1,10 @@
 Update existing nested value
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nested.txt" set 'user.name="Bob"'
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "nested.txt" get "user.name"
    "Bob"

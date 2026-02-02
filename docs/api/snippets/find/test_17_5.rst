@@ -1,6 +1,6 @@
 Name binding works with OR operator
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae *.txt *.json find 'people[x].name=="Alice" or people[x].age>40'
    file1.txt

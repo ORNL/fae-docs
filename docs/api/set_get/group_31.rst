@@ -26,7 +26,7 @@ Complete workflow: read JSON file, modify, save to metadata
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ cat file.json | jq 'modify' | fae set
    Workflow completed successfully
@@ -46,7 +46,7 @@ Export metadata to backup file
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "pipe_backup_src.txt" get > backup_file
    Backup created successfully
@@ -66,7 +66,7 @@ Load metadata from JSON file
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ cat batch.json | fae "pipe_batch.txt" set
    Batch load successful
@@ -86,7 +86,7 @@ Transform metadata to CSV via jq
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae get | jq -r 'to_entries | .[] | "\(.key),\(.value)"'
    CSV export successful
@@ -106,7 +106,7 @@ Update value only if condition is met
 
 **Command:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ get | jq 'if count < threshold then count+1' | set
    Conditional update worked

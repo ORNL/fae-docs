@@ -27,7 +27,7 @@ Access first array element using index 0
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "array_index.txt" get "items[0]"
    "a"
@@ -47,7 +47,7 @@ Access middle array element using index 2
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "array_index.txt" get "items[2]"
    "c"
@@ -67,7 +67,7 @@ Access last array element by explicit index
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "array_index.txt" get "items[4]"
    "e"
@@ -87,7 +87,7 @@ Access last element using negative index -1
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "array_index.txt" get "items[-1]"
    "e"
@@ -107,7 +107,7 @@ Access second-to-last element using negative index -2
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "array_index.txt" get "items[-2]"
    "d"
@@ -127,13 +127,13 @@ Modify array element at specific index
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "array_index.txt" set 'items[1]="B"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "array_index.txt" get "items[1]"
    "B"
@@ -153,13 +153,13 @@ Add element to array at new index
 
 **Set metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "array_index.txt" set 'items[5]="f"'
 
 **Get metadata:**
 
-.. code-block:: bash
+.. code-block:: console
 
    $ fae "array_index.txt" get "items"
    [
