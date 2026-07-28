@@ -40,7 +40,9 @@ Created in each directory tree where you want to track metadata. Contains:
 
 **Global Configuration** (``~/.fae-global/``)
 
-Stores user-wide state: daemon logs, lock files, and a registry of repositories the daemon is watching.
+Stores host-wide state: a per-host daemon lock file (which also carries the
+running daemon's manifest — pid, version, heartbeat), a daemon log file, and
+a registry of repositories the daemon is watching, guarded by its own lock file.
 
 Both tiers use human-readable formats (JSON, plain text) that can be inspected without FAE tooling and versioned with git.
 

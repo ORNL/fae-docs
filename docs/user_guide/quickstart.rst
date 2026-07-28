@@ -14,6 +14,8 @@ this daemon as well as global configuration in $HOME/.fae-global.
 
    $ fae setup
 
+   Daemon already running (v0.6.0).
+
 
 Initialize a Repository
 -----------------------
@@ -27,17 +29,21 @@ FAE stores metadata in a ``.fae`` directory within your working directory. Initi
    
 
 Check the status of the Repository
-----------------------------------
-
-To ensure the repo and the FAE daemon process are running correctly run the
-status command.
+-----------------------------------
+To ensure the repository and the FAE daemon process are running correctly, run the status command.
 
 .. code-block:: console
 
    $ fae status
-   
-   Daemon Service Health
-        HEALTHY
+   Repository
+           /home/bob/fae_workspace
+   Daemon Service Health (datafed-dev)
+           HEALTHY v0.6.0 — watching this repository
+   Metadata
+           2 tracked, 1 present, 1 orphaned
+   Orphaned Metadata Detected
+           file2.txt
+               possible move:  cherry  (identical content)
 
 
 Install a Plugin

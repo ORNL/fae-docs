@@ -56,41 +56,69 @@ Daemon Lifecycle
 
 Setup
 ^^^^^
-
-The ``fae setup`` command configures the daemon to start automatically by adding entries to ``.bashrc`` (for immediate shell sessions) and the user's crontab (for persistence across reboots):
+The ``fae setup`` command configures the daemon to start automatically by
+installing a single ``@reboot`` entry in the user's crontab (for persistence
+across reboots), and immediately converges the currently running daemon, if
+any, to the installed version:
 
 .. code-block:: console
 
    $ fae setup
+   Daemon already running (v0.6.0).
+
+Running ``fae setup`` again after an upgrade is safe and expected: it replaces
+an outdated daemon rather than leaving two versions running. Between reboots,
+the CLI also lazy-starts or upgrades the daemon automatically before commands
+that depend on it, so a missing or outdated daemon self-heals on the next
+``fae`` invocation without needing to rerun setup by hand.
 
 Checking Status
 ^^^^^^^^^^^^^^^
-
-Use ``fae status`` to check if the daemon is running and detect any orphaned metadata:
+Use ``fae status`` to check the daemon and repository state, including any orphaned metadata:
 
 .. code-block:: console
 
    $ fae status
-   Daemon Service Health
-        HEALTHY
+   Repository
+           /home/bob/fae_workspace
+   Daemon Service Health (datafed-dev)
+           HEALTHY v0.6.0 — watching this repository
+   Metadata
+           2 tracked, 1 present, 1 orphaned
+   Orphaned Metadata Detected
+           file2.txt
+               possible move:  cherry  (identical content)
+
+The parenthesized name after ``Daemon Service Health`` identifies the daemon instance backing this repository. Because a single machine may have multiple login nodes or repositories, each daemon is identified rather than assumed to be a single global process.
+
+When orphaned metadata is found, ``fae status`` now proposes candidate reattachment targets based on content hash matches, rather than requiring the user to guess. In the example above, ``file2.txt``'s metadata is orphaned, and ``cherry`` is flagged as a possible match because its content is identical.
 
 Stopping the Daemon
 ^^^^^^^^^^^^^^^^^^^
-
-There are currently no built-in start/stop commands. To stop the daemon, kill the process directly. The PID is stored in ``~/.fae-global/daemon.lock``:
-
-.. code-block:: console
-
-   $ cat ~/.fae-global/daemon.lock
-   12345
-   $ kill 12345
-
-Alternatively, find the process with ``ps``:
+Use the ``fae daemon`` subcommand to manage the daemon directly:
 
 .. code-block:: console
 
-   $ ps aux | grep fae_daemon
-   $ kill <pid>
+   $ fae daemon stop        # stop the running daemon
+   $ fae daemon start       # ensure a daemon is running at the installed version;
+                             # idempotent — a healthy current daemon is left alone
+   $ fae daemon restart     # always replace the running daemon, even if current
+
+``start`` is the one to use in job prologues, since calling it repeatedly is
+safe. ``restart`` is for forcing a daemon to reload regardless of its current
+state. Stopping escalates from a graceful signal to a forced kill only if the
+daemon fails to exit, so it is safe to call against a wedged daemon.
+
+Manually killing the process is no longer necessary or recommended: doing so
+bypasses the daemon's own lock and heartbeat bookkeeping and can leave a stale
+lock file behind for the next start attempt to trip over.
+
+Check its state at any time with:
+
+.. code-block:: console
+
+   $ fae daemon status
+   HEALTHY pid=3092230 version=0.6.0
 
 When the Daemon Isn't Running
 -----------------------------
@@ -106,7 +134,10 @@ If the daemon is not running when files are moved, metadata associations will no
 
 **Reattaching orphaned metadata:**
 
-To reattach orphaned metadata, move or create a file with the matching name in the original location. FAE will reassociate the metadata with the file.
+``fae status`` proposes candidate files by content hash when available. To
+reattach, move the suggested file to the orphaned metadata's original path
+(or vice versa); FAE reassociates the metadata once the daemon observes the
+move, or on next ``fae status`` run if no daemon is watching.
 
 Limitations
 -----------

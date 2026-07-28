@@ -13,7 +13,7 @@ Currently, FAE tracks file moves using a combination of content hashes, filename
 - Cross-filesystem moves cannot use inode comparison
 - Empty files and directories rely solely on name matching, which can produce incorrect associations
 
-The planned improvement will tag files with extended attributes (xattr) on the filesystem, providing a persistent identifier that survives moves across filesystems. This will significantly improve tracking fidelity for edge cases.
+The planned improvement will tag files with extended attributes (xattr) on the filesystem, providing a persistent identifier that survives moves across filesystems. This will significantly improve tracking fidelity for edge cases. Note, this only works on network file systems were user defined xattributes are turned on and or supported. In many cases, HPC admins will turn off such features due to performance concerns.
 
 W3C Provenance Support
 ----------------------

@@ -55,18 +55,17 @@ Example plugins.json:
 
 
 Storage Structure
------------------
+------------------
 
 Local Repository (``.fae/``)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. code-block:: text
 
    .
-   ├── status
    ├── mapping.json                    # POSIX path mapping to FAE UUIDs
-   ├── fae-cache.sqlite                # SQLite cache (non-versioned, fast access)
-   ├── .gitignore                      # Make .fae compatible with git by ignoring blobs
+   ├── fae-cache.keys                  # Flat cache of metadata keys (non-versioned, fast access)
+   ├── watch_token.<hostname>          # Per-host daemon identity token used for move detection
+   ├── .gitignore                      # Makes .fae compatible with git by ignoring blobs
    ├── metadata/
    │   ├── user/
    │   │   ├── <uuid1>.json            # User metadata for file 1
@@ -78,24 +77,26 @@ Local Repository (``.fae/``)
    │       └── ...
    └── plugins/
        └── ingest/
-           ├─── <plugin_name>/         # Internal FAE metadata for file 1
-           │     ├── bin/
-           │     │   └── plugin.py     # Plugin executable
-           │     ├── venv/             # Virtual env used to run plugin in separate process
-           │     ├── plugin.json       # Plugin configuration file
-           │     └── requirements.txt  # Plugin depdencies
+           ├── <plugin_name>/          # Configuration and executable for one plugin
+           │   ├── bin/
+           │   │   └── plugin.py       # Plugin executable
+           │   ├── venv/               # Virtual env used to run the plugin in a separate process
+           │   ├── plugin.json         # Plugin configuration file
+           │   └── requirements.txt    # Plugin dependencies
            └── ...
 
-
-Global Directory (``~/.fae-global/``)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Global Configuration (``~/.fae-global/``)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+State that spans repositories lives outside any single ``.fae/`` directory, keyed per host to support multi-login-node clusters:
 
 .. code-block:: text
 
    ~/.fae-global/
-   ├── repositories.json    # Which repositories the daemon is watching
+   ├── fae_daemon_<hostname>.lock       # Per-host daemon lock
    ├── daemon.log           # Daemon log file
-   └── fae_deamon.lock      # Daemon PID file
+   ├── repositories.json                # Registry of known repositories on this host
+   └── repositories.json.lock           # Lock guarding concurrent writes to repositories.json
+
 
 Metadata File Format
 --------------------
