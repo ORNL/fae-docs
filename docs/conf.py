@@ -10,8 +10,8 @@ import sys
 project = 'FAE'
 copyright = '2025, Oak Ridge National Laboratory'
 author = 'OLCF Data Management Team'
-release = '0.1.0'
-version = '0.1'
+release = '0.8.0'
+version = '0.8'
 
 # -- General configuration ---------------------------------------------------
 extensions = [
@@ -70,10 +70,21 @@ copybutton_only_copy_prompt_lines = True  # Add this
 latex_engine = 'xelatex'
 
 latex_elements = {
+    'fontpkg': r'''
+\defaultfontfeatures[\rmfamily,\sffamily]{Ligatures=TeX}
+    ''',
     'preamble': r'''
 \usepackage{xeCJK}
 \setCJKmainfont{Noto Sans CJK SC}
 \setCJKmonofont{Noto Sans Mono CJK SC}
+
+% Keep Western punctuation out of the CJK character classes.
+% Without this, xeCJK treats U+2019 as CJK punctuation, renders it
+% full width from the CJK font, and adds inter script glue, which
+% produces "FAE' s".
+\xeCJKDeclareCharClass{Default}{"2018, "2019, "201C, "201D,
+                                "2013, "2014, "2026, "00B7,
+                                "2032, "2033, "00AB, "00BB}
 
 % Fallback to Symbola for emoji and symbols
 \usepackage{newunicodechar}
@@ -81,5 +92,3 @@ latex_elements = {
 \DeclareTextFontCommand{\textsymbola}{\symbola}
 ''',
 }
-
-

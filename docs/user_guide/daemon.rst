@@ -7,7 +7,7 @@ metadata associations persist even when files are moved using standard commands.
 Why a Background Daemon?
 ------------------------
 
-Without the daemon, moving a file with ``mv`` would orphan its metadata:
+Without the daemon, moving a file within a FAE repo, or between FAE repos with ``mv`` would orphan its metadata:
 
 .. code-block:: console
 
@@ -56,15 +56,13 @@ Daemon Lifecycle
 
 Setup
 ^^^^^
-The ``fae setup`` command configures the daemon to start automatically by
-installing a single ``@reboot`` entry in the user's crontab (for persistence
-across reboots), and immediately converges the currently running daemon, if
-any, to the installed version:
+The ``fae setup`` command configures the daemon to start automatically and immediately updates the currently running daemon, if
+any, to the latest installed version:
 
 .. code-block:: console
 
    $ fae setup
-   Daemon already running (v0.6.0).
+   Daemon already running (v0.8.0).
 
 Running ``fae setup`` again after an upgrade is safe and expected: it replaces
 an outdated daemon rather than leaving two versions running. Between reboots,
@@ -82,7 +80,7 @@ Use ``fae status`` to check the daemon and repository state, including any orpha
    Repository
            /home/bob/fae_workspace
    Daemon Service Health (datafed-dev)
-           HEALTHY v0.6.0 — watching this repository
+           HEALTHY v0.8.0 — watching this repository
    Metadata
            2 tracked, 1 present, 1 orphaned
    Orphaned Metadata Detected

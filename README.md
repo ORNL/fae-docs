@@ -3,6 +3,11 @@
 This repository contains the Sphinx documentation for FAE (File Attribute Extension),
 a command-line tool for local metadata management on POSIX filesystems developed at OLCF.
 
+## New release
+
+A new release of the documentation will require making changes to the
+release and version qualifiers in docs/conf.py.
+
 ## Building the Documentation
 
 ### Prerequisites
@@ -13,6 +18,13 @@ Install documentation dependencies:
 pip install -r requirements.txt
 ```
 
+You should have already run the tests in the test suite at this point. 
+
+```
+mkdir -p tests/test_documentation
+cp -r <path_to_test_suite>/tests tests/test_documentation
+```
+
 ### Build HTML Documentation
 
 ```bash
@@ -20,6 +32,19 @@ make html
 ```
 
 The built documentation will be in `docs/_build/html/`.
+
+
+### Building pdf Document
+
+To build a pdf you will first need to create latex and then install a bunch of
+dependencies to support he latex build.
+
+```
+apt-get install latexmk texlive-xetex fonts-freefont-otf texlive-lang-chinese fonts-noto-cjk fonts-symbola
+make latext
+cd docs/_build/latex
+make all
+```
 
 ### Development Server
 

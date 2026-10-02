@@ -49,14 +49,6 @@ Include the ``.fae`` repository when packaging datasets:
    # Or create separate metadata package
    tar -cvf my_dataset_metadata.tar .fae/
 
-Constellation Metadata Export
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Export metadata in Constellation-compatible format:
-
-.. code-block:: console
-
-   fae . -r export --format constellation > constellation_metadata.json
 
 Remote Metadata Queries
 -----------------------
@@ -73,7 +65,7 @@ Downloading entire datasets just to find specific files is impractical.
 The Solution
 ^^^^^^^^^^^^
 
-Download only the ``.fae`` metadata repository and query locally:
+If a .fae directory is present it can be downloaded and queried locally:
 
 .. code-block:: console
 
@@ -104,47 +96,6 @@ Metadata Search Example
    
    # Download only those specific files via Globus
 
-Provenance Integration
-----------------------
-
-W3C PROV Support
-^^^^^^^^^^^^^^^^
-
-FAE's roadmap includes W3C PROV (Provenance) standard support for tracking
-data lineage. This integrates with Constellation's provenance requirements:
-
-.. code-block:: console
-
-   # Future: Record provenance
-   fae output.h5 prov:wasGeneratedBy 'activity:simulation_run_001'
-   fae output.h5 prov:wasDerivedFrom 'input_data.csv'
-
-Schema Support
-^^^^^^^^^^^^^^
-
-Constellation datasets often follow community schemas. FAE will support
-schema validation:
-
-.. code-block:: console
-
-   # Future: Validate against schema
-   fae . -r validate --schema constellation_neutron_v2.json
-
-Best Practices
---------------
-
-Metadata Completeness
-^^^^^^^^^^^^^^^^^^^^^
-
-Ensure files have sufficient metadata before publication:
-
-.. code-block:: console
-
-   # Check for missing required fields
-   fae . -r find 'not .author'
-   fae . -r find 'not .date'
-   fae . -r find 'not .description'
-
 Consistent Key Usage
 ^^^^^^^^^^^^^^^^^^^^
 
@@ -168,8 +119,8 @@ Since ``.fae`` contains plain text JSON, version it separately from large data:
 
 .. code-block:: console
 
-   cd .fae
    git init
+   cd .fae
    git add .
    git commit -m "Initial metadata for dataset v1.0"
 

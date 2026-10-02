@@ -149,5 +149,6 @@ Examples demonstrating the ``find`` command functionality.
    group_19
    group_20
    group_21
+   group_22
    group_23
    group_24

@@ -14,7 +14,7 @@ this daemon as well as global configuration in $HOME/.fae-global.
 
    $ fae setup
 
-   Daemon already running (v0.6.0).
+   Daemon already running (v0.8.0).
 
 
 Initialize a Repository
@@ -38,7 +38,7 @@ To ensure the repository and the FAE daemon process are running correctly, run t
    Repository
            /home/bob/fae_workspace
    Daemon Service Health (datafed-dev)
-           HEALTHY v0.6.0 — watching this repository
+           HEALTHY v0.8.0 — watching this repository
    Metadata
            2 tracked, 1 present, 1 orphaned
    Orphaned Metadata Detected

@@ -81,4 +81,21 @@ Simple Equality Search
 
 .. include:: ../api/snippets/find/test_1_1.rst
 
+Sharing a Repository
+--------------------
 
+By default a repository is private: everything FAE writes under ``.fae``
+inherits the umask of whoever wrote it. To let a POSIX group use the
+repository, record a sharing policy:
+
+.. code-block:: console
+
+   $ fae share status
+   $ fae share set docker
+
+This sets directories to ``2770`` and files to ``0660`` across the whole
+``.fae`` tree, and keeps every file FAE creates afterwards conforming.
+Your data files are not touched.
+
+See :doc:`sharing` for the full behavior, including what happens after a
+clone and how to stop sharing.

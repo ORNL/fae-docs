@@ -35,7 +35,7 @@ Created in each directory tree where you want to track metadata. Contains:
 
 - A mapping file associating filesystem paths with FAE's internal UUIDs
 - JSON metadata files (one per tracked file), separated into user-defined and FAE-internal metadata
-- A SQLite cache for fast queries (non-versioned, regenerable)
+- A fae-cache.keys cache file for fast queries (non-versioned, regenerable)
 - Installed plugins for domain-specific metadata ingestion
 
 **Global Configuration** (``~/.fae-global/``)
@@ -44,7 +44,7 @@ Stores host-wide state: a per-host daemon lock file (which also carries the
 running daemon's manifest — pid, version, heartbeat), a daemon log file, and
 a registry of repositories the daemon is watching, guarded by its own lock file.
 
-Both tiers use human-readable formats (JSON, plain text) that can be inspected without FAE tooling and versioned with git.
+Both tiers use human-readable formats (JSON, plain text) that can be inspected without FAE tooling. The repo level .fae directory has been designed with compatibility with git versioning in mind.
 
 → See `Configuration <../api/configuration.html>`_ for the complete directory layout and file format specifications.
 
@@ -71,7 +71,7 @@ Background Daemon
 
 FAE includes a background daemon that monitors filesystem events using the observer pattern. It automatically detects file moves made with standard POSIX commands (``mv``) and updates metadata associations without manual intervention.
 
-The ``fae setup`` command configures the daemon to start automatically. Use ``fae status`` to check daemon health and detect orphaned metadata.
+The ``fae setup`` command configures the daemon to start automatically. Use ``fae status`` to detect orphaned metadata and check daemon health (``fae daemon status`` is also available).
 
 → See `Background Daemon <daemon.html>`_ for details on how the daemon works, supported events, and troubleshooting.
 
@@ -83,7 +83,7 @@ FAE uses ``fcntl`` locking on files within the ``.fae`` directory. Other process
 Metadata Queries
 ----------------
 
-FAE supports complex queries over metadata using a SQL-like syntax:
+FAE supports complex queries over metadata using a jq like syntax:
 
 .. code-block:: console
 

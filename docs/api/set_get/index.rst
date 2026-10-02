@@ -127,3 +127,4 @@ Examples demonstrating the ``set_get`` command functionality.
    group_29
    group_30
    group_31
+   group_32
