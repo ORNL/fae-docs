@@ -112,18 +112,36 @@ stored under.
 Repositories created before sharding (one ``<uuid>.json`` file per tracked
 file) are refused by current FAE versions and must be re-created.
 
-Global Configuration (``~/.fae-global/``)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-State that spans repositories lives outside any single ``.fae/`` directory, keyed per host to support multi-login-node clusters:
+Global State (``~/.fae-global/``)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Each user has one global state directory, outside any repository. It holds:
+the daemon's lock and log, and the list of repositories
+the user has registered. It is ``~/.fae-global``, or
+``$FAE_GLOBAL_STATE_ROOT/.fae-global`` when that variable is set; the daemon
+and the CLI must use the same location.
 
 .. code-block:: text
 
    ~/.fae-global/
-   ├── fae_daemon_<hostname>.lock       # Per-host daemon lock
-   ├── daemon.log           # Daemon log file
-   ├── repositories.json                # Registry of known repositories on this host
-   └── repositories.json.lock           # Lock guarding concurrent writes to repositories.json
+   ├── fae_daemon_<host>.lock         # Daemon lock; also records the daemon's pid, version and heartbeat
+   ├── logs/
+   │   └── fae_daemon_<host>.log      # Daemon log, rotated at 10 MiB, keeping two old copies (.1, .2)
+   ├── repositories.json              # Repositories this user has registered (fae init)
+   └── .repositories.json.lock        # Lock guarding concurrent writes to repositories.json
 
+The lock and log are named by host, so one home directory shared across
+several login nodes holds a separate daemon lock and log for each node.
+
+The directory is private to its user:
+
+* FAE creates it with mode ``0700``, whatever the umask.
+* FAE refuses to use it if it is owned by another user, or if it is writable
+  by the group or by others. A directory that is only readable by others
+  (for example ``0755``) is accepted.
+
+Do not point several users at the same ``FAE_GLOBAL_STATE_ROOT``; each user
+needs their own.
 
 Metadata File Format
 --------------------

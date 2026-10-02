@@ -38,7 +38,7 @@ Created in each directory tree where you want to track metadata. Contains:
 - A fae-cache.keys cache file for fast queries (non-versioned, regenerable)
 - Installed plugins for domain-specific metadata ingestion
 
-**Global Configuration** (``~/.fae-global/``)
+**Global State** (``~/.fae-global/``)
 
 Stores host-wide state: a per-host daemon lock file (which also carries the
 running daemon's manifest — pid, version, heartbeat), a daemon log file, and
