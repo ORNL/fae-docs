@@ -1,0 +1,77 @@
+Architecture and Guarantees
+===========================
+
+This page explains the few design decisions that decide whether your
+metadata stays attached to your files, and lists what FAE guarantees. Details
+live on the pages linked from each section.
+
+How FAE identifies a file
+-------------------------
+
+FAE stores metadata against a file's **path within the repository**, not
+inside the file and not against its contents. When a path is first given
+metadata, FAE assigns it an internal ID and records the pairing in the
+repository's mapping (see :doc:`../api/configuration`).
+
+What follows from that:
+
+* A **copy** is a new, independent file. ``cp a.txt b.txt`` leaves the
+  metadata with ``a.txt``; ``b.txt`` has none until you set it.
+* Because ``find`` searches the stored metadata rather than the files, it
+  still returns paths when the files themselves are not present, for example
+  when only a dataset's ``.fae`` directory has been downloaded.
+
+When metadata follows a file
+----------------------------
+
+Files are moved with ordinary tools such as ``mv``. When the FAE background
+daemon is running on the machine where the move happens, it carries the
+metadata to the new path:
+
+* renames and moves within a repository;
+* moves from one repository to another, including into and out of nested
+  repositories;
+* moving a directory, which carries the metadata of the directory and of
+  everything inside it.
+
+Each user runs their own daemon on each machine, and a daemon only sees
+changes made on its own machine. See :doc:`daemon` for running it and
+:ref:`move-matching` for how a moved file is recognised.
+
+If a file is moved somewhere FAE does not track, such as a directory outside
+any repository, its metadata stays recorded at the old path. ``fae status``
+reports such metadata as *orphaned* and, where it can, names a file with
+identical content as a possible match.
+
+When you move a file onto an existing tracked file, the moved file's
+metadata replaces the metadata at the destination.
+
+Guarantees
+----------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 78
+
+   * - Area
+     - What FAE guarantees
+   * - Copies
+     - A copy never inherits metadata; only the original keeps it.
+   * - Moves
+     - A move observed by a running daemon carries the metadata to the new
+       path, within or between repositories, for files and directories.
+   * - Crash safety
+     - A metadata file is never left half-written. If a ``fae`` process is
+       killed while it holds a lock, the metadata stays complete and other
+       users can continue.
+   * - Concurrent use
+     - Several users writing to the same file's metadata at the same time
+       get no errors and no corrupted metadata.
+   * - Sharing
+     - In a shared repository, everyone in the group can read and write all
+       of the metadata, including file paths and content hashes. Users
+       outside the group are refused. FAE will not record a file the group
+       could not read itself. See :doc:`sharing`.
+   * - Search
+     - ``find`` works from the stored metadata, with or without the files
+       present.
