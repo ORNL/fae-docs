@@ -49,6 +49,29 @@ identical content as a possible match.
 When you move a file onto an existing tracked file, the moved file's
 metadata replaces the metadata at the destination.
 
+Concurrency and failures
+------------------------
+
+**Simultaneous changes are merged, not lost.** If someone else changes a
+file's metadata while your command is saving it, FAE re-reads the current
+metadata and applies your change on top of theirs, so both changes land. It
+retries a few times, waiting a little longer each time.
+
+**When FAE cannot get a turn, nothing is half-applied.** If every retry is
+beaten by another writer, the command stops with exit code ``75`` and a
+message saying so. Your change was not saved, the other writer's change is
+intact, and nothing partial was written. It is safe to run the same command
+again.
+
+**Searches report what they could not read.** If some stored metadata is
+damaged, ``find`` still prints every match it could read, warns on stderr
+that it skipped documents and suggests ``fae status``, and exits with code
+``65``. The list of paths on stdout stays clean for use in scripts.
+
+**Change metadata only through fae.** Use ``set``, ``rm`` and ``edit``
+rather than editing files under ``.fae`` by hand. The merging above only
+protects changes made through ``fae``.
+
 Guarantees
 ----------
 
