@@ -93,7 +93,7 @@ FAE supports complex queries over metadata using a jq like syntax:
 
 - Dot and bracket notation for nested keys (``.model.parameters.basis``)
 - Comparison operators (``<``, ``>``, ``==``, ``!=``, etc.)
-- Logical operators (``and``, ``or``, ``not``)
+- Logical operators (``and``, ``or``); there is no ``not`` operator yet (see :doc:`../api/find/index`)
 - Parentheses for grouping
 - Named bind parameters for complex list/array operations
 

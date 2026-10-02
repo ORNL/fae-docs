@@ -74,9 +74,21 @@ Logical Operators
    * - ``or``
      - Logical OR
      - ``.status == "pass" or .status == "skip"``
-   * - ``not``
-     - Logical NOT
-     - ``not .validated``
+
+To select files where a key is present but does
+not have a given value, combine an existence test with ``!=``:
+
+.. code-block:: console
+
+   $ fae . -r find '.status and .status != "failed"'
+
+The existence test matters. On its own, ``.status != "failed"`` also matches
+files that have no ``status`` key at all, because a missing key compares as
+``null``. The same applies to ``<`` and ``<=`` against strings and booleans.
+Comparisons against numbers do not match missing keys.
+
+Selecting files that *lack* a key ("not tagged yet") cannot currently be
+expressed.
 
 Key Access Notation
 ^^^^^^^^^^^^^^^^^^^
