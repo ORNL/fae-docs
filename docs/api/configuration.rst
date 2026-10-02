@@ -59,31 +59,58 @@ Storage Structure
 
 Local Repository (``.fae/``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Every store that grows with the number of tracked files is *sharded*: entries
+are packed into JSON shard files of roughly 1,024 entries each, and the shard
+count doubles as the repository grows. A repository starts with one shard per
+store. This keeps the inode count and per-command memory bounded at FAE's
+design target of 10 million files per repository; one file per tracked path
+would cost four inodes per file.
+
 .. code-block:: text
 
-   .
-   ├── mapping.json                    # POSIX path mapping to FAE UUIDs
-   ├── fae-cache.keys                  # Flat cache of metadata keys (non-versioned, fast access)
-   ├── watch_token.<hostname>          # Per-host daemon identity token used for move detection
-   ├── .gitignore                      # Makes .fae compatible with git by ignoring blobs
+   .fae/
+   ├── .gitignore                      # Written by fae init; excludes everything machine-local or derived
+   ├── local.json                      # Sharing policy (machine-local, git-ignored; see Sharing)
+   ├── subrepo.json                    # Child repositories recorded in this one (see Nested repositories)
+   ├── fae-cache.keys                  # Tab-completion key cache (derived, git-ignored)
+   ├── fae-cache.find.sqlite           # Find cache, built by `fae cache build` (derived, git-ignored)
+   ├── watch_token.<host>.<uid>        # Identifies the daemon watching this repo (git-ignored)
+   ├── mapping/
+   │   ├── manifest.json               # Shard count, hash function, split progress
+   │   ├── 0000.json                   # {"relative/path": "<uuid>", ...}
+   │   └── ...
    ├── metadata/
-   │   ├── user/
-   │   │   ├── <uuid1>.json            # User metadata for file 1
-   │   │   ├── <uuid2>.json            # User metadata for file 2
+   │   ├── user/                       # User documents: the only metadata `find` searches
+   │   │   ├── manifest.json
+   │   │   ├── 00000000.json           # {"<uuid>": <document>, ...}
    │   │   └── ...
-   │   └── fae/
-   │       ├── <uuid1>.json            # Internal FAE metadata for file 1
-   │       ├── <uuid2>.json            # Internal FAE metadata for file 2
+   │   └── fae/                        # FAE records: content hash, inode, mtime, ingest provenance
+   │       ├── manifest.json
+   │       ├── 00000000.json
    │       └── ...
+   ├── ingest/
+   │   └── registry.json               # For each plugin@version, the keys it provides
+   ├── status/                         # Written by `fae status`: last scan summary, damage markers
    └── plugins/
        └── ingest/
-           ├── <plugin_name>/          # Configuration and executable for one plugin
+           ├── <plugin_name>/          # One installed plugin
            │   ├── bin/
-           │   │   └── plugin.py       # Plugin executable
-           │   ├── venv/               # Virtual env used to run the plugin in a separate process
-           │   ├── plugin.json         # Plugin configuration file
+           │   │   └── plugin.py       # Plugin entry point
+           │   ├── venv/               # Plugin's private virtual environment (git-ignored)
+           │   ├── plugin.json         # Plugin manifest
            │   └── requirements.txt    # Plugin dependencies
            └── ...
+
+Each shard has a ``.<shard>.lock`` file beside it, used for locking and
+ignored by git. Shard and lock files are FAE's internal format: read them
+freely, but change metadata only through ``fae`` commands (including
+``fae <path> edit``), because a hand edit to a shard bypasses locking and can
+affect every entry in it. ``fae mapping get <path>`` shows the UUID a path is
+stored under.
+
+Repositories created before sharding (one ``<uuid>.json`` file per tracked
+file) are refused by current FAE versions and must be re-created.
 
 Global Configuration (``~/.fae-global/``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
