@@ -1,16 +1,130 @@
 Configuration
 =============
 
-FAE uses two configuration locations: a local repository configuration and
-a global user configuration.
+Every FAE setting can be set with an environment variable or in a config
+file: one in the repository, one for you.
 
-CLI Environment Variables
--------------------------
+Settings
+--------
 
-The following environment variables can be used to configure FAE from the command line:
+.. _settings-precedence:
 
-- **`FAE_GLOBAL_STATE_ROOT`**: Specifies the location of the `.fae-global` configuration file. Both the daemon and CLI tool must use this path consistently.
-- **`FAE_REPO_EDITOR`**: Defines the preferred editor when running `fae <file> edit`.
+Precedence
+^^^^^^^^^^
+
+Where a setting is set in more than one place, this order decides, highest
+first:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 5 45 50
+
+   * - #
+     - Source
+     - Example
+   * - 1
+     - The setting's ``FAE_*`` environment variable
+     - ``export FAE_CONCURRENCY=8``
+   * - 2
+     - The repository's ``.fae/config.json``
+     - ``{"concurrency": 8}``
+   * - 3
+     - Your user config, ``~/.fae-global/config.json``
+     - ``{"concurrency": 8}``
+   * - 4
+     - ``$VISUAL``, then ``$EDITOR`` (the editor only)
+     - ``export EDITOR=nano``
+   * - 5
+     - The built-in default
+     -
+
+There are no command-line options for these settings.
+
+Config files
+^^^^^^^^^^^^
+
+``.fae/config.json``
+   Settings shared by everyone working on the repository. It is committed with
+   the repository. Only the nearest repository's file applies: a
+   subrepository does not inherit its parent's.
+
+``~/.fae-global/config.json``
+   Your own settings, in your global state directory. It moves with
+   ``FAE_GLOBAL_STATE_ROOT``. FAE ignores it, with a warning, if another user
+   owns it or can write to it.
+
+FAE only reads these files; create and edit them yourself. A value FAE cannot
+use (the wrong type, an unknown key, a key not allowed in that file, or a file
+that is not valid JSON) is reported once and ignored, and the next source in
+the order applies. A bad setting never stops a command.
+
+A dotted setting name is a nested object in the file:
+
+.. code-block:: json
+
+   {
+     "version": 1,
+     "editor": "nano",
+     "concurrency": 8,
+     "status": {"scan_budget": 2.0},
+     "find_cache": {"enabled": false},
+     "daemon": {"autostart": false}
+   }
+
+Available settings
+^^^^^^^^^^^^^^^^^^
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 25 30 25
+
+   * - Setting
+     - Environment variable
+     - Default
+     - Allowed in
+   * - ``editor``
+     - ``FAE_REPO_EDITOR``
+     - ``$VISUAL``, ``$EDITOR``, then ``vi``
+     - user file
+   * - ``concurrency``
+     - ``FAE_CONCURRENCY``
+     - 4 (fewer on small machines); clamped to 1-64
+     - repository and user files
+   * - ``status.scan_budget``
+     - ``FAE_STATUS_SCAN_BUDGET``
+     - ``1.0`` seconds; ``fae status --scan`` ignores it
+     - repository and user files
+   * - ``find_cache.enabled``
+     - ``FAE_FIND_CACHE``
+     - ``true``
+     - repository and user files
+   * - ``daemon.autostart``
+     - ``FAE_DAEMON_AUTOSTART``
+     - ``true``
+     - user file
+
+Booleans accept ``true``/``false``, ``1``/``0``, ``yes``/``no`` and
+``on``/``off``.
+
+**The editor can only be set in your user file.** ``fae <file> edit`` runs it,
+and a repository's committed ``.fae/config.json`` must not choose the program
+that runs on the machine of whoever clones it. For the same reason your own
+``editor`` setting comes before ``$VISUAL`` and ``$EDITOR``, as git's
+``core.editor`` does.
+
+``daemon.autostart`` is user-only because the daemon is per user, and it may
+be started before any repository is involved.
+
+Environment-only variables
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+These locate the config files themselves, so they cannot be set in one:
+
+- ``FAE_GLOBAL_STATE_ROOT``: moves the global state directory, and with it
+  the user config file, to ``$FAE_GLOBAL_STATE_ROOT/.fae-global``. The daemon
+  and the CLI must use the same value.
+- ``FAE_WORK_DIR``: the directory FAE works from, instead of the shell's. It
+  also decides which repository's ``.fae/config.json`` applies.
 
 Plugin Configuration
 --------------------
@@ -19,10 +133,12 @@ Plugins in FAE are installed on a per-repository basis. Each plugin resides in t
 
 ``.fae/plugins/ingest/``
 
-Each plugin must include a JSON configuration file named plugins.json with the following required attributes:
+Each plugin must include a JSON configuration file named ``plugin.json`` with the following required attributes:
 
 - name: A string used to identify the plugin.
 - version: A string specifying the plugin’s version.
+- provides: The top-level metadata keys the plugin writes. FAE records which
+  plugin owns which keys from this list.
 
 Optional Attributes:
 
@@ -32,17 +148,20 @@ Optional Attributes:
 - file_rules: Rules defining which files trigger the plugin:
   - supported_extensions: List of file extensions that will trigger the plugin.
   - unsupported_extensions: List of file extensions that should be ignored by the plugin.
+- dir_rules: The same rules, applied to directories.
+- execution: Optional warm-start execution: ``runner`` (``"python-fork-v1"``), ``entrypoint`` (default ``"bin/plugin.py:main"``) and ``preload_modules``.
 - custom: Additional configuration options specific to the plugin. Not used directly by FAE.
 
-Location: ``.fae/plugins/<plugin_name>/plugins.json``
+Location: ``.fae/plugins/ingest/<plugin_name>/plugin.json``
 
-Example plugins.json:
+Example plugin.json:
 
 .. code-block:: json
 
     {
       "name": "fae-nwchem",
       "version": "0.0.0",
+      "provides": ["nwchem"],
       "description": "A NWChem metadata ingestion engine",
       "authors": ["Joshua Brown"],
       "license": "MIT",
@@ -72,6 +191,7 @@ would cost four inodes per file.
    .fae/
    ├── .gitignore                      # Written by fae init; excludes everything machine-local or derived
    ├── local.json                      # Sharing policy (machine-local, git-ignored; see Sharing)
+   ├── config.json                     # Repository settings (optional, committed; see Settings)
    ├── subrepo.json                    # Child repositories recorded in this one (see Nested repositories)
    ├── fae-cache.keys                  # Tab-completion key cache (derived, git-ignored)
    ├── fae-cache.find.sqlite           # Find cache, built by `fae cache build` (derived, git-ignored)
@@ -116,8 +236,8 @@ Global State (``~/.fae-global/``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Each user has one global state directory, outside any repository. It holds:
-the daemon's lock and log, and the list of repositories
-the user has registered. It is ``~/.fae-global``, or
+the daemon's lock and log, the list of repositories the user has registered,
+and the user's own settings file. It is ``~/.fae-global``, or
 ``$FAE_GLOBAL_STATE_ROOT/.fae-global`` when that variable is set; the daemon
 and the CLI must use the same location.
 
@@ -127,6 +247,7 @@ and the CLI must use the same location.
    ├── fae_daemon_<host>.lock         # Daemon lock; also records the daemon's pid, version and heartbeat
    ├── logs/
    │   └── fae_daemon_<host>.log      # Daemon log, rotated at 10 MiB, keeping two old copies (.1, .2)
+   ├── config.json                    # Your settings (optional; see Settings)
    ├── repositories.json              # Repositories this user has registered (fae init)
    └── .repositories.json.lock        # Lock guarding concurrent writes to repositories.json
 
@@ -228,15 +349,3 @@ FAE uses to detect concurrent writes:
            "record": {"author": "Jane Doe", "...": "..."}
        }
    }
-
-Precedence
-----------
-
-Configuration values are resolved in this order (later overrides earlier):
-
-1. Built-in defaults
-2. Global configuration
-3. Repository configuration
-4. Default environment variables
-4. FAE specific environment variables FAE_<>
-5. Command-line options

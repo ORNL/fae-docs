@@ -39,6 +39,72 @@ Assign array values using JSON syntax:
    $ fae results.h5 set 'tags=["simulation", "validated", "published"]'
    $ fae results.h5 set 'authors=["Smith, J.", "Doe, A."]'
 
+How Values Work
+^^^^^^^^^^^^^^^
+
+**set assigns.** The key you name becomes exactly the value you give, and
+every other key is left alone. Running the same ``set`` twice gives the same
+result. A list is a single value: setting it replaces the whole list.
+
+.. code-block:: console
+
+   $ fae run.txt set 'steps=[1,2,3]'
+   $ fae run.txt set 'steps=[9]'
+   $ fae run.txt get steps
+   [
+       9
+   ]
+
+**+= appends** to a list, keeping duplicates. On a key that holds something
+other than a list it is refused; on a missing key it creates the list.
+
+.. code-block:: console
+
+   $ fae run.txt set 'steps+=4'
+   $ fae run.txt set 'steps+=4'
+   $ fae run.txt get steps
+   [
+       9,
+       4,
+       4
+   ]
+   $ fae run.txt set 'count+=1'
+   ERROR .../run.txt: Cannot append to count: it holds a value, not a list
+
+**Indexes** change one element: ``steps[0]`` is the first, ``steps[-1]`` the
+last, and an index one past the end appends.
+
+**Types come from how you write the value.** Numbers, ``true``, ``false``,
+``null`` and JSON objects and arrays are stored as those types. A plain word
+is stored as a string, and so are bare words inside an array. A key with no
+value stores ``null``. To store something that looks like a number as a
+string, quote it:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Command
+     - Stored value
+   * - ``set 'count=8'``
+     - the number ``8``
+   * - ``set 'label="8"'``
+     - the string ``"8"``
+   * - ``set 'name=hello'``
+     - the string ``"hello"``
+   * - ``set 'flag=true'``
+     - the boolean ``true``
+   * - ``set 'tags=[a,b]'``
+     - the list ``["a", "b"]``
+   * - ``set 'code="00123"'``
+     - the string ``"00123"`` (unquoted ``00123`` is rejected, because it is
+       not a valid number)
+   * - ``set 'x'``
+     - ``null``
+
+Use the same type for a key across files: ``find`` compares the number
+``450`` and the string ``"450"`` differently.
+
 Getting Metadata
 ----------------
 
@@ -73,11 +139,32 @@ metadata:
    $ fae myfile.txt rm experiment.temperature
    $ fae myfile.txt rm
 
+.. warning::
+
+   ``fae <file> rm`` with **no key** deletes **all** of that file's metadata.
+   There is no undo.
+
 ``rm`` with no key also stops FAE tracking the file. Removing a file's last
 remaining key does the same, and FAE prints a line saying the file is no
 longer tracked. Setting a key on it again tracks it again. ``rm`` only changes
 metadata: the file itself is never modified or deleted. See :doc:`../api/rm/index`
 for the details.
+
+Editing Metadata
+----------------
+
+``fae <file> edit`` opens the file's metadata in your editor (choose it with
+``FAE_REPO_EDITOR`` or the ``editor`` setting; see :ref:`settings-precedence`). When you save and quit:
+
+* what you saved replaces the file's metadata, provided it is still a JSON
+  object; quitting without saving changes nothing;
+* if what you saved is not a JSON object, it is refused. At a terminal you
+  can fix it or discard it; otherwise ``edit`` exits with an error and your
+  work is kept;
+* if someone else changed the metadata while you were editing, ``edit``
+  does not silently overwrite their change. At a terminal it asks whether to
+  apply yours anyway, cancel, or reopen from the current version; otherwise
+  it refuses. ``--force`` applies your version without asking.
 
 Finding Files and Directories Matching Metadata
 -----------------------------------------------
@@ -92,18 +179,24 @@ Simple Equality Search
 Sharing a Repository
 --------------------
 
-By default a repository is private: everything FAE writes under ``.fae``
-inherits the umask of whoever wrote it. To let a POSIX group use the
-repository, record a sharing policy:
+By default a repository is private: only its owner can use it. To let a
+POSIX group use the repository, record a sharing policy:
 
 .. code-block:: console
 
    $ fae share status
    $ fae share set avengers
 
-This sets directories to ``2770`` and files to ``0660`` across the whole
-``.fae`` tree, and keeps every file FAE creates afterwards conforming.
-Your data files are not touched.
+This gives every member of the group read and write access to the whole
+``.fae`` tree, and keeps every file FAE creates afterwards conforming. A
+repository created with ``fae init`` in a directory prepared for sharing is
+shared from the start.
 
 See :doc:`sharing` for the full behavior, including what happens after a
 clone and how to stop sharing.
+
+.. Value rules are asserted by fae/tests/test_action_set_assign.py and
+   fae_test_suite/tests/set_get groups 21 (types) and 37 (list assignment);
+   rm with no key by fae/tests/test_remove_untrack_empty.py; edit by
+   fae/tests/test_action_edit_merge.py. Outputs above were captured from a
+   real run on 2026-10-02.
