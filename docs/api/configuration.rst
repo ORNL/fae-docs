@@ -83,7 +83,7 @@ would cost four inodes per file.
    ├── metadata/
    │   ├── user/                       # User documents: the only metadata `find` searches
    │   │   ├── manifest.json
-   │   │   ├── 00000000.json           # {"<uuid>": <document>, ...}
+   │   │   ├── 00000000.json           # {"<uuid>": {"v": <generation>, "record": <document>}, ...}
    │   │   └── ...
    │   └── fae/                        # FAE records: content hash, inode, mtime, ingest provenance
    │       ├── manifest.json
@@ -128,25 +128,87 @@ State that spans repositories lives outside any single ``.fae/`` directory, keye
 Metadata File Format
 --------------------
 
-Individual metadata files are JSON, they can be a list or dict:
+Each tracked file has two JSON documents, stored in different shards under
+the same UUID.
+
+**The user document** holds exactly what users and ingest plugins set, and
+nothing else. It is always a JSON object, and it is the only document ``find``
+searches. ``fae <path> get`` prints it:
+
+.. code-block:: console
+
+   $ fae data.csv set 'author="Jane Doe"'
+   $ fae data.csv set 'experiment.name="thermal_analysis"'
+   $ fae data.csv set 'experiment.temperature=450.0'
+   $ fae data.csv set 'tags=["simulation","validated"]'
+   $ fae data.csv get
+   {
+       "author": "Jane Doe",
+       "experiment": {
+           "name": "thermal_analysis",
+           "temperature": 450.0
+       },
+       "tags": [
+           "simulation",
+           "validated"
+       ]
+   }
+
+**The FAE record** is written by FAE itself: the file's identity and the
+fingerprint used to recognise it after a move. Users never set it, and
+``find`` does not search it. ``fae <path> get --all`` prints it before the
+user document:
+
+.. code-block:: console
+
+   $ fae data.csv get --all
+   [
+       {
+           "uuid": "540e67f0-7f0f-4e72-8353-4cc543542c26",
+           "hash": "84209a9dbba935659c1a39c5ae51c20cfbfd4383bdd1a655c3e57605304c565d",
+           "hash_algo": "file-blake3-content-v1",
+           "posix_type": "file",
+           "modified": 1790958490884423858,
+           "inode": 680725,
+           "device": 2096
+       },
+       {
+           "author": "Jane Doe",
+           ...
+       }
+   ]
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - Field
+     - Meaning
+   * - ``uuid``
+     - FAE's identifier for this path; the mapping links the path to it
+   * - ``hash`` / ``hash_algo``
+     - Content fingerprint and the algorithm that produced it (BLAKE3 over
+       file contents; for directories, over the names of direct children)
+   * - ``posix_type``
+     - ``file`` or ``directory``
+   * - ``modified``
+     - File mtime in nanoseconds when the hash was last computed
+   * - ``inode`` / ``device``
+     - Used to recognise renames on the same filesystem
+   * - ``ingest``
+     - Present after ingest: the ``plugin@version`` entries that wrote keys
+       in the user document (details in ``.fae/ingest/registry.json``)
+
+On disk, each shard entry wraps its document with a generation counter that
+FAE uses to detect concurrent writes:
 
 .. code-block:: json
 
    {
-     "file": "/path/to/data.csv",
-     "hash": "sha256:abc123...",
-     "metadata": {
-       "author": "Jane Doe",
-       "date": "2024-01-15",
-       "experiment": {
-         "name": "thermal_analysis",
-         "temperature": 450.0,
-         "pressure": 101.325
-       },
-       "tags": ["simulation", "validated"]
-     },
-     "created": "2024-01-15T10:30:00Z",
-     "modified": "2024-01-16T14:22:00Z"
+       "540e67f0-7f0f-4e72-8353-4cc543542c26": {
+           "v": 4,
+           "record": {"author": "Jane Doe", "...": "..."}
+       }
    }
 
 Precedence
