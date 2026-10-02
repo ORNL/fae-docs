@@ -64,12 +64,20 @@ Retrieve all metadata for a file:
 Removing Metadata
 -----------------
 
-The ``rm`` command removes metadata keys:
+The ``rm`` command removes a metadata key, or with no key all of a file's
+metadata:
 
 .. code-block:: console
 
    $ fae myfile.txt rm name
    $ fae myfile.txt rm experiment.temperature
+   $ fae myfile.txt rm
+
+``rm`` with no key also stops FAE tracking the file. Removing a file's last
+remaining key does the same, and FAE prints a line saying the file is no
+longer tracked. Setting a key on it again tracks it again. ``rm`` only changes
+metadata: the file itself is never modified or deleted. See :doc:`../api/rm/index`
+for the details.
 
 Finding Files and Directories Matching Metadata
 -----------------------------------------------

@@ -24,9 +24,9 @@ What follows from that:
 When metadata follows a file
 ----------------------------
 
-Files are moved with ordinary tools such as ``mv``. When the FAE background
-daemon is running on the machine where the move happens, it carries the
-metadata to the new path:
+Files are moved with ordinary tools such as ``mv`` or ``git mv``; there is
+no special FAE move command. When the FAE background daemon is running on the
+machine where the move happens, it carries the metadata to the new path:
 
 * renames and moves within a repository;
 * moves from one repository to another, including into and out of nested
@@ -34,8 +34,11 @@ metadata to the new path:
 * moving a directory, which carries the metadata of the directory and of
   everything inside it.
 
-Each user runs their own daemon on each machine, and a daemon only sees
-changes made on its own machine. See :doc:`daemon` for running it and
+This is a **best-effort convenience, not a guarantee**. Because the daemon
+reacts to filesystem events rather than wrapping a command, it works with
+any tool that moves files, but it only sees moves that happen while it is
+running on that machine. Each user runs their own daemon on each machine. See
+:doc:`daemon` for why it works this way and how to run it on a cluster, and
 :ref:`move-matching` for how a moved file is recognised.
 
 If a file is moved somewhere FAE does not track, such as a directory outside
@@ -57,9 +60,6 @@ Guarantees
      - What FAE guarantees
    * - Copies
      - A copy never inherits metadata; only the original keeps it.
-   * - Moves
-     - A move observed by a running daemon carries the metadata to the new
-       path, within or between repositories, for files and directories.
    * - Crash safety
      - A metadata file is never left half-written. If a ``fae`` process is
        killed while it holds a lock, the metadata stays complete and other
@@ -75,3 +75,6 @@ Guarantees
    * - Search
      - ``find`` works from the stored metadata, with or without the files
        present.
+
+Moving metadata with a file is not in this table: it is best effort, as
+described above.

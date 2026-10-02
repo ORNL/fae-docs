@@ -1,8 +1,9 @@
 Background Daemon
 =================
 
-FAE includes a background daemon that monitors filesystem events and ensures
-metadata associations persist even when files are moved using standard commands.
+FAE includes a background daemon that watches your repositories and, when a
+file is moved with an ordinary command, moves its metadata along with it. This
+is a convenience, done on a best-effort basis (see `Best effort, by design`_).
 
 Why a Background Daemon?
 ------------------------
@@ -12,7 +13,7 @@ Without the daemon, moving a file within a FAE repo, or between FAE repos with `
 .. code-block:: console
 
    # Without the daemon: metadata becomes orphaned
-   $ fae data.csv set .author = "Jane"
+   $ fae data.csv set 'author="Jane"'
    $ mv data.csv results/data.csv
    $ fae results/data.csv get author
    # Returns nothing!
@@ -25,10 +26,29 @@ metadata associations:
 .. code-block:: console
 
    # With daemon running: metadata follows the file
-   $ fae data.csv set .author = "Jane"
+   $ fae data.csv set 'author="Jane"'
    $ mv data.csv results/data.csv
    $ fae results/data.csv get author
    "Jane"
+
+Best effort, by design
+^^^^^^^^^^^^^^^^^^^^^^
+
+Moving metadata with a file is a **convenience feature, not a guarantee**.
+The daemon reacts to filesystem events, so it works with whatever tool moved
+the file: ``mv``, ``git mv``, a file manager, or a script. You do not need a
+special FAE command to reorganise data, and FAE does not need to wrap the
+tools you already use. That is the advantage of the approach.
+
+The cost is that FAE only sees moves that a daemon observes as they happen:
+
+* the daemon must be running, for your user, on the machine where the move
+  happens (see `Running on HPC and Multiple Nodes`_);
+* moves made by other tools while no daemon is watching are not seen.
+
+Treat it accordingly. If metadata must not be lost, check with
+``fae status`` after reorganising data, especially after work done on
+another machine or while the daemon was stopped.
 
 How It Works
 ------------
@@ -138,6 +158,56 @@ Check its state at any time with:
 
    $ fae daemon status
    HEALTHY pid=3092230 version=0.6.0
+
+Running on HPC and Multiple Nodes
+---------------------------------
+
+There is one daemon per user per machine, and a daemon only sees changes
+made on its own machine. On a cluster where your home directory and project
+space are shared across login, data-transfer and compute nodes, a move is
+followed only if your daemon is running on the node where the move happens.
+Daemons on different nodes, and daemons of different users watching the
+same shared repository, run side by side without interfering.
+
+**Starting at boot.** ``fae setup`` installs a single ``@reboot`` entry in
+your crontab (re-running it does not add another, and other cron jobs are
+left alone). Run ``fae setup`` on each node you use. Where user crontabs are
+not allowed, rely on lazy start or the job-script pattern below.
+
+**Lazy start.** Every metadata command starts a daemon if none is running,
+or replaces one running an older version. If that fails, the command prints
+a warning and still runs. Set ``FAE_DAEMON_AUTOSTART=0`` to turn lazy start
+off.
+
+**In batch jobs.** Start the daemon at the beginning of a job that moves
+files, and stop it at the end. ``fae daemon start`` is safe to call when a
+daemon is already running: it leaves a healthy, current daemon alone.
+
+.. code-block:: bash
+
+   #!/bin/bash
+   #SBATCH ...
+   fae daemon start          # ensure this node's daemon is running
+   cd /project/pheonix
+   mv raw/run_042.h5 processed/
+   fae daemon stop           # optional: stop it when the job ends
+
+**Large trees.** The daemon uses one inotify watch per directory. On very
+large trees this can reach the Linux per-user limit
+(``fs.inotify.max_user_watches``), which is a kernel setting your system
+administrator controls.
+
+.. Statements in this section are asserted by:
+     one launcher, idempotent, other jobs kept; lazy start kill switch and
+     warn-not-fail -> fae/tests/test_daemon_installer.py
+     start leaves a current daemon alone, replaces older; restart forces ->
+     fae/tests/test_daemon_lifecycle.py
+     daemons side by side, node-local moves, independent stop ->
+     fae_test_suite/tests/shared/test_06_two_daemons.sh
+   "git mv": verified by hand on 2026-10-02 (daemon v3.2.0; file rename and
+   directory rename both carried metadata), but no automated test yet; see
+   tracker C20. Not test-backed: the inotify watch limit (a Linux kernel
+   setting).
 
 When the Daemon Isn't Running
 -----------------------------
