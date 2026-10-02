@@ -55,16 +55,10 @@ FAE associates metadata with files using UUIDs stored in a mapping file. How fil
 
 **For stationary files**: Identification is based on relative path within the repository.
 
-**For moved files**: The daemon uses multiple signals to track identity across moves:
-
-- Content hash (SHA256) for files with content
-- Filename matching for empty files
-- Hash of immediate children for directories
-- Inode comparison when available
+**For moved files**: The background daemon recognises the file at its new path
+by inode, content hash or name. See :ref:`move-matching` for the full rules.
 
 **When files are modified**: Changing a file's contents does not affect its metadata association—only the stored hash is updated.
-
-**Limitations**: Cross-filesystem moves of empty files or directories rely solely on name matching, which can produce incorrect associations. See `Roadmap <roadmap.html>`_ for planned improvements using extended attributes.
 
 Background Daemon
 -----------------

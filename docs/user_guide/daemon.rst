@@ -41,6 +41,27 @@ The daemon implements the **observer pattern** to monitor filesystem events:
 
 3. **Cross-Repository Moves**: If a file moves between FAE repositories, metadata is transferred to the destination repository.
 
+.. _move-matching:
+
+How Moves Are Matched
+^^^^^^^^^^^^^^^^^^^^^
+
+FAE stores metadata against a file's path, so when a file moves, the daemon
+has to recognise the file at its new path. It uses these signals:
+
+- Inode comparison, for renames within one filesystem
+- Content hash (BLAKE3) for files with content
+- For directories, a hash of the **names** of their direct children; adding,
+  removing or renaming a direct child changes it, but editing file contents
+  or anything deeper inside does not
+- Name matching for empty files and empty directories, which have no content
+  to hash
+
+Each stored hash records the algorithm that produced it, so a future change
+of algorithm makes old hashes "not comparable" rather than a false mismatch.
+
+**Known limitation**: Cross-filesystem moves of empty files or directories rely solely on name matching, which can produce incorrect associations. See `Roadmap <roadmap.html>`_ for planned improvements using extended attributes.
+
 Supported Events
 ^^^^^^^^^^^^^^^^
 
@@ -139,17 +160,5 @@ move, or on next ``fae status`` run if no daemon is watching.
 
 Limitations
 -----------
-
-File Identification
-^^^^^^^^^^^^^^^^^^^
-
-The daemon uses multiple signals to track file identity across moves:
-
-- Content hash (SHA256) for files with content
-- Filename matching for empty files
-- Hash of immediate children for directories
-- Inode comparison when available
-
-**Known limitation**: Cross-filesystem moves of empty files or directories rely solely on name matching, which can produce incorrect associations. See `Roadmap <roadmap.html>`_ for planned improvements using extended attributes.
 
 → See `Roadmap <roadmap.html>`_ for known limitations on parallel filesystem support.
