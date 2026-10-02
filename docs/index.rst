@@ -35,6 +35,7 @@ FAE complements existing systems like *Constellation* (data publishing) and *Dat
    user_guide/custom_plugins
    user_guide/daemon
    user_guide/sharing
+   user_guide/subrepos
 
 .. toctree::
    :maxdepth: 2

@@ -384,7 +384,8 @@ The policy applies to entries inside a ``.fae`` directory and nothing else.
 * Symlinks are neither followed nor modified. A symlink mode is not meaningful
   on Linux, and following one could walk out of the repository entirely.
 * When repositories are nested, the innermost ``.fae`` wins, matching the rule
-  used when FAE resolves a repository by walking upwards.
+  used when FAE resolves a repository by walking upwards. See
+  :doc:`subrepos`.
 
 When the recorded policy no longer matches
 ------------------------------------------
