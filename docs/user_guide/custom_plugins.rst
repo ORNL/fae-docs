@@ -215,4 +215,4 @@ A practical example extracting metadata from NWChem computational chemistry file
 
    $ fae *.nw -r ingest
 
-   $ fae find . -r '.method.scf.type == "RHF" and .geometry.num_atoms > 10'
+   $ fae . -r find '.method.scf.type == "RHF" and .geometry.num_atoms > 10'

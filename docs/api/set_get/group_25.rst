@@ -13,7 +13,7 @@ DESIGN DECISIONS:
 - Output can be piped to another fae set command (copy metadata)
 - Output is machine-readable by default
 
-This enables the full Unix pipeline pattern: fae get | jq | fae set.
+This enables the full Unix pipeline pattern: fae <file> get | jq | fae <file> set.
 
 
 .. _example_set_get_test_25_1:

@@ -86,13 +86,16 @@ Metadata Search Example
 
 .. code-block:: console
 
-   # Search published dataset metadata
-   fae /path/to/downloaded/.fae find '.experiment.type == "neutron_diffraction"'
-   
-   # Results show paths to files on Constellation
-   # /data/experiments/nd_001.h5
-   # /data/experiments/nd_002.h5
-   # /data/experiments/nd_015.h5
+   # Search published dataset metadata, from the directory that holds the
+   # downloaded .fae (fae commands run from inside the repository)
+   cd /path/to/downloaded
+   fae . -r find '.experiment.type == "neutron_diffraction"'
+
+   # Results are paths relative to the search root, matching the
+   # layout of the dataset on Constellation
+   # data/experiments/nd_001.h5
+   # data/experiments/nd_002.h5
+   # data/experiments/nd_015.h5
    
    # Download only those specific files via Globus
 

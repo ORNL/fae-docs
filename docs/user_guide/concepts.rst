@@ -87,7 +87,7 @@ FAE supports complex queries over metadata using a jq like syntax:
 
 .. code-block:: console
 
-   $ fae find . -r '.model.convergence < 1.0e-4 and .scf.method == "b3lyp"'
+   $ fae . -r find '.model.convergence < 1.0e-4 and .scf.method == "b3lyp"'
 
 **Query features:**
 
