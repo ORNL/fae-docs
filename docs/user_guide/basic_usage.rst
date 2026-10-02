@@ -91,7 +91,7 @@ repository, record a sharing policy:
 .. code-block:: console
 
    $ fae share status
-   $ fae share set docker
+   $ fae share set avengers
 
 This sets directories to ``2770`` and files to ``0660`` across the whole
 ``.fae`` tree, and keeps every file FAE creates afterwards conforming.
