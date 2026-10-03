@@ -25,7 +25,7 @@ Query Syntax
 ------------
 
 Quoting the query is recommended but not required. Tab completion of keys,
-operators and values works either way.
+operators and values works either way (see :doc:`../../user_guide/completion`).
 
 An unquoted query is read by your shell first, so characters the shell treats
 specially must be escaped with a backslash: ``>`` and ``<`` (otherwise the
@@ -227,8 +227,8 @@ such as a published dataset: rebuild it after a batch of changes.
                       run `fae cache build` to rebuild it
 
 ``fae status`` also reports when the cache is stale. The same commands manage
-the tab-completion cache, which grows as you set keys and is pruned only by
-``fae cache build``; ``fae cache build find`` or ``fae cache build
+the tab-completion cache (see :doc:`../../user_guide/completion`), which grows
+as you set keys and is pruned only by ``fae cache build``; ``fae cache build find`` or ``fae cache build
 tab-completion`` acts on one of them.
 
 To turn the cache off, set ``find_cache.enabled`` to ``false`` or

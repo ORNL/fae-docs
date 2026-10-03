@@ -32,6 +32,7 @@ FAE complements existing systems like *Constellation* (data publishing) and *Dat
    :caption: User Guide
 
    user_guide/basic_usage
+   user_guide/completion
    user_guide/custom_plugins
    user_guide/daemon
    user_guide/sharing
