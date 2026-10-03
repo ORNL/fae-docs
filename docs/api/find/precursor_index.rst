@@ -181,10 +181,62 @@ Use parentheses to control evaluation order:
 Performance Considerations
 --------------------------
 
-FAE uses asynchronous I/O for query operations, enabling efficient searches even across large repositories. The ``.fae`` directory structure is optimized for metadata retrieval without requiring file content access.
+``find`` searches the stored metadata and never reads your data files, so it
+works whether or not the files are present. For large repositories:
 
-For extremely large datasets, consider:
+1. Search from the most specific directory you can rather than the
+   repository root.
+2. Build the find cache, below.
+3. Ship a dataset's ``.fae`` directory separately from its data, so others
+   can search it before downloading anything.
 
-1. Using more specific directory paths rather than searching from root
-2. Adding indexed metadata keys (future feature)
-3. Packaging ``.fae`` repositories separately from data for remote queries
+.. _find-cache:
+
+The find cache
+^^^^^^^^^^^^^^
+
+The find cache lets ``find`` skip metadata that cannot possibly match a
+query, which saves most of the reading on a large repository. It only ever
+affects speed, never results:
+
+* **It is built only when you ask.** No other command builds or updates it.
+* **Any change to metadata makes it stale** until you rebuild it.
+* **A stale or missing cache is simply not used.** ``find`` falls back to
+  reading all the metadata, and returns exactly what it would have returned
+  with a fresh cache.
+
+So it pays off for repositories that are searched often and changed rarely,
+such as a published dataset: rebuild it after a batch of changes.
+
+.. code-block:: console
+
+   $ fae cache build              # build or rebuild it
+   $ fae cache status             # fresh or stale, and why; changes nothing
+   $ fae cache clear              # remove it
+
+``fae cache status`` checks the cache against every metadata file:
+
+.. code-block:: console
+
+   $ fae cache status
+
+   Find cache
+       state          stale
+       changed        1 added
+       ...
+                      run `fae cache build` to rebuild it
+
+``fae status`` also reports when the cache is stale. The same commands manage
+the tab-completion cache, which grows as you set keys and is pruned only by
+``fae cache build``; ``fae cache build find`` or ``fae cache build
+tab-completion`` acts on one of them.
+
+To turn the cache off, set ``find_cache.enabled`` to ``false`` or
+``FAE_FIND_CACHE=0`` (see :ref:`settings-precedence`).
+
+.. The find cache section is asserted by fae/tests/test_find_cache_staleness.py
+   (writes, new and deleted files, git-style recreate and mapping changes make
+   it stale; reads do not; status verifies), test_find_cache_equivalence.py
+   (cached and uncached results agree exactly; the cache narrows the corpus;
+   FAE_FIND_CACHE=0 disables it) and fae_test_suite/tests/find group 27.
+   Sample output from a real run on 2026-10-02.

@@ -72,6 +72,8 @@ that it skipped documents and suggests ``fae status``, and exits with code
 rather than editing files under ``.fae`` by hand. The merging above only
 protects changes made through ``fae``.
 
+All exit codes are listed in :doc:`../api/cli_reference`.
+
 Guarantees
 ----------
 

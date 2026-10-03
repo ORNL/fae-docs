@@ -50,6 +50,8 @@ FAE has been tested and confirmed working on OLCF Data Transfer Nodes (DTNs), in
 
 GPFS has not been tested. If you encounter issues on GPFS or other parallel filesystems, please report them.
 
+See :doc:`hpc` for how FAE behaves on shared filesystems and what the multi-user test suite has covered.
+
 Global Plugin Installation
 --------------------------
 

@@ -38,7 +38,8 @@ FAE is designed for that layout. When ``fae init`` runs in a directory that
 has both the setgid bit and group write, the repository is shared with that
 directory's group from the start, and every member of the group can use it.
 A directory without both bits gives a private repository, which other users
-cannot write to.
+cannot write to. For using a shared repository across many nodes, see
+:doc:`hpc`.
 
 .. important::
 
@@ -422,31 +423,9 @@ Sharing is reestablished explicitly:
 Behavior on shared filesystems
 ------------------------------
 
-The following are real constraints rather than defects, and are worth knowing
-before running ``share`` on a large repository on NFS or Lustre.
-
-**Repair is limited to what you own.** POSIX allows only the owner of a file,
-or root, to change its mode or group. In a genuinely shared repository some
-entries belong to other users. FAE repairs what it can, then names each entry
-it could not repair along with its owner, and exits nonzero. It does not claim
-a tree converged when it did not. The command exits 73 in this case. The remedy is for
-each owner to run ``fae share set`` once.
-
-**Cost scales with the size of the tree.** ``set`` walks every
-entry under ``.fae`` and issue a ``stat`` plus up to two metadata changing
-syscalls per entry. On Lustre this is metadata server traffic and is not free
-on a large repository.
-
-**Propagation between login nodes is not instantaneous.** Each process caches
-the policy and revalidates it against the state file timestamp and size. On a
-network filesystem, attribute caching means a policy changed on one login node
-may not be observed on another until that cache expires.
-
-.. note::
-
-   Cross node behavior of the sharing policy has not been validated end to
-   end. Treat the paragraph above as a design expectation rather than a
-   measured result.
+Using a shared repository from several nodes on NFS or Lustre, including
+matching user and group IDs across nodes and repairing entries other users
+own, is covered in :doc:`hpc`.
 
 Mode reference
 --------------
