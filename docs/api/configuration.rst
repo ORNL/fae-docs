@@ -232,6 +232,43 @@ stored under.
 Repositories created before sharding (one ``<uuid>.json`` file per tracked
 file) are refused by current FAE versions and must be re-created.
 
+.. _versioning-with-git:
+
+Versioning ``.fae`` with git
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``.fae`` is designed to be committed to git, with or without the data it
+describes. ``fae init`` writes ``.fae/.gitignore``, which leaves out
+everything that is derived or belongs to one machine:
+
+.. code-block:: text
+
+   fae-cache.*              # find and tab-completion caches
+   **/*.lock                # lock files
+   *.lock
+   watch_token*             # which daemon is watching, per machine
+   plugins/ingest/*/venv/   # each plugin's private Python environment
+   local.json               # the sharing policy
+
+Everything else is committed: the mapping, both metadata stores, the ingest
+registry, ``subrepo.json``, ``config.json`` and each plugin's own files.
+
+**What works straight after a clone.** All the metadata is there: ``get``,
+``set`` and ``find`` work at once.
+
+**What to do after cloning:**
+
+1. **Decide who can read it.** The sharing policy is not committed, and git
+   creates the clone's files with your umask, so with a common umask such as
+   ``022`` the clone's ``.fae`` is readable by everyone on the machine.
+   ``fae share status`` reports this as a conflict. Run
+   ``fae share set --private`` to keep it to yourself, or
+   ``fae share set <group>`` to share it. See :doc:`../user_guide/sharing`.
+2. **Reinstall plugins** before ingesting. Their Python environments are not
+   committed, so ``ingest`` fails in a fresh clone until each plugin is
+   installed again from its original source with ``fae plugin install``.
+3. **Rebuild the caches** if you want them: ``fae cache build``.
+
 Global State (``~/.fae-global/``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

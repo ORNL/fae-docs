@@ -113,24 +113,11 @@ that depend on it, so a missing or outdated daemon self-heals on the next
 
 Checking Status
 ^^^^^^^^^^^^^^^
-Use ``fae status`` to check the daemon and repository state, including any orphaned metadata:
-
-.. code-block:: console
-
-   $ fae status
-   Repository
-           /home/bob/fae_workspace
-   Daemon Service Health (datafed-dev)
-           HEALTHY v0.8.0 — watching this repository
-   Metadata
-           2 tracked, 1 present, 1 orphaned
-   Orphaned Metadata Detected
-           file2.txt
-               possible move:  cherry  (identical content)
-
-The parenthesized name after ``Daemon Service Health`` identifies the daemon instance backing this repository. Because a single machine may have multiple login nodes or repositories, each daemon is identified rather than assumed to be a single global process.
-
-When orphaned metadata is found, ``fae status`` now proposes candidate reattachment targets based on content hash matches, rather than requiring the user to guess. In the example above, ``file2.txt``'s metadata is orphaned, and ``cherry`` is flagged as a possible match because its content is identical.
+``fae status`` shows whether your daemon on this machine is running, whether
+it is watching the current repository, and whether it is older than the
+``fae`` you are running, along with any orphaned metadata. See
+:doc:`status` for how to read it. ``fae daemon status`` gives the daemon's
+reading alone, with more detail.
 
 Stopping the Daemon
 ^^^^^^^^^^^^^^^^^^^

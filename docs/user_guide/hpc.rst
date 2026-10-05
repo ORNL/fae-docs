@@ -70,9 +70,10 @@ written to, ``fae share set`` repairs what it can, names every entry it could
 not repair together with its owner, and exits ``73``. Each named owner then
 runs ``fae share set`` once.
 
-**Copies and clones start private.** The sharing policy is stored per
-machine and is not committed to git. Run ``fae share set <group>`` in a fresh
-clone or copy to share it again.
+**Copies and clones are not shared.** The sharing policy is stored per
+machine and is not committed to git, and a clone's files get your umask. Run
+``fae share set <group>`` in a fresh clone or copy to share it, or ``fae
+share set --private`` to keep it to yourself (see :ref:`versioning-with-git`).
 
 Locking and simultaneous writers
 --------------------------------
@@ -102,7 +103,7 @@ is work for the metadata server. FAE's storage is designed around that:
   as a side effect of other commands. See :ref:`find-cache`.
 * **fae status is time-boxed.** By default it spends about one second
   checking the repository and reports what it found; ``fae status --scan``
-  checks everything.
+  checks everything. See :doc:`status`.
 
 What has been tested
 --------------------

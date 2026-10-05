@@ -122,9 +122,11 @@ Re-sharing restores her access:
    bob$ fae share set avengers
    susan$ fae ./a.txt get          # works again
 
-**A copy or clone starts private.** The policy is stored per machine and is
+**A copy or clone is not shared.** The policy is stored per machine and is
 not committed to git. Susan has no access to a fresh clone of the repository
-until someone runs ``fae share set avengers`` in it.
+until someone runs ``fae share set avengers`` in it. Whoever clones it should
+decide its policy straight away (see `After copying or cloning a
+repository`_).
 
 Files the group cannot read
 ---------------------------
@@ -404,9 +406,11 @@ repairs it.
 After copying or cloning a repository
 -------------------------------------
 
-A fresh clone or copy starts private by construction, because the policy file
-is not committed and git preserves neither group ownership nor setgid bits.
-Sharing is reestablished explicitly:
+The sharing policy is not committed, and git preserves neither group
+ownership nor setgid bits, so a fresh clone or copy is **not** shared with
+the group. It is not necessarily private either: git creates the files with
+your umask, so with a common umask such as ``022`` the clone's ``.fae`` can
+be read by everyone on the machine. ``fae share status`` reports this:
 
 .. code-block:: console
 
@@ -415,10 +419,17 @@ Sharing is reestablished explicitly:
 
    Share policy
        declared     private
-       effective    you only (in sync)
-       tree         unreachable behind an owner-only .fae
-       exposed      none
-   $ fae share set avengers
+       effective    everyone (CONFLICT)
+       .fae mode    0755
+       consequence  anyone on this machine can read every key and value in this repository
+       to repair    make the filesystem match the record:
+                        fae share set --private
+                    or make the record match the filesystem:
+                        fae share set --adopt
+
+Decide straight away: ``fae share set --private`` to keep it to yourself, or
+``fae share set avengers`` to share it with the group. See also
+:ref:`versioning-with-git`.
 
 Behavior on shared filesystems
 ------------------------------

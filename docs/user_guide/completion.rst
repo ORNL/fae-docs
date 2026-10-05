@@ -1,0 +1,212 @@
+Tab Completion
+==============
+
+FAE's tab completion knows your metadata. Press :kbd:`Tab` and it offers the
+keys that exist in your repository, the operators that fit where you are in a
+query, and the values those keys actually hold, in ``bash`` and ``zsh``,
+whether or not you quote the query.
+
+.. code-block:: console
+
+   $ fae . find .<Tab>
+   ."my key"     .comment      .experiment   .people[]     .status       .tags[]       .validated
+   $ fae . find .experiment.temperature <Tab>
+   >=   <=   <    ==   !=   >    and  or
+   $ fae . find .status == <Tab>
+   done     failed   running
+
+Setting it up
+-------------
+
+``fae setup`` adds one line to your shell's startup file: ``~/.bashrc`` for
+bash, ``~/.zshrc`` for zsh. Open a new shell (or ``source`` the file) and
+completion works.
+
+* The file for your login shell is created if it does not exist. The other
+  supported shell gets the line too, if its startup file already exists.
+* Running ``fae setup`` again does not add a second copy.
+* The line is a small stub. Nothing runs when your shell starts; FAE is only
+  called the first time you press :kbd:`Tab` on a ``fae`` command, so shell
+  startup stays fast.
+* Only bash and zsh are supported. For other shells, such as fish, ``fae
+  setup`` says that it has no completion for them.
+
+To remove completion, delete the ``_fae_completion`` line from the startup
+file.
+
+What completes where
+--------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 66
+
+   * - You have typed
+     - Tab offers
+   * - ``fae``
+     - Commands (``status``, ``init``, ``share``, ``cache``, ...), flags and
+       the files and directories here.
+   * - ``fae <path>``
+     - What you can do to it: ``set``, ``get``, ``rm``, ``edit``, ``find``,
+       ``ingest``, plus flags and more paths.
+   * - ``fae <path> get`` / ``rm``
+     - Metadata keys.
+   * - ``fae <path> set``
+     - Metadata keys, then ``=``, then the values that key holds. Also
+       ``.json`` files in the current directory, for setting a whole
+       document from a file.
+   * - ``fae <path> set <key>+=``
+     - The values found in that list.
+   * - ``fae <path> find``
+     - The query, piece by piece: a key or ``(``, then an operator, then a
+       value, then ``and``, ``or`` or ``)``.
+   * - ``fae <path> <command> -``
+     - That command's flags, for example ``--private`` for ``find`` and
+       ``--force``, ``--use`` or ``--dry-run`` for ``ingest``.
+   * - ``fae cache``, ``fae share``, ``fae subrepo``, ...
+     - Their subcommands and options, for example ``build``, ``status`` and
+       ``clear`` for ``cache``.
+
+Keys
+----
+
+Keys are offered **one segment at a time** and start with a dot. Type the
+dot, then :kbd:`Tab`:
+
+.. code-block:: console
+
+   $ fae . find .exp<Tab>
+   $ fae . find .experiment.<Tab>
+   $ fae . find .experiment.temperature
+
+A key that has children stays open so you can keep going; a key with no
+children is finished, and the next :kbd:`Tab` moves on to the operators.
+
+**Lists** are offered with ``[]`` attached, so you can continue into their
+elements. If you type an index yourself, completion keeps it:
+
+.. code-block:: console
+
+   $ fae . find .peo<Tab>
+   $ fae . find .people[].<Tab>
+   .people[].name   .people[].role
+
+**Keys with spaces or other special characters** are offered in quoted form,
+ready to use. Typing the start of the bare name is enough:
+
+.. code-block:: console
+
+   $ fae . find .my<Tab>
+   $ fae . find '."my key"'
+
+Values
+------
+
+After an operator in ``find``, or after ``=`` in ``set``, completion offers
+the values that key holds across the repository:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Kind of value
+     - What is offered
+   * - Short words (up to 20 different values, each a single word of up to
+       32 characters)
+     - Each of them: ``done``, ``failed``, ``running``.
+   * - Other text (longer or more varied strings)
+     - ``""``, as a reminder to type a string.
+   * - Numbers
+     - The smallest and largest values seen, as a guide to the range:
+       ``275``, ``450.5``.
+   * - ``true`` / ``false``
+     - Both, as soon as either has been seen.
+   * - ``null``
+     - ``null``, once it has been seen.
+   * - Objects and lists
+     - ``{}`` and ``[]``.
+
+``>``, ``<``, ``>=`` and ``<=`` offer only numbers. A text value that would
+otherwise read as a number or a keyword is offered with quotes.
+
+.. code-block:: console
+
+   $ fae . find .experiment.temperature > <Tab>
+   275    450.5
+   $ fae run1.h5 set .status=<Tab>
+   done     failed   running
+   $ fae run1.h5 set tags+=<Tab>
+   calibrated   raw
+
+Quoted or unquoted, both work
+-----------------------------
+
+Completion gives the same suggestions whether or not the query is in quotes.
+
+**Unquoted**, it inserts the backslashes your shell needs, so the command
+runs as written:
+
+.. code-block:: console
+
+   $ fae . find .experiment.temperature <Tab>
+   $ fae . find .experiment.temperature \>= 300
+
+**Inside quotes**, it completes the current word and leaves the quote open,
+so you can keep typing the rest of the query:
+
+.. code-block:: console
+
+   $ fae . find '.status == d<Tab>
+   $ fae . find '.status == done
+
+Parentheses work in both forms, and completion keeps track of how many are
+open, so ``)`` is offered only when one needs closing.
+
+zsh shows suggestions in groups
+-------------------------------
+
+In zsh, suggestions are grouped under headings such as *metadata keys*,
+*comparison operators*, *logical operators*, *parentheses*, *value range
+(min/max)*, *known values*, *free-form string*, *commands*, *flags* and
+*paths*. If you have set a ``format`` style for zsh completion, your style
+is used for the headings.
+
+Keeping suggestions up to date
+------------------------------
+
+Keys and values are remembered as metadata is written with ``set`` or
+``ingest``, so new ones are offered straight away. They are **not**
+forgotten when you remove metadata: a key you deleted with ``rm``, or a
+value no file holds any more, is still offered until you rebuild:
+
+.. code-block:: console
+
+   $ fae cache build tab-completion
+
+``fae cache status`` reports when the completion cache is out of date. If a
+key once held a long or varied string, it offers ``""`` from then on;
+rebuilding resets it.
+
+Which repository's keys you get
+-------------------------------
+
+Completion uses the repository you are working in, the one containing your
+current directory, not the one named on the command line. ``cd`` into a
+repository before completing in it.
+
+From a parent repository, keys from its recorded subrepositories are offered
+too (see :doc:`subrepos`). Adding ``--private`` to ``find`` also includes
+your own unrecorded subrepositories. A subrepository's keys are recorded only
+in that subrepository, so they never show up in a parent that does not
+record it.
+
+Outside any repository there are no keys or values to offer.
+
+Limits
+------
+
+* ``ingest --use`` does not complete plugin names.
+* Paths are completed from the files on disk, so files that have been moved
+  or deleted are not offered, even if they still have metadata.
+* Completion never fails a command. If something goes wrong while
+  completing, it offers nothing.

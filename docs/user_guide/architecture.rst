@@ -44,7 +44,7 @@ running on that machine. Each user runs their own daemon on each machine. See
 If a file is moved somewhere FAE does not track, such as a directory outside
 any repository, its metadata stays recorded at the old path. ``fae status``
 reports such metadata as *orphaned* and, where it can, names a file with
-identical content as a possible match.
+identical content as a possible match (see :doc:`status`).
 
 When you move a file onto an existing tracked file, the moved file's
 metadata replaces the metadata at the destination.
