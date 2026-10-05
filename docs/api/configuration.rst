@@ -182,9 +182,9 @@ Local Repository (``.fae/``)
 Every store that grows with the number of tracked files is *sharded*: entries
 are packed into JSON shard files of roughly 1,024 entries each, and the shard
 count doubles as the repository grows. A repository starts with one shard per
-store. This keeps the inode count and per-command memory bounded at FAE's
-design target of 10 million files per repository; one file per tracked path
-would cost four inodes per file.
+store. This keeps the number of files under ``.fae``, and so the inode count,
+growing far more slowly than the number of tracked files; one file per
+tracked path would cost four inodes per file.
 
 .. code-block:: text
 

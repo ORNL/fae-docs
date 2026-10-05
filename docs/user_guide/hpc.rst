@@ -94,8 +94,8 @@ is work for the metadata server. FAE's storage is designed around that:
 
 * **Few files in .fae.** Metadata is packed into shard files of at most
   about 1,024 entries each, and the number of shards doubles as a repository
-  grows. Ten million tracked files need about 16,000 shards per store rather
-  than ten million files. See :doc:`../api/configuration`.
+  grows, so ``.fae`` holds far fewer files than the repository tracks. See
+  :doc:`../api/configuration`.
 * **Searches read shards, not files.** ``find`` reads each shard once
   without taking a lock, rather than opening one file per tracked path.
 * **The find cache is built on request.** ``fae cache build`` creates a

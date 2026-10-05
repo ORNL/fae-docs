@@ -49,6 +49,12 @@ FAE complements existing systems like *Constellation* (data publishing) and *Dat
 
 .. toctree::
    :maxdepth: 2
+   :caption: Design
+
+   design/json_diagnosis
+
+.. toctree::
+   :maxdepth: 2
    :caption: Roadmap
 
    user_guide/roadmap
