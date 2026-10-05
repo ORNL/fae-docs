@@ -83,42 +83,41 @@ So on a large repository, a plain ``fae status`` with no orphans listed does
 not mean there are none. After work done while the daemon was stopped, on
 another node, or with tools FAE did not see, run ``fae status --scan``.
 
-Damaged repository files
-------------------------
+Damaged metadata
+----------------
 
-``fae status`` also reports any file in ``.fae/`` it cannot read. When a whole
-file will not parse, it is reported once: which file it is, the text where
-the fault is, the entry the fault is most likely in, and what is lost while
-it stays broken:
+``fae status`` also reports metadata it cannot read. When a whole file in
+``.fae`` will not parse, it is reported once: which file it is, where the
+parser stopped and the text there, the entry the fault is most likely in, and
+every tracked file it makes unreadable:
 
 .. code-block:: console
 
-   Damaged Repository Files
-       .fae/metadata/user/00000000.json  (user metadata shard)
+   Damaged Metadata
+       .fae/metadata/user/00000000.json  (user document)
            malformed JSON at line 15, column 2: Expecting property name enclosed in double quotes
                14 |         "v": 2,
                15 |  dlf       "record": {
                   |  ^
            likely in: cat.txt
-           effect: user metadata for 7 files cannot be read
-               cat.txt, dog.txt, file.txt, hello.txt, my_sample.kv, … and 2 more
+           files: cat.txt, dog.txt, file.txt, hello.txt, my_sample.kv, old_sample.txt, sample.kv
 
 Here someone typed ``dlf`` into the metadata of ``cat.txt``. Because FAE
-stores the metadata of many files together in one shard, the other six files
-in that shard cannot be read either until the stray text is removed.
+stores the metadata of many files together in one file, the other six cannot
+be read either until the stray text is removed.
 
-Damage confined to a single file's entry is still one line naming that file,
-and says whether it is your metadata or FAE's own record of the file that is
-damaged::
+Damage confined to a single file's entry is one line naming that file, and
+says whether it is your metadata or FAE's own record of the file::
 
        notes/a.txt  (fae record: missing field 'hash')
 
-``fae status --scan`` also checks every other document in ``.fae/``, such as
-the sharing state, the subrepository manifest and the ingest registry.
-
-Any other command that runs into a damaged file prints the same explanation
-on stderr after it finishes, prefixed with ``WARNING damaged:``. Once the
-damage is repaired, the report clears on the next check.
+Other commands name the damage as they run into it: ``get`` and ``set`` give
+the file and position for each file they could not read, ``find`` names the
+damaged file once before saying how many files it skipped, and a command that
+cannot continue prints the same explanation as above. A damaged
+``.fae/local.json`` is named by every command, which then treats the
+repository as private. Once the damage is repaired, the report clears on the
+next check.
 
 Your daemon
 -----------
