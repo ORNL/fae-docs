@@ -83,13 +83,42 @@ So on a large repository, a plain ``fae status`` with no orphans listed does
 not mean there are none. After work done while the daemon was stopped, on
 another node, or with tools FAE did not see, run ``fae status --scan``.
 
-Damaged metadata
-----------------
+Damaged repository files
+------------------------
 
-``fae status`` also reports metadata it cannot read, naming the file it
-belongs to and what is wrong, and distinguishing damage to your metadata from
-damage to FAE's own record of the file. Once the damage is repaired, the
-report clears on the next check.
+``fae status`` also reports any file in ``.fae/`` it cannot read. When a whole
+file will not parse, it is reported once: which file it is, the text where
+the fault is, the entry the fault is most likely in, and what is lost while
+it stays broken:
+
+.. code-block:: console
+
+   Damaged Repository Files
+       .fae/metadata/user/00000000.json  (user metadata shard)
+           malformed JSON at line 15, column 2: Expecting property name enclosed in double quotes
+               14 |         "v": 2,
+               15 |  dlf       "record": {
+                  |  ^
+           likely in: cat.txt
+           effect: user metadata for 7 files cannot be read
+               cat.txt, dog.txt, file.txt, hello.txt, my_sample.kv, … and 2 more
+
+Here someone typed ``dlf`` into the metadata of ``cat.txt``. Because FAE
+stores the metadata of many files together in one shard, the other six files
+in that shard cannot be read either until the stray text is removed.
+
+Damage confined to a single file's entry is still one line naming that file,
+and says whether it is your metadata or FAE's own record of the file that is
+damaged::
+
+       notes/a.txt  (fae record: missing field 'hash')
+
+``fae status --scan`` also checks every other document in ``.fae/``, such as
+the sharing state, the subrepository manifest and the ingest registry.
+
+Any other command that runs into a damaged file prints the same explanation
+on stderr after it finishes, prefixed with ``WARNING damaged:``. Once the
+damage is repaired, the report clears on the next check.
 
 Your daemon
 -----------
@@ -100,13 +129,3 @@ repository, and whether it is older than the ``fae`` you are running. On a
 cluster, check each node you use (see :doc:`hpc`). ``fae daemon status``
 gives the same reading with more detail.
 
-.. Asserted by fae/tests/test_status.py (clean counts, orphan with one,
-   none or several candidates, repo-relative paths, daemon watching / not
-   watching / older version) and fae/tests/test_status_damage.py
-   (TestTheBudget: --no-scan reports recorded state, no summary admits it,
-   deadline stops the sweep, --scan has no deadline, a truncated sweep never
-   claims a complete count, budget configurable, a huge mapping is not
-   parsed on the routine path, --scan overrides the cap; TestTheReport:
-   damage named with its reason, record vs document distinguished, markers
-   cleared when healed). Example output captured from a real run on
-   2026-10-03 (repository path and host name shortened).
