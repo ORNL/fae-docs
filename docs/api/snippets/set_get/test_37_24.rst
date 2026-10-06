@@ -1,0 +1,7 @@
+set '[1, 2]' is not a document; it used to REPLACE the document with a list
+
+.. code-block:: console
+
+   $ fae "notobject.txt" set '[1, 2]'
+   (Command failed as expected)
+   Command failed as expected

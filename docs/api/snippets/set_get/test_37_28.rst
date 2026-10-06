@@ -1,0 +1,7 @@
+tags[]=x is query syntax; use += to add or [n] to set one element
+
+.. code-block:: console
+
+   $ fae "notobject.txt" set 'tags[]=x'
+   (Command failed as expected)
+   Command failed as expected

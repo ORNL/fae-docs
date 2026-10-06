@@ -1,0 +1,7 @@
+set 8 is not a document
+
+.. code-block:: console
+
+   $ fae "notobject.txt" set '8'
+   (Command failed as expected)
+   Command failed as expected
