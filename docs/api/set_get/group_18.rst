@@ -19,8 +19,10 @@ be independent, just like each file's content is independent.
 
 .. _example_set_get_test_18_1a:
 
-test\_18\_1a
-~~~~~~~~~~~~
+File 1 has id=1
+~~~~~~~~~~~~~~~
+
+Verify isolated metadata on file 1
 
 **Get metadata:**
 
@@ -37,8 +39,10 @@ test\_18\_1a
 
 .. _example_set_get_test_18_1b:
 
-test\_18\_1b
-~~~~~~~~~~~~
+File 2 has id=2
+~~~~~~~~~~~~~~~
+
+Verify isolated metadata on file 2
 
 **Get metadata:**
 
@@ -55,8 +59,10 @@ test\_18\_1b
 
 .. _example_set_get_test_18_1c:
 
-test\_18\_1c
-~~~~~~~~~~~~
+File 3 has id=3
+~~~~~~~~~~~~~~~
+
+Verify isolated metadata on file 3
 
 **Get metadata:**
 
@@ -83,7 +89,6 @@ Verify metadata doesn't leak between files
 .. code-block:: console
 
    $ fae "multi2.txt" get "unique" 2>&1 || echo ''
-   null
    Output contains expected substring
 
 .. admonition:: Test Status

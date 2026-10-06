@@ -24,7 +24,13 @@ extensions = [
 ]
 
 templates_path = ['_templates']
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+# Snippets are only ever pulled in with ``.. include::`` (which ignores this
+# list), and each precursor_index.rst is copied into its index.rst by
+# scripts/generate_examples.py; built as documents they are orphan pages,
+# duplicate labels and hundreds of warnings.
+exclude_patterns = [
+    '_build', 'Thumbs.db', '.DS_Store', 'api/snippets', 'api/*/precursor_index.rst',
+]
 
 html_favicon = "_static/favicon.ico"
 

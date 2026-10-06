@@ -29,8 +29,8 @@ Attempt to pipe invalid JSON to set
 .. code-block:: console
 
    $ echo 'not valid json {{{' | fae "pipe_errors.txt" set 2>&1
-   Unrecognized assignment syntax, missing ':' or '=' followed by value in not valid json {{{
-   Info test - output: Unrecognized assignment syntax, missing ':' or '=' followed by value in not valid json {{{
+   ERROR Unrecognized assignment syntax, missing ':' or '=' followed by value in not valid json {{{
+   Info test - output: ERROR Unrecognized assignment syntax, missing ':' or '=' followed by value in not valid json {{{
 
 .. admonition:: Test Status
    :class: tip
@@ -50,12 +50,8 @@ Pipe empty string to set (should handle gracefully)
 .. code-block:: console
 
    $ echo '' | fae "pipe_empty_input.txt" set 2>/dev/null; fae "pipe_empty_input.txt" get "existing" 2>/dev/null
-   Metadata arguments are missing.
-   fae /home/brownjs/software/open/fae_all/fae_test_suite/tests/set_get/set_get_test/pipe_empty_input.txt set <metadata_args>
    "data"
-   Info test - output: Metadata arguments are missing.
-   fae /home/brownjs/software/open/fae_all/fae_test_suite/tests/set_get/set_get_test/pipe_empty_input.txt set <metadata_args>
-   "data"
+   Info test - output: "data"
 
 .. admonition:: Test Status
    :class: tip
@@ -75,8 +71,8 @@ Attempt to pipe to non-existent path
 .. code-block:: console
 
    $ echo '{"test": 1}' | fae "/nonexistent/path/file.txt" set 2>&1
-   File is not in a fae repo /nonexistent/path/file.txt
-   Info test - output: File is not in a fae repo /nonexistent/path/file.txt
+   ERROR File is not in a fae repo /nonexistent/path/file.txt
+   Info test - output: ERROR File is not in a fae repo /nonexistent/path/file.txt
 
 .. admonition:: Test Status
    :class: tip

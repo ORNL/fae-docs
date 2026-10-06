@@ -304,8 +304,10 @@ Binding preserves element context across complex expressions
 
 .. _example_find_test_17_15a:
 
-test\_17\_15a
-~~~~~~~~~~~~~
+Variable name i
+~~~~~~~~~~~~~~~
+
+Binding works with variable name 'i'
 
 **Find files:**
 
@@ -322,8 +324,10 @@ test\_17\_15a
 
 .. _example_find_test_17_15b:
 
-test\_17\_15b
-~~~~~~~~~~~~~
+Variable name item
+~~~~~~~~~~~~~~~~~~
+
+Binding works with variable name 'item'
 
 **Find files:**
 
@@ -340,8 +344,10 @@ test\_17\_15b
 
 .. _example_find_test_17_15c:
 
-test\_17\_15c
-~~~~~~~~~~~~~
+Variable name elem
+~~~~~~~~~~~~~~~~~~
+
+Binding works with variable name 'elem'
 
 **Find files:**
 
@@ -354,4 +360,67 @@ test\_17\_15c
    :class: tip
 
    ✓ This example is verified by test ``test_17_15c``.
+
+
+.. _example_find_test_17_16:
+
+Binding OR other condition
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+OR between a binding condition and an unrelated one matches either side
+
+**Find files:**
+
+.. code-block:: console
+
+   $ fae *.txt *.json find 'people[x].age>40 or name=="carrot"'
+   file2.txt
+   file3.json
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_17_16``.
+
+
+.. _example_find_test_17_17:
+
+Other condition OR binding
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Operand order does not matter
+
+**Find files:**
+
+.. code-block:: console
+
+   $ fae *.txt *.json find 'name=="carrot" or people[x].age>40'
+   file2.txt
+   file3.json
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_17_17``.
+
+
+.. _example_find_test_17_18:
+
+Binding group OR other condition
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+AND binds tighter than OR: (one person over 30 in Engineering) or banana
+
+**Find files:**
+
+.. code-block:: console
+
+   $ fae *.txt *.json find 'people[x].age>30 and people[x].department=="Engineering" or name=="banana"'
+   file1.txt
+   file2.txt
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_17_18``.
 

@@ -4,5 +4,5 @@ Attempting to remove at index beyond array length should fail
 
    $ fae_rm_attr 'fruits.txt' '.items[10]'
    Exit code: 1
-   Invalid list index: attempt to remove index 10 from ['a', 'b'] which is of length 2
+   ERROR Invalid list index: attempt to remove index 10 from ['a', 'b'] which is of length 2
    Command failed with expected error

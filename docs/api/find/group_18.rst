@@ -104,6 +104,19 @@ Complex queries work on orphaned metadata
    ✓ This example is verified by test ``test_18_5``.
 
 
+.. _example_find_test_18_6:
+
+.fae directory persists
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Checked: test\_dir\_exists .fae
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_18_6``.
+
+
 .. _example_find_test_18_7:
 
 Recreated files metadata

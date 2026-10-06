@@ -46,6 +46,9 @@ What completes where
    * - ``fae``
      - Commands (``status``, ``init``, ``share``, ``cache``, ...), flags and
        the files and directories here.
+   * - ``fae -``
+     - The commands that read paths from standard input: ``set``, ``get``,
+       ``rm``, ``find``, ``ingest`` (see :ref:`pipelines`).
    * - ``fae <path>``
      - What you can do to it: ``set``, ``get``, ``rm``, ``edit``, ``find``,
        ``ingest``, plus flags and more paths.

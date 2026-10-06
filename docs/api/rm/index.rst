@@ -71,7 +71,7 @@ it again.
 Rm Examples
 -----------
 
-Examples demonstrating the ``rm`` command functionality.
+Examples generated from the ``rm`` test suite.
 
 .. toctree::
    :maxdepth: 2
@@ -83,3 +83,4 @@ Examples demonstrating the ``rm`` command functionality.
    group_5
    group_6
    group_7
+   group_8

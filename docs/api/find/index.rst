@@ -246,7 +246,7 @@ To turn the cache off, set ``find_cache.enabled`` to ``false`` or
 Find Examples
 -------------
 
-Examples demonstrating the ``find`` command functionality.
+Examples generated from the ``find`` test suite.
 
 .. toctree::
    :maxdepth: 2
@@ -272,6 +272,10 @@ Examples demonstrating the ``find`` command functionality.
    group_19
    group_20
    group_21
-   group_22
    group_23
    group_24
+   group_25
+   group_26
+   group_27
+   group_28
+   group_29

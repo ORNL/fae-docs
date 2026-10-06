@@ -12,6 +12,13 @@ These options are available for all commands:
 
    -h, --help          Show help message and exit
 
+Reading Paths from Standard Input
+---------------------------------
+
+``get``, ``set``, ``rm``, ``find`` and ``ingest`` accept ``-`` in place of a
+path: the paths are then read from standard input, one per line, so the output
+of ``fae find`` can be piped into them. See :ref:`pipelines`.
+
 Exit Codes
 ----------
 

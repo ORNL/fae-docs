@@ -1,3 +1,5 @@
+Store and retrieve document title
+
 .. code-block:: console
 
    $ fae "document.pdf" get "document"

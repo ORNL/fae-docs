@@ -24,4 +24,13 @@ Common options:
    mv/index
    rm/index
    set_get/index
+   edit/index
+   completion/index
    ingest/index
+   plugin_ingest/index
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Error Handling
+
+   tracebacks/index

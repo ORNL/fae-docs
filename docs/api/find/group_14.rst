@@ -20,8 +20,10 @@ how the -r flag changes search behavior.
 
 .. _example_find_test_14_1a:
 
-test\_14\_1a
-~~~~~~~~~~~~
+Without -r top-level only
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Without -r flag, only top-level files matching glob are searched
 
 **Find files:**
 
@@ -38,8 +40,10 @@ test\_14\_1a
 
 .. _example_find_test_14_1b:
 
-test\_14\_1b
-~~~~~~~~~~~~
+With -r includes nested
+~~~~~~~~~~~~~~~~~~~~~~~
+
+With -r flag, nested files are included in search
 
 **Find files:**
 
@@ -86,7 +90,7 @@ Glob at subdirectory level where no files match at that depth
 
 .. code-block:: console
 
-   $ fae * find 'category=="vegetable"'
+   $ fae subdir1/* find 'category=="vegetable"'
    (Expected: empty)
    Correctly returned empty
 

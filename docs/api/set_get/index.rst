@@ -91,7 +91,7 @@ Examples
 Set Get Examples
 ----------------
 
-Examples demonstrating the ``set_get`` command functionality.
+Examples generated from the ``set_get`` test suite.
 
 .. toctree::
    :maxdepth: 2
@@ -128,3 +128,11 @@ Examples demonstrating the ``set_get`` command functionality.
    group_30
    group_31
    group_32
+   group_33
+   group_34
+   group_35
+   group_36
+   group_37
+   group_38
+   group_39
+   group_40

@@ -30,8 +30,7 @@ Attempt to get a key that doesn't exist
 .. code-block:: console
 
    $ fae "errors.txt" get "nonexistent" 2>&1
-   null
-   Info test - output: null
+   Info test - output:
 
 .. admonition:: Test Status
    :class: tip
@@ -51,8 +50,8 @@ Attempt to set invalid JSON
 .. code-block:: console
 
    $ fae "errors.txt" set 'invalid json {{{{' 2>&1
-   Unrecognized assignment syntax, missing ':' or '=' followed by value in invalid json {{{{
-   Info test - output: Unrecognized assignment syntax, missing ':' or '=' followed by value in invalid json {{{{
+   ERROR Unrecognized assignment syntax, missing ':' or '=' followed by value in invalid json {{{{
+   Info test - output: ERROR Unrecognized assignment syntax, missing ':' or '=' followed by value in invalid json {{{{
 
 .. admonition:: Test Status
    :class: tip
@@ -92,8 +91,7 @@ Access array index beyond array length
 .. code-block:: console
 
    $ fae "errors.txt" get "arr[100]" 2>&1
-   null
-   Info test - output: null
+   Info test - output:
 
 .. admonition:: Test Status
    :class: tip

@@ -18,8 +18,10 @@ not just that individual features work in isolation.
 
 .. _example_set_get_test_23_1a:
 
-test\_23\_1a
-~~~~~~~~~~~~
+Document metadata - title
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Store and retrieve document title
 
 **Get metadata:**
 
@@ -48,8 +50,10 @@ test\_23\_1a
 
 .. _example_set_get_test_23_1b:
 
-test\_23\_1b
-~~~~~~~~~~~~
+Document metadata - tags
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Store and retrieve document tags
 
 **Get metadata:**
 

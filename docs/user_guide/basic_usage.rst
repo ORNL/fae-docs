@@ -176,6 +176,95 @@ Simple Equality Search
 
 .. include:: ../api/snippets/find/test_1_1.rst
 
+.. _pipelines:
+
+Using fae in Pipelines
+----------------------
+
+``get``, ``set``, ``rm``, ``find`` and ``ingest`` can read their paths from
+standard input. Write ``-`` where the path goes:
+
+.. code-block:: console
+
+   $ fae stdin -r find '.status == "failed"' | fae - set retry=true
+   $ printf 'stdin/a b.txt\nstdin/c.txt\n' | fae - get --paths retry
+   [
+       {
+           "stdin/a b.txt": true
+       },
+       {
+           "stdin/c.txt": true
+       }
+   ]
+
+``find`` prints one path per line, relative to the directory you run it from,
+which is exactly what ``-`` reads, so its output can go straight into another
+command, including another ``find``:
+
+.. code-block:: console
+
+   $ fae . -r find 'category=="fruit"' | fae - find 'price > 10'
+   subdir1/file4.txt
+   subdir2/file6.txt
+
+**How the paths are read:**
+
+* **One path per line.** Blank lines are skipped. Only the line ending is
+  removed, so a space is part of the name: the line ``stdin/a b.txt`` is one
+  file. To pass a space-separated list, type it on the command line instead.
+* **Taken literally.** ``*``, ``?`` and ``[`` in a path from standard input
+  are ordinary characters, not wildcards: a file named ``star*.txt`` is set,
+  and ``starX.txt`` is not.
+* **Mixed with typed paths.** ``fae c.txt - set k=v`` uses ``c.txt`` and every
+  path piped in.
+* **Flags after the paths.** ``-r`` applies to each path read, exactly as if
+  it were typed: ``printf 'data\n' | fae - -r set k=v``.
+
+**If no paths arrive**, for example because ``find`` matched nothing, there is
+nothing to do: ``set``, ``rm``, ``find`` and ``ingest`` print a warning and
+exit 0. ``get`` exits 3, its usual "nothing found":
+
+.. code-block:: console
+
+   $ printf '' | fae - set k=v
+   WARNING no paths on standard input; nothing to do
+
+**If nothing is piped in at all**, ``-`` refuses at once rather than waiting
+for you to type paths:
+
+.. code-block:: console
+
+   $ fae - get status
+   ERROR `-` reads paths from standard input, one per line; pipe them in,
+     e.g. `fae . find '...' | fae - set KEY=VALUE`.
+
+**set needs its metadata on the command line.** With ``-``, standard input
+carries the paths, so ``fae - set`` with nothing after it is an error. Without
+``-``, ``set`` still reads a whole JSON document from standard input:
+
+.. code-block:: console
+
+   $ printf 'stdin/c.txt\n' | fae - set
+   ERROR Metadata arguments are missing.
+     With `-`, standard input supplies the paths, so give the metadata on the command line:
+     fae - set KEY=VALUE
+
+   $ echo '{"doc": 1}' | fae stdin/c.txt set      # no `-`: a document
+
+**ingest** treats piped paths as paths you named, so one no plugin claims is
+reported, just as if you had typed it. A ``.`` read from standard input is a
+path, not the "everything here" shorthand ``.`` is when typed.
+
+``edit`` does not read paths from standard input. A file actually named
+``-`` is written ``./-``.
+
+.. Behaviour asserted by fae_test_suite/tests/set_get/test_40_stdin_paths.sh,
+   find/test_29_stdin_paths.sh and plugin_ingest/test_05_stdin_paths.sh, and by
+   fae/tests/test_stdin_paths.py, test_action_get.py, test_action_set_assign.py,
+   test_remove_untrack_empty.py, test_find_cache_equivalence.py,
+   test_ingest_recursion.py, test_completion_shell.py and test_fae.py. Example
+   output is from those test runs.
+
 Sharing a Repository
 --------------------
 

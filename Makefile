@@ -4,8 +4,11 @@ SPHINXOPTS    ?=
 SPHINXBUILD   ?= sphinx-build
 SOURCEDIR     = docs
 BUILDDIR      = docs/_build
+# The fae_test_suite tests/ directory, after ./run_all_suites.sh has run.
+TEST_SUITE_DIR ?= ../fae_test_suite/tests
+PYTHON        ?= python3
 
-.PHONY: help clean html dirhtml singlehtml epub latex latexpdf linkcheck doctest generate-examples
+.PHONY: help clean html dirhtml singlehtml epub latex latexpdf linkcheck doctest generate-examples check-paths build
 
 help:
 	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
@@ -39,13 +42,17 @@ linkcheck:
 doctest:
 	@$(SPHINXBUILD) -M doctest "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 
-# Generate examples from test suite
+# Generate examples from the test suite's records, read in place.
 generate-examples:
-	python scripts/generate_examples.py tests/test_documentation/ docs/api/
+	$(PYTHON) scripts/generate_examples.py $(TEST_SUITE_DIR) docs/api/
 	@echo "Examples generated from test suite."
 
+# Refuse documentation that names paths on the machine that built it.
+check-paths:
+	$(PYTHON) scripts/check_paths.py docs/api/
+
 # Build with fresh examples
-build: generate-examples html
+build: generate-examples check-paths html
 
 # Development server with auto-rebuild
 livehtml:

@@ -18,12 +18,8 @@ Install documentation dependencies:
 pip install -r requirements.txt
 ```
 
-You should have already run the tests in the test suite at this point. 
-
-```
-mkdir -p tests/test_documentation
-cp -r <path_to_test_suite>/tests tests/test_documentation
-```
+The command examples are generated from a run of the test suite; see
+[Generating Examples from Tests](#generating-examples-from-tests) below.
 
 ### Build HTML Documentation
 
@@ -40,13 +36,21 @@ To build a pdf you will first need to create latex and then install a bunch of
 dependencies to support he latex build.
 
 ```
-apt-get install latexmk texlive-xetex fonts-freefont-otf texlive-lang-chinese fonts-noto-cjk fonts-symbola
+apt-get install latexmk texlive-xetex fonts-freefont-otf texlive-lang-chinese fonts-noto-cjk fonts-symbola sphinx
 make latext
 cd docs/_build/latex
 make all
 ```
 
 ### Development Server
+
+You need to install sphinx for this.
+
+```
+python3 -m venv venv
+source venv/bin/activate
+pip install sphinx sphinx-autobuild sphinx-copybutton  myst_parser sphinx_rtd_theme
+```
 
 For live reloading during development:
 
@@ -62,55 +66,63 @@ make livehtml SPHINXOPTS="" O="--host 0.0.0.0"
 
 ## Generating Examples from Tests
 
-Examples in the documentation are generated from the FAE test suite to ensure accuracy.
+Examples in the documentation are generated from the FAE test suite
+(`fae_test_suite`), so every example is a command that was actually run and
+checked. The generator reads the suite's records **in place**; nothing is
+copied into this repository.
 
-### Test Directory Structure
-
-Test files should be organized as:
-
-```
-tests/test_documentation/
-├── test_1_1/
-│   ├── commands.sh    # Test commands
-│   └── output.txt     # Expected output
-├── test_1_2/
-│   ├── commands.sh
-│   └── output.txt
-└── ...
-```
-
-### commands.sh Format
+### 1. Run the test suite until it is green
 
 ```bash
-# Test 1.1: Simple string assignment
-# Set and retrieve a simple string value
-# Set metadata
-fae "file.txt" set 'name="apple"'
-# Get metadata
-fae "file.txt" get "name"
-# Result: pass
-# JSON output matched expected
+cd <fae_test_suite>/tests
+./run_all_suites.sh
 ```
 
-### Generate Examples
+A full run clears each suite's previous records first, so what is left is
+exactly this run. Every test, passing or failing, is published: a failing one
+appears with a "✗ failing" box, so only import a run where everything passed.
+
+### 2. Generate the example pages
 
 ```bash
-make generate-examples
+make generate-examples                                  # suite at ../fae_test_suite
+make generate-examples TEST_SUITE_DIR=/path/to/fae_test_suite/tests
 ```
 
-Or manually:
+This imports all eight default suites -- completion, edit, find, mv,
+plugin_ingest, rm, set_get and tracebacks -- into `docs/api/<suite>/`
+(`group_N.rst` per test group, `index.rst`) and `docs/api/snippets/<suite>/`
+(one includable snippet per test). Pages from a previous import are removed
+first, so tests that no longer exist do not linger. Hand-written introductions
+live in `docs/api/<suite>/precursor_index.rst`; `index.rst` is rebuilt from it
+on every import, so do not edit `index.rst` directly.
+
+### 3. Check for machine-specific paths
 
 ```bash
-python scripts/generate_examples.py tests/test_documentation docs/api/
+make check-paths
 ```
 
-### Build with Fresh Examples
+Fails if any page names a home directory, `/tmp`, or this machine's user or
+host name. The suite already writes relative paths and placeholders such as
+`<outside-dir>` and `<host>`; this catches anything that slipped through.
+
+### 4. Review and build
+
+Review `git status` / `git diff` in this repository, then:
 
 ```bash
-make build
+make html
 ```
 
-This regenerates examples from tests and then builds the HTML documentation.
+`make build` runs steps 2-4 in one go.
+
+### Record format
+
+What the suite writes for each test, and what the generator reads, is
+described in `fae_test_suite/tests/DOCS_FORMAT.md`: per test group
+`<suite>/docs/<group>/`, per test `test_<id>/` with `metadata.json`,
+`commands.sh` and `output.txt`.
 
 ## Adding New Documentation
 

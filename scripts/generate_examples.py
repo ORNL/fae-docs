@@ -6,8 +6,9 @@ This script parses test files from the hierarchical test documentation structure
 and generates RST documentation organized by category and test group, plus
 standalone snippets for inclusion in other documentation.
 
-Structure expected:
-    tests/test_documentation/{category}/docs/{group_num}/test_{group}_{test}/
+Structure expected (the fae_test_suite `tests/` directory as it is after
+`run_all_suites.sh`; see fae_test_suite/tests/DOCS_FORMAT.md):
+    {tests_dir}/{category}/docs/{group_num}/test_{test_id}/
 
 Output structure:
     docs/examples/
@@ -20,7 +21,7 @@ Output structure:
             └── test_{group}_{test}.rst
 
 Usage:
-    python generate_examples.py /path/to/tests/test_documentation docs/examples/
+    python generate_examples.py ../fae_test_suite/tests docs/api/
 """
 
 import json
@@ -30,7 +31,20 @@ from pathlib import Path
 from typing import Optional
 
 
-CATEGORIES = ['rm', 'find', 'mv', 'set_get']
+# Every default suite of run_all_suites.sh (DEFAULT_SUITES there). shared and
+# fsprobe are left out: they need a provisioned multi-user environment.
+CATEGORIES = [
+    'completion', 'edit', 'find', 'mv', 'plugin_ingest', 'rm', 'set_get',
+    'tracebacks',
+]
+
+# Paths that only exist on the machine that ran the suite. The suite writes
+# relative paths and placeholders already (tests/test_lib.sh doc_sanitize);
+# this is the second line of defence, and scripts/check_paths.py the third.
+_WORKSPACE_PREFIX = re.compile(
+    r"(?:/[^\s'\"]+)*/tests/[A-Za-z0-9_]+/[A-Za-z0-9_]+(?:/repos?)?/"
+)
+_HOME_PREFIX = re.compile(r"(?:/home|/Users)/[^/\s'\"]+")
 
 
 def parse_commands_file(filepath: Path) -> dict:
@@ -44,12 +58,16 @@ def parse_commands_file(filepath: Path) -> dict:
         'description': '',
         'commands': [],
         'passed': False,
+        # None for a narrative record (a scenario written with
+        # doc_test_start and no result of its own): not a failed test.
+        'result': None,
     }
 
     for line in lines:
         line = line.strip()
 
-        if match := re.match(r'^#\s*Test\s+([\d.]+):\s*(.+)$', line):
+        # IDs are not only numbers: T15, 28a, 4.1a2, T19F-code.
+        if match := re.match(r'^#\s*Test\s+(\S+):\s*(.+)$', line):
             result['test_id'] = match.group(1)
             result['title'] = match.group(2)
 
@@ -58,8 +76,9 @@ def parse_commands_file(filepath: Path) -> dict:
             if desc and not desc.startswith('Result:') and desc not in ('Set metadata', 'Get metadata'):
                 result['description'] = desc
 
-        elif '# Result: pass' in line:
-            result['passed'] = True
+        elif line.startswith('# Result:'):
+            result['result'] = line.split(':', 1)[1].strip()
+            result['passed'] = result['result'] == 'pass'
 
         elif line and not line.startswith('#'):
             result['commands'].append(line)
@@ -192,7 +211,6 @@ def format_command_block(pair: dict) -> list[str]:
     rst_lines = []
 
     cmd = clean_command_path(pair['command'])
-    cmd = re.sub(r'/home/\w+/fae_test_suite/tests/test_workspace/', '', cmd)
 
     rst_lines.extend([
         ".. code-block:: console",
@@ -203,7 +221,7 @@ def format_command_block(pair: dict) -> list[str]:
     if pair['output']:
         for line in pair['output'].splitlines():
             if not re.match(r'^(Output matched expected|Result:.*|JSON output matched.*)$', line):
-                rst_lines.append(f"   {line}")
+                rst_lines.append(f"   {clean_command_path(line)}")
 
     rst_lines.append("")
     return rst_lines
@@ -275,7 +293,6 @@ def generate_test_rst(test_dir: Path, category: str) -> Optional[str]:
 
     for pair in unique_pairs:
         cmd = clean_command_path(pair['command'])
-        cmd = re.sub(r'/home/\w+/fae_test_suite/tests/test_workspace/', '', cmd)
 
         if ' set ' in cmd:
             rst_lines.append("**Set metadata:**")
@@ -293,6 +310,9 @@ def generate_test_rst(test_dir: Path, category: str) -> Optional[str]:
         rst_lines.append("")
         rst_lines.extend(format_command_block(pair))
 
+    if test_info['result'] is None:
+        return '\n'.join(rst_lines)
+
     status_class = "tip" if test_info['passed'] else "warning"
     status_symbol = "✓" if test_info['passed'] else "✗"
     status_text = "verified" if test_info['passed'] else "failing"
@@ -308,13 +328,16 @@ def generate_test_rst(test_dir: Path, category: str) -> Optional[str]:
     return '\n'.join(rst_lines)
 
 
-def clean_command_path(cmd: str) -> str:
-    """Remove test suite paths from commands for cleaner documentation."""
-    # Remove various test directory patterns
-    cmd = re.sub(r'/home/\w+/fae_test_suite/tests/[^\s]+/', '', cmd)
-    # Also handle any remaining absolute paths to test dirs
-    cmd = re.sub(r'/home/\w+/[^\s]*test[^\s]*/[^\s]+/', '', cmd)
-    return cmd
+def clean_command_path(text: str) -> str:
+    """Make a command or output line machine-independent.
+
+    A path inside a suite workspace (`.../tests/<suite>/<workspace>/x.txt`)
+    becomes relative (`x.txt`), and what is left of a home directory becomes
+    `~`. Applied to output lines as well as commands: error messages name
+    absolute paths too.
+    """
+    text = _WORKSPACE_PREFIX.sub('', text)
+    return _HOME_PREFIX.sub('~', text)
 
 
 def generate_group_rst(group_dir: Path, category: str, group_num: str) -> Optional[str]:
@@ -376,7 +399,7 @@ def generate_category_index(category: str, groups: list[tuple[str, str]]) -> str
         f"{title} Examples",
         "-" * (len(title) + 9),
         "",
-        f"Examples demonstrating the ``{category}`` command functionality.",
+        f"Examples generated from the ``{category}`` test suite.",
         "",
         ".. toctree::",
         "   :maxdepth: 2",
@@ -457,6 +480,14 @@ def main():
         # Create snippets directory for this category
         snippets_dir = snippets_base_dir / category
         snippets_dir.mkdir(parents=True, exist_ok=True)
+
+        # Start the category FRESH: a test or group removed from the suite
+        # must not leave its page behind. Only generated files are removed;
+        # precursor_index.rst is hand-written and index.rst is rebuilt below.
+        for stale in list(category_output_dir.glob('group_*.rst')) + list(
+            snippets_dir.glob('*.rst')
+        ):
+            stale.unlink()
 
         group_nums = []
         category_snippets = 0

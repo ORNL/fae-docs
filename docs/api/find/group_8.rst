@@ -72,7 +72,7 @@ Use glob to search immediate contents of subdirectory
 
 .. code-block:: console
 
-   $ fae *.txt find 'category=="fruit"'
+   $ fae subdir1/*.txt find 'category=="fruit"'
    subdir1/file4.txt
 
 .. admonition:: Test Status
@@ -92,7 +92,7 @@ Directly specify a deeply nested file path
 
 .. code-block:: console
 
-   $ fae "file5.txt" find 'name=="eggplant"'
+   $ fae "subdir1/nested/file5.txt" find 'name=="eggplant"'
    subdir1/nested/file5.txt
 
 .. admonition:: Test Status
