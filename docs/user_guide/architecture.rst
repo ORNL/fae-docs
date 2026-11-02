@@ -49,19 +49,57 @@ identical content as a possible match (see :doc:`status`).
 When you move a file onto an existing tracked file, the moved file's
 metadata replaces the metadata at the destination.
 
+If the file you move has **no** metadata, the destination keeps its own.
+Metadata belongs to the path, and the path still exists, so nothing tells FAE
+the contents are now different:
+
+.. code-block:: console
+
+   $ echo "run 1 results" > results.csv
+   $ fae results.csv set 'run="run1"'
+   $ fae results.csv set 'status="validated"'
+
+   $ echo "run 2 results" > new_data.csv       # no metadata
+   $ mv new_data.csv results.csv
+
+   $ cat results.csv
+   run 2 results
+   $ fae results.csv get
+   {
+       "run": "run1",
+       "status": "validated"
+   }
+
+``results.csv`` now holds run 2's data with run 1's metadata, and
+``fae status`` reports nothing wrong, because the tracked path is present.
+When you replace a file this way, update its metadata yourself; ``fae
+results.csv rm`` with no keys removes all of it.
+
 Concurrency and failures
 ------------------------
 
-**Simultaneous changes are merged, not lost.** If someone else changes a
-file's metadata while your command is saving it, FAE re-reads the current
-metadata and applies your change on top of theirs, so both changes land. It
-retries a few times, waiting a little longer each time.
+**Simultaneous changes are not lost.** ``set``, ``rm`` and ``ingest`` lock
+the part of ``.fae`` that holds a file's metadata, apply their change to the
+metadata as it is at that moment, and release the lock. If two people change
+the same file's metadata at once, one command waits for the other, and both
+changes land:
 
-**When FAE cannot get a turn, nothing is half-applied.** If every retry is
-beaten by another writer, the command stops with exit code ``75`` and a
-message saying so. Your change was not saved, the other writer's change is
-intact, and nothing partial was written. It is safe to run the same command
-again.
+.. code-block:: console
+
+   alice$ fae data.nw set 'reviewed_by="alice"'
+   bob$   fae data.nw set 'priority=1'          # waits for Alice's, then applies
+
+**edit never overwrites a change made while you were editing.** If the
+metadata changes while ``fae <path> edit`` has it open in your editor, nothing
+is saved: you are asked what to do, or told what happened when there is no
+terminal, and your version is kept in a file the message names.
+
+**Nothing is half-applied.** Each file's metadata is written in full or not
+at all. If a command fails, a file it had not reached is unchanged; a command
+given several files may already have finished some of them. Running a ``set``
+or ``rm`` again is safe, because it leaves the same result however many times
+it runs. A ``set KEY+=VALUE`` run again appends again, so check before
+repeating one.
 
 **Searches report what they could not read.** If some stored metadata is
 damaged, ``find`` still prints every match it could read, warns on stderr
@@ -95,11 +133,79 @@ Guarantees
    * - Sharing
      - In a shared repository, everyone in the group can read and write all
        of the metadata, including file paths and content hashes. Users
-       outside the group are refused. FAE will not record a file the group
-       could not read itself. See :doc:`sharing`.
+       outside the group can never change it; whether they can read it
+       depends on the sharing policy. FAE will not record metadata for a
+       file that fewer people can read than can read the metadata. See
+       `Who can see shared metadata`_.
    * - Search
      - ``find`` works from the stored metadata, with or without the files
        present.
 
 Moving metadata with a file is not in this table: it is best effort, as
 described above.
+
+Who can see shared metadata
+---------------------------
+
+When a repository is shared with a group (``fae share set <group>``), FAE
+takes the permissions from the repository's root directory. An administrator
+chooses between two policies by how they prepare that directory.
+
+**Group-only** (root prepared as ``2770``): only the group can read the
+metadata.
+
+.. code-block:: console
+
+   $ ls -ld /projects/run7
+   drwxrws--- 2 alice proj123 4096 Nov  2 10:00 /projects/run7
+   $ cd /projects/run7 && fae share status
+   Share policy
+       declared     shared with proj123
+       modes        directories 2770, files 0660
+       effective    the group 'proj123' (in sync)
+       tree         conforms
+       exposed      none
+
+**Group-readable** (root prepared as ``2775``): the group can read and write
+the metadata, and **every user on the system can read it**, including file
+paths and content hashes.
+
+.. code-block:: console
+
+   $ ls -ld /projects/run8
+   drwxrwsr-x 2 alice proj123 4096 Nov  2 10:00 /projects/run8
+   $ cd /projects/run8 && fae share status
+   Share policy
+       declared     shared with proj123
+       modes        directories 2775, files 0664
+       effective    everyone (in sync)
+       tree         conforms
+       exposed      none
+
+In both cases, users outside the group cannot change the metadata.
+
+**FAE refuses to publish what a file's permissions hide.** Recording metadata
+for a file publishes its path, a hash of its contents, and its metadata to
+everyone who can read the ``.fae`` directory. So FAE refuses, with exit code
+``78``, to record metadata for a file that those people cannot read:
+
+.. code-block:: console
+
+   $ chmod 600 notes.csv
+   $ fae notes.csv set 'run="run1"'
+   ERROR refusing to write metadata for a file this repository would expose
+
+     The .fae directory is readable by the group 'proj123', but this
+     file is not. Recording metadata would publish the file's path, a hash
+     of its contents, and its metadata to users who cannot read the file
+     itself.
+
+In a group-readable repository the message says the ``.fae`` directory is
+readable by *everyone*, and the same applies to a file that the group can
+read but other users cannot. Make the file readable to the same people
+(``chmod 640`` in a group-only repository, with the file belonging to the
+group; ``chmod 644`` in a group-readable one), or keep it outside the
+repository. Files created inside a shared repository belong to its group
+automatically, because the directories are setgid.
+
+See :doc:`sharing` for setting up and changing a sharing policy.
