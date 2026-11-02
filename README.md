@@ -1,6 +1,6 @@
 # FAE Documentation
 
-This repository contains the Sphinx documentation for FAE (File Attribute Extension),
+This repository contains the Sphinx documentation for FAE (File Attribute Extensions),
 a command-line tool for local metadata management on POSIX filesystems developed at OLCF.
 
 ## New release

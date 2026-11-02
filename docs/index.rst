@@ -1,7 +1,7 @@
 FAE Documentation
 =================
 
-**FAE** (File Attribute Extension) is a lightweight, Python-based command-line tool and background service for local metadata management on POSIX filesystems.
+**FAE** (File Attribute Extensions) is a lightweight, Python-based command-line tool and background service for local metadata management on POSIX filesystems.
 
 Developed at the Oak Ridge Leadership Computing Facility (OLCF), FAE addresses critical gaps in scientific data management by providing:
 
@@ -10,7 +10,7 @@ Developed at the Oak Ridge Leadership Computing Facility (OLCF), FAE addresses c
 * **Plugin architecture** for domain-specific metadata ingestion
 * **Sophisticated query capabilities** for metadata search
 
-FAE complements existing systems like *Constellation* (data publishing) and *DataFed* (federated data management) to create a comprehensive ecosystem for managing scientific data throughout its lifecycle.
+FAE complements *Constellation* (data publishing), covering the ingestion and local management stages that come before publication.
 
 .. toctree::
    :maxdepth: 2

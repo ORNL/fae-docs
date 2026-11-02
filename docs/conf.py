@@ -1,6 +1,6 @@
 # Configuration file for the Sphinx documentation builder.
 #
-# FAE - File Attribute Extension
+# FAE - File Attribute Extensions
 # A command-line tool for local metadata management on POSIX filesystems
 
 import os

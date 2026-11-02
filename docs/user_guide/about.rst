@@ -21,14 +21,27 @@ Scientific data management can be understood as a lifecycle:
 4. **Analysis** — Data is processed, transformed, and interpreted
 5. **Publication** — Data is curated and shared with the broader community
 
-FAE focuses on the **ingestion** step. It captures metadata at the point where data enters the managed environment—before files are moved to long-term storage, before access controls are applied, and before publication workflows begin. Metadata captured during ingestion persists through subsequent stages, supporting discovery and reproducibility throughout the lifecycle.
+Most metadata systems enter this lifecycle late, at curation or publication, after the context of how and why the data was produced has been lost. FAE works on the live filesystem, in the stages where data is still being produced, reorganized, and analyzed. It records metadata at creation and ingestion, keeps it alongside the data while the data is managed and analyzed, and hands it on intact when the data is published.
+
+What FAE Provides in an HPC Environment
+---------------------------------------
+
+- **Metadata that lives with the data.** Metadata is stored as JSON in a ``.fae`` directory inside the directory tree it describes, not in a central database or service. There is no server to deploy or keep running. It works on login nodes and isolated systems, and the metadata moves with the dataset when the ``.fae`` directory is copied or uploaded along with it.
+
+- **Any file format.** Metadata is kept separate from file contents, so it can be attached to binary output, custom formats, and directories. The data files are never modified.
+
+- **Automatic extraction.** Plugins parse files such as input decks, headers, and logs, and attach what they find (``fae <path> ingest``). Metadata is captured without manual entry, including for the failed and exploratory runs nobody would annotate by hand.
+
+- **Search without touching the data.** ``fae <path> find`` evaluates jq-like expressions against metadata only. It never opens the data files, so searching a large tree costs no I/O against the data itself. Results are plain paths that pipe into ``fae - get``, ``jq``, or other shell tools.
+
+- **Shared project spaces.** A repository can be shared with a POSIX group (``fae share``) using ordinary Unix permissions, so a team annotates and searches the same project directory. Nested repositories (``fae subrepo``) let individual users or sub-projects keep their own metadata while a search from the parent spans all of them.
 
 Project Goals
 -------------
 
-FAE was created to address several challenges at the ingestion stage:
+FAE was created to address several challenges in managing scientific data on HPC systems:
 
-- **Local-first operation**: Many HPC environments require tools that work without network dependencies, whether for security, reliability, or performance reasons.
+- **Local-first operation**: Many HPC environments require tools that work without network dependencies, whether for security, reliability, or performance reasons. FAE's normal operation—the CLI, the daemon, the cache, and queries—never touches the network. The one exception is installing a plugin from an ``http://`` or ``https://`` source, which downloads the plugin over the network. On a system without network access, install plugins from a local path instead.
 
 - **Format and domain agnosticism**: Scientific facilities support diverse file formats from custom codes across many disciplines. Embedding metadata in files isn't always possible or practical.
 
@@ -39,10 +52,4 @@ FAE was created to address several challenges at the ingestion stage:
 Integration
 -----------
 
-FAE is designed to complement existing OLCF data management systems:
-
-- **DataFlow**: Data portal for transferring data from network-isolated systems
-- **DataFed**: Federated scientific data management with fine-grained access control
-- **Constellation**: Data publishing platform for curated datasets
-
-Together, these systems support the full data lifecycle—from ingestion and local management through publication and discovery.
+FAE is designed to complement *Constellation*, the OLCF data publishing platform for curated datasets. Constellation publishes and describes datasets as a whole; it does not provide search over the domain-specific metadata of the individual files inside a dataset. FAE fills that gap: the keys and values recorded for each file, whether set by hand or extracted by a plugin, can be searched with ``fae <path> find`` using the terms of the user's own scientific domain.
