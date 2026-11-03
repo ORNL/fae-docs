@@ -182,10 +182,9 @@ A directory without a plugin.json must be refused without a traceback.
 
 .. code-block:: console
 
-   $ cd 'repo' && fae plugin install 'plugin_src/not-a-plugin'
-   Exit code: 1
+   $ cd 'repo' && fae plugin install 'plugin_src/not-a-plugin'; echo "exit=$?"
    ERROR Provided plugin directory path is not valid plugin_src/not-a-plugin, unable to locate plugin.json
-   completed without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -204,14 +203,13 @@ A missing plugin path must be refused without a traceback.
 
 .. code-block:: console
 
-   $ cd 'repo' && fae plugin install 'plugin_src/no-such-directory'
-   Exit code: 1
+   $ cd 'repo' && fae plugin install 'plugin_src/no-such-directory'; echo "exit=$?"
    ERROR Unsupported plugin package 'plugin_src/no-such-directory' you must provide a valid path to:
     - plugin folder
     - plugin .zip file
     - plugin .tar.gz file
     - or a url that when downloaded resolves to one of the above.
-   completed without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip

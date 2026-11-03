@@ -12,7 +12,9 @@ provides.
 
 THE RECORD IS FOR RE-INGESTING. Re-ingesting REPLACES the keys the plugin
 provides and REMOVES the ones it provided before and no longer emits;
-everything else in the document -- keys set by hand -- is left alone.
+everything else in the document -- keys set by hand -- is left alone. A
+file whose document the plugin reproduces exactly is left alone entirely:
+nothing is rewritten, and the report counts it as up to date.
 Plugins are installed per repository, so the recorded version can only
 differ from the installed one after a newer plugin was installed here.
 Re-ingesting is allowed when the installed plugin is compatible: the same
@@ -46,8 +48,7 @@ The document is at the top level
 .. code-block:: console
 
    $ fae repo/run.tlog get temperature
-   300
-   4.3 The document is at the top level
+   "300"
 
 
 .. _example_plugin_ingest_test_4_4:
@@ -70,8 +71,7 @@ A re-ingest stores the new value
 .. code-block:: console
 
    $ fae repo/run.tlog get temperature
-   301
-   4.5 A re-ingest stores the new value
+   "301"
 
 
 .. _example_plugin_ingest_test_4_6:
@@ -94,8 +94,7 @@ Hand-set keys outside the plugin survive
 .. code-block:: console
 
    $ fae repo/run.tlog get owner
-   me
-   4.7 Hand-set keys outside the plugin survive
+   "me"
 
 
 .. _example_plugin_ingest_test_4_8:
@@ -125,6 +124,19 @@ Checked: test\_string\_equal:
    :class: tip
 
    ✓ This example is verified by test ``test_4_10``.
+
+
+.. _example_plugin_ingest_test_4_10a:
+
+... and the report counts it as up to date
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Checked: test\_output\_contains: Up to date, nothing written: 1 file (fae\_testplug)
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_4_10a``.
 
 
 .. _example_plugin_ingest_test_4_11:
@@ -165,8 +177,7 @@ The new output is stored
 .. code-block:: console
 
    $ fae repo/run.tlog get temperature
-   302
-   4.13 The new output is stored
+   "302"
 
 
 .. _example_plugin_ingest_test_4_14:
@@ -180,9 +191,12 @@ Run, expecting exit code 1
 
 .. code-block:: console
 
-   $ fae ./run.tlog ingest
-   (exit code 1)
-   4.14 A major bump on the only file exits non-zero
+   $ fae ./run.tlog ingest; echo "exit=$?"
+   1 file matched for ingestion; 1 parallel ingestion worker; execution mode: one-shot.
+   ERROR repo/run.tlog: stored metadata came from fae_testplug 0.2.0; installed is 1.0.0.
+     Re-run with --upgrade to replace it, or install fae_testplug 0.x.
+   ERROR nothing was ingested: all 1 file(s) failed.
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -241,8 +255,7 @@ The refused file keeps its metadata
 .. code-block:: console
 
    $ fae repo/run.tlog get temperature
-   302
-   4.18 The refused file keeps its metadata
+   "302"
 
 
 .. _example_plugin_ingest_test_4_19:
@@ -309,8 +322,7 @@ Checked: test\_string\_equal: fae\_testplug 1.0.0
 .. code-block:: console
 
    $ fae repo/run.tlog get temperature
-   303
-   4.23 --upgrade stores the new output
+   "303"
 
 
 .. _example_plugin_ingest_test_4_24:
@@ -333,6 +345,5 @@ Two --from inputs: keys only the earlier names survive
 .. code-block:: console
 
    $ fae repo/target.bin get only_a
-   yes
-   4.25 Two --from inputs: keys only the earlier names survive
+   "yes"
 
