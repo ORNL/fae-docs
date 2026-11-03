@@ -65,9 +65,10 @@ What completes where
    * - ``fae``
      - Commands (``status``, ``init``, ``share``, ``cache``, ...), flags and
        the files and directories here.
-   * - ``fae -``
+   * - ``fae -`` and a space
      - The commands that read paths from standard input: ``set``, ``get``,
-       ``rm``, ``find``, ``ingest`` (see :ref:`pipelines`).
+       ``rm``, ``find``, ``ingest`` (see :ref:`pipelines`), plus flags and
+       more paths. ``edit`` is not offered.
    * - ``fae <path>``
      - What you can do to it: ``set``, ``get``, ``rm``, ``edit``, ``find``,
        ``ingest``, plus flags and more paths.
@@ -114,12 +115,17 @@ elements. If you type an index yourself, completion keeps it:
    .people[].name   .people[].role
 
 **Keys with spaces or other special characters** are offered in quoted form,
-ready to use. Typing the start of the bare name is enough:
+ready to use. Typing the start of the bare name is enough. Unquoted, the
+quotes and the space are escaped for the shell; inside a quoted query, they
+are written as they are:
 
 .. code-block:: console
 
    $ fae . find .my<Tab>
-   $ fae . find '."my key"'
+   $ fae . find .\"my\ key\"
+
+   $ fae . find '.my<Tab>
+   $ fae . find '."my key"
 
 Values
 ------
@@ -133,11 +139,10 @@ the values that key holds across the repository:
 
    * - Kind of value
      - What is offered
-   * - Short words (up to 20 different values, each a single word of up to
-       32 characters)
-     - Each of them: ``done``, ``failed``, ``running``.
-   * - Other text (longer or more varied strings)
-     - ``""``, as a reminder to type a string.
+   * - Text
+     - The first 20 different strings seen: ``done``, ``failed``,
+       ``running``. A string with spaces is offered in double quotes,
+       ready to use.
    * - Numbers
      - The smallest and largest values seen, as a guide to the range:
        ``275``, ``450.5``.
@@ -150,6 +155,20 @@ the values that key holds across the repository:
 
 ``>``, ``<``, ``>=`` and ``<=`` offer only numbers. A text value that would
 otherwise read as a number or a keyword is offered with quotes.
+
+**Not every string is offered.** Completion remembers at most 20 different
+strings for each key, the first 20 it sees. It also leaves out a string
+longer than 32 characters, or one that contains a quote, a backslash or a
+control character, since a query cannot spell those. When it has left any
+out, the listing ends with a note that is shown but never inserted:
+
+.. code-block:: text
+
+   more values exist; only the first 20 are cached for completion
+
+or, if none of the strings it kept matches what you have typed,
+``no cached match; more values exist than are cached for completion``. The
+value you want may still be in your metadata: type it in full.
 
 .. code-block:: console
 
@@ -187,11 +206,13 @@ open, so ``)`` is offered only when one needs closing.
 zsh shows suggestions in groups
 -------------------------------
 
-In zsh, suggestions are grouped under headings such as *metadata keys*,
-*comparison operators*, *logical operators*, *parentheses*, *value range
-(min/max)*, *known values*, *free-form string*, *commands*, *flags* and
-*paths*. If you have set a ``format`` style for zsh completion, your style
-is used for the headings.
+In zsh, suggestions are grouped under headings: *commands*, *metadata
+commands*, *flags*, *paths*, *metadata keys*, *separator* (the ``=`` in
+``set``), *comparison operators*, *logical operators*, *parentheses*, *value
+range (min/max)*, *known values*, *boolean*, *null* and *container* (``{}``
+and ``[]``). Notes such as "more values exist" are shown below the groups.
+If you have set a ``format`` style for zsh completion, your style is used
+for the headings.
 
 Keeping suggestions up to date
 ------------------------------
