@@ -10,7 +10,7 @@ and ingesting metadata all work without it. It is a convenience, done on a
 best-effort basis (see `Best effort, by design`_), and you can turn it off
 (see `Turning the daemon off`_).
 
-.. Example output on this page was captured by hand from FAE 3.7.1; the test
+.. Example output on this page was captured by hand from FAE 3.7; the test
    suite does not record daemon output for the docs. Paths are shown as
    /path/to/... and the host name as <host>.
 
@@ -157,10 +157,10 @@ responding:
 .. code-block:: console
 
    $ fae setup
-   Daemon started (v3.7.1).
+   Daemon started (v3.7.2).
 
-It prints ``Daemon already running (v3.7.1).`` when the right version is
-already running, and ``Daemon replaced with v3.7.1.`` when it replaced one.
+It prints ``Daemon already running (v3.7.2).`` when the right version is
+already running, and ``Daemon replaced with v3.7.2.`` when it replaced one.
 
 So that the daemon starts again after a reboot, ``fae setup`` also adds one
 ``@reboot`` entry to your user crontab that starts the daemon from the
@@ -223,11 +223,11 @@ Turning autostart off does not stop a daemon that is already running; run
 .. code-block:: console
 
    $ fae daemon start
-   Daemon started (v3.7.1).
+   Daemon started (v3.7.2).
    $ fae daemon start
-   Daemon already running (v3.7.1).
+   Daemon already running (v3.7.2).
    $ fae daemon restart
-   Daemon restarted (v3.7.1).
+   Daemon restarted (v3.7.2).
    $ fae daemon stop
    Daemon stopped.
 
@@ -250,7 +250,7 @@ state directory it belongs to:
 .. code-block:: console
 
    $ fae daemon status
-   HEALTHY pid=3334284 version=3.7.1 global_state=/home/alice/.fae-global
+   HEALTHY pid=3334284 version=3.7.2 global_state=/home/alice/.fae-global
 
 .. list-table::
    :header-rows: 1
@@ -281,7 +281,7 @@ watching this repository:
 .. code-block:: text
 
    Daemon Service Health (<host>)
-       HEALTHY v3.7.1 — watching this repository
+       HEALTHY v3.7.2 — watching this repository
 
 A repository the daemon is not watching is shown as ``NOT watching this
 repository``, usually because you have not run ``fae init`` in it yourself

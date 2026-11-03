@@ -4,5 +4,5 @@
 
    $ cd 'repo' && FAE_REPO_EDITOR='list-editor' fae ./bad.txt edit; echo "exit=$?"
    ERROR bad.txt: the file must contain a single JSON object, got list
-     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-8l40ndd4.json
+     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-w9uki1oh.json
    exit=1

@@ -6,7 +6,7 @@ A FAE repository can live inside another one: a project-wide repository at
 can be shared or published on its own. A nested repository is a
 **subrepository**.
 
-.. Example output on this page was captured from FAE 3.7.1; absolute paths
+.. Example output on this page was captured from FAE 3.7; absolute paths
    are shortened to /project/phoenix.
 
 Where metadata goes

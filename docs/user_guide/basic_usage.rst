@@ -348,9 +348,8 @@ command, including another ``find``:
   .. include:: ../api/snippets/set_get/test_40_10.rst
 
 **edit refuses** ``-``. It opens each file in your editor, which needs the
-terminal, so it cannot also take its paths from a pipe. The refusal is a
-usage error, exit ``2``, and currently comes from the argument parser, which
-reports ``-`` as an invalid action. Name the files instead:
+terminal, so it cannot also take its paths from a pipe. It says so and exits
+``2``, the code of a usage error; name the files instead:
 
 .. include:: ../api/snippets/edit/test_6_4.rst
 

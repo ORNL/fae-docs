@@ -9,7 +9,7 @@ Plugins are installed **per repository**: each repository has its own set,
 and a nested repository does not use its parent's (see :doc:`subrepos`).
 
 .. Examples on this page marked "captured" were run by hand against FAE
-   3.7.1, because the test suite does not record them yet; the rest are
+   3.7, because the test suite does not record them yet; the rest are
    test-suite snippets. Captured paths are shown as /path/to/project.
 
 Installing and Listing Plugins

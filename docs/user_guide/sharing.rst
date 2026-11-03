@@ -6,7 +6,7 @@ directory an administrator has prepared for sharing (see
 `Sharing at fae init`_). A private repository's ``.fae`` directory is
 owner-only (``0700``), so nobody else can reach anything inside it.
 
-.. Example output on this page was captured from FAE 3.7.1 unless it is a
+.. Example output on this page was captured from FAE 3.7 unless it is a
    test-suite snippet; paths are shown as /path/to/project and the group as
    <group>.
 
@@ -321,14 +321,8 @@ question:
 
    Proceed? [y/N]
 
-Answering no prints ``Nothing changed.`` and changes no permissions.
-
-.. warning::
-
-   Declining ``fae share set --private`` currently still records the policy
-   as private, although no permission is changed. ``fae share status`` then
-   reports a conflict between the record and the tree. Run ``fae share set
-   <group>`` to restore the record.
+Answering no prints ``Nothing changed.`` and changes nothing, neither the
+permissions nor the recorded policy.
 
 Exit codes: ``0`` when the tree converged; ``1`` for a usage error such as an
 unknown group; ``77`` when you are not a member of the group; ``78`` when the

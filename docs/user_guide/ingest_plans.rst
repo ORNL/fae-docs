@@ -99,7 +99,7 @@ A plan file has four kinds of entries:
    plugins = ["fae_cfg"]
 
 ``version``
-   Required. The plan format version. FAE 3.7.1 reads ``version = 1``, and a
+   Required. The plan format version. FAE 3.7.2 reads ``version = 1``, and a
    plan with any other version is refused with an error naming the version
    this FAE reads.
 

@@ -6,7 +6,7 @@ health of your daemon on this machine, how many tracked files are still
 present, the find cache, damaged metadata, and *orphaned* metadata whose file
 is no longer where it was recorded.
 
-.. Example output on this page was captured from FAE 3.7.1; paths are shown
+.. Example output on this page was captured from FAE 3.7; paths are shown
    as /path/to/project.
 
 .. code-block:: console
@@ -217,7 +217,7 @@ on the machine where you run the command:
 .. code-block:: text
 
    Daemon Service Health (<host>)
-       HEALTHY v3.7.1 — watching this repository
+       HEALTHY v3.7.2 — watching this repository
 
 * ``HEALTHY … — NOT watching this repository``, followed by ``(repository not
   registered; run `fae init` here to register it)``: the daemon is running,

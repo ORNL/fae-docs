@@ -10,7 +10,7 @@ import sys
 project = 'FAE'
 copyright = '2025, Oak Ridge National Laboratory'
 author = 'OLCF Data Management Team'
-release = '3.7.1'
+release = '3.7.2'
 version = '3.7'
 
 # -- General configuration ---------------------------------------------------

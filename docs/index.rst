@@ -40,6 +40,7 @@ FAE complements *Constellation* (data publishing), covering the ingestion and lo
    user_guide/sharing
    user_guide/subrepos
    user_guide/hpc
+   user_guide/publishing
 
 .. toctree::
    :maxdepth: 2

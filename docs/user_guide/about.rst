@@ -52,4 +52,4 @@ FAE was created to address several challenges in managing scientific data on HPC
 Integration
 -----------
 
-FAE is designed to complement *Constellation*, the OLCF data publishing platform for curated datasets. Constellation publishes and describes datasets as a whole; it does not provide search over the domain-specific metadata of the individual files inside a dataset. FAE fills that gap: the keys and values recorded for each file, whether set by hand or extracted by a plugin, can be searched with ``fae <path> find`` using the terms of the user's own scientific domain.
+FAE is designed to complement *Constellation*, the OLCF data publishing platform for curated datasets. Constellation publishes and describes datasets as a whole; it does not provide search over the domain-specific metadata of the individual files inside a dataset. FAE fills that gap: the keys and values recorded for each file, whether set by hand or extracted by a plugin, can be searched with ``fae <path> find`` using the terms of the user's own scientific domain. See :doc:`publishing` for publishing a dataset's ``.fae`` directory and searching one you have downloaded.

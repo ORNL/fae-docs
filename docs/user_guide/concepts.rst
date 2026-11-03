@@ -168,4 +168,4 @@ Integration with Constellation
 
 FAE complements *Constellation*, the OLCF data publishing platform. Constellation publishes and describes datasets as a whole. A dataset published there can include its ``.fae`` directory, and anyone who downloads that directory can search the metadata of the individual files with ``fae <path> find``, in the terms of the dataset's own scientific domain, before downloading the data itself.
 
-→ See :doc:`about` for more on how FAE and Constellation fit together.
+→ See :doc:`publishing` for publishing a dataset with its metadata and searching a downloaded one, and :doc:`about` for how FAE and Constellation fit together.
