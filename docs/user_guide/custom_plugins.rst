@@ -1,218 +1,510 @@
 Plugins
 =======
 
-FAE supports a modular plugin architecture for domain-specific metadata ingestion.
+A plugin extracts metadata from a file automatically. ``fae <path> ingest``
+finds the installed plugin that handles a file, runs it, and stores what it
+returns as the file's metadata, alongside anything you set by hand.
 
-Overview
---------
+Plugins are installed **per repository**: each repository has its own set,
+and a nested repository does not use its parent's (see :doc:`subrepos`).
 
-Plugins allow FAE to automatically extract metadata from files based on their format or scientific domain. This is particularly valuable for:
+.. Examples on this page marked "captured" were run by hand against FAE
+   3.7.1, because the test suite does not record them yet; the rest are
+   test-suite snippets. Captured paths are shown as /path/to/project.
 
-- High-throughput environments where manual metadata entry is impractical
-- Domain-specific file formats with rich embedded information
-- AI-driven metadata classification and augmentation
+Installing and Listing Plugins
+------------------------------
 
-Plugins are installed per-repository. See `Configuration <../api/configuration.html>`_ for the directory structure and ``plugin.json`` specification.
-
-Plugin Interface
-----------------
-
-A FAE plugin is an executable that accepts a file path as an argument and prints JSON metadata to stdout:
+Install a plugin from inside the repository that will use it:
 
 .. code-block:: console
 
-   $ python3 ./bin/plugin.py /path/to/input.nw
-   {
-     "basis_set": {
-       "spherical": true,
-       "default": "aug-cc-pvdz"
-     },
-     "method": {
-       "primary": "rimp2",
-       "scf": {
-         "type": "RHF",
-         "max_iterations": 100,
-         "threshold": "1e-7"
-       }
-     },
-     "geometry": {
-       "units": "angstrom",
-       "num_atoms": 18,
-       "elements": ["O", "H"]
-     }
-   }
+   $ fae plugin install ../src/linecount
+   linecount: unverifiable: plugin.json declares no remote
+   Installed plugin linecount   0.1.0
 
-That's the entire contract. FAE captures the JSON output and applies it as metadata.
+``fae plugin install`` accepts:
+
+* a plugin directory (the one holding ``plugin.json``);
+* a ``.zip`` or ``.tar.gz`` archive of one;
+* an ``http://`` or ``https://`` URL of such an archive.
+
+A plain ``.tar`` or ``.tgz`` file and git URLs are not accepted. Anything
+that is not one of these, including a path that does not exist, is refused
+with the list of what is:
+
+.. include:: ../api/snippets/plugin_ingest/test_1_14.rst
+
+A directory without a ``plugin.json`` is refused too:
+
+.. include:: ../api/snippets/plugin_ingest/test_1_13.rst
+
+The plugin is copied into ``.fae/plugins/ingest/<name>/``, under the name in
+its ``plugin.json``. The line ``unverifiable: plugin.json declares no
+remote`` means the plugin does not say where it was published, so FAE cannot
+check the copy against its source; see `Trusting Plugins`_.
+
+Installing a plugin that is already installed, at the same or an older
+version, asks before overwriting it. Without a terminal to ask at, nothing is
+installed; ``--yes`` answers yes:
+
+.. code-block:: console
+
+   $ fae plugin install ../src/linecount
+   Plugin linecount is already installed.
+   Overwrite the installed plugin and rebuild its environment? [y/N] Installation cancelled.
+
+A newer version installs without asking.
+
+List what is installed:
+
+.. code-block:: console
+
+   $ fae plugin ls
+   Plugins:
+    - linecount : 0.1.0   environment: ok   trust: trusted   cf5106a2b4bc
+
+``environment`` says whether the plugin's Python environment is built and
+usable; ``trust`` and the hash are explained below.
+
+``fae plugin`` has three subcommands: ``ls``, ``install`` and ``trust``.
+There is no command to remove a plugin.
+
+Each plugin's Python environment
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Installing a plugin builds a private Python environment for it from its
+``requirements.txt``. The environment is **yours, not the repository's**: it
+is kept in your global state directory (``~/.fae-global/plugins/``, or
+``$FAE_PLUGIN_STORE``), and plugins with identical requirements share one.
+Building it needs network access only if ``requirements.txt`` lists packages
+to download.
+
+Because the environment is not part of the repository, it is missing for
+anyone else who uses the repository, and in a fresh clone. They build it
+with ``fae plugin install`` and no argument, which rebuilds the environment
+of every installed plugin they trust.
+
+Trusting Plugins
+----------------
+
+A plugin is a program, and ingest runs it as you, with your permissions. So
+FAE runs a plugin only when **you** have approved its exact content. Approval
+is:
+
+* **per user.** It is recorded in your global state directory
+  (``~/.fae-global/plugin_trust.json``), not in the repository.
+* **tied to the plugin's content**, by a hash of every file in it, not to its
+  name or version. If any file in the plugin changes, it is no longer
+  trusted, even if its version number did not change.
+
+``fae plugin install`` trusts what it installs. ``fae plugin ls`` shows each
+plugin's state for you:
+
+``trusted``
+   You approved this exact content.
+``untrusted``
+   Someone else installed it, and you have not approved it.
+``changed``
+   You approved it, but its files have changed since.
+
+**When a plugin is not trusted, ingest skips the files it would handle.** At
+a terminal, ingest first shows you the plugin and asks whether to trust it.
+Without a terminal, as in a batch job, it skips them and says how to approve
+it:
+
+.. code-block:: console
+
+   $ fae run2.log ingest
+   0 files matched for ingestion; 0 parallel ingestion workers; execution mode: one-shot.
+   ERROR linecount 0.1.0 in /path/to/project is not trusted on your account (content 34525ab064ec) -- 1 target not ingested.
+     Review and approve it with:  cd /path/to/project && fae plugin trust linecount
+   ERROR nothing was ingested: all 1 file(s) failed.
+
+``fae plugin trust NAME`` shows what you are approving: where the plugin is,
+every file in it with its size, exactly what pip will install, and, if you
+approved an earlier version, which files changed. At a terminal it then asks
+``Trust linecount 0.1.0 (34525ab064ec) on your account? [y/N]``; the default
+is no. Without a terminal it shows the same review and refuses, so that
+nothing is approved by accident; add ``--yes`` to approve:
+
+.. code-block:: console
+
+   $ fae plugin trust linecount --yes
+   linecount 0.1.0   (not trusted on your account)
+     content    blake3:34525ab064ec711c9f2c2caebf541299a83802dc59ef2703ae8cd6f63256b60e
+     location   /path/to/project/.fae/plugins/ingest/linecount
+     files      3, 645 bytes
+       446  bin/plugin.py
+       199  plugin.json
+         0  requirements.txt
+     requirements.txt   what pip will install, in full:
+       | (empty)
+     SOURCE     none declared in plugin.json
+     unverifiable: plugin.json declares no remote
+     A match proves only that this copy is what that URL serves; it is worth what you know of the URL.
+   Trusted linecount 0.1.0 (34525ab064ec).
+     Next, build its environment:  cd /path/to/project && fae plugin install
+
+``fae plugin trust --all`` reviews every installed plugin at once.
+
+.. important::
+
+   **Using a plugin someone else installed** takes two steps, in this order:
+   approve it, then build your environment for it.
+
+   .. code-block:: console
+
+      $ fae plugin trust linecount
+      $ fae plugin install
+
+   ``fae plugin install`` refuses to build an environment for a plugin you
+   have not trusted.
+
+   **Editing an installed plugin in place** changes its content, so it stops
+   running for every user, you included, until each of them approves it
+   again. Change a plugin by editing its source and installing it again with
+   a new version.
+
+``FAE_PLUGIN_TRUST=all`` runs every plugin without asking and without
+recording an approval. It is meant for automated environments such as CI,
+where the plugins are known; do not set it in an interactive shell.
+
+A plugin that other users can write to (it, or a directory above it, is
+world-writable) could be changed by anyone, so approving or installing it
+needs ``--allow-world-writable`` as well.
+
+Ingesting Files
+---------------
+
+Ingest one file, several, or a whole tree with ``-r``:
+
+.. code-block:: console
+
+   $ fae run1.log ingest
+   1 file matched for ingestion; 1 parallel ingestion worker; execution mode: one-shot.
+   Files and Directories Ingested:
+   - /path/to/project/run1.log using linecount plugin
+
+   $ fae . -r ingest
+   2 files matched for ingestion; 2 parallel ingestion workers; execution mode: one-shot.
+   Files and Directories Ingested:
+   - /path/to/project/run2.log using linecount plugin
+
+   Up to date, nothing written: 1 file (linecount)
+
+A file whose metadata the plugin reproduces exactly is left alone and counted
+as **up to date**. The plugin still runs on it.
+
+Which plugin handles a file
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Each plugin's ``plugin.json`` says which files it handles (see
+:ref:`plugin-configuration`). For each file, FAE:
+
+#. leaves out any plugin that lists the file's name or extension as
+   unsupported;
+#. for a directory, prefers a plugin whose ``dir_rules`` list names that are
+   all directly inside it;
+#. prefers a plugin naming the file's exact name, then one naming its
+   extension, then one that accepts any extension (``*``).
+
+If more than one plugin is still left, the **first by name** is used, and
+ingest says so:
+
+.. code-block:: text
+
+   INFO .ex is claimed by another_ex and my_example; chose another_ex (first by name). Name one explicitly with --use.
+
+.. warning::
+
+   Installing another plugin that handles the same files can change which
+   plugin ingest uses for them, including for files already ingested. Name
+   the plugin with ``--use`` when it matters.
+
+A file you name that no plugin handles is a warning, and nothing is
+ingested. With ``-r``, such files are counted instead:
+
+.. code-block:: console
+
+   $ fae notes.md ingest
+   0 files matched for ingestion; 0 parallel ingestion workers; execution mode: one-shot.
+   WARNING /path/to/project/notes.md: no ingest plugin in /path/to/project matches this file.
+     Name one explicitly with --use <plugin>, or see `fae plugin ls`.
+
+   $ fae . -r ingest
+   ...
+   Skipped, no plugin claims these extensions:
+     .md              1 file
+
+Choosing the plugin: ``--use``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``--use NAME`` runs the named plugin whatever the file is called. It can also
+give a version requirement, in the form pip uses, such as
+``--use 'fae_nwchem>=0.1'``. Only one version of a plugin can be installed in
+a repository, so the requirement is a check, never a choice: if the installed
+version does not satisfy it, nothing runs:
+
+.. include:: ../api/snippets/plugin_ingest/test_2_7a.rst
+
+Metadata from another file: ``--from``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``--from FILE`` runs the plugin on ``FILE`` and stores the result on the path
+you name. This tags a file the plugin cannot read, such as a binary output,
+with metadata from the input file that produced it:
+
+.. code-block:: console
+
+   $ fae output.nc ingest --from input.nw
+
+The plugin is chosen by ``FILE``'s name, unless you add ``--use``. ``FILE``
+itself gains no metadata. ``--from`` can be repeated; metadata from several
+inputs is combined key by key, the later input winning.
+
+Checking first: ``--dry-run``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``--dry-run`` runs the plugins, writes nothing, and shows which keys would be
+added, replaced, removed or left alone, and the document that would result
+(``--json`` prints the same as JSON).
+
+How ingest stores metadata
+--------------------------
+
+A plugin's keys are stored at the **top level** of the file's document,
+exactly as if you had set them by hand, and are searched the same way. Each
+plugin declares the top-level keys it writes (its ``provides``), and FAE
+records that it **owns** them.
+
+**Re-ingesting replaces what the plugin owns, and keeps the rest.**
+
+* Each key the plugin writes replaces the whole of that key's value; nothing
+  is merged into it.
+* A key the plugin wrote before and no longer writes is removed.
+* Keys you set yourself, and keys other plugins own, are kept.
+
+Changing a key a plugin owns is allowed, but ingest will put it back, and
+``set``, ``rm`` and ``edit`` say so:
+
+.. code-block:: console
+
+   $ fae run1.log set 'linecount.lines=99'
+   INFO 'linecount' was written by linecount 0.1.0; running ingest will replace your value.
+   $ fae run1.log rm linecount
+   INFO 'linecount' was written by linecount 0.1.0; running ingest will restore it.
+
+**Ingest never silently overwrites a key it does not own.** If a key the
+plugin writes already holds a value you set, or one another plugin wrote,
+ingest stops for that file. ``--force`` replaces it:
+
+.. code-block:: console
+
+   $ fae hand.log set 'linecount="mine"'
+   $ fae hand.log ingest
+   1 file matched for ingestion; 1 parallel ingestion worker; execution mode: one-shot.
+   ERROR /path/to/project/hand.log: 'linecount' was not written by linecount; ingesting would replace it.
+     Re-run with --force to replace it.
+   ERROR nothing was ingested: all 1 file(s) failed.
+
+**A new major version of a plugin is refused** over metadata an older major
+version wrote (``1.2.0`` to ``1.3.0`` is fine; ``1.x`` to ``2.0.0`` is not),
+because its keys may mean something different. ``--upgrade`` replaces it:
+
+.. include:: ../api/snippets/plugin_ingest/test_4_14.rst
+
+.. note::
+
+   **Check the messages, not only the exit status.** Ingest exits with an
+   error only when **no** file was ingested. If some files fail and others
+   succeed, it reports each failure and exits ``0``.
 
 Writing a Plugin
 ----------------
 
-A FAE plugin consists of an executable that outputs JSON and a configuration file. Plugins are installed per-repository.
+A plugin is a directory:
 
-→ See `Configuration <../api/configuration.html>`_ for the complete directory structure and ``plugin.json`` specification.
+.. code-block:: text
 
-The Executable
-^^^^^^^^^^^^^^
+   linecount/
+   ├── plugin.json          # required: name, version, and the keys it writes
+   ├── bin/
+   │   └── plugin.py        # required: the program ingest runs
+   └── requirements.txt     # optional: Python packages it needs
 
-Your ``plugin.py`` must:
+``plugin.json`` names the plugin, the top-level keys it writes, and the files
+it handles:
 
-1. Accept a file path as a command-line argument
-2. Parse or analyze the file
-3. Print valid JSON to stdout
-4. Exit with code 0 on success, non-zero on failure
+.. code-block:: json
+
+   {
+     "name": "linecount",
+     "version": "0.1.0",
+     "provides": ["linecount"],
+     "description": "Counts the lines and bytes of a text file",
+     "file_rules": {
+       "supported_extensions": [".log"]
+     }
+   }
+
+``bin/plugin.py`` reads the file named by its first argument and prints its
+metadata as **one JSON object** on standard output:
 
 .. code-block:: python
 
-   #!/usr/bin/env python3
-   """Example plugin that extracts metadata from .example files."""
+   """Example FAE plugin: count the lines and bytes of a text file."""
 
    import json
    import sys
 
-   def extract_metadata(filepath):
-       """Parse the file and return a metadata dictionary."""
-       metadata = {}
-       
-       with open(filepath, 'r') as f:
-           # Your parsing logic here
-           content = f.read()
-           metadata['line_count'] = len(content.splitlines())
-           metadata['size_bytes'] = len(content)
-       
-       return metadata
 
-   if __name__ == '__main__':
-       if len(sys.argv) != 2:
-           print("Usage: plugin.py <filepath>", file=sys.stderr)
-           sys.exit(1)
-       
-       filepath = sys.argv[1]
-       
-       try:
-           metadata = extract_metadata(filepath)
-           print(json.dumps(metadata, indent=2))
-       except Exception as e:
-           print(f"Error: {e}", file=sys.stderr)
-           sys.exit(1)
+   def main(argv=None):
+       argv = sys.argv if argv is None else argv
+       path = argv[1]
+       with open(path, "rb") as f:
+           data = f.read()
+       metadata = {
+           "lines": data.count(b"\n"),
+           "bytes": len(data),
+       }
+       print(json.dumps({"linecount": metadata}))
+       return 0
+
+
+   if __name__ == "__main__":
+       sys.exit(main())
+
+Run it by hand to check it before installing:
+
+.. code-block:: console
+
+   $ python3 linecount/bin/plugin.py run1.log
+   {"linecount": {"lines": 4, "bytes": 25}}
+
+Once installed and ingested, the metadata is under the key the plugin
+declared:
+
+.. code-block:: console
+
+   $ fae run1.log get
+   {
+       "linecount": {
+           "lines": 4,
+           "bytes": 25
+       }
+   }
+   $ fae . -r find 'linecount.lines > 3'
+   run1.log
+
+The rules a plugin must follow
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* **It is a Python program at** ``bin/plugin.py``. FAE runs it with the
+  plugin's own Python environment, as ``python bin/plugin.py <path>``; a
+  shebang line or executable bit is ignored. ``fae plugin install`` does not
+  check that ``bin/plugin.py`` exists, but ingest fails without it.
+* **Its name** must be letters, digits and underscores, not starting with a
+  digit: ``linecount`` or ``fae_nwchem``, not ``fae-nwchem``. The name is how
+  ``--use`` and ``fae plugin ls`` refer to it.
+* **It prints one JSON object.** A list or any other value is refused.
+* **Every top-level key it prints must be listed in** ``provides``. A plugin
+  that prints any other key is refused for that file, and nothing is stored:
+
+  .. code-block:: text
+
+     ERROR /path/to/project/a.txt (plugin stray): stray emitted extra, which it does not declare in 'provides'. Declared: stray.
+
+  Putting everything under one key named after the plugin, as above, keeps
+  ``provides`` to a single entry and keeps the plugin's keys from colliding
+  with anyone else's.
+* **It is given an absolute path.** It runs from a private copy of the plugin
+  in your global state directory, with your current directory as its working
+  directory. Open its own files relative to ``__file__``, never relative to
+  the working directory.
+* **Exit 0 on success.** On a non-zero exit, nothing it printed is stored, and
+  what it wrote on standard error is shown in the error. On success, standard
+  error is discarded.
 
 Dependencies
 ^^^^^^^^^^^^
 
-List Python dependencies in ``requirements.txt``:
+List the Python packages the plugin needs in ``requirements.txt``, in pip's
+format:
 
 .. code-block:: text
 
    numpy>=1.20
    h5py
 
-FAE creates an isolated virtual environment for each plugin during installation.
+They are installed into the plugin's environment when the plugin is
+installed (see `Each plugin's Python environment`_), and shown in full to
+anyone approving it.
 
-Installing Plugins
-------------------
+Faster start-up: warm fork
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Plugins can be installed from multiple sources:
+By default each file starts a new Python process (``execution mode:
+one-shot``). A plugin that imports large libraries can instead ask to be
+imported once and forked for each file:
 
-.. code-block:: console
+.. code-block:: json
 
-   # From a local directory (where plugin.json is located)
-   $ fae plugin install /path/to/my_plugin
+   "execution": {
+     "runner": "python-fork-v1",
+     "entrypoint": "bin/plugin.py:main",
+     "preload_modules": ["numpy"]
+   }
 
-   # From an archive
-   $ fae plugin install /path/to/plugin.tar.gz
-   $ fae plugin install /path/to/plugin.tar
-   $ fae plugin install /path/to/plugin.zip
+``main`` is then called with the same argument list, and its return value is
+the exit status. Each forked process has no standard input, and the thread
+settings of common numerical libraries (``OMP_NUM_THREADS``,
+``OPENBLAS_NUM_THREADS``, ``MKL_NUM_THREADS`` and ``NUMEXPR_NUM_THREADS``)
+default to ``1`` unless you set them. Writing ``main(argv)`` as in the
+example above makes a plugin work either way.
 
-   # From a URL
-   $ fae plugin install https://github.com/ORNL/fae-nwchem/archive/refs/tags/v0.0.0.zip
+How many plugins run at once
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This copies the plugin to ``.fae/plugins/ingest/<name>/`` and creates the virtual environment.
+Ingest runs up to ``FAE_CONCURRENCY`` plugin processes at once (the
+``concurrency`` setting; see :doc:`../api/configuration`). Each is told its
+share in ``FAE_PLUGIN_WORKERS``, which is ``1`` for an ordinary plugin. On a
+batch system, set ``FAE_CONCURRENCY`` to the number of CPUs the job reserved.
 
-Using Plugins
--------------
+More
+^^^^
 
-Basic Ingestion
-^^^^^^^^^^^^^^^
+``plugin.json`` can also claim whole directories, describe every file in a
+directory in one run, declare parameters and input files (``--param`` and
+``--input``), and say where the plugin is published. ``--plan`` routes files
+to plugins with a TOML file instead of per-command options. See
+:ref:`plugin-configuration` for every field and :doc:`../api/ingest/index`
+for these features.
 
-Ingest metadata from files matching plugin rules:
+Limits
+------
 
-.. code-block:: console
+* **No time or output limit.** A plugin that hangs makes ingest hang, and its
+  output is held in memory.
+* **No sandbox.** A plugin runs as you, with your environment, your files and
+  your network access. Trust only plugins you have reviewed.
+* **A broken plugin can stop a whole run.** A plugin with no
+  ``bin/plugin.py`` installs without complaint, but ``fae . -r ingest`` then
+  fails, including for files other plugins handle.
+* **A file that does not exist is still passed to the plugin**, so the error
+  you see is the plugin's own.
 
-   $ fae *.nw -r ingest
+Example: the NWChem Plugin
+--------------------------
 
-FAE selects the appropriate plugin based on file extension.
-
-Specifying a Plugin
-^^^^^^^^^^^^^^^^^^^
-
-Use ``--use`` to explicitly select a plugin:
-
-.. code-block:: console
-
-   $ fae ./datafile ingest --use my-example-plugin
-
-Applying Metadata from Another File
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Use ``--from`` to extract metadata from one file and apply it to another:
-
-.. code-block:: console
-
-   $ fae ./target_file ingest --from ./source.nw
-
-This is useful when you want to tag files that the plugin cannot directly parse (e.g., binary outputs) with metadata extracted from an associated input file.
-
-Combine both flags to specify the plugin explicitly:
-
-.. code-block:: console
-
-   $ fae ./target_file ingest --from ./source.nw --use fae-nwchem
-
-Ingestion Behavior
-^^^^^^^^^^^^^^^^^^
-
-Ingestion uses ``set`` semantics:
-
-- Existing metadata keys are overwritten with new values
-- Metadata keys not present in the ingested data are preserved
-- Ingestion does not wipe existing metadata
-
-AI-Driven Plugins
------------------
-
-Plugins can incorporate AI/ML models for intelligent metadata extraction. The interface remains the same—your plugin simply uses a model internally:
-
-.. code-block:: python
-
-   #!/usr/bin/env python3
-   """AI-powered classification plugin."""
-
-   import json
-   import sys
-   import torch
-
-   def classify(filepath):
-       model = torch.load('classifier.pt')
-       features = extract_features(filepath)
-       prediction = model.predict(features)
-       
-       return {
-           'ai_classification': prediction,
-           'confidence': float(model.confidence),
-       }
-
-   if __name__ == '__main__':
-       filepath = sys.argv[1]
-       print(json.dumps(classify(filepath), indent=2))
-
-Example: NWChem Plugin
-----------------------
-
-A practical example extracting metadata from NWChem computational chemistry files:
+The NWChem plugin, ``fae_nwchem``, reads NWChem input decks (``.nw``) and
+stores what it finds under the key ``nwchem``. :doc:`quickstart` walks
+through installing and using it. Its metadata is searched under that key:
 
 .. code-block:: console
 
-   $ fae plugin install /path/to/fae-nwchem
+   $ fae . -r find 'nwchem.method.scf.type == "RHF" and nwchem.geometry.num_atoms > 2'
 
-   $ fae *.nw -r ingest
-
-   $ fae . -r find '.method.scf.type == "RHF" and .geometry.num_atoms > 10'
+A plugin that uses a machine-learning model works the same way: load the
+model in ``main``, from a path relative to ``__file__``, classify the file,
+and print the result under the plugin's key.
