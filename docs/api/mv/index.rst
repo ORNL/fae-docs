@@ -7,7 +7,7 @@ file's metadata to the new path, within a repository or between repositories.
 Moves made while no daemon is watching are not tracked.
 
 See :ref:`move-matching` for how the daemon recognises a moved file, and
-`Background Daemon <../../user_guide/daemon.html>`_ for running it.
+:doc:`../../user_guide/daemon` for running it.
 
 
 .. _examples_mv:

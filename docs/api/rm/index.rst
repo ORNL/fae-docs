@@ -1,31 +1,71 @@
 RM
 ==
 
-Removes metadata from a file: a single key, or all of it.
+``rm`` removes metadata: one key, or all of a path's metadata. It never
+touches the file itself. This page is the full reference; the test examples
+at the end of the page show these cases as the test suite records them.
+
+.. Outputs on this page not taken from a test were captured by hand from FAE
+   3.7.2 on 2026-11-03, in a scratch repository. Error messages print absolute
+   paths; the repository's path is shown as /data/run7.
 
 Syntax
 ^^^^^^
 
 .. code-block:: console
 
-   $ fae <file> rm <key>
-   $ fae <file> rm
+   $ fae <path>... rm 'KEY'
+   $ fae <path>... rm
+   $ fae <dir> -r rm 'KEY'
+   $ fae <dir> -r rm [-y]
+   $ fae - rm ['KEY']
 
-What it removes
-^^^^^^^^^^^^^^^
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
 
-``rm <key>`` removes one key path and everything beneath it. Keys use the same
-dot and bracket notation as ``set`` and ``get`` (``experiment.temperature``,
-``colors[0]``, ``colors[-1]``). Removing the last child of a nested key leaves
-the parent as an empty object (``{"empty": {}}``); the parent key itself stays.
+   * - Option
+     - Effect
+   * - ``-y``, ``--yes``
+     - With ``-r`` and no key, remove without asking. Goes before any key.
 
-``rm`` with no key removes all of the file's metadata, and FAE stops tracking
-the file.
+Removing one key
+^^^^^^^^^^^^^^^^
+
+``rm KEY`` removes that key and everything beneath it, and leaves the rest of
+the document as it was. Keys use the same syntax as ``set`` and ``get``:
+
+* **Dots** for nested keys: ``rm experiment.temperature``.
+* **Quoted keys** for keys with other characters: ``rm '"special-key"'``.
+* **Indexes** remove one list element, and the elements after it move down:
+  ``rm 'colors[0]'`` on ``["r", "g", "b"]`` leaves ``["g", "b"]``;
+  ``rm 'colors[-1]'`` removes the last.
+
+**One key per command.** A second key is not a second removal; it is joined
+to the first and refused:
+
+.. code-block:: console
+
+   $ fae a.txt rm k extra
+   ERROR Invalid query syntax pattern: '.k extra'
+
+Run ``rm`` once for each key.
+
+**A missing key is an error:**
+
+.. code-block:: console
+
+   $ fae a.txt rm nokey
+   ERROR Key not found: nokey
+
+Removing the last child of an object leaves the object, empty:
+``{"empty": {"x": 1}}`` becomes ``{"empty": {}}``. The file still has
+metadata and stays tracked.
 
 Removing the last key
 ^^^^^^^^^^^^^^^^^^^^^
 
-If ``rm <key>`` removes the only key the file had left, the file ends where
+If ``rm KEY`` removes the only top-level key a file had, the file ends where
 ``rm`` with no key would: it is no longer tracked. FAE says so, because you
 did not ask for it in so many words:
 
@@ -34,36 +74,108 @@ did not ask for it in so many words:
    $ fae myfile.txt set name=apple
    $ fae myfile.txt rm name
    INFO myfile.txt: no metadata left, no longer tracked
-   $ fae myfile.txt get
-   ERROR myfile.txt: no metadata
+   $ fae myfile.txt get; echo "exit=$?"
+   exit=3
 
-A file that still has other keys stays tracked. Setting any key on the file
-tracks it again.
+``get`` prints nothing for an untracked file and exits ``3``; ``get -v`` adds
+``ERROR myfile.txt: no metadata``. Setting any key on the file tracks it
+again.
+
+Removing everything
+^^^^^^^^^^^^^^^^^^^
+
+``rm`` with no key removes all of the path's metadata, and FAE stops tracking
+it. There is no confirmation and no undo. It prints nothing.
+
+On a **directory**, without ``-r``, ``rm`` removes only the directory's own
+metadata. The files inside keep theirs; use ``-r`` to reach them.
+
+``rm`` with no key on a path that has no metadata does nothing and exits
+``0``. ``rm KEY`` on such a path is an error:
+
+.. code-block:: console
+
+   $ fae empty.txt rm k
+   ERROR No metadata mapping for /data/run7/empty.txt; nothing to load.
+
+Recursive removal
+^^^^^^^^^^^^^^^^^
+
+With ``-r`` (before ``rm``), every **tracked** path at or below the directory
+is acted on, as ``-r get`` finds them, including entries whose files are
+gone. ``-r`` does not reach into subrepositories.
+
+* **With a key**, the key is removed wherever it exists. Paths without it are
+  counted, not refused, and paths left with no metadata are untracked:
+
+  .. code-block:: console
+
+     $ fae . -r rm k
+     INFO b.txt: no metadata left, no longer tracked
+     INFO Skipped 4 paths without k
+
+* **With no key**, every metadata document under the directory is removed.
+  At a terminal, ``rm`` first lists the paths (up to a limit) and asks
+  ``Proceed? [y/N]``. ``-y`` skips the question.
+
+.. warning::
+
+   **Without a terminal, -r rm does not ask.** In a script, a batch job, or
+   with standard input redirected, ``fae <dir> -r rm`` removes every metadata
+   document under ``<dir>`` at once, and prints nothing. The same is true of
+   ``fae - rm`` with no key: every path piped in loses all its metadata.
+
+Paths from standard input
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``fae - rm KEY`` reads paths from standard input, one per line, taken
+literally, so the output of ``find`` can choose the files:
+
+.. code-block:: console
+
+   $ fae . -r find 'status == "draft"' | fae - rm status
+
+If no paths arrive, ``rm`` warns ``no paths on standard input; nothing to
+do`` and exits ``0``. See :ref:`pipelines`.
 
 Clearing orphaned metadata
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-When a tracked file has been deleted, or moved somewhere FAE cannot follow,
-``fae status`` reports its metadata as *orphaned*. If you no longer want that
-metadata, remove it by the path it was recorded under. The file does not need
-to exist:
+When a tracked file has been deleted, or moved somewhere FAE could not
+follow, ``fae status`` reports its metadata as *orphaned*. To discard it,
+remove it by the path it was recorded under. The file does not need to
+exist:
 
 .. code-block:: console
 
    $ fae gone.txt rm
 
-What is left untouched
-^^^^^^^^^^^^^^^^^^^^^^
+What is refused
+^^^^^^^^^^^^^^^
 
-``rm`` only changes metadata. The file on disk is never modified or deleted.
+**Symbolic links**, and paths through one, are refused; FAE keeps no metadata
+on links:
+
+.. code-block:: console
+
+   $ fae link.txt rm
+   ERROR /data/run7/link.txt is a symbolic link to a.txt; fae keeps no metadata on links. Name the file it points to instead: /data/run7/a.txt
 
 Keys written by an ingest plugin
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-A key an ingest plugin wrote to the file can be removed like any other, but
-FAE warns that the next ``ingest`` will write it back. If that key was the
-file's last, the file is untracked as above, and the next ``ingest`` tracks
-it again.
+A key an ingest plugin wrote can be removed like any other, but FAE warns that
+the next ``ingest`` will write it back. Ownership is recorded per top-level
+key, so removing ``nwchem.method`` warns about ``nwchem``. If that key was
+the file's last, the file is untracked as above, and the next ``ingest``
+tracks it again.
+
+Exit status
+^^^^^^^^^^^
+
+``0`` on success, including when nothing needed removing; ``1`` on an
+error: a missing key, a key on an untracked path, a symbolic link, or more
+than one key.
 
 
 .. _examples_rm:

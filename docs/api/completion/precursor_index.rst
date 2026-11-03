@@ -2,6 +2,8 @@ Tab Completion
 ==============
 
 FAE completes metadata keys and values as you type, from a per-repository
-cache that ``set``, ``ingest`` and ``fae cache build`` keep current. See
-`Tab Completion <../../user_guide/completion.html>`_ for setting it up in your
-shell.
+cache. ``set`` and ``ingest`` add the keys and values they write; ``edit``
+and ``rm`` do not change it, so keys added with ``edit`` are not offered, and
+removed keys and values are still offered, until ``fae cache build`` rebuilds
+it from the metadata. See :doc:`../../user_guide/completion` for setting it
+up in your shell.

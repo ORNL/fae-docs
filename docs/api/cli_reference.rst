@@ -19,6 +19,8 @@ Reading Paths from Standard Input
 path: the paths are then read from standard input, one per line, so the output
 of ``fae find`` can be piped into them. See :ref:`pipelines`.
 
+.. _exit-codes:
+
 Exit Codes
 ----------
 

@@ -1,25 +1,58 @@
 Find
 ====
 
-FAE provides sophisticated query capabilities for finding files based on their metadata.
+``find`` prints the paths whose metadata matches a query. This page is the
+full reference; the test examples at the end of the page show these cases as
+the test suite records them.
+
+.. Outputs on this page not taken from a test were captured by hand from FAE
+   3.7.2 on 2026-11-03, in a scratch repository.
 
 The ``find`` Command
 --------------------
-
-Searches for files matching metadata criteria.
 
 Basic Syntax
 ^^^^^^^^^^^^
 
 .. code-block:: console
 
-   $ fae <directory> find '<query>'
+   $ fae <path>... [-r] find [--private] '<query>'
+   $ fae - find '<query>'
 
-Recursive search:
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - Option
+     - Effect
+   * - ``--private``
+     - Also search subrepositories only you can read. Without it, the
+       results are the ones anyone with this checkout would get (see
+       :doc:`../../user_guide/subrepos`).
+
+**Where it looks.** Without ``-r``, ``find`` tests only the paths you give.
+``.`` is the exception: it stands for the entries directly inside the current
+directory. Any other directory is tested as an entry itself. With ``-r``,
+everything at or below each path is searched. ``-r`` goes before ``find``.
+
+**What it prints.** One path per line, relative to the directory you ran it
+from, so the output can be piped to ``fae - get``, ``fae - set`` and the
+others (see :ref:`pipelines`). Paths are printed whether or not the file is
+on disk: ``find`` reads only ``.fae``.
+
+**In what order.** The order in which FAE tracks the paths, which is not
+alphabetical. In a small repository, that is the order the files were first
+given metadata. It is the same every time for the same repository and query,
+whether or not the find cache is used, but can change as the repository
+grows. Pipe through ``sort`` for alphabetical order.
+
+**Exit status.** ``0`` whether or not anything matched; a search that matches
+nothing prints nothing. ``1`` for a query that cannot be parsed:
 
 .. code-block:: console
 
-   $ fae <directory> -r find '<query>'
+   $ fae . find '.count >'
+   ERROR invalid expression '['.count', <QueryOperator.GREATER_THAN: '>'>]' conditional ends with operator .count
 
 Query Syntax
 ------------
@@ -36,6 +69,23 @@ string values. These two commands are equivalent:
 
    $ fae . -r find '.status == "done" and .count > 10'
    $ fae . -r find .status == \"done\" and .count \> 10
+
+``[``, ``]`` and ``*`` are also special to the shell, so escape or quote any
+query that contains them.
+
+The leading dot is optional: ``status`` and ``.status`` are the same key.
+
+Values
+^^^^^^
+
+Values are written as in JSON: ``"done"``, ``10``, ``2.5``, ``true``,
+``false``, ``null``. As with ``set``, a plain word is read as a string, so
+``.status == done`` is the same as ``.status == "done"``. Quote strings that
+contain spaces or could be read as something else.
+
+Types matter. The number ``21`` equals ``21.0``, but not the string ``"21"``,
+and ``.count > "10"`` matches no number. Use the same type for a key across
+files (see :doc:`../../user_guide/basic_usage`).
 
 Comparison Operators
 ^^^^^^^^^^^^^^^^^^^^
@@ -83,20 +133,61 @@ Logical Operators
      - Logical OR
      - ``.status == "pass" or .status == "skip"``
 
-To select files where a key is present but does
-not have a given value, combine an existence test with ``!=``:
+``and`` binds more tightly than ``or``: ``A or B and C`` means ``A or (B and
+C)``. Use parentheses to say otherwise. There is no ``not``; it is read as
+part of a key, and the error message says so in confusing terms.
+
+Testing whether a key exists
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A key on its own, with no comparison, matches every path that **has** the
+key, **whatever its value**, including ``false``, ``null``, an empty list and
+an empty object:
+
+.. code-block:: console
+
+   $ fae . -r find 'temperature'
+
+This differs from jq, where ``select(.status)`` drops ``false`` and ``null``.
+
+Missing keys
+^^^^^^^^^^^^
+
+How a comparison treats a path that lacks the key depends on the operator and
+on the value it compares with. In this example, four files have ``status``
+set to ``"done"``, ``"failed"``, ``false`` and ``null``, and a fifth has no
+``status``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 45 55
+
+   * - Query
+     - Matches the file without ``status``?
+   * - ``.status != "failed"``
+     - **yes**
+   * - ``.status < "m"``, ``.status <= true``
+     - **yes**
+   * - ``.status == "done"``, ``.status > "a"``, ``.status >= false``
+     - no
+   * - ``.count != 5``, ``.count < 10`` (any comparison with a number)
+     - no
+   * - ``.status == null``
+     - no; only the file whose ``status`` is ``null``
+   * - ``.status != null``
+     - no
+
+So ``!=`` against a string, and ``<`` or ``<=`` against a string or boolean,
+also select the paths that lack the key. To select only paths that have the
+key, add an existence test:
 
 .. code-block:: console
 
    $ fae . -r find '.status and .status != "failed"'
 
-The existence test matters. On its own, ``.status != "failed"`` also matches
-files that have no ``status`` key at all, because a missing key compares as
-``null``. The same applies to ``<`` and ``<=`` against strings and booleans.
-Comparisons against numbers do not match missing keys.
-
-Selecting files that *lack* a key ("not tagged yet") cannot currently be
-expressed.
+Selecting paths that *lack* a key ("not tagged yet") cannot be expressed in
+a query. :doc:`../../user_guide/publishing` shows how to list them by
+comparing ``get`` and ``find`` output.
 
 Key Access Notation
 ^^^^^^^^^^^^^^^^^^^
@@ -121,7 +212,7 @@ as in jq:
 .. code-block:: console
 
    $ fae . -r find '.measurements[0] > 10'
-   $ fae . -r find .measurements[0] \> 10
+   $ fae . -r find .measurements\[0\] \> 10
 
 Arrays
 ^^^^^^
@@ -213,6 +304,7 @@ such as a published dataset: rebuild it after a batch of changes.
    $ fae cache build              # build or rebuild it
    $ fae cache status             # fresh or stale, and why; changes nothing
    $ fae cache clear              # remove it
+   $ fae cache get [GROUP]        # show the key groups it built
 
 ``fae cache status`` checks the cache against every metadata file:
 
@@ -228,8 +320,9 @@ such as a published dataset: rebuild it after a batch of changes.
 
 ``fae status`` also reports when the cache is stale. The same commands manage
 the tab-completion cache (see :doc:`../../user_guide/completion`), which grows
-as you set keys and is pruned only by ``fae cache build``; ``fae cache build find`` or ``fae cache build
-tab-completion`` acts on one of them.
+as you set keys and is pruned only by ``fae cache build``. Each of ``build``,
+``status`` and ``clear`` acts on both caches, or on one if you add ``find`` or
+``tab-completion`` (``fae cache build find``).
 
 To turn the cache off, set ``find_cache.enabled`` to ``false`` or
 ``FAE_FIND_CACHE=0`` (see :ref:`settings-precedence`).
