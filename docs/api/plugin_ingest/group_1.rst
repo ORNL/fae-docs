@@ -4,8 +4,8 @@ Plugin lifecycle
 ================
 
 A plugin teaches fae to read one file format. It is installed INTO a
-repository -- copied to .fae/plugins/ingest/<name>/ with a venv built
-beside it -- so two repositories on the same machine can disagree about
+repository -- copied to .fae/plugins/ingest/<name>/, with its venv built
+in this user's private plugin store rather than beside it -- so two repositories on the same machine can disagree about
 which formats they understand, and a repository carries its plugins with it.
 
 This group covers the install surface on its own: what an empty repository
@@ -137,7 +137,7 @@ Checked: test\_file\_exists repo/.fae/plugins/ingest/fae\_testplug/bin/plugin.py
 A virtual environment was built for it
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Checked: test\_dir\_exists repo/.fae/plugins/ingest/fae\_testplug/venv
+Installing builds the venv in the private store, not the repository
 
 .. admonition:: Test Status
    :class: tip

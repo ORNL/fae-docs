@@ -29,7 +29,7 @@ Check the daemon is running
 .. code-block:: console
 
    $ fae daemon status
-   12.1 Daemon survives move-then-delete
+   HEALTHY pid=1620375 version=3.7.1 global_state=~/.fae-global
 
 .. admonition:: Test Status
    :class: tip
@@ -49,7 +49,7 @@ Check the daemon is running
 .. code-block:: console
 
    $ fae daemon status
-   12.2 Daemon handles move to non-repo
+   HEALTHY pid=1620375 version=3.7.1 global_state=~/.fae-global
 
 .. admonition:: Test Status
    :class: tip
@@ -69,8 +69,9 @@ Move to non-repo - source metadata becomes orphaned
 .. code-block:: console
 
    $ fae repo_a/to_non_repo.txt get
-   (metadata present)
-   12.2b Move to non-repo - source metadata becomes orphaned
+   {
+       "leaving_repo": true
+   }
 
 
 .. _example_mv_test_12_3:
@@ -85,7 +86,7 @@ Check the daemon is running
 .. code-block:: console
 
    $ fae daemon status
-   12.3 Daemon handles move from non-repo
+   HEALTHY pid=1620375 version=3.7.1 global_state=~/.fae-global
 
 .. admonition:: Test Status
    :class: tip
@@ -104,7 +105,6 @@ No metadata for file from outside
 
 .. code-block:: console
 
-   $ fae repo_a/from_outside.txt get
-   (no metadata)
-   12.4 No metadata for file from outside
+   $ fae repo_a/from_outside.txt get; echo "exit=$?"
+   exit=3
 

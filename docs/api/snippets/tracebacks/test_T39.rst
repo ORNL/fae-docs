@@ -2,8 +2,7 @@ A damaged mapping manifest must be refused like a damaged mapping shard, not lea
 
 .. code-block:: console
 
-   $ cd 'mapping-manifest' && fae ./input.txt get
-   Exit code: 1
+   $ cd 'mapping-manifest' && fae ./input.txt get; echo "exit=$?"
    ERROR This repository's file index could not be read.
      Corrupt file encountered: mapping-manifest/.fae/mapping/manifest.json
      Your metadata documents are unaffected; it is the index
@@ -13,4 +12,4 @@ A damaged mapping manifest must be refused like a damaged mapping shard, not lea
            1 | {"shard_count":
              |               ^
        likely in: shard_count
-   failed cleanly without a Python traceback
+   exit=1

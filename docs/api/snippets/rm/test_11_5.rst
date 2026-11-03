@@ -12,6 +12,5 @@ rm a.b removes b only; a stays, empty, and rm prints nothing
 
    $ fae nested.txt get
    {
-       "a": {
-       }
+       "a": {}
    }

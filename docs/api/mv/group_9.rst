@@ -31,8 +31,9 @@ Long metadata value preserved
 .. code-block:: console
 
    $ fae repo_b/long_meta.txt get
-   (metadata present)
-   9.1 Long metadata value preserved
+   {
+       "long_string": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
 
 
 .. _example_mv_test_9_1b:
@@ -46,9 +47,8 @@ Long metadata - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/long_meta.txt get
-   (no metadata)
-   9.1b Long metadata - source cleaned
+   $ fae repo_a/long_meta.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_9_2a:
@@ -64,7 +64,6 @@ Many keys - first key
 
    $ fae repo_b/many_keys.txt get key1
    1
-   9.2a Many keys - first key
 
 
 .. _example_mv_test_9_2b:
@@ -80,7 +79,6 @@ Many keys - last key
 
    $ fae repo_b/many_keys.txt get key20
    20
-   9.2b Many keys - last key
 
 
 .. _example_mv_test_9_2c:
@@ -94,9 +92,8 @@ Many keys - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/many_keys.txt get
-   (no metadata)
-   9.2c Many keys - source cleaned
+   $ fae repo_a/many_keys.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_9_3:
@@ -111,8 +108,10 @@ Unicode metadata preserved
 .. code-block:: console
 
    $ fae repo_b/unicode.txt get
-   (metadata present)
-   9.3 Unicode metadata preserved
+   {
+       "emoji": "🎉",
+       "japanese": "日本語"
+   }
 
 
 .. _example_mv_test_9_3b:
@@ -126,9 +125,8 @@ Unicode metadata - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/unicode.txt get
-   (no metadata)
-   9.3b Unicode metadata - source cleaned
+   $ fae repo_a/unicode.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_9_4:
@@ -143,8 +141,9 @@ Hidden file metadata
 .. code-block:: console
 
    $ fae repo_b/.hidden_file get
-   (metadata present)
-   9.4 Hidden file metadata
+   {
+       "hidden": true
+   }
 
 
 .. _example_mv_test_9_4b:
@@ -158,9 +157,8 @@ Hidden file - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/.hidden_file get
-   (no metadata)
-   9.4b Hidden file - source cleaned
+   $ fae repo_a/.hidden_file get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_9_5:
@@ -175,8 +173,9 @@ Filename with spaces
 .. code-block:: console
 
    $ fae repo_b/file with spaces.txt get
-   (metadata present)
-   9.5 Filename with spaces
+   {
+       "spaced": true
+   }
 
 
 .. _example_mv_test_9_5b:
@@ -190,9 +189,8 @@ Filename with spaces - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/file with spaces.txt get
-   (no metadata)
-   9.5b Filename with spaces - source cleaned
+   $ fae repo_a/file with spaces.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_9_6:
@@ -207,8 +205,9 @@ Filename with special chars
 .. code-block:: console
 
    $ fae repo_b/file-with_special.chars.txt get
-   (metadata present)
-   9.6 Filename with special chars
+   {
+       "special_name": true
+   }
 
 
 .. _example_mv_test_9_6b:
@@ -222,7 +221,6 @@ Special chars filename - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/file-with_special.chars.txt get
-   (no metadata)
-   9.6b Special chars filename - source cleaned
+   $ fae repo_a/file-with_special.chars.txt get; echo "exit=$?"
+   exit=3
 

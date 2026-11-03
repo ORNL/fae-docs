@@ -1,1 +1,1 @@
--y must come before the keys; after one it is read as part of the key
+-y must come before the key; after it, -y is read as part of the key

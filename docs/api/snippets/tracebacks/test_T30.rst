@@ -2,8 +2,7 @@ A disappearing directory during status must be reported without FileNotFoundErro
 
 .. code-block:: console
 
-   $ cd 'scan-race' && PYTHONPATH='scandir-injection' FAE_TEST_SCANDIR_TARGET='scan-race' fae status
-   Exit code: 1
+   $ cd 'scan-race' && PYTHONPATH='scandir-injection' FAE_TEST_SCANDIR_TARGET='scan-race' fae status; echo "exit=$?"
    ERROR The repository directory disappeared while it was being scanned:
      scan-race
    Repository
@@ -12,5 +11,5 @@ A disappearing directory during status must be reported without FileNotFoundErro
        declared   private
        effective  you only           in sync
    Daemon Service Health (<host>)
-       [33mSTOPPED[0m
-   failed cleanly without a Python traceback
+       STOPPED
+   exit=1

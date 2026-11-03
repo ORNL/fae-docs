@@ -38,8 +38,9 @@ Subdirectory file metadata moves
 .. code-block:: console
 
    $ fae repo_b/file_from_subdir.txt get
-   (metadata present)
-   18.2 Subdirectory file metadata moves
+   {
+       "from_subdir": true
+   }
 
 
 .. _example_mv_test_18_2b:
@@ -53,7 +54,6 @@ Subdirectory file - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/subtest/file.txt get
-   (no metadata)
-   18.2b Subdirectory file - source cleaned
+   $ fae repo_a/subtest/file.txt get; echo "exit=$?"
+   exit=3
 

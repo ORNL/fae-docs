@@ -29,8 +29,9 @@ Move from nested repo
 .. code-block:: console
 
    $ fae repo_b/from_nested.txt get
-   (metadata present)
-   20.1 Move from nested repo
+   {
+       "in_nested": true
+   }
 
 
 .. _example_mv_test_20_1b:
@@ -44,9 +45,8 @@ Nested repo - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/nested_repo/nested_file.txt get
-   (no metadata)
-   20.1b Nested repo - source cleaned
+   $ fae repo_a/nested_repo/nested_file.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_20_2:
@@ -61,7 +61,7 @@ Check the daemon is running
 .. code-block:: console
 
    $ fae daemon status
-   20.2 Daemon handles nested repos
+   HEALTHY pid=1620375 version=3.7.1 global_state=~/.fae-global
 
 .. admonition:: Test Status
    :class: tip

@@ -30,8 +30,10 @@ File with content - metadata moved
 .. code-block:: console
 
    $ fae repo_b/content_file.txt get
-   (metadata present)
-   21.1a File with content - metadata moved
+   {
+       "author": "John Doe",
+       "has_content": true
+   }
 
 
 .. _example_mv_test_21_1b:
@@ -46,8 +48,7 @@ File with content - author preserved
 .. code-block:: console
 
    $ fae repo_b/content_file.txt get author
-   John Doe
-   21.1b File with content - author preserved
+   "John Doe"
 
 
 .. _example_mv_test_21_1c:
@@ -69,9 +70,8 @@ Content file - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/content_file.txt get
-   (no metadata)
-   21.1d Content file - source cleaned
+   $ fae repo_a/content_file.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_21_2a:
@@ -86,8 +86,10 @@ Large file - metadata moved
 .. code-block:: console
 
    $ fae repo_b/large_content.txt get
-   (metadata present)
-   21.2a Large file - metadata moved
+   {
+       "line_count": 500,
+       "type": "log"
+   }
 
 
 .. _example_mv_test_21_2b:
@@ -103,7 +105,6 @@ Large file - line\_count preserved
 
    $ fae repo_b/large_content.txt get line_count
    500
-   21.2b Large file - line_count preserved
 
 
 .. _example_mv_test_21_2c:
@@ -125,9 +126,8 @@ Large content - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/large_content.txt get
-   (no metadata)
-   21.2d Large content - source cleaned
+   $ fae repo_a/large_content.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_21_3a:
@@ -142,8 +142,10 @@ JSON file - metadata moved
 .. code-block:: console
 
    $ fae repo_b/data.json get
-   (metadata present)
-   21.3a JSON file - metadata moved
+   {
+       "schema_version": "1.0",
+       "validated": true
+   }
 
 
 .. _example_mv_test_21_3b:
@@ -158,8 +160,7 @@ JSON file - schema\_version preserved
 .. code-block:: console
 
    $ fae repo_b/data.json get schema_version
-   1.0
-   21.3b JSON file - schema_version preserved
+   "1.0"
 
 
 .. _example_mv_test_21_3c:
@@ -181,9 +182,8 @@ JSON file - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/data.json get
-   (no metadata)
-   21.3d JSON file - source cleaned
+   $ fae repo_a/data.json get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_21_4a:
@@ -198,8 +198,10 @@ Script file - metadata moved
 .. code-block:: console
 
    $ fae repo_b/script.sh get
-   (metadata present)
-   21.4a Script file - metadata moved
+   {
+       "interpreter": "bash",
+       "executable": true
+   }
 
 
 .. _example_mv_test_21_4b:
@@ -214,8 +216,7 @@ Script file - interpreter preserved
 .. code-block:: console
 
    $ fae repo_b/script.sh get interpreter
-   bash
-   21.4b Script file - interpreter preserved
+   "bash"
 
 
 .. _example_mv_test_21_4c:
@@ -237,9 +238,8 @@ Script file - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/script.sh get
-   (no metadata)
-   21.4d Script file - source cleaned
+   $ fae repo_a/script.sh get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_21_5a:
@@ -254,8 +254,10 @@ Special content file - metadata moved
 .. code-block:: console
 
    $ fae repo_b/special_content.txt get
-   (metadata present)
-   21.5a Special content file - metadata moved
+   {
+       "has_unicode": true,
+       "has_emoji": true
+   }
 
 
 .. _example_mv_test_21_5b:
@@ -271,7 +273,6 @@ Special content - has\_unicode preserved
 
    $ fae repo_b/special_content.txt get has_unicode
    true
-   21.5b Special content - has_unicode preserved
 
 
 .. _example_mv_test_21_5c:
@@ -293,9 +294,8 @@ Special content - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/special_content.txt get
-   (no metadata)
-   21.5d Special content - source cleaned
+   $ fae repo_a/special_content.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_21_6a:
@@ -310,8 +310,10 @@ CSV file - metadata moved
 .. code-block:: console
 
    $ fae repo_b/data.csv get
-   (metadata present)
-   21.6a CSV file - metadata moved
+   {
+       "row_count": 3,
+       "has_header": true
+   }
 
 
 .. _example_mv_test_21_6b:
@@ -327,7 +329,6 @@ CSV file - row\_count preserved
 
    $ fae repo_b/data.csv get row_count
    3
-   21.6b CSV file - row_count preserved
 
 
 .. _example_mv_test_21_6c:
@@ -349,9 +350,8 @@ CSV file - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/data.csv get
-   (no metadata)
-   21.6d CSV file - source cleaned
+   $ fae repo_a/data.csv get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_21_7a:
@@ -366,8 +366,9 @@ Tiny file - metadata moved
 .. code-block:: console
 
    $ fae repo_b/tiny.txt get
-   (metadata present)
-   21.7a Tiny file - metadata moved
+   {
+       "size": "tiny"
+   }
 
 
 .. _example_mv_test_21_7b:
@@ -382,8 +383,7 @@ Tiny file - size preserved
 .. code-block:: console
 
    $ fae repo_b/tiny.txt get size
-   tiny
-   21.7b Tiny file - size preserved
+   "tiny"
 
 
 .. _example_mv_test_21_7c:
@@ -405,9 +405,8 @@ Tiny file - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/tiny.txt get
-   (no metadata)
-   21.7d Tiny file - source cleaned
+   $ fae repo_a/tiny.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_21_8a:
@@ -422,8 +421,10 @@ Binary-like file - metadata moved
 .. code-block:: console
 
    $ fae repo_b/binary_like.dat get
-   (metadata present)
-   21.8a Binary-like file - metadata moved
+   {
+       "encoding": "base64",
+       "mime_type": "application/octet-stream"
+   }
 
 
 .. _example_mv_test_21_8b:
@@ -438,8 +439,7 @@ Binary-like file - encoding preserved
 .. code-block:: console
 
    $ fae repo_b/binary_like.dat get encoding
-   base64
-   21.8b Binary-like file - encoding preserved
+   "base64"
 
 
 .. _example_mv_test_21_8c:
@@ -453,9 +453,8 @@ Binary-like file - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/binary_like.dat get
-   (no metadata)
-   21.8c Binary-like file - source cleaned
+   $ fae repo_a/binary_like.dat get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_21_9a:
@@ -470,8 +469,9 @@ Whitespace file - metadata moved
 .. code-block:: console
 
    $ fae repo_b/whitespace.txt get
-   (metadata present)
-   21.9a Whitespace file - metadata moved
+   {
+       "content_type": "whitespace"
+   }
 
 
 .. _example_mv_test_21_9b:
@@ -486,8 +486,7 @@ Whitespace file - content\_type preserved
 .. code-block:: console
 
    $ fae repo_b/whitespace.txt get content_type
-   whitespace
-   21.9b Whitespace file - content_type preserved
+   "whitespace"
 
 
 .. _example_mv_test_21_9c:
@@ -501,7 +500,6 @@ Whitespace file - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/whitespace.txt get
-   (no metadata)
-   21.9c Whitespace file - source cleaned
+   $ fae repo_a/whitespace.txt get; echo "exit=$?"
+   exit=3
 

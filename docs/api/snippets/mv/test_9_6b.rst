@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/file-with_special.chars.txt get
-   (no metadata)
-   9.6b Special chars filename - source cleaned
+   $ fae repo_a/file-with_special.chars.txt get; echo "exit=$?"
+   exit=3

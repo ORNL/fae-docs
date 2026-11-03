@@ -3,4 +3,4 @@ Check the daemon is running
 .. code-block:: console
 
    $ fae daemon status
-   12.1 Daemon survives move-then-delete
+   HEALTHY pid=1620375 version=3.7.1 global_state=~/.fae-global

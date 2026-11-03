@@ -20,3 +20,5 @@ Examples generated from the ``completion`` test suite.
    group_2
    group_3
    group_4
+   group_5
+   group_6

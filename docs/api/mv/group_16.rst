@@ -29,8 +29,9 @@ Real file metadata moved
 .. code-block:: console
 
    $ fae repo_b/real_file.txt get
-   (metadata present)
-   16.1 Real file metadata moved
+   {
+       "has_symlink": true
+   }
 
 
 .. _example_mv_test_16_1b:
@@ -44,9 +45,8 @@ Symlink scenario - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/real_file.txt get
-   (no metadata)
-   16.1b Symlink scenario - source cleaned
+   $ fae repo_a/real_file.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_16_2:
@@ -61,7 +61,7 @@ Check the daemon is running
 .. code-block:: console
 
    $ fae daemon status
-   16.2 Daemon handles symlink scenarios
+   HEALTHY pid=1620375 version=3.7.1 global_state=~/.fae-global
 
 .. admonition:: Test Status
    :class: tip

@@ -3,5 +3,7 @@
 .. code-block:: console
 
    $ fae repo_b/chain_content.txt get
-   (metadata present)
-   22.3a Chain move with content - A->B
+   {
+       "origin": "repo_a",
+       "content_hash": "abc123"
+   }

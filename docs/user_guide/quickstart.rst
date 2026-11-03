@@ -13,7 +13,6 @@ Run ``fae setup`` once after installing:
 .. code-block:: console
 
    $ fae setup
-   Daemon started (v3.6.2).
 
 This creates your global configuration in ``~/.fae-global`` and adds tab
 completion to your shell. It also starts FAE's optional background daemon,
@@ -29,7 +28,8 @@ it describes. Create one in your project directory:
 .. code-block:: console
 
    $ cd /path/to/project
-   $ fae init
+
+.. include:: ../api/snippets/plugin_ingest/test_19_1.rst
 
 ``fae init`` prints nothing when it succeeds. Every file under
 ``/path/to/project`` can now carry metadata.
@@ -43,11 +43,7 @@ Setting Metadata
 Assign metadata to a file with ``set``. Each command names one key and its
 value:
 
-.. code-block:: console
-
-   $ fae water.nw set 'author="Jane Doe"'
-   $ fae water.nw set 'conditions.temperature=300'
-   $ fae water.nw set 'tags=["water", "benchmark"]'
+.. include:: ../api/snippets/plugin_ingest/test_19_2.rst
 
 Dots in a key create nested objects, so ``conditions.temperature`` is the key
 ``temperature`` inside the object ``conditions``.
@@ -61,19 +57,11 @@ Dots in a key create nested objects, so ``conditions.temperature`` is the key
 
    With single quotes, FAE receives ``run_id="8"`` and stores a string:
 
-   .. code-block:: console
-
-      $ fae water.nw set 'run_id="8"'
-      $ fae water.nw get run_id
-      "8"
+   .. include:: ../api/snippets/set_get/test_21_10.rst
 
    Without single quotes, FAE receives ``run_id=8`` and stores a number:
 
-   .. code-block:: console
-
-      $ fae water.nw set run_id="8"
-      $ fae water.nw get run_id
-      8
+   .. include:: ../api/snippets/set_get/test_21_11.rst
 
    Single quotes also keep the shell from treating ``[``, ``]`` and ``*`` as
    filename patterns, as in ``fae water.nw set 'tags[0]="solvent"'``.
@@ -81,30 +69,10 @@ Dots in a key create nested objects, so ``conditions.temperature`` is the key
 Retrieving Metadata
 -------------------
 
-Print a file's metadata with ``get``:
+``get`` with no key, as above, prints a file's whole document. Name a key to
+print only that part:
 
-.. code-block:: console
-
-   $ fae water.nw get
-   {
-       "author": "Jane Doe",
-       "conditions": {
-           "temperature": 300
-       },
-       "tags": [
-           "water",
-           "benchmark"
-       ]
-   }
-
-Name a key to print only that part:
-
-.. code-block:: console
-
-   $ fae water.nw get author
-   "Jane Doe"
-   $ fae water.nw get conditions.temperature
-   300
+.. include:: ../api/snippets/plugin_ingest/test_19_3.rst
 
 .. note::
 
@@ -112,57 +80,42 @@ Name a key to print only that part:
    key) ``get`` prints nothing and exits with status 3. Add ``-v`` to be told
    why:
 
-   .. code-block:: console
-
-      $ fae water.nw get -v missing
-      ERROR water.nw: key '.missing' not found
+   .. include:: ../api/snippets/plugin_ingest/test_19_4.rst
 
 Extracting Metadata with a Plugin
 ---------------------------------
 
 Plugins extract metadata from files automatically. Plugins are installed per
 repository, so install them from inside the repository. Here, the NWChem
-plugin is cloned and installed from the local copy:
+plugin is cloned next to the project directory:
 
 .. code-block:: console
 
-   $ git clone https://code.ornl.gov/dlsw/fae/ingestion-plugins/nwchem.git ~/nwchem
-   $ fae plugin install ~/nwchem
-   Installed plugin fae_nwchem   0.0.0
+   $ git clone https://code.ornl.gov/dlsw/fae/ingestion-plugins/nwchem.git ../nwchem
+
+and installed from that local copy:
+
+.. include:: ../api/snippets/plugin_ingest/test_19_5.rst
 
 List the installed plugins to check:
 
-.. code-block:: console
-
-   $ fae plugin ls
-   Plugins:
-    - fae_nwchem : 0.0.0   environment: ok
+.. include:: ../api/snippets/plugin_ingest/test_19_6.rst
 
 Then ingest a file. FAE finds the plugin that handles ``.nw`` files, runs it,
 and attaches what it extracts:
 
-.. code-block:: console
-
-   $ fae water.nw ingest
-   1 file matched for ingestion; 1 parallel ingestion worker; execution mode: warm fork.
-   Files and Directories Ingested:
-   - /path/to/project/water.nw using fae_nwchem plugin
+.. include:: ../api/snippets/plugin_ingest/test_19_7.rst
 
 The plugin's metadata is stored under its own key, ``nwchem``, alongside the
 keys you set by hand, which are kept:
 
-.. code-block:: console
+.. include:: ../api/snippets/plugin_ingest/test_19_8.rst
 
-   $ fae water.nw get nwchem.method.primary
-   "dft"
-   $ fae water.nw get author
-   "Jane Doe"
+To ingest every file under a directory, add ``-r`` before the command. FAE
+skips a file that has not changed since it was last ingested, so here only
+``methane.nw`` is written:
 
-To ingest every file under a directory, add ``-r`` before the command:
-
-.. code-block:: console
-
-   $ fae . -r ingest
+.. include:: ../api/snippets/plugin_ingest/test_19_9.rst
 
 See :doc:`custom_plugins` to write your own.
 
@@ -172,36 +125,25 @@ Finding Files
 Search metadata with ``find``. It prints the path of every file whose metadata
 matches the query:
 
-.. code-block:: console
+.. include:: ../api/snippets/plugin_ingest/test_19_10.rst
 
-   $ fae . -r find 'nwchem.method.primary == "scf"'
-   methane.nw
-   $ fae . -r find 'nwchem.method.primary == "dft" and conditions.temperature > 250'
-   water.nw
+.. include:: ../api/snippets/plugin_ingest/test_19_11.rst
 
 Quote the whole query in single quotes; unquoted, the shell reads ``>`` and
 ``<`` as redirection. ``-r`` searches everything under the path, and must come
 before ``find``.
 
-Results are not printed in alphabetical order: in a small repository they
-come in the order the files were first given metadata. The order is the same
-every time you run the same search, but can change as the repository grows.
-Pipe the output through ``sort`` if you need it alphabetical.
+``find`` does not print its results in alphabetical order: in a small
+repository they come in the order the files were first given metadata. The
+order is the same every time you run the same search, but can change as the
+repository grows. Pipe the output through ``sort`` if you need it
+alphabetical.
 
 The output of ``find`` can be passed to ``get`` with ``-`` as the path, which
-reads paths from standard input:
+reads paths from standard input. ``get`` given several files lists them by
+name, whatever order ``find`` printed them in:
 
-.. code-block:: console
-
-   $ fae . -r find 'nwchem.tasks[].operation == "energy"' | fae - get nwchem.title
-   [
-       {
-           "methane.nw": "Methane SCF energy"
-       },
-       {
-           "water.nw": "Water DFT energy"
-       }
-   ]
+.. include:: ../api/snippets/plugin_ingest/test_19_12.rst
 
 Checking the Repository
 -----------------------
@@ -209,25 +151,12 @@ Checking the Repository
 ``fae status`` summarizes the repository: where it is, how it is shared, how
 many files are tracked, and the state of the daemon and the search cache.
 
-.. code-block:: console
+.. include:: ../api/snippets/plugin_ingest/test_19_13.rst
 
-   $ fae status
-
-   Repository
-       /path/to/project
-
-   Sharing
-       declared   private
-       effective  you only           in sync
-
-   Daemon Service Health (<host>)
-       HEALTHY v3.6.2 — watching this repository
-
-   Metadata
-       2 tracked, 2 present
-
-   Cache
-       absent — run `fae cache build` to create it
+Here the daemon is ``STOPPED`` because it was turned off for this run; nothing
+in this guide needs it. With the daemon running, this section reads
+``HEALTHY`` and says whether the daemon is watching this repository (see
+:doc:`daemon`).
 
 If a tracked file is moved or deleted while no daemon is watching, its
 metadata is left behind, and ``fae status`` lists it under **Orphaned Metadata

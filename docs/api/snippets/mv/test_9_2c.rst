@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/many_keys.txt get
-   (no metadata)
-   9.2c Many keys - source cleaned
+   $ fae repo_a/many_keys.txt get; echo "exit=$?"
+   exit=3

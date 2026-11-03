@@ -30,8 +30,9 @@ Internal move preserves metadata
 .. code-block:: console
 
    $ fae repo_a/subdir/internal.txt get
-   (metadata present)
-   5.1a Internal move preserves metadata
+   {
+       "type": "internal"
+   }
 
 
 .. _example_mv_test_5_1b:
@@ -46,8 +47,7 @@ Internal move value correct
 .. code-block:: console
 
    $ fae repo_a/subdir/internal.txt get type
-   internal
-   5.1b Internal move value correct
+   "internal"
 
 
 .. _example_mv_test_5_1c:
@@ -61,9 +61,8 @@ Internal move - original location cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/internal.txt get
-   (no metadata)
-   5.1c Internal move - original location cleaned
+   $ fae repo_a/internal.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_5_2a:
@@ -78,8 +77,9 @@ Rename preserves metadata
 .. code-block:: console
 
    $ fae repo_a/new_name.txt get
-   (metadata present)
-   5.2a Rename preserves metadata
+   {
+       "renamed": false
+   }
 
 
 .. _example_mv_test_5_2b:
@@ -93,7 +93,6 @@ Old name has no metadata
 
 .. code-block:: console
 
-   $ fae repo_a/original_name.txt get
-   (no metadata)
-   5.2b Old name has no metadata
+   $ fae repo_a/original_name.txt get; echo "exit=$?"
+   exit=3
 

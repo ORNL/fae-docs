@@ -11,7 +11,7 @@ DESIGN DECISIONS:
 - All files within the directory must have content AND metadata preserved
 - The daemon processes all files in the moved directory recursively
 - Mixed content (some files with content, some empty) must work correctly
-- Chain moves of directories with content must preserve everything
+- Chain moves (A->B->C) of files with content must preserve content and metadata
 
 This combines the complexity of directory moves with content integrity
 verification, testing the full end-to-end scenario.
@@ -29,8 +29,7 @@ Dir with content - file\_a metadata
 .. code-block:: console
 
    $ fae repo_b/content_dir/file_a.txt get id
-   a
-   22.1a Dir with content - file_a metadata
+   "a"
 
 
 .. _example_mv_test_22_1b:
@@ -45,8 +44,7 @@ Dir with content - file\_b metadata
 .. code-block:: console
 
    $ fae repo_b/content_dir/file_b.txt get id
-   b
-   22.1b Dir with content - file_b metadata
+   "b"
 
 
 .. _example_mv_test_22_1c:
@@ -61,8 +59,7 @@ Dir with content - file\_c metadata
 .. code-block:: console
 
    $ fae repo_b/content_dir/file_c.txt get id
-   c
-   22.1c Dir with content - file_c metadata
+   "c"
 
 
 .. _example_mv_test_22_1d:
@@ -84,9 +81,8 @@ Dir with content - source file\_a cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/content_dir/file_a.txt get
-   (no metadata)
-   22.1e Dir with content - source file_a cleaned
+   $ fae repo_a/content_dir/file_a.txt get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_22_1f:
@@ -100,9 +96,8 @@ Dir with content - source file\_b cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/content_dir/file_b.txt get
-   (no metadata)
-   22.1f Dir with content - source file_b cleaned
+   $ fae repo_a/content_dir/file_b.txt get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_22_1g:
@@ -116,9 +111,8 @@ Dir with content - source file\_c cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/content_dir/file_c.txt get
-   (no metadata)
-   22.1g Dir with content - source file_c cleaned
+   $ fae repo_a/content_dir/file_c.txt get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_22_2a:
@@ -134,7 +128,6 @@ Nested content - top level
 
    $ fae repo_b/nested_content/top.txt get depth
    0
-   22.2a Nested content - top level
 
 
 .. _example_mv_test_22_2b:
@@ -150,7 +143,6 @@ Nested content - mid level
 
    $ fae repo_b/nested_content/level1/mid.txt get depth
    1
-   22.2b Nested content - mid level
 
 
 .. _example_mv_test_22_2c:
@@ -166,7 +158,6 @@ Nested content - deep level
 
    $ fae repo_b/nested_content/level1/level2/deep.txt get depth
    2
-   22.2c Nested content - deep level
 
 
 .. _example_mv_test_22_2d:
@@ -188,9 +179,8 @@ Nested content - source top.txt cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/nested_content/top.txt get
-   (no metadata)
-   22.2e Nested content - source top.txt cleaned
+   $ fae repo_a/nested_content/top.txt get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_22_2f:
@@ -204,9 +194,8 @@ Nested content - source mid.txt cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/nested_content/level1/mid.txt get
-   (no metadata)
-   22.2f Nested content - source mid.txt cleaned
+   $ fae repo_a/nested_content/level1/mid.txt get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_22_2g:
@@ -220,9 +209,8 @@ Nested content - source deep.txt cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/nested_content/level1/level2/deep.txt get
-   (no metadata)
-   22.2g Nested content - source deep.txt cleaned
+   $ fae repo_a/nested_content/level1/level2/deep.txt get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_22_3a:
@@ -237,8 +225,10 @@ Chain move with content - A->B
 .. code-block:: console
 
    $ fae repo_b/chain_content.txt get
-   (metadata present)
-   22.3a Chain move with content - A->B
+   {
+       "origin": "repo_a",
+       "content_hash": "abc123"
+   }
 
 
 .. _example_mv_test_22_3b:
@@ -253,8 +243,10 @@ Chain move with content - B->C
 .. code-block:: console
 
    $ fae repo_c/chain_content.txt get
-   (metadata present)
-   22.3b Chain move with content - B->C
+   {
+       "origin": "repo_a",
+       "content_hash": "abc123"
+   }
 
 
 .. _example_mv_test_22_3c:
@@ -269,8 +261,7 @@ Chain move - origin preserved
 .. code-block:: console
 
    $ fae repo_c/chain_content.txt get origin
-   repo_a
-   22.3c Chain move - origin preserved
+   "repo_a"
 
 
 .. _example_mv_test_22_3d:
@@ -292,9 +283,8 @@ Chain content - source A cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/chain_content.txt get
-   (no metadata)
-   22.3e Chain content - source A cleaned
+   $ fae repo_a/chain_content.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_22_3f:
@@ -308,9 +298,8 @@ Chain content - source B cleaned
 
 .. code-block:: console
 
-   $ fae repo_b/chain_content.txt get
-   (no metadata)
-   22.3f Chain content - source B cleaned
+   $ fae repo_b/chain_content.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_22_4a:
@@ -326,7 +315,6 @@ Mixed dir - content file metadata
 
    $ fae repo_b/mixed_content/with_content.txt get has_content
    true
-   22.4a Mixed dir - content file metadata
 
 
 .. _example_mv_test_22_4b:
@@ -342,7 +330,6 @@ Mixed dir - empty file metadata
 
    $ fae repo_b/mixed_content/empty_file.txt get has_content
    false
-   22.4b Mixed dir - empty file metadata
 
 
 .. _example_mv_test_22_4c:
@@ -357,8 +344,7 @@ Mixed dir - json file metadata
 .. code-block:: console
 
    $ fae repo_b/mixed_content/data.json get type
-   json
-   22.4c Mixed dir - json file metadata
+   "json"
 
 
 .. _example_mv_test_22_4d:
@@ -380,9 +366,8 @@ Mixed dir - source with\_content cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/mixed_content/with_content.txt get
-   (no metadata)
-   22.4e Mixed dir - source with_content cleaned
+   $ fae repo_a/mixed_content/with_content.txt get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_22_4f:
@@ -396,9 +381,8 @@ Mixed dir - source empty\_file cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/mixed_content/empty_file.txt get
-   (no metadata)
-   22.4f Mixed dir - source empty_file cleaned
+   $ fae repo_a/mixed_content/empty_file.txt get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_22_4g:
@@ -412,9 +396,8 @@ Mixed dir - source data.json cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/mixed_content/data.json get
-   (no metadata)
-   22.4g Mixed dir - source data.json cleaned
+   $ fae repo_a/mixed_content/data.json get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_22_5a:
@@ -430,7 +413,6 @@ Rapid content moves - file 1
 
    $ fae repo_b/rapid_content1.txt get seq
    1
-   22.5a Rapid content moves - file 1
 
 
 .. _example_mv_test_22_5b:
@@ -446,7 +428,6 @@ Rapid content moves - file 2
 
    $ fae repo_b/rapid_content2.txt get seq
    2
-   22.5b Rapid content moves - file 2
 
 
 .. _example_mv_test_22_5c:
@@ -462,7 +443,6 @@ Rapid content moves - file 3
 
    $ fae repo_b/rapid_content3.txt get seq
    3
-   22.5c Rapid content moves - file 3
 
 
 .. _example_mv_test_22_5d:
@@ -484,9 +464,8 @@ Rapid content - source file 1 cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/rapid_content1.txt get
-   (no metadata)
-   22.5e Rapid content - source file 1 cleaned
+   $ fae repo_a/rapid_content1.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_22_5f:
@@ -500,9 +479,8 @@ Rapid content - source file 2 cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/rapid_content2.txt get
-   (no metadata)
-   22.5f Rapid content - source file 2 cleaned
+   $ fae repo_a/rapid_content2.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_22_5g:
@@ -516,9 +494,8 @@ Rapid content - source file 3 cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/rapid_content3.txt get
-   (no metadata)
-   22.5g Rapid content - source file 3 cleaned
+   $ fae repo_a/rapid_content3.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_22_6a:
@@ -534,7 +511,6 @@ Large content dir - first file
 
    $ fae repo_b/large_content_dir/file_1.txt get index
    1
-   22.6a Large content dir - first file
 
 
 .. _example_mv_test_22_6b:
@@ -550,7 +526,6 @@ Large content dir - middle file
 
    $ fae repo_b/large_content_dir/file_8.txt get index
    8
-   22.6b Large content dir - middle file
 
 
 .. _example_mv_test_22_6c:
@@ -566,7 +541,6 @@ Large content dir - last file
 
    $ fae repo_b/large_content_dir/file_15.txt get index
    15
-   22.6c Large content dir - last file
 
 
 .. _example_mv_test_22_6d:
@@ -588,9 +562,8 @@ Large content dir - source file 1 cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/large_content_dir/file_1.txt get
-   (no metadata)
-   22.6e Large content dir - source file 1 cleaned
+   $ fae repo_a/large_content_dir/file_1.txt get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_22_6f:
@@ -604,9 +577,8 @@ Large content dir - source file 8 cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/large_content_dir/file_8.txt get
-   (no metadata)
-   22.6f Large content dir - source file 8 cleaned
+   $ fae repo_a/large_content_dir/file_8.txt get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_22_6g:
@@ -620,9 +592,8 @@ Large content dir - source file 15 cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/large_content_dir/file_15.txt get
-   (no metadata)
-   22.6g Large content dir - source file 15 cleaned
+   $ fae repo_a/large_content_dir/file_15.txt get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_22_7:
@@ -637,7 +608,7 @@ Check the daemon is running
 .. code-block:: console
 
    $ fae daemon status
-   22.7 Daemon alive after content file operations
+   HEALTHY pid=1620375 version=3.7.1 global_state=~/.fae-global
 
 .. admonition:: Test Status
    :class: tip

@@ -118,49 +118,92 @@ be started before any repository is involved.
 Environment-only variables
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-These locate the config files themselves, so they cannot be set in one:
+These locate the config files themselves, or decide which code FAE runs, so
+a config file cannot set them:
 
 - ``FAE_GLOBAL_STATE_ROOT``: moves the global state directory, and with it
   the user config file, to ``$FAE_GLOBAL_STATE_ROOT/.fae-global``. The daemon
   and the CLI must use the same value.
 - ``FAE_WORK_DIR``: the directory FAE works from, instead of the shell's. It
   also decides which repository's ``.fae/config.json`` applies.
+- ``FAE_PLUGIN_STORE``: where plugins' Python environments and private copies
+  are kept, instead of ``~/.fae-global/plugins``. Useful where home
+  directories have small quotas.
+- ``FAE_PLUGIN_TRUST_FILE``: the file recording which plugins you trust,
+  instead of ``~/.fae-global/plugin_trust.json``.
+- ``FAE_PLUGIN_TRUST``: set to ``all`` to run every plugin without asking and
+  without recording an approval. Meant for automated environments such as CI;
+  see :doc:`../user_guide/custom_plugins`.
+
+.. _plugin-configuration:
 
 Plugin Configuration
 --------------------
 
-Plugins in FAE are installed on a per-repository basis. Each plugin resides in the repository under:
+Plugins are installed per repository, in ``.fae/plugins/ingest/<name>/``.
+Each has a ``plugin.json`` manifest. FAE checks it against the schema in its
+source, ``fae/plugin/plugin.schema.json``, when the plugin is installed, and
+**refuses any field it does not define**, so a misspelt field is an error
+rather than being ignored. Point an editor at a copy of that schema with
+``$schema`` to have it check the file as you write it.
 
-``.fae/plugins/ingest/``
+Required fields:
 
-Each plugin must include a JSON configuration file named ``plugin.json`` with the following required attributes:
+``name``
+   Letters, digits and underscores, not starting with a digit
+   (``[A-Za-z_][A-Za-z0-9_]*``): ``fae_nwchem``, not ``fae-nwchem``. How
+   ``--use`` and ``fae plugin ls`` refer to the plugin.
+``version``
+   A semantic version, ``MAJOR.MINOR.PATCH``. Metadata written by one major
+   version is not replaced by another unless ``ingest --upgrade``.
+``provides``
+   Every top-level metadata key the plugin writes. FAE records that the
+   plugin owns these keys, and refuses a file for which the plugin prints any
+   other.
 
-- name: A string used to identify the plugin.
-- version: A string specifying the plugin’s version.
-- provides: The top-level metadata keys the plugin writes. FAE records which
-  plugin owns which keys from this list.
+Optional fields:
 
-Optional Attributes:
+``description``, ``authors``, ``license``
+   Information only.
+``file_rules``
+   Which files the plugin handles: ``supported_extensions`` and
+   ``unsupported_extensions`` (each ``".ext"``, or ``"*"`` for any), and
+   ``supported_filenames`` and ``unsupported_filenames`` (exact file names,
+   case-sensitive).
+``dir_rules``
+   The same, for directories the plugin reads as a whole, plus ``contains``:
+   names that must all be directly inside a directory for the plugin to
+   claim it.
+``execution``
+   Warm-fork start-up: ``runner`` (``"python-fork-v1"``), ``entrypoint``
+   (default ``"bin/plugin.py:main"``) and ``preload_modules``.
+``output``
+   ``"document"`` (the default): the plugin prints one JSON object for the
+   path. ``"subtree"``: it reads a directory and prints one record per path
+   beneath it. Needs ``dir_rules``.
+``parallel``
+   ``true`` for a subtree plugin that uses several CPUs itself: it runs alone,
+   with the whole ``concurrency`` budget.
+``parameters``
+   A JSON Schema for settings the plugin accepts, given with
+   ``ingest --param NAME=VALUE``.
+``inputs``
+   Named files the plugin reads, given with ``ingest --input NAME=PATH``.
+``remote``
+   Where the plugin is published (``url``, ``type``, ``tag``, ``path``,
+   ``sha256``). Shown when someone reviews the plugin, and checked against
+   the copy when the URL is ``https``.
 
-- description: A brief description of what the plugin does.
-- authors: A list of authors who created the plugin.
-- license: The license under which the plugin is released.
-- file_rules: Rules defining which files trigger the plugin:
-  - supported_extensions: List of file extensions that will trigger the plugin.
-  - unsupported_extensions: List of file extensions that should be ignored by the plugin.
-- dir_rules: The same rules, applied to directories.
-- execution: Optional warm-start execution: ``runner`` (``"python-fork-v1"``), ``entrypoint`` (default ``"bin/plugin.py:main"``) and ``preload_modules``.
-- custom: Additional configuration options specific to the plugin. Not used directly by FAE.
+See :doc:`../user_guide/custom_plugins` for writing a plugin and
+:doc:`ingest/index` for directory plugins, parameters and plans.
 
-Location: ``.fae/plugins/ingest/<plugin_name>/plugin.json``
-
-Example plugin.json:
+Example ``plugin.json``, from the NWChem plugin:
 
 .. code-block:: json
 
     {
-      "name": "fae-nwchem",
-      "version": "0.0.0",
+      "name": "fae_nwchem",
+      "version": "0.0.1",
       "provides": ["nwchem"],
       "description": "A NWChem metadata ingestion engine",
       "authors": ["Joshua Brown"],
@@ -169,8 +212,15 @@ Example plugin.json:
         "supported_extensions": [".nw"],
         "unsupported_extensions": []
       },
-      "custom": {}
+      "execution": {
+        "runner": "python-fork-v1",
+        "entrypoint": "bin/plugin.py:main"
+      }
     }
+
+A plugin's Python environment, and the private copy of its files that ingest
+actually runs, are not kept in the repository but in your global state
+directory (see :ref:`global-state`).
 
 
 Storage Structure
@@ -217,7 +267,6 @@ tracked path would cost four inodes per file.
            ├── <plugin_name>/          # One installed plugin
            │   ├── bin/
            │   │   └── plugin.py       # Plugin entry point
-           │   ├── venv/               # Plugin's private virtual environment (git-ignored)
            │   ├── plugin.json         # Plugin manifest
            │   └── requirements.txt    # Plugin dependencies
            └── ...
@@ -247,7 +296,7 @@ everything that is derived or belongs to one machine:
    **/*.lock                # lock files
    *.lock
    watch_token*             # which daemon is watching, per machine
-   plugins/ingest/*/venv/   # each plugin's private Python environment
+   plugins/ingest/*/venv/   # plugin environments, as older versions kept them
    local.json               # the sharing policy
 
 Everything else is committed: the mapping, both metadata stores, the ingest
@@ -264,10 +313,15 @@ registry, ``subrepo.json``, ``config.json`` and each plugin's own files.
    ``fae share status`` reports this as a conflict. Run
    ``fae share set --private`` to keep it to yourself, or
    ``fae share set <group>`` to share it. See :doc:`../user_guide/sharing`.
-2. **Reinstall plugins** before ingesting. Their Python environments are not
-   committed, so ``ingest`` fails in a fresh clone until each plugin is
-   installed again from its original source with ``fae plugin install``.
+2. **Approve and build the plugins** before ingesting. Plugins are committed,
+   but your approval of them and their Python environments are kept in your
+   global state directory, so ``ingest`` skips every plugin in a fresh clone.
+   Review and approve them with ``fae plugin trust --all``, then build their
+   environments with ``fae plugin install`` and no argument. See
+   :doc:`../user_guide/custom_plugins`.
 3. **Rebuild the caches** if you want them: ``fae cache build``.
+
+.. _global-state:
 
 Global State (``~/.fae-global/``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -286,7 +340,11 @@ and the CLI must use the same location.
    │   └── fae_daemon_<host>.log      # Daemon log, rotated at 10 MiB, keeping two old copies (.1, .2)
    ├── config.json                    # Your settings (optional; see Settings)
    ├── repositories.json              # Repositories this user has registered (fae init)
-   └── .repositories.json.lock        # Lock guarding concurrent writes to repositories.json
+   ├── .repositories.json.lock        # Lock guarding concurrent writes to repositories.json
+   ├── plugin_trust.json              # The plugins you trust, by content hash ($FAE_PLUGIN_TRUST_FILE)
+   └── plugins/                       # Plugin store ($FAE_PLUGIN_STORE)
+       ├── src/<hash>/                # Read-only private copy of each trusted plugin; ingest runs this
+       └── env/<key>/                 # Python environments, shared by plugins with identical requirements
 
 The lock and log are named by host, so one home directory shared across
 several login nodes holds a separate daemon lock and log for each node.

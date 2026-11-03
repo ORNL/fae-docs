@@ -17,14 +17,13 @@ Private-repository share status is a successful inspection command.
 
 .. code-block:: console
 
-   $ cd 'actions' && fae share status
-   Exit code: 0
+   $ cd 'actions' && fae share status; echo "exit=$?"
    Share policy
        declared     private
        effective    you only (in sync)
        tree         unreachable behind an owner-only .fae
        exposed      none
-   succeeded without a Python traceback
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -43,11 +42,10 @@ Enforcing a private policy converges the tree without a traceback.
 
 .. code-block:: console
 
-   $ cd 'actions' && fae share set
-   Exit code: 0
+   $ cd 'actions' && fae share set; echo "exit=$?"
    policy:  private
-   tree:    26 closed to the group
-   succeeded without a Python traceback
+   tree:    29 closed to the group
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -66,10 +64,9 @@ Edit must reject an outside path without leaking EditException.
 
 .. code-block:: console
 
-   $ cd 'actions' && FAE_REPO_EDITOR=/bin/true fae 'outside/outside.txt' edit
-   Exit code: 1
+   $ cd 'actions' && FAE_REPO_EDITOR=/bin/true fae 'outside/outside.txt' edit; echo "exit=$?"
    ERROR File is not in a fae repo outside/outside.txt
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -88,10 +85,9 @@ A missing editor must be described without leaking EditException.
 
 .. code-block:: console
 
-   $ cd 'actions' && FAE_REPO_EDITOR=definitely-not-an-editor fae ./tracked.txt edit
-   Exit code: 1
+   $ cd 'actions' && FAE_REPO_EDITOR=definitely-not-an-editor fae ./tracked.txt edit; echo "exit=$?"
    ERROR Editor 'definitely-not-an-editor' not found or is not executable. Environment variables can be used to specify a valid editor, e.g. export FAE_REPO_EDITOR=not_an_editor
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -110,13 +106,9 @@ An explicit unknown plugin must produce a concise diagnostic.
 
 .. code-block:: console
 
-   $ cd 'actions' && fae ./untracked.txt ingest --use definitely-not-installed
-   Exit code: 1
-   0 files matched for ingestion; 0 parallel ingestion workers; execution mode: one-shot.
-   ERROR actions/untracked.txt: definitely-not-installed is not installed in actions, the repository that owns it.
-     Install it there: cd actions && fae plugin install <path>
-   ERROR nothing was ingested: all 1 file(s) failed.
-   failed cleanly without a Python traceback
+   $ cd 'actions' && fae ./untracked.txt ingest --use definitely-not-installed; echo "exit=$?"
+   ERROR --use 'definitely-not-installed': '-not-installed' is not a PEP 440 version specifier. Expected a plugin name, optionally followed by a PEP 440 version specifier such as fae_lammps~=1.4.
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -135,10 +127,9 @@ Ingest must reject an outside target without leaking IngestException.
 
 .. code-block:: console
 
-   $ cd 'actions' && fae 'outside/outside.txt' ingest --use working
-   Exit code: 1
+   $ cd 'actions' && fae 'outside/outside.txt' ingest --use working; echo "exit=$?"
    ERROR Ingest failure, File is not in a fae repo outside/outside.txt
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -157,10 +148,9 @@ A single unmapped path is given an empty document and edited, without a tracebac
 
 .. code-block:: console
 
-   $ cd 'actions' && FAE_REPO_EDITOR=/bin/true fae ./untracked.txt edit
-   Exit code: 0
+   $ cd 'actions' && FAE_REPO_EDITOR=/bin/true fae ./untracked.txt edit; echo "exit=$?"
    INFO actions/untracked.txt: no metadata yet; created an empty document
-   succeeded without a Python traceback
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -179,10 +169,9 @@ Among several paths an unmapped one is skipped with a warning, not a traceback.
 
 .. code-block:: console
 
-   $ cd 'actions' && FAE_REPO_EDITOR=/bin/true fae ./tracked.txt ./untracked3.txt edit
-   Exit code: 0
+   $ cd 'actions' && FAE_REPO_EDITOR=/bin/true fae ./tracked.txt ./untracked3.txt edit; echo "exit=$?"
    WARNING actions/untracked3.txt: not tracked (no metadata to edit); skipping
-   succeeded without a Python traceback
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -201,12 +190,11 @@ Several unmapped paths and nothing else is a clean refusal.
 
 .. code-block:: console
 
-   $ cd 'actions' && FAE_REPO_EDITOR=/bin/true fae ./u1.txt ./u2.txt edit
-   Exit code: 1
+   $ cd 'actions' && FAE_REPO_EDITOR=/bin/true fae ./u1.txt ./u2.txt edit; echo "exit=$?"
    WARNING actions/u1.txt: not tracked (no metadata to edit); skipping
    WARNING actions/u2.txt: not tracked (no metadata to edit); skipping
    ERROR Nothing to edit: none of the given paths has metadata.
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -225,10 +213,9 @@ A nested repository root is edited as an entry in its parent.
 
 .. code-block:: console
 
-   $ cd 'actions' && FAE_REPO_EDITOR=/bin/true fae ./child edit
-   Exit code: 0
+   $ cd 'actions' && FAE_REPO_EDITOR=/bin/true fae ./child edit; echo "exit=$?"
    INFO actions/child: no metadata yet; created an empty document
-   succeeded without a Python traceback
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -247,10 +234,9 @@ The outermost root has nowhere to go; naming it is a clean refusal.
 
 .. code-block:: console
 
-   $ cd 'actions' && FAE_REPO_EDITOR=/bin/true fae . edit
-   Exit code: 1
+   $ cd 'actions' && FAE_REPO_EDITOR=/bin/true fae . edit; echo "exit=$?"
    ERROR actions is a repository root; it has no metadata of its own.
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -269,12 +255,11 @@ An unmapped target is given metadata and ingested into, not refused.
 
 .. code-block:: console
 
-   $ cd 'actions' && fae ./untracked2.txt ingest --use working
-   Exit code: 0
+   $ cd 'actions' && fae ./untracked2.txt ingest --use working; echo "exit=$?"
    1 file matched for ingestion; 1 parallel ingestion worker; execution mode: one-shot.
    Files and Directories Ingested:
-   [32m- actions/untracked2.txt using working plugin[0m
-   succeeded without a Python traceback
+   - actions/untracked2.txt using working plugin
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -293,10 +278,9 @@ The target is tracked afterwards, so the ingest actually landed.
 
 .. code-block:: console
 
-   $ cd 'actions' && fae mapping get ./untracked2.txt
-   Exit code: 0
-   a2057b26-a1ae-4e46-a3e5-ad5e5a247a21
-   succeeded without a Python traceback
+   $ cd 'actions' && fae mapping get ./untracked2.txt; echo "exit=$?"
+   5f87c00c-b99c-484a-a65c-524c3f037a67
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -315,11 +299,10 @@ An unmatched --from input must be a warning, not PluginManagerInferenceRuntimeEx
 
 .. code-block:: console
 
-   $ cd 'actions' && fae ./tracked.txt ingest --from ./source.unknown
-   Exit code: 0
+   $ cd 'actions' && fae ./tracked.txt ingest --from ./source.unknown; echo "exit=$?"
    WARNING ./source.unknown: no ingest plugin in actions matches this input.
      Name one explicitly with --use <plugin>, or see `fae plugin ls`.
-   succeeded without a Python traceback
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -351,13 +334,12 @@ An editor launch failure must be translated from OSError.
 
 .. code-block:: console
 
-   $ cd 'actions' && FAE_REPO_EDITOR='bad-editor' fae ./tracked.txt edit
-   Exit code: 1
+   $ cd 'actions' && FAE_REPO_EDITOR='bad-editor' fae ./tracked.txt edit; echo "exit=$?"
    ERROR The editor could not be started: bad-editor
      [Errno 8] Exec format error: 'bad-editor'
      fae takes the editor from $FAE_REPO_EDITOR, $VISUAL or
      $EDITOR. No metadata was changed.
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip

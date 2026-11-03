@@ -3,5 +3,7 @@
 .. code-block:: console
 
    $ fae repo_b/data.json get
-   (metadata present)
-   21.3a JSON file - metadata moved
+   {
+       "schema_version": "1.0",
+       "validated": true
+   }

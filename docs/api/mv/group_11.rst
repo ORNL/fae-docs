@@ -29,8 +29,9 @@ Deep nesting destination
 .. code-block:: console
 
    $ fae repo_c/deep/nested/dir/to_nest.txt get
-   (metadata present)
-   11.1a Deep nesting destination
+   {
+       "nesting": "test"
+   }
 
 
 .. _example_mv_test_11_1b:
@@ -45,8 +46,7 @@ Deep nesting value correct
 .. code-block:: console
 
    $ fae repo_c/deep/nested/dir/to_nest.txt get nesting
-   test
-   11.1b Deep nesting value correct
+   "test"
 
 
 .. _example_mv_test_11_1c:
@@ -60,9 +60,8 @@ Deep nesting - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/to_nest.txt get
-   (no metadata)
-   11.1c Deep nesting - source cleaned
+   $ fae repo_a/to_nest.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_11_2a:
@@ -77,8 +76,9 @@ From deep nesting
 .. code-block:: console
 
    $ fae repo_a/from_deep.txt get
-   (metadata present)
-   11.2a From deep nesting
+   {
+       "source": "deep"
+   }
 
 
 .. _example_mv_test_11_2b:
@@ -93,8 +93,7 @@ From deep nesting value
 .. code-block:: console
 
    $ fae repo_a/from_deep.txt get source
-   deep
-   11.2b From deep nesting value
+   "deep"
 
 
 .. _example_mv_test_11_2c:
@@ -108,7 +107,6 @@ From deep nesting - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_c/deep/nested/dir/from_deep.txt get
-   (no metadata)
-   11.2c From deep nesting - source cleaned
+   $ fae repo_c/deep/nested/dir/from_deep.txt get; echo "exit=$?"
+   exit=3
 

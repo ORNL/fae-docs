@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_c/bounce.txt get
-   (no metadata)
-   7.2b Rapid bounce - REPO_C cleaned
+   $ fae repo_c/bounce.txt get; echo "exit=$?"
+   exit=3

@@ -1,1 +1,1 @@
-Checked: test\_dir\_exists repo/.fae/plugins/ingest/fae\_testplug/venv
+Installing builds the venv in the private store, not the repository

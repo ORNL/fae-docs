@@ -2,8 +2,7 @@ An unmatched --from input must be a warning, not PluginManagerInferenceRuntimeEx
 
 .. code-block:: console
 
-   $ cd 'actions' && fae ./tracked.txt ingest --from ./source.unknown
-   Exit code: 0
+   $ cd 'actions' && fae ./tracked.txt ingest --from ./source.unknown; echo "exit=$?"
    WARNING ./source.unknown: no ingest plugin in actions matches this input.
      Name one explicitly with --use <plugin>, or see `fae plugin ls`.
-   succeeded without a Python traceback
+   exit=0

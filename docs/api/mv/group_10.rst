@@ -30,8 +30,10 @@ Race condition - file has metadata
 .. code-block:: console
 
    $ fae repo_b/race.txt get
-   (metadata present)
-   10.1 Race condition - file has metadata
+   {
+       "initial": true,
+       "during_move": true
+   }
 
 
 .. _example_mv_test_10_1b:
@@ -45,9 +47,8 @@ Race condition - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/race.txt get
-   (no metadata)
-   10.1b Race condition - source cleaned
+   $ fae repo_a/race.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_10_2:
@@ -62,7 +63,7 @@ Check the daemon is running
 .. code-block:: console
 
    $ fae daemon status
-   10.2 Daemon survives race condition
+   HEALTHY pid=1620375 version=3.7.1 global_state=~/.fae-global
 
 .. admonition:: Test Status
    :class: tip

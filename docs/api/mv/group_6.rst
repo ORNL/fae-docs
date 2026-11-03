@@ -31,8 +31,7 @@ Nested metadata - user.name
 .. code-block:: console
 
    $ fae repo_b/complex.txt get user.name
-   Alice
-   6.1a Nested metadata - user.name
+   "Alice"
 
 
 .. _example_mv_test_6_1b:
@@ -47,8 +46,7 @@ Nested metadata - user.email
 .. code-block:: console
 
    $ fae repo_b/complex.txt get user.email
-   alice@example.com
-   6.1b Nested metadata - user.email
+   "alice@example.com"
 
 
 .. _example_mv_test_6_1c:
@@ -63,8 +61,7 @@ Nested metadata - preferences
 .. code-block:: console
 
    $ fae repo_b/complex.txt get user.preferences.theme
-   dark
-   6.1c Nested metadata - preferences
+   "dark"
 
 
 .. _example_mv_test_6_1d:
@@ -78,9 +75,8 @@ Nested metadata - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/complex.txt get
-   (no metadata)
-   6.1d Nested metadata - source cleaned
+   $ fae repo_a/complex.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_6_2a:
@@ -95,8 +91,7 @@ Special chars - message
 .. code-block:: console
 
    $ fae repo_b/special.txt get message
-   Hello, World!
-   6.2a Special chars - message
+   "Hello, World!"
 
 
 .. _example_mv_test_6_2b:
@@ -111,8 +106,7 @@ Special chars - path
 .. code-block:: console
 
    $ fae repo_b/special.txt get path
-   /usr/local/bin
-   6.2b Special chars - path
+   "/usr/local/bin"
 
 
 .. _example_mv_test_6_2c:
@@ -126,9 +120,8 @@ Special chars - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/special.txt get
-   (no metadata)
-   6.2c Special chars - source cleaned
+   $ fae repo_a/special.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_6_3a:
@@ -144,7 +137,6 @@ Numeric - integer
 
    $ fae repo_b/types.txt get count
    100
-   6.3a Numeric - integer
 
 
 .. _example_mv_test_6_3b:
@@ -160,7 +152,6 @@ Numeric - float
 
    $ fae repo_b/types.txt get price
    19.99
-   6.3b Numeric - float
 
 
 .. _example_mv_test_6_3c:
@@ -176,7 +167,6 @@ Boolean - true
 
    $ fae repo_b/types.txt get active
    true
-   6.3c Boolean - true
 
 
 .. _example_mv_test_6_3d:
@@ -192,7 +182,6 @@ Boolean - false
 
    $ fae repo_b/types.txt get deleted
    false
-   6.3d Boolean - false
 
 
 .. _example_mv_test_6_3e:
@@ -206,7 +195,6 @@ Numeric/boolean - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/types.txt get
-   (no metadata)
-   6.3e Numeric/boolean - source cleaned
+   $ fae repo_a/types.txt get; echo "exit=$?"
+   exit=3
 

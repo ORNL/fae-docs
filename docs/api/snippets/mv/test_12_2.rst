@@ -3,4 +3,4 @@ Check the daemon is running
 .. code-block:: console
 
    $ fae daemon status
-   12.2 Daemon handles move to non-repo
+   HEALTHY pid=1620375 version=3.7.1 global_state=~/.fae-global

@@ -30,8 +30,9 @@ Original file keeps metadata after copy
 .. code-block:: console
 
    $ fae repo_a/copy_test.txt get
-   (metadata present)
-   14.1a Original file keeps metadata after copy
+   {
+       "copied": false
+   }
 
 
 .. _example_mv_test_14_1b:
@@ -45,7 +46,6 @@ Copied file has no metadata (copy != move)
 
 .. code-block:: console
 
-   $ fae repo_b/copy_test.txt get
-   (no metadata)
-   14.1b Copied file has no metadata (copy != move)
+   $ fae repo_b/copy_test.txt get; echo "exit=$?"
+   exit=3
 

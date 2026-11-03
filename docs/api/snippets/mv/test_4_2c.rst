@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/direct.txt get
-   (no metadata)
-   4.2c Direct A->C - source A cleaned
+   $ fae repo_a/direct.txt get; echo "exit=$?"
+   exit=3

@@ -152,13 +152,18 @@ def parse_group_description(filepath: Path) -> tuple[str, str]:
 
 def rst_escape(text: str) -> str:
     """Escape special RST characters."""
-    return (
+    escaped = (
         text
         .replace("\\", r"\\")
         .replace("*", r"\*")
         .replace("_", r"\_")
         .replace("`", r"\`")
     )
+    # A leading "- " or "+ " would make the line a bullet list item (e.g. the
+    # title "- at a terminal, ..."); escape the marker so it stays text.
+    if escaped[:2] in ("- ", "+ "):
+        escaped = "\\" + escaped
+    return escaped
 
 
 def parse_test_name(name: str) -> tuple:

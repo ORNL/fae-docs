@@ -7,11 +7,10 @@ Explicitly verifies that source repositories are properly cleaned after moves.
 
 DESIGN DECISIONS:
 
-- After a move completes, the source repo must have no trace of the metadata
-- Cleanup must be atomic with the transfer - no window for stale data
+- Once the daemon has followed the move, the source repo holds no trace of the
+  metadata (the destination is written first, then the source entry is removed)
+
 - The .fae folder in the source should not retain orphaned entries
-- Cleanup should happen even if the destination write succeeds but source
-  would fail (transactional semantics)
 
 Stale metadata in source repos would cause confusion and waste storage.
 This test group specifically validates the cleanup behavior.
@@ -28,9 +27,8 @@ Source repo metadata cleaned up
 
 .. code-block:: console
 
-   $ fae repo_a/cleanup_test.txt get
-   (no metadata)
-   13.1 Source repo metadata cleaned up
+   $ fae repo_a/cleanup_test.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_13_2:
@@ -45,6 +43,7 @@ Destination repo has metadata
 .. code-block:: console
 
    $ fae repo_b/cleanup_test.txt get
-   (metadata present)
-   13.2 Destination repo has metadata
+   {
+       "cleanup": "test"
+   }
 

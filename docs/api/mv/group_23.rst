@@ -32,8 +32,10 @@ Empty folder - metadata exists before move
 .. code-block:: console
 
    $ fae repo_a/meta_folder_empty get
-   (metadata present)
-   23.1a Empty folder - metadata exists before move
+   {
+       "folder_type": "empty",
+       "created_by": "test"
+   }
 
 
 .. _example_mv_test_23_1b:
@@ -48,8 +50,10 @@ Empty folder - metadata moved to destination
 .. code-block:: console
 
    $ fae repo_b/meta_folder_empty get
-   (metadata present)
-   23.1b Empty folder - metadata moved to destination
+   {
+       "folder_type": "empty",
+       "created_by": "test"
+   }
 
 
 .. _example_mv_test_23_1c:
@@ -64,8 +68,7 @@ Empty folder - folder\_type preserved
 .. code-block:: console
 
    $ fae repo_b/meta_folder_empty get folder_type
-   empty
-   23.1c Empty folder - folder_type preserved
+   "empty"
 
 
 .. _example_mv_test_23_1d:
@@ -80,8 +83,7 @@ Empty folder - created\_by preserved
 .. code-block:: console
 
    $ fae repo_b/meta_folder_empty get created_by
-   test
-   23.1d Empty folder - created_by preserved
+   "test"
 
 
 .. _example_mv_test_23_1e:
@@ -95,9 +97,8 @@ Empty folder - metadata removed from source
 
 .. code-block:: console
 
-   $ fae repo_a/meta_folder_empty get
-   (no metadata)
-   23.1e Empty folder - metadata removed from source
+   $ fae repo_a/meta_folder_empty get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_23_2a:
@@ -112,8 +113,10 @@ Folder+files - folder metadata moved
 .. code-block:: console
 
    $ fae repo_b/meta_folder_with_files get
-   (metadata present)
-   23.2a Folder+files - folder metadata moved
+   {
+       "folder_id": "parent_123",
+       "folder_type": "container"
+   }
 
 
 .. _example_mv_test_23_2b:
@@ -128,8 +131,7 @@ Folder+files - folder\_id preserved
 .. code-block:: console
 
    $ fae repo_b/meta_folder_with_files get folder_id
-   parent_123
-   23.2b Folder+files - folder_id preserved
+   "parent_123"
 
 
 .. _example_mv_test_23_2c:
@@ -144,8 +146,7 @@ Folder+files - child1 metadata preserved
 .. code-block:: console
 
    $ fae repo_b/meta_folder_with_files/child1.txt get file_id
-   child_1
-   23.2c Folder+files - child1 metadata preserved
+   "child_1"
 
 
 .. _example_mv_test_23_2d:
@@ -160,8 +161,7 @@ Folder+files - child2 metadata preserved
 .. code-block:: console
 
    $ fae repo_b/meta_folder_with_files/child2.txt get file_id
-   child_2
-   23.2d Folder+files - child2 metadata preserved
+   "child_2"
 
 
 .. _example_mv_test_23_2e:
@@ -175,9 +175,8 @@ Folder+files - folder source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/meta_folder_with_files get
-   (no metadata)
-   23.2e Folder+files - folder source cleaned
+   $ fae repo_a/meta_folder_with_files get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_23_3a:
@@ -193,7 +192,6 @@ Nested folders - root folder depth
 
    $ fae repo_b/nested_meta get depth
    0
-   23.3a Nested folders - root folder depth
 
 
 .. _example_mv_test_23_3b:
@@ -208,8 +206,7 @@ Nested folders - root folder name
 .. code-block:: console
 
    $ fae repo_b/nested_meta get name
-   root
-   23.3b Nested folders - root folder name
+   "root"
 
 
 .. _example_mv_test_23_3c:
@@ -225,7 +222,6 @@ Nested folders - level1 depth
 
    $ fae repo_b/nested_meta/level1 get depth
    1
-   23.3c Nested folders - level1 depth
 
 
 .. _example_mv_test_23_3d:
@@ -240,8 +236,7 @@ Nested folders - level1 name
 .. code-block:: console
 
    $ fae repo_b/nested_meta/level1 get name
-   level1
-   23.3d Nested folders - level1 name
+   "level1"
 
 
 .. _example_mv_test_23_3e:
@@ -257,7 +252,6 @@ Nested folders - level2 depth
 
    $ fae repo_b/nested_meta/level1/level2 get depth
    2
-   23.3e Nested folders - level2 depth
 
 
 .. _example_mv_test_23_3f:
@@ -272,8 +266,7 @@ Nested folders - level2 name
 .. code-block:: console
 
    $ fae repo_b/nested_meta/level1/level2 get name
-   level2
-   23.3f Nested folders - level2 name
+   "level2"
 
 
 .. _example_mv_test_23_3g:
@@ -289,7 +282,6 @@ Nested folders - deep file metadata
 
    $ fae repo_b/nested_meta/level1/level2/deep_file.txt get file_depth
    2
-   23.3g Nested folders - deep file metadata
 
 
 .. _example_mv_test_23_4a:
@@ -304,8 +296,10 @@ Chain folder move A->B
 .. code-block:: console
 
    $ fae repo_b/chain_folder get
-   (metadata present)
-   23.4a Chain folder move A->B
+   {
+       "origin": "repo_a",
+       "chain_test": true
+   }
 
 
 .. _example_mv_test_23_4b:
@@ -320,8 +314,10 @@ Chain folder move B->C
 .. code-block:: console
 
    $ fae repo_c/chain_folder get
-   (metadata present)
-   23.4b Chain folder move B->C
+   {
+       "origin": "repo_a",
+       "chain_test": true
+   }
 
 
 .. _example_mv_test_23_4c:
@@ -336,8 +332,7 @@ Chain folder - origin preserved
 .. code-block:: console
 
    $ fae repo_c/chain_folder get origin
-   repo_a
-   23.4c Chain folder - origin preserved
+   "repo_a"
 
 
 .. _example_mv_test_23_5a:
@@ -352,8 +347,9 @@ Folder to deep location - metadata moved
 .. code-block:: console
 
    $ fae repo_c/deep/nested/dir/shallow_meta_folder get
-   (metadata present)
-   23.5a Folder to deep location - metadata moved
+   {
+       "original_location": "shallow"
+   }
 
 
 .. _example_mv_test_23_5b:
@@ -368,8 +364,7 @@ Folder to deep location - value preserved
 .. code-block:: console
 
    $ fae repo_c/deep/nested/dir/shallow_meta_folder get original_location
-   shallow
-   23.5b Folder to deep location - value preserved
+   "shallow"
 
 
 .. _example_mv_test_23_6a:
@@ -385,7 +380,6 @@ Folder+content - folder metadata
 
    $ fae repo_b/meta_folder_content get folder_has_content
    true
-   23.6a Folder+content - folder metadata
 
 
 .. _example_mv_test_23_6b:
@@ -401,7 +395,6 @@ Folder+content - file\_count
 
    $ fae repo_b/meta_folder_content get file_count
    2
-   23.6b Folder+content - file_count
 
 
 .. _example_mv_test_23_6c:
@@ -416,8 +409,7 @@ Folder+content - text file metadata
 .. code-block:: console
 
    $ fae repo_b/meta_folder_content/content.txt get type
-   text
-   23.6c Folder+content - text file metadata
+   "text"
 
 
 .. _example_mv_test_23_6d:
@@ -432,8 +424,7 @@ Folder+content - json file metadata
 .. code-block:: console
 
    $ fae repo_b/meta_folder_content/data.json get type
-   json
-   23.6d Folder+content - json file metadata
+   "json"
 
 
 .. _example_mv_test_23_6e:
@@ -456,8 +447,9 @@ Folder with spaces - metadata moved
 .. code-block:: console
 
    $ fae repo_b/folder with spaces get
-   (metadata present)
-   23.7a Folder with spaces - metadata moved
+   {
+       "has_spaces": true
+   }
 
 
 .. _example_mv_test_23_7b:
@@ -473,7 +465,6 @@ Folder with spaces - value preserved
 
    $ fae repo_b/folder with spaces get has_spaces
    true
-   23.7b Folder with spaces - value preserved
 
 
 .. _example_mv_test_23_8a:
@@ -488,8 +479,10 @@ Hidden folder - metadata moved
 .. code-block:: console
 
    $ fae repo_b/.hidden_folder get
-   (metadata present)
-   23.8a Hidden folder - metadata moved
+   {
+       "hidden": true,
+       "visibility": "none"
+   }
 
 
 .. _example_mv_test_23_8b:
@@ -505,7 +498,6 @@ Hidden folder - hidden value
 
    $ fae repo_b/.hidden_folder get hidden
    true
-   23.8b Hidden folder - hidden value
 
 
 .. _example_mv_test_23_9a:
@@ -520,8 +512,9 @@ Internal folder move - metadata preserved
 .. code-block:: console
 
    $ fae repo_a/subdir/internal_meta_folder get
-   (metadata present)
-   23.9a Internal folder move - metadata preserved
+   {
+       "internal_move": true
+   }
 
 
 .. _example_mv_test_23_9b:
@@ -537,7 +530,6 @@ Internal folder move - value correct
 
    $ fae repo_a/subdir/internal_meta_folder get internal_move
    true
-   23.9b Internal folder move - value correct
 
 
 .. _example_mv_test_23_9c:
@@ -551,9 +543,8 @@ Internal folder move - source cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/internal_meta_folder get
-   (no metadata)
-   23.9c Internal folder move - source cleaned
+   $ fae repo_a/internal_meta_folder get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_23_10a:
@@ -568,8 +559,9 @@ Folder rename - metadata preserved
 .. code-block:: console
 
    $ fae repo_a/new_folder_name get
-   (metadata present)
-   23.10a Folder rename - metadata preserved
+   {
+       "was_renamed": false
+   }
 
 
 .. _example_mv_test_23_10b:
@@ -583,9 +575,8 @@ Folder rename - old name has no metadata
 
 .. code-block:: console
 
-   $ fae repo_a/original_folder_name get
-   (no metadata)
-   23.10b Folder rename - old name has no metadata
+   $ fae repo_a/original_folder_name get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_23_11:
@@ -600,7 +591,7 @@ Check the daemon is running
 .. code-block:: console
 
    $ fae daemon status
-   23.11 Daemon alive after folder metadata operations
+   HEALTHY pid=1620375 version=3.7.1 global_state=~/.fae-global
 
 .. admonition:: Test Status
    :class: tip

@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_c/deep/nested/dir/from_deep.txt get
-   (no metadata)
-   11.2c From deep nesting - source cleaned
+   $ fae repo_c/deep/nested/dir/from_deep.txt get; echo "exit=$?"
+   exit=3

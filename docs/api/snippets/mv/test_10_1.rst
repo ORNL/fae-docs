@@ -3,5 +3,7 @@
 .. code-block:: console
 
    $ fae repo_b/race.txt get
-   (metadata present)
-   10.1 Race condition - file has metadata
+   {
+       "initial": true,
+       "during_move": true
+   }

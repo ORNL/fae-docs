@@ -43,3 +43,8 @@ Examples generated from the ``mv`` test suite.
    group_21
    group_22
    group_23
+   group_24
+   group_25
+   group_26
+   group_27
+   group_28

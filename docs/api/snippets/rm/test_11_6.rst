@@ -3,4 +3,4 @@
 .. code-block:: console
 
    $ fae mapping get nested.txt
-   b1d8c923-c75f-4182-b015-8e180c80dbca
+   601e72b8-c771-405d-94a9-9bc76546b44c

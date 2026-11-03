@@ -39,7 +39,7 @@ An editor that saved broken JSON must not have it land
 
    $ cd 'repo' && FAE_REPO_EDITOR='garbage-editor' fae ./bad.txt edit; echo "exit=$?"
    ERROR bad.txt: the file is not valid JSON: Expecting value: line 2 column 1 (char 14)
-     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-8n6_m_as.json
+     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-p7gief91.json
    exit=1
 
 .. admonition:: Test Status
@@ -89,7 +89,7 @@ A JSON value that is not an object is refused
 
    $ cd 'repo' && FAE_REPO_EDITOR='list-editor' fae ./bad.txt edit; echo "exit=$?"
    ERROR bad.txt: the file must contain a single JSON object, got list
-     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-7nht97ta.json
+     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-8l40ndd4.json
    exit=1
 
 .. admonition:: Test Status
@@ -126,7 +126,7 @@ Somebody else wrote the document while the editor was open
 
    $ cd 'repo' && FAE_REPO_EDITOR='conflicting-editor' fae ./raced.txt edit; echo "exit=$?"
    ERROR raced.txt: the document changed while you were editing, so nothing was saved.
-     Your edit is kept at scratch/fae-edit-raced.txt-c9lv4cnc.json
+     Your edit is kept at scratch/fae-edit-raced.txt-ssabme85.json
      Re-run the edit, or pass --force to apply it anyway.
    exit=1
 
@@ -177,7 +177,7 @@ The error tells the user that --force applies the edit anyway
 
    $ cd 'repo' && FAE_REPO_EDITOR='conflicting-editor' CONFLICT_FILE=raced.txt fae ./raced.txt edit 2>&1
    ERROR raced.txt: the document changed while you were editing, so nothing was saved.
-     Your edit is kept at scratch/fae-edit-raced.txt-_0k8d8ku.json
+     Your edit is kept at scratch/fae-edit-raced.txt-ie1o3igz.json
      Re-run the edit, or pass --force to apply it anyway.
 
 .. admonition:: Test Status
@@ -247,7 +247,7 @@ Refusing an edit is an error, not a crash
 
    $ cd 'repo' && FAE_REPO_EDITOR='garbage-editor' fae ./bad.txt edit 2>&1
    ERROR bad.txt: the file is not valid JSON: Expecting value: line 2 column 1 (char 14)
-     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-d_vphty3.json
+     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-mi4n6_zx.json
 
 .. admonition:: Test Status
    :class: tip

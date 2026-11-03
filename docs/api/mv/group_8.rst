@@ -39,8 +39,9 @@ Partial metadata - file with meta
 .. code-block:: console
 
    $ fae repo_b/partial_meta/with_meta.txt get
-   (metadata present)
-   8.2a Partial metadata - file with meta
+   {
+       "has_meta": true
+   }
 
 
 .. _example_mv_test_8_2b:
@@ -54,9 +55,8 @@ Partial metadata - file without meta
 
 .. code-block:: console
 
-   $ fae repo_b/partial_meta/no_meta.txt get
-   (no metadata)
-   8.2b Partial metadata - file without meta
+   $ fae repo_b/partial_meta/no_meta.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_8_2c:
@@ -70,7 +70,6 @@ Partial metadata - source with\_meta cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/partial_meta/with_meta.txt get
-   (no metadata)
-   8.2c Partial metadata - source with_meta cleaned
+   $ fae repo_a/partial_meta/with_meta.txt get; echo "exit=$?"
+   exit=1
 

@@ -2,12 +2,12 @@ A failing pip subprocess must be summarized without CalledProcessError.
 
 .. code-block:: console
 
-   $ cd 'plugins' && fae plugin install 'requirements-plugin'
-   Exit code: 1
+   $ cd 'plugins' && fae plugin install 'requirements-plugin'; echo "exit=$?"
    WARNING: Requirement '/definitely/missing-package.whl' looks like a filename, but the file does not exist
    ERROR: missing-package.whl is not a valid wheel filename.
    ERROR Installing the dependencies for bad_requirements failed (pip exited 1).
-     requirements: plugins/.fae/plugins/ingest/bad_requirements/requirements.txt
+     requirements: <global-root>/.fae-global/plugins/src/ed6bde01b30722fcecac5017b16b904635a073d099e6eae56c39e49abfba4298/requirements.txt
      The plugin is installed but its environment is not usable; pip's own output above says why.
      Fix the cause, then run 'fae plugin install' to rebuild it.
-   failed cleanly without a Python traceback
+   bad_requirements: unverifiable: plugin.json declares no remote
+   exit=1

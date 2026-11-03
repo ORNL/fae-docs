@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/chain_content.txt get
-   (no metadata)
-   22.3e Chain content - source A cleaned
+   $ fae repo_a/chain_content.txt get; echo "exit=$?"
+   exit=3

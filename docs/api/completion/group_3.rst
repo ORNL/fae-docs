@@ -7,15 +7,16 @@ THE INVARIANT: a key path is recorded only in the repository that owns the
 file it came from.
 
 This is a disclosure rule, not a tidiness one. Metadata lands in the closest
-.fae, so writing to a file inside a child puts the document in the child --
-but the completion key cache is opened once, from the repository containing
-the working directory, so the KEY NAMES are filed in the parent instead.
+.fae, so writing to a file inside a child puts the document in the child,
+and the KEY NAMES are filed in the repository the metadata was written to,
+never the one the shell is in.
 
 .fae/fae-cache.keys carries the repository's policy mode: 0660 under a 2770
-parent. So every member of the parent's group can read the vocabulary of a
-child they are not permitted to know exists. The manifest goes to the
-trouble of refusing to name a private child; the key cache publishes what is
-in it anyway.
+parent. A child's key names filed in the parent would let every member of
+the parent's group read the vocabulary of a child they are not permitted to
+know exists, while the manifest refuses to name it. fae once did exactly
+that: the key cache was opened from the repository containing the working
+directory, so a child's key names were filed in the parent.
 
 Each assertion has a positive control. 'The key is not in the parent's
 cache' would pass just as happily against a cache file that was empty or

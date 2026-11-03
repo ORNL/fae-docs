@@ -18,15 +18,15 @@ A failing pip subprocess must be summarized without CalledProcessError.
 
 .. code-block:: console
 
-   $ cd 'plugins' && fae plugin install 'requirements-plugin'
-   Exit code: 1
+   $ cd 'plugins' && fae plugin install 'requirements-plugin'; echo "exit=$?"
    WARNING: Requirement '/definitely/missing-package.whl' looks like a filename, but the file does not exist
    ERROR: missing-package.whl is not a valid wheel filename.
    ERROR Installing the dependencies for bad_requirements failed (pip exited 1).
-     requirements: plugins/.fae/plugins/ingest/bad_requirements/requirements.txt
+     requirements: <global-root>/.fae-global/plugins/src/ed6bde01b30722fcecac5017b16b904635a073d099e6eae56c39e49abfba4298/requirements.txt
      The plugin is installed but its environment is not usable; pip's own output above says why.
      Fix the cause, then run 'fae plugin install' to rebuild it.
-   failed cleanly without a Python traceback
+   bad_requirements: unverifiable: plugin.json declares no remote
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -45,12 +45,11 @@ A Requests failure after server discovery must be translated to a CLI error.
 
 .. code-block:: console
 
-   $ cd 'plugins' && fae plugin install 'http://127.0.0.1:35539/plugin.zip'
-   Exit code: 1
+   $ cd 'plugins' && fae plugin install 'http://127.0.0.1:39903/plugin.zip'; echo "exit=$?"
    ERROR Failed to connect to the URL: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
-     source: http://127.0.0.1:35539/plugin.zip
+     source: http://127.0.0.1:39903/plugin.zip
      Nothing was installed. The server accepted the connection and then dropped it, so this may be worth retrying.
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -69,11 +68,9 @@ A special file in a plugin package must not leak shutil.SpecialFileError.
 
 .. code-block:: console
 
-   $ cd 'plugins' && fae plugin install 'special-file-plugin'
-   Exit code: 1
-   ERROR special_file could not be copied into the repository; nothing was installed.
-     special-file-plugin/not-copyable.sock: [Errno 6] No such device or address: 'special-file-plugin/not-copyable.sock'
-   failed cleanly without a Python traceback
+   $ cd 'plugins' && fae plugin install 'special-file-plugin'; echo "exit=$?"
+   ERROR special-file-plugin/not-copyable.sock is not a regular file or directory. A plugin directory may hold only regular files and directories, so this plugin cannot be trusted or run. Replace the entry with a regular file, or remove it.
+   exit=1
 
 .. admonition:: Test Status
    :class: tip

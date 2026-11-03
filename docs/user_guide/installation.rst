@@ -102,7 +102,7 @@ Verify Installation
 .. code-block:: console
 
    $ fae version
-   3.6.2
+   3.7.1
 
 ``fae version`` prints the installed version. To check the optional daemon,
 run ``fae daemon status`` (see :doc:`daemon`).

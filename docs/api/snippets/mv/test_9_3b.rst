@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/unicode.txt get
-   (no metadata)
-   9.3b Unicode metadata - source cleaned
+   $ fae repo_a/unicode.txt get; echo "exit=$?"
+   exit=3

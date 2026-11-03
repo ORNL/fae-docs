@@ -30,7 +30,6 @@ Large dir - first file
 
    $ fae repo_b/large_dir/file_1.txt get index
    1
-   15.1a Large dir - first file
 
 
 .. _example_mv_test_15_1b:
@@ -46,7 +45,6 @@ Large dir - middle file
 
    $ fae repo_b/large_dir/file_5.txt get index
    5
-   15.1b Large dir - middle file
 
 
 .. _example_mv_test_15_1c:
@@ -62,7 +60,6 @@ Large dir - last file
 
    $ fae repo_b/large_dir/file_10.txt get index
    10
-   15.1c Large dir - last file
 
 
 .. _example_mv_test_15_1d:
@@ -76,9 +73,8 @@ Large dir - source file 1 cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/large_dir/file_1.txt get
-   (no metadata)
-   15.1d Large dir - source file 1 cleaned
+   $ fae repo_a/large_dir/file_1.txt get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_15_1e:
@@ -92,9 +88,8 @@ Large dir - source file 5 cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/large_dir/file_5.txt get
-   (no metadata)
-   15.1e Large dir - source file 5 cleaned
+   $ fae repo_a/large_dir/file_5.txt get; echo "exit=$?"
+   exit=1
 
 
 .. _example_mv_test_15_1f:
@@ -108,7 +103,6 @@ Large dir - source file 10 cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/large_dir/file_10.txt get
-   (no metadata)
-   15.1f Large dir - source file 10 cleaned
+   $ fae repo_a/large_dir/file_10.txt get; echo "exit=$?"
+   exit=1
 

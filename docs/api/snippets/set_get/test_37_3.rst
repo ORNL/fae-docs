@@ -7,5 +7,4 @@ Assigning [] empties the list
 .. code-block:: console
 
    $ fae "lists.txt" get steps
-   [
-   ]
+   []

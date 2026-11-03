@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/nested/top.txt get
-   (no metadata)
-   3.3d Source cleaned - nested/top.txt
+   $ fae repo_a/nested/top.txt get; echo "exit=$?"
+   exit=1

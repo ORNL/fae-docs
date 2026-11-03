@@ -4,9 +4,9 @@ Completion spans subrepositories
 ================================
 
 A search from a parent spans the repositories beneath it, and completion is
-supposed to describe that same search. Today it does not: the key cache is
-read from exactly one .fae, the one containing the working directory, so a
-child's vocabulary can never be offered however the command is spelled.
+describes that same search: it reads the key cache of every repository the
+search spans, not only the .fae containing the working directory, so a
+child's key names are offered from the parent.
 
 WHICH CHILDREN COUNT is not a completion decision -- find already made it.
 A child the parent may name is in the parent's manifest and is spanned by

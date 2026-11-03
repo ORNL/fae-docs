@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/mixed_content/data.json get
-   (no metadata)
-   22.4g Mixed dir - source data.json cleaned
+   $ fae repo_a/mixed_content/data.json get; echo "exit=$?"
+   exit=1

@@ -12,6 +12,5 @@ Removing the only child key leaves an empty parent object
 
    $ fae nested.txt get
    {
-       "empty": {
-       }
+       "empty": {}
    }

@@ -219,8 +219,7 @@ nums[10:20] returns an empty array
 .. code-block:: console
 
    $ fae "slices.txt" get 'nums[10:20]'
-   [
-   ]
+   []
 
 .. admonition:: Test Status
    :class: tip
@@ -240,8 +239,7 @@ nums[3:1] returns an empty array
 .. code-block:: console
 
    $ fae "slices.txt" get 'nums[3:1]'
-   [
-   ]
+   []
 
 .. admonition:: Test Status
    :class: tip

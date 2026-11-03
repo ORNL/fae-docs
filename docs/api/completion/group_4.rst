@@ -12,7 +12,8 @@ names together with dots, so {".people": 1} became the line '..people'
 (which no fae command accepts) and {"a.b": 2} became '.a.b' -- the
 spelling of the NESTED key {"a": {"b": 2}}. Completion offered both.
 
-Candidates here are what fae prints for bash, so outside a quote the
+Candidates here are what fae prints on its plain protocol (the one an
+older-registered bash function receives), so outside a quote the
 quotes arrive backslash-escaped ('.\\"a.b\\"') and inside a single quote
 they arrive raw.
 
@@ -83,8 +84,7 @@ No candidate is the raw, grammar-rejected concatenation
    $ cd 'completion_test_dir' && _FAE_COMPLETE=complete_bash COMP_LINE='fae ./ get .' COMP_POINT=13 fae
    .\".people\" 
    .\"a.b\" 
-   .parentkey 
-   Custom validation passed
+   .parentkey
 
 .. admonition:: Test Status
    :class: tip
@@ -106,8 +106,7 @@ No candidate is '.a.b', which would mean {"a": {"b": ...}}
    $ cd 'completion_test_dir' && _FAE_COMPLETE=complete_bash COMP_LINE='fae ./ get .' COMP_POINT=13 fae
    .\".people\" 
    .\"a.b\" 
-   .parentkey 
-   Custom validation passed
+   .parentkey
 
 .. admonition:: Test Status
    :class: tip

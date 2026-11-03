@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_b/chain.txt get
-   (no metadata)
-   4.1d Chain B->C - source B cleaned
+   $ fae repo_b/chain.txt get; echo "exit=$?"
+   exit=3

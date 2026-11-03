@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/multi_dir/file_b.txt get
-   (no metadata)
-   3.2e Source cleaned - multi_dir/file_b
+   $ fae repo_a/multi_dir/file_b.txt get; echo "exit=$?"
+   exit=1

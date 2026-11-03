@@ -323,8 +323,8 @@ The existing stdin document form is unchanged
 
 .. _example_set_get_test_40_13:
 
-- at a terminal, with nothing piped in, is refused at once
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+\- at a terminal, with nothing piped in, is refused at once
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Run at a prompt with nothing piped in, fae - get does not sit waiting for input: it says how - is used and exits 1
 

@@ -3,25 +3,26 @@
 Recursive remove
 ================
 
-\`fae <dir> -r rm [KEY...]\` acts on every TRACKED path at or below <dir>,
+\`fae <dir> -r rm [KEY]\` acts on every TRACKED path at or below <dir>,
 found in the mapping as \`get -r\` finds them: entries whose files are gone are
-included, and no link is descended, because nothing is walked. With keys, each
-key is removed wherever it exists and the paths without it are skipped and
-counted; it is an error only if no path had any of the keys. Without keys every
-metadata document under <dir> is removed -- the files are never touched -- after
-a confirmation on a terminal, which -y skips; scripts and pipes proceed.
+included, and no link is descended, because nothing is walked. With a key (one
+per invocation), it is removed wherever it exists and the paths without it are
+skipped and counted; it is an error only if no path had the key. Without a key
+every metadata document under <dir> is removed -- the files are never touched --
+after a confirmation on a terminal, which -y skips; scripts and pipes proceed.
 
 Every rm key form works recursively: nested keys and array indices too. The
 directory itself is at or below itself, so its own metadata is included. -y
-comes before any keys; after a key it is read as part of the key. With keys and
-nothing tracked at or below <dir>, no path had the keys: an error. Without keys
+comes before the key; after a key it is read as part of the key. With a key and
+nothing tracked at or below <dir>, no path had the key: an error. Without a key
 and nothing tracked, rm says so and succeeds.
 
 DESIGN DECISIONS:
 
 - Discovery from the mapping, like get -r
+- One key per rm; removing several keys means one rm for each
 - The whole-document form asks on a terminal and says the files are not touched
-- With keys, paths lacking them are skipped and counted
+- With a key, paths lacking it are skipped and counted
 
 
 .. _example_rm_test_10_1:
@@ -206,7 +207,7 @@ dk is set on n only; n is left with nothing and is untracked
 -y after a key is refused and nothing changes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--y must come before the keys; after one it is read as part of the key
+-y must come before the key; after it, -y is read as part of the key
 
 .. admonition:: Test Status
    :class: tip

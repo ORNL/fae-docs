@@ -29,8 +29,7 @@ Overwrite - source metadata wins
 .. code-block:: console
 
    $ fae repo_b/overwrite_src.txt get version
-   source
-   17.1 Overwrite - source metadata wins
+   "source"
 
 
 .. _example_mv_test_17_1b:
@@ -44,9 +43,8 @@ Overwrite - source repo A cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/overwrite_src.txt get
-   (no metadata)
-   17.1b Overwrite - source repo A cleaned
+   $ fae repo_a/overwrite_src.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_17_2:
@@ -61,7 +59,7 @@ Check the daemon is running
 .. code-block:: console
 
    $ fae daemon status
-   17.2 Daemon handles overwrite
+   HEALTHY pid=1620375 version=3.7.1 global_state=~/.fae-global
 
 .. admonition:: Test Status
    :class: tip

@@ -4,4 +4,3 @@
 
    $ fae repo_b/types.txt get deleted
    false
-   6.3d Boolean - false

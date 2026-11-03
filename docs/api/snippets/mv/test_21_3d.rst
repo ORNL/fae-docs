@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/data.json get
-   (no metadata)
-   21.3d JSON file - source cleaned
+   $ fae repo_a/data.json get; echo "exit=$?"
+   exit=3

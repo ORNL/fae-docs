@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/content_dir/file_a.txt get
-   (no metadata)
-   22.1e Dir with content - source file_a cleaned
+   $ fae repo_a/content_dir/file_a.txt get; echo "exit=$?"
+   exit=1

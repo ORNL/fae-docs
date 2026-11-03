@@ -99,8 +99,7 @@ Set and retrieve an empty array
 .. code-block:: console
 
    $ fae "arrays.txt" get "empty"
-   [
-   ]
+   []
 
 .. admonition:: Test Status
    :class: tip

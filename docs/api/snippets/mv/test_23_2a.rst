@@ -3,5 +3,7 @@
 .. code-block:: console
 
    $ fae repo_b/meta_folder_with_files get
-   (metadata present)
-   23.2a Folder+files - folder metadata moved
+   {
+       "folder_id": "parent_123",
+       "folder_type": "container"
+   }

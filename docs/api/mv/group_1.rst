@@ -9,11 +9,10 @@ metadata to the destination repository's .fae folder.
 
 DESIGN DECISIONS:
 
-- The daemon uses inotify (Linux) or FSEvents (macOS) to watch for IN\_MOVED\_FROM
-  and IN\_MOVED\_TO events across all registered fae repositories
-
-- When a move is detected, the daemon correlates the source and destination by
-  matching inode or move cookie, then transfers metadata atomically
+- The daemon watches registered repositories (watchdog: inotify on Linux) and
+  pairs the delete and the create of a moved file - by identity (device, inode
+  and birth time), falling back to content hash - then writes the metadata to
+  the destination and removes it from the source
 
 - Metadata is MOVED, not copied - the source repo should have no trace after
 - Round-trip moves (A->B->A) must preserve metadata integrity
@@ -61,8 +60,10 @@ Metadata exists in source repo
 .. code-block:: console
 
    $ fae repo_a/file1.txt get
-   (metadata present)
-   1.1a Metadata exists in source repo
+   {
+       "name": "test_file",
+       "value": 42
+   }
 
 **Command:**
 
@@ -83,8 +84,10 @@ Metadata exists in destination repo
 .. code-block:: console
 
    $ fae repo_b/file1.txt get
-   (metadata present)
-   1.1b Metadata exists in destination repo
+   {
+       "name": "test_file",
+       "value": 42
+   }
 
 
 .. _example_mv_test_1_1c:
@@ -99,8 +102,7 @@ Metadata value preserved (name)
 .. code-block:: console
 
    $ fae repo_b/file1.txt get name
-   test_file
-   1.1c Metadata value preserved (name)
+   "test_file"
 
 
 .. _example_mv_test_1_1d:
@@ -116,8 +118,6 @@ Metadata value preserved (value)
 
    $ fae repo_b/file1.txt get value
    42
-   1.1d Metadata value preserved (value)
-   Metadata successfully moved with file
 
 .. admonition:: Test Status
    :class: tip
@@ -136,9 +136,8 @@ Metadata removed from source location
 
 .. code-block:: console
 
-   $ fae repo_a/file1.txt get
-   (no metadata)
-   1.2 Metadata removed from source location
+   $ fae repo_a/file1.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_1_3a:
@@ -153,8 +152,10 @@ Metadata moves back to original repo
 .. code-block:: console
 
    $ fae repo_a/file1.txt get
-   (metadata present)
-   1.3a Metadata moves back to original repo
+   {
+       "name": "test_file",
+       "value": 42
+   }
 
 
 .. _example_mv_test_1_3b:
@@ -169,8 +170,7 @@ Metadata still intact after round-trip
 .. code-block:: console
 
    $ fae repo_a/file1.txt get name
-   test_file
-   1.3b Metadata still intact after round-trip
+   "test_file"
 
 
 .. _example_mv_test_1_3c:
@@ -184,7 +184,6 @@ Metadata removed from REPO\_B after round-trip
 
 .. code-block:: console
 
-   $ fae repo_b/file1.txt get
-   (no metadata)
-   1.3c Metadata removed from REPO_B after round-trip
+   $ fae repo_b/file1.txt get; echo "exit=$?"
+   exit=3
 

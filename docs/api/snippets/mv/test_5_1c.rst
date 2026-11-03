@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/internal.txt get
-   (no metadata)
-   5.1c Internal move - original location cleaned
+   $ fae repo_a/internal.txt get; echo "exit=$?"
+   exit=3

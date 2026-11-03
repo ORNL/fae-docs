@@ -2,8 +2,7 @@ Completion parser selection must reject an invalid COMP\_POINT without traceback
 
 .. code-block:: console
 
-   $ _ARGCOMPLETE=1 COMP_LINE='fae ' COMP_POINT=not-an-integer fae
-   Exit code: 0
+   $ _ARGCOMPLETE=1 COMP_LINE='fae ' COMP_POINT=not-an-integer fae; echo "exit=$?"
    status 
    cache 
    share 
@@ -27,4 +26,4 @@ Completion parser selection must reject an invalid COMP\_POINT without traceback
    test_05_daemon_tracebacks.sh 
    test_common.sh 
    traceback_test/
-   completed without a Python traceback
+   exit=0

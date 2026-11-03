@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/move_dir/inside.txt get
-   (no metadata)
-   3.1c Source metadata cleaned - move_dir/inside.txt
+   $ fae repo_a/move_dir/inside.txt get; echo "exit=$?"
+   exit=1

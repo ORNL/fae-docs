@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/whitespace.txt get
-   (no metadata)
-   21.9c Whitespace file - source cleaned
+   $ fae repo_a/whitespace.txt get; echo "exit=$?"
+   exit=3

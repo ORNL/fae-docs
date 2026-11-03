@@ -3,5 +3,7 @@
 .. code-block:: console
 
    $ fae repo_b/unicode.txt get
-   (metadata present)
-   9.3 Unicode metadata preserved
+   {
+       "emoji": "🎉",
+       "japanese": "日本語"
+   }

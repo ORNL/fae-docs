@@ -2,6 +2,5 @@
 
 .. code-block:: console
 
-   $ fae repo_a/special.txt get
-   (no metadata)
-   6.2c Special chars - source cleaned
+   $ fae repo_a/special.txt get; echo "exit=$?"
+   exit=3

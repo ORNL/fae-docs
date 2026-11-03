@@ -157,7 +157,7 @@ FAE supports modular plugins for domain-specific metadata extraction. Plugins ar
    $ fae plugin install <path-to-plugin>
    $ fae *.nw -r ingest
 
-Each plugin runs in its own virtual environment, built from the plugin's ``requirements.txt``. Its ``plugin.json`` manifest names the plugin, its version, the metadata keys it provides, and the file extensions it handles.
+Each plugin runs in a Python environment built from the plugin's ``requirements.txt`` and kept in your global state directory, not in the repository. Its ``plugin.json`` manifest names the plugin, its version, the metadata keys it provides, and the files it handles. A plugin runs only once you have approved its exact content: installing it approves it, and a plugin someone else installed must be reviewed with ``fae plugin trust`` first.
 
 Global plugin installation is not currently supported—each repository maintains its own plugin set.
 

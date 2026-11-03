@@ -8,7 +8,9 @@ data or getting into inconsistent states.
 
 DESIGN DECISIONS:
 
-- The daemon must queue and process events in order
+- Events are paired by file identity and arrival time, so processing order
+  does not change the result
+
 - Multiple files moved in quick succession must all be handled
 - A single file moved multiple times rapidly (bouncing) must end in correct state
 - No race conditions should cause metadata loss or duplication
@@ -31,7 +33,6 @@ Rapid moves - file 1
 
    $ fae repo_b/rapid1.txt get seq
    1
-   7.1a Rapid moves - file 1
 
 
 .. _example_mv_test_7_1b:
@@ -47,7 +48,6 @@ Rapid moves - file 2
 
    $ fae repo_b/rapid2.txt get seq
    2
-   7.1b Rapid moves - file 2
 
 
 .. _example_mv_test_7_1c:
@@ -63,7 +63,6 @@ Rapid moves - file 3
 
    $ fae repo_b/rapid3.txt get seq
    3
-   7.1c Rapid moves - file 3
 
 
 .. _example_mv_test_7_1d:
@@ -77,9 +76,8 @@ Rapid moves - source file 1 cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/rapid1.txt get
-   (no metadata)
-   7.1d Rapid moves - source file 1 cleaned
+   $ fae repo_a/rapid1.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_7_1e:
@@ -93,9 +91,8 @@ Rapid moves - source file 2 cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/rapid2.txt get
-   (no metadata)
-   7.1e Rapid moves - source file 2 cleaned
+   $ fae repo_a/rapid2.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_7_1f:
@@ -109,9 +106,8 @@ Rapid moves - source file 3 cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/rapid3.txt get
-   (no metadata)
-   7.1f Rapid moves - source file 3 cleaned
+   $ fae repo_a/rapid3.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_7_2:
@@ -126,8 +122,9 @@ Rapid bouncing file
 .. code-block:: console
 
    $ fae repo_a/bounce.txt get
-   (metadata present)
-   7.2 Rapid bouncing file
+   {
+       "bounces": 0
+   }
 
 
 .. _example_mv_test_7_2a:
@@ -141,9 +138,8 @@ Rapid bounce - REPO\_B cleaned
 
 .. code-block:: console
 
-   $ fae repo_b/bounce.txt get
-   (no metadata)
-   7.2a Rapid bounce - REPO_B cleaned
+   $ fae repo_b/bounce.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_7_2b:
@@ -157,9 +153,8 @@ Rapid bounce - REPO\_C cleaned
 
 .. code-block:: console
 
-   $ fae repo_c/bounce.txt get
-   (no metadata)
-   7.2b Rapid bounce - REPO_C cleaned
+   $ fae repo_c/bounce.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_7_2c:
@@ -175,5 +170,4 @@ Rapid bounce - metadata followed the file home
 
    $ fae repo_a/bounce.txt get bounces
    0
-   7.2c Rapid bounce - metadata followed the file home
 

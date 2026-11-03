@@ -279,8 +279,7 @@ Removing the only element from an array should leave an empty array
 
    $ fae fruits.txt get
    {
-       "single": [
-       ]
+       "single": []
    }
 
 .. admonition:: Test Status

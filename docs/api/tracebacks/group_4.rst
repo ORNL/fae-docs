@@ -18,17 +18,16 @@ Non-permission OSError subclasses must not escape setup.
 
 .. code-block:: console
 
-   $ FAE_GLOBAL_STATE_ROOT='global-parent-file' fae setup
-   Exit code: 1
+   $ FAE_GLOBAL_STATE_ROOT='<global-root>-parent-file' fae setup; echo "exit=$?"
    ERROR fae's state directory cannot be created:
-     global-parent-file/.fae-global
+     <global-root>-parent-file/.fae-global
      Not a directory
      This location comes from FAE_GLOBAL_STATE_ROOT, or
      from your home directory when that is unset. It has
      to be a directory fae can create inside.
      Setting this up is what `fae setup` does, so there is
      nothing else to try until the location is usable.
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -47,8 +46,7 @@ A disappearing directory during status must be reported without FileNotFoundErro
 
 .. code-block:: console
 
-   $ cd 'scan-race' && PYTHONPATH='scandir-injection' FAE_TEST_SCANDIR_TARGET='scan-race' fae status
-   Exit code: 1
+   $ cd 'scan-race' && PYTHONPATH='scandir-injection' FAE_TEST_SCANDIR_TARGET='scan-race' fae status; echo "exit=$?"
    ERROR The repository directory disappeared while it was being scanned:
      scan-race
    Repository
@@ -57,8 +55,8 @@ A disappearing directory during status must be reported without FileNotFoundErro
        declared   private
        effective  you only           in sync
    Daemon Service Health (<host>)
-       [33mSTOPPED[0m
-   failed cleanly without a Python traceback
+       STOPPED
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -77,13 +75,12 @@ Repository lookup from an unlinked cwd must not expose os.getcwd failure.
 
 .. code-block:: console
 
-   $ d=$(mktemp -d 'deleted-cwd-parent/cwd.XXXXXX') && cd "$d" && rmdir "$d" && fae status
-   Exit code: 1
+   $ d=$(mktemp -d 'deleted-cwd-parent/cwd.XXXXXX') && cd "$d" && rmdir "$d" && fae status; echo "exit=$?"
    ERROR The current working directory no longer exists.
      No such file or directory
      Something deleted the directory this shell is in.
      `cd` somewhere that exists and run the command again.
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -102,8 +99,7 @@ Completion parser selection must reject an invalid COMP\_POINT without traceback
 
 .. code-block:: console
 
-   $ _ARGCOMPLETE=1 COMP_LINE='fae ' COMP_POINT=not-an-integer fae
-   Exit code: 0
+   $ _ARGCOMPLETE=1 COMP_LINE='fae ' COMP_POINT=not-an-integer fae; echo "exit=$?"
    status 
    cache 
    share 
@@ -127,7 +123,7 @@ Completion parser selection must reject an invalid COMP\_POINT without traceback
    test_05_daemon_tracebacks.sh 
    test_common.sh 
    traceback_test/
-   completed without a Python traceback
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -135,44 +131,21 @@ Completion parser selection must reject an invalid COMP\_POINT without traceback
    ✓ This example is verified by test ``test_T33``.
 
 
-.. _example_tracebacks_test_T34:
-
-Missing argcomplete registration executable
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Setup must report an unavailable register-python-argcomplete without RuntimeError.
-
-**Command:**
-
-.. code-block:: console
-
-   $ PATH='setup-path' FAE_GLOBAL_STATE_ROOT='setup-root' fae setup
-   Exit code: 1
-   ERROR Daemon exited with code 1 before becoming healthy.
-   failed cleanly without a Python traceback
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_T34``.
-
-
 .. _example_tracebacks_test_T35:
 
 Missing import dependency
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The installed entry point must not dump an import traceback.
+A dependency fae imports only when a command needs it (jq, for get) must be reported as missing, never dumped as an import traceback.
 
-**Command:**
+**Get metadata:**
 
 .. code-block:: console
 
-   $ PYTHONPATH='import-block' fae version
-   Exit code: 1
-   ERROR fae cannot start: a module it needs is missing (No module named jq (injected)).
+   $ cd 'import-block' && PYTHONPATH='import-block' fae input.txt get kind; echo "exit=$?"
+   ERROR fae cannot run: a module it needs is missing (No module named jq (injected)).
      Reinstall fae into this Python environment.
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip

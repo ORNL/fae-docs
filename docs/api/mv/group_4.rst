@@ -30,8 +30,10 @@ Chain move A->B
 .. code-block:: console
 
    $ fae repo_b/chain.txt get
-   (metadata present)
-   4.1a Chain move A->B
+   {
+       "origin": "repo_a",
+       "moves": 0
+   }
 
 
 .. _example_mv_test_4_1a2:
@@ -45,9 +47,8 @@ Chain A->B - source A cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/chain.txt get
-   (no metadata)
-   4.1a2 Chain A->B - source A cleaned
+   $ fae repo_a/chain.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_4_1b:
@@ -62,8 +63,10 @@ Chain move B->C
 .. code-block:: console
 
    $ fae repo_c/chain.txt get
-   (metadata present)
-   4.1b Chain move B->C
+   {
+       "origin": "repo_a",
+       "moves": 0
+   }
 
 
 .. _example_mv_test_4_1c:
@@ -78,8 +81,7 @@ Origin preserved through chain
 .. code-block:: console
 
    $ fae repo_c/chain.txt get origin
-   repo_a
-   4.1c Origin preserved through chain
+   "repo_a"
 
 
 .. _example_mv_test_4_1d:
@@ -93,9 +95,8 @@ Chain B->C - source B cleaned
 
 .. code-block:: console
 
-   $ fae repo_b/chain.txt get
-   (no metadata)
-   4.1d Chain B->C - source B cleaned
+   $ fae repo_b/chain.txt get; echo "exit=$?"
+   exit=3
 
 
 .. _example_mv_test_4_2a:
@@ -110,8 +111,9 @@ Direct move A->C
 .. code-block:: console
 
    $ fae repo_c/direct.txt get
-   (metadata present)
-   4.2a Direct move A->C
+   {
+       "path": "direct"
+   }
 
 
 .. _example_mv_test_4_2b:
@@ -126,8 +128,7 @@ Direct move value preserved
 .. code-block:: console
 
    $ fae repo_c/direct.txt get path
-   direct
-   4.2b Direct move value preserved
+   "direct"
 
 
 .. _example_mv_test_4_2c:
@@ -141,7 +142,6 @@ Direct A->C - source A cleaned
 
 .. code-block:: console
 
-   $ fae repo_a/direct.txt get
-   (no metadata)
-   4.2c Direct A->C - source A cleaned
+   $ fae repo_a/direct.txt get; echo "exit=$?"
+   exit=3
 
