@@ -112,6 +112,16 @@ like a number as a string, put it in double quotes:
    * - ``set 'x'``
      - ``null``
 
+.. warning::
+
+   **An argument that names an existing file is read as that file.** If the
+   argument to ``set`` is the name of a file in the current directory, ``set``
+   reads that file as a JSON document of metadata instead of using the
+   argument. So ``fae data.csv set 'reviewed'``, meant to store
+   ``reviewed: null``, stores the contents of a file called ``reviewed`` if one
+   exists, and fails if that file is not JSON. Give such keys a value
+   (``'reviewed=null'``), or run ``set`` from a directory without that file.
+
 A value that is neither valid JSON nor a plain word is refused rather than
 guessed at. ``00123`` is not a valid JSON number, because of its leading
 zeros:
@@ -367,6 +377,36 @@ carries the paths, so ``fae - set`` with nothing after it is an error:
 Without ``-``, ``set`` still reads a whole JSON document from standard input:
 
 .. include:: ../api/snippets/set_get/test_40_12.rst
+
+.. warning::
+
+   **set reads standard input even when you give KEY=VALUE.** Whenever
+   standard input is not a terminal, ``fae <path> set KEY=VALUE`` first reads
+   all of it, and only then applies the ``KEY=VALUE``. This has two effects
+   in scripts:
+
+   * **In a** ``while read`` **loop, set swallows the rest of the list.** Here
+     only ``f1.txt`` is set; the first ``set`` reads the other two lines, and
+     every command exits ``0``:
+
+     .. code-block:: console
+
+        $ printf 'f1.txt\nf2.txt\nf3.txt\n' | while read f; do fae "$f" set 'tagged=true'; done
+
+   * **set waits for standard input to close.** Where it is left open, as
+     under some job runners or ``ssh`` without ``-n``, ``set`` does not return
+     until it closes.
+
+   Pipe the paths to ``fae - set`` instead, which reads only paths from
+   standard input:
+
+   .. code-block:: console
+
+      $ printf 'f1.txt\nf2.txt\nf3.txt\n' | fae - set 'tagged=true'
+
+   or give each ``set`` in a script an empty standard input:
+   ``fae "$f" set 'tagged=true' < /dev/null``. ``get``, ``rm`` and ``find`` do
+   not read standard input unless you pass ``-``.
 
 **ingest** treats piped paths as paths you named, so a file that no plugin
 handles is reported, just as if you had typed it. A ``.`` read from standard

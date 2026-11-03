@@ -6,12 +6,15 @@ health of your daemon on this machine, how many tracked files are still
 present, the find cache, damaged metadata, and *orphaned* metadata whose file
 is no longer where it was recorded.
 
+.. Example output on this page was captured from FAE 3.7.1; paths are shown
+   as /path/to/project.
+
 .. code-block:: console
 
    $ fae status
 
    Repository
-       /project/pheonix
+       /path/to/project
 
    Sharing
        declared   private
@@ -34,6 +37,25 @@ Here ``run3.h5`` was moved to ``archive/`` while no daemon was running, so
 its metadata stayed at the old path. ``fae status`` found a file with
 identical content and suggests it as the likely new location. Paths are shown
 relative to the repository root.
+
+Each orphan is followed by one of:
+
+* ``possible move:  <path>  (identical content)``: a file in this repository
+  with the content the orphan was recorded with; ``N possible moves:`` lists
+  several.
+* ``no matching file found in this repository``: nothing has that content,
+  for example because the file was deleted, moved out of the repository, or
+  edited after the move.
+* ``<part> damaged (<reason>) — cannot match by content``: the orphan's
+  stored record is unreadable (see `Damaged metadata`_).
+
+To restore orphaned metadata, move the file back to the path the metadata was
+recorded at; see :doc:`daemon` for what else can be done.
+
+.. note::
+
+   ``fae status`` **always exits 0**, whatever it reports. A script cannot use
+   its exit status to detect orphans or damage.
 
 How much it checks
 ------------------
@@ -58,9 +80,25 @@ which takes time on a large repository. So ``fae status`` is **time-boxed**:
        scan.
    * - ``fae status --dry-run``
      - Estimates how long ``--scan`` would take, and changes nothing.
+   * - ``fae status --rehash``
+     - Checks everything, and also brings every stored content hash up to
+       date (see `Out-of-date hashes`_).
 
 The time allowed is the ``status.scan_budget`` setting (see
-:doc:`../api/configuration`).
+:doc:`../api/configuration`). "A very large repository" means one whose
+mapping is larger than about 32 MB, roughly 400,000 tracked files: reading it
+alone could take longer than the budget, so a plain ``fae status`` reports the
+recorded counts instead.
+
+``--dry-run`` samples a few documents to make its estimate:
+
+.. code-block:: text
+
+   Scan estimate
+       4 tracked documents
+           sampled 4: 58 us/document at concurrency 4
+       estimated: 0 ms
+           last full scan: 2026-11-02 22:35 at 87 us/document
 
 **Reading the counts.** When the counts are current, they appear on their
 own. When ``fae status`` could not check everything in time, or you used
@@ -82,6 +120,42 @@ If there has never been a complete scan, it says so rather than guessing:
 So on a large repository, a plain ``fae status`` with no orphans listed does
 not mean there are none. After work done while the daemon was stopped, on
 another node, or with tools FAE did not see, run ``fae status --scan``.
+
+Out-of-date hashes
+------------------
+
+FAE stores a content hash for every tracked file. It is how a moved file is
+recognised, by the daemon and by the ``possible move`` suggestions above. The
+hash is written when the file is first given metadata, and afterwards kept up
+to date only by a daemon watching the repository. So a file edited while no
+daemon was watching keeps the hash of its old contents: for example while the
+daemon was stopped, on a machine without one, or in a shared repository where
+you had not run ``fae init`` (see :doc:`concepts`).
+
+``--rehash`` hashes every tracked file that is on disk, and updates the
+records that differ:
+
+.. code-block:: console
+
+   $ fae status --rehash
+   ...
+   Metadata
+       4 tracked, 3 present, 1 orphaned
+
+   Hashes
+       3 tracked files rehashed, 1 record updated
+   ...
+
+* It **reads every tracked file in full**, so it takes as long as reading all
+  of your data.
+* It updates only FAE's own records of the files. Your metadata is never
+  changed, and the find cache stays fresh.
+* It implies ``--scan``, and cannot be combined with ``--no-scan`` or
+  ``--dry-run``:
+
+  .. code-block:: text
+
+     ERROR --rehash cannot be combined with --no-scan: it hashes every tracked file and updates their records, which needs a full scan and changes the repository.
 
 Damaged metadata
 ----------------
@@ -119,12 +193,42 @@ cannot continue prints the same explanation as above. A damaged
 repository as private. Once the damage is repaired, the report clears on the
 next check.
 
+The find cache
+--------------
+
+The **Cache** section reports the find cache, which ``fae cache build``
+creates (``fae cache --help`` describes it):
+
+* ``absent — run `fae cache build` to create it``: there is none; ``find``
+  reads the metadata directly, which is correct but slower on a large
+  repository.
+* ``fresh (cheap check; `fae cache status` verifies every file)``: it matches
+  the metadata, as far as a quick check can tell.
+* stale: metadata has changed since it was built. ``find`` notices this and
+  does not use it, so results are still correct; ``fae cache build`` rebuilds
+  it.
+
 Your daemon
 -----------
 
-The daemon section reports only the daemon for your user on the machine
-where you run the command: whether it is running, whether it is watching this
-repository, and whether it is older than the ``fae`` you are running. On a
-cluster, check each node you use (see :doc:`hpc`). ``fae daemon status``
-gives the same reading with more detail.
+The **Daemon Service Health** section reports only the daemon for your user
+on the machine where you run the command:
+
+.. code-block:: text
+
+   Daemon Service Health (<host>)
+       HEALTHY v3.7.1 — watching this repository
+
+* ``HEALTHY … — NOT watching this repository``, followed by ``(repository not
+  registered; run `fae init` here to register it)``: the daemon is running,
+  but this repository is not on your list, so moves here are not followed.
+* ``WARNING: daemon is running vX but this CLI is vY``, followed by ``(the
+  daemon is out of date; run `fae daemon restart` to bring it up to date)``.
+  ``fae status`` is the only command that compares the versions.
+* ``STOPPED``, ``STALE``, ``DUPLICATE_DAEMON`` or ``UNKNOWN``: see
+  :doc:`daemon`.
+
+``fae status`` never starts the daemon. On a cluster, check each node you use
+(see :doc:`hpc`). ``fae daemon status`` gives more detail about the daemon
+itself.
 
