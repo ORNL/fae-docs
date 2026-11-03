@@ -1,4 +1,4 @@
-When mixing files and directories, only files are searched without -r
+When mixing files and directories without -r, the files are searched and the directory's contents are not
 
 .. code-block:: console
 

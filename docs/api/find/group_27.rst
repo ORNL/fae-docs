@@ -148,8 +148,6 @@ nest.a[].b must not reach through [[{...}]]
 .. code-block:: console
 
    $ fae find_test_dir -r find 'nest.a[].b == 1' 2>/dev/null | grep file3
-   (Expected: empty)
-   Correctly returned empty
 
 .. admonition:: Test Status
    :class: tip
@@ -188,7 +186,6 @@ The cache must agree on the path shape it indexes directly
 .. code-block:: console
 
    $ fae find_test_dir -r find 'nest.a.b' 2>/dev/null
-   Cached and uncached results agree
 
 .. admonition:: Test Status
    :class: tip
@@ -214,7 +211,6 @@ The exact disagreement that motivated this group
 .. code-block:: console
 
    $ fae find_test_dir -r find 'nest.a.b == 1' 2>/dev/null
-   Cached and uncached results agree
 
 .. admonition:: Test Status
    :class: tip
@@ -240,7 +236,6 @@ Bracketed paths must agree too, so a fix cannot just break bare paths
 .. code-block:: console
 
    $ fae find_test_dir -r find 'nest.a[].b' 2>/dev/null
-   Cached and uncached results agree
 
 .. admonition:: Test Status
    :class: tip
@@ -266,7 +261,6 @@ Two array levels
 .. code-block:: console
 
    $ fae find_test_dir -r find 'nest.a[][].b' 2>/dev/null
-   Cached and uncached results agree
 
 .. admonition:: Test Status
    :class: tip
@@ -292,7 +286,6 @@ A prefix of a stored key must still find its descendants
 .. code-block:: console
 
    $ fae find_test_dir -r find 'nest' 2>/dev/null
-   Cached and uncached results agree
 
 .. admonition:: Test Status
    :class: tip
@@ -318,7 +311,6 @@ The standard tags[] fixture, to catch collateral damage
 .. code-block:: console
 
    $ fae find_test_dir -r find 'tags[]=="sweet"' 2>/dev/null
-   Cached and uncached results agree
 
 .. admonition:: Test Status
    :class: tip
@@ -344,7 +336,6 @@ An empty result must be empty both ways
 .. code-block:: console
 
    $ fae find_test_dir -r find 'nest.a.b == 999' 2>/dev/null
-   Cached and uncached results agree
 
 .. admonition:: Test Status
    :class: tip

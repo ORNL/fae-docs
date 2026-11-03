@@ -2,7 +2,6 @@ A script can branch on the exit code without parsing output
 
 .. code-block:: console
 
-   $ a=$(fae "exit_codes.txt" get exists >/dev/null 2>&1 && echo present || echo absent);      b=$(fae "exit_codes.txt" get missing >/dev/null 2>&1 && echo present || echo absent);      echo "[\"$a\",\"$b\"]"
+   $ a=$(fae "exit_codes.txt" get exists >/dev/null 2>&1 && echo present || echo absent);      b=$(fae "exit_codes.txt" get missing >/dev/null 2>&1 && echo present || echo absent);      echo "[\"$a\",\"$b\"]"; echo "exit=$?"
    ["present","absent"]
-   (exit code: 0)
-   Exit code 0, stdout and stderr as expected
+   exit=0

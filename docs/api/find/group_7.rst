@@ -12,11 +12,14 @@ DESIGN DECISIONS:
 - fae sees the expanded list of files, not the glob pattern itself
 - This leverages existing shell behavior users already understand
 - \*.txt, \*.json, etc. filter by extension at the shell level
-- Directories matched by globs are skipped without -r (consistent behavior)
+- Directories matched by globs are tested as entries themselves without -r;
+  their contents are not searched
+
 - Globs can be combined with queries for precise file+metadata filtering
 
-This design means fae doesn't need its own glob implementation and users can
-use all their existing shell glob knowledge (\*, ?, [...], etc.).
+An unquoted glob is expanded by the shell. A quoted pattern ('./\*',
+'./\*\*/\*.txt') reaches fae unexpanded, and fae matches it against tracked paths;
+fae supports \* and ? only, and treats [ literally.
 
 
 .. _example_find_test_7_1:
@@ -82,10 +85,10 @@ Combine glob pattern with numeric query
 
 .. _example_find_test_7_4:
 
-Wildcard skips directories
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+Wildcard does not search directory contents
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When \* includes directories, they are skipped without -r flag
+When \* includes directories, their contents are not searched without -r
 
 **Find files:**
 

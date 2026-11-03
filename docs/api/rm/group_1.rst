@@ -28,15 +28,29 @@ Remove first array element [0]
 
 Remove the first element from a simple array using index [0]
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.colors=["red", "green", "blue"]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.colors[0]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"colors":["green","blue"]}
-   Actual:
-   {"colors":["green","blue"]}
+   $ fae fruits.txt get
+   {
+       "colors": [
+           "green",
+           "blue"
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -51,15 +65,29 @@ Remove last array element [2]
 
 Remove the last element from an array using its index
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.colors=["red", "green", "blue"]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.colors[2]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"colors":["red","green"]}
-   Actual:
-   {"colors":["red","green"]}
+   $ fae fruits.txt get
+   {
+       "colors": [
+           "red",
+           "green"
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -74,15 +102,29 @@ Remove middle array element [1]
 
 Remove an element from the middle of an array
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.colors=["red", "green", "blue"]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.colors[1]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"colors":["red","blue"]}
-   Actual:
-   {"colors":["red","blue"]}
+   $ fae fruits.txt get
+   {
+       "colors": [
+           "red",
+           "blue"
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -97,15 +139,38 @@ Remove multiple elements (indices shift)
 
 After removing [0], the array shifts so removing [1] removes what was [2]
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.my.favorite.color=["green", "red", "yellow"]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.my.favorite.color[0]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.my.favorite.color[1]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"my":{"favorite":{"color":["red"]}}}
-   Actual:
-   {"my":{"favorite":{"color":["red"]}}}
+   $ fae fruits.txt get
+   {
+       "my": {
+           "favorite": {
+               "color": [
+                   "red"
+               ]
+           }
+       }
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -120,15 +185,30 @@ Remove element using negative index [-1]
 
 Will remove an item from the end of the array.
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.items=["a", "b", "c", "d"]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.items[-1]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"items":["a","b","c"]}
-   Actual:
-   {"items":["a","b","c"]}
+   $ fae fruits.txt get
+   {
+       "items": [
+           "a",
+           "b",
+           "c"
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -143,15 +223,30 @@ Remove element further from the end of an array using negative index [-2]
 
 Will remove an item from the array and indexing backwards.
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.items=["a", "b", "c", "d"]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.items[-2]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"items":["a","b","d"]}
-   Actual:
-   {"items":["a","b","d"]}
+   $ fae fruits.txt get
+   {
+       "items": [
+           "a",
+           "b",
+           "d"
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -166,15 +261,27 @@ Remove only element leaves empty array
 
 Removing the only element from an array should leave an empty array
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.single=["only"]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.single[0]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"single":[]}
-   Actual:
-   {"single":[]}
+   $ fae fruits.txt get
+   {
+       "single": [
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip

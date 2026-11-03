@@ -40,7 +40,6 @@ Store and retrieve document title
        "version": 2.1,
        "draft": false
    }
-   Output contains expected substring
 
 .. admonition:: Test Status
    :class: tip
@@ -72,7 +71,6 @@ Store and retrieve document tags
        "version": 2.1,
        "draft": false
    }
-   Output contains expected substring
 
 .. admonition:: Test Status
    :class: tip

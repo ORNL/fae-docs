@@ -25,15 +25,30 @@ Remove from mixed-type array
 
 Remove string element from array containing mixed types
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.mixed=[1, "two", true, null]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.mixed[1]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"mixed":[1,true,null]}
-   Actual:
-   {"mixed":[1,true,null]}
+   $ fae fruits.txt get
+   {
+       "mixed": [
+           1,
+           true,
+           null
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -48,15 +63,29 @@ Remove boolean from array
 
 Remove false value from array of booleans
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.flags=[true, false, true]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.flags[1]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"flags":[true,true]}
-   Actual:
-   {"flags":[true,true]}
+   $ fae fruits.txt get
+   {
+       "flags": [
+           true,
+           true
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -71,15 +100,29 @@ Remove null from array
 
 Remove null value from array
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.values=[1, null, 3]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.values[1]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"values":[1,3]}
-   Actual:
-   {"values":[1,3]}
+   $ fae fruits.txt get
+   {
+       "values": [
+           1,
+           3
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip

@@ -18,10 +18,9 @@ An outside path must be rejected without leaking RemoveException.
 
 .. code-block:: console
 
-   $ cd 'rm_attr_test_dir' && FAE_DAEMON_AUTOSTART=0 fae '<rm-outside>/outside.txt' rm
-   Exit code: 1
+   $ cd 'rm_attr_test_dir' && FAE_DAEMON_AUTOSTART=0 fae '<rm-outside>/outside.txt' rm; echo "exit=$?"
    ERROR File is not in a fae repo <rm-outside>/outside.txt
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -40,10 +39,9 @@ Traversing through a scalar must produce an actionable path error.
 
 .. code-block:: console
 
-   $ cd 'rm_attr_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./scalar.txt rm outer.child
-   Exit code: 1
+   $ cd 'rm_attr_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./scalar.txt rm outer.child; echo "exit=$?"
    ERROR Cannot use outer.child: outer is a value, not an object or a list
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip

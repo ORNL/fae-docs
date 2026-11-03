@@ -28,7 +28,6 @@ Pipe get output through jq for processing
 .. code-block:: console
 
    $ fae "pipe_output.txt" get | jq -r '.name'
-   jq processed get output correctly
 
 .. admonition:: Test Status
    :class: tip
@@ -48,7 +47,6 @@ Pipe get output through grep for searching
 .. code-block:: console
 
    $ fae "pipe_output.txt" get | grep -o '"name"'
-   grep found pattern in get output
 
 .. admonition:: Test Status
    :class: tip
@@ -68,7 +66,6 @@ Pipe get output through wc for counting
 .. code-block:: console
 
    $ fae "pipe_output.txt" get "long_text" | tr -d '"' | wc -c
-   wc counted characters correctly
 
 .. admonition:: Test Status
    :class: tip
@@ -88,7 +85,6 @@ Pipe array from get through jq to access element
 .. code-block:: console
 
    $ fae "pipe_output.txt" get "tags" | jq -r '.[1]'
-   Array element accessed via jq
 
 .. admonition:: Test Status
    :class: tip
@@ -108,7 +104,6 @@ Redirect get output to a file
 .. code-block:: console
 
    $ fae "pipe_output.txt" get > output_file
-   Output redirected to file successfully
 
 .. admonition:: Test Status
    :class: tip
@@ -128,7 +123,6 @@ Transform get output with sed
 .. code-block:: console
 
    $ fae "pipe_output.txt" get "name" | sed 's/test/modified/'
-   sed transformation worked
 
 .. admonition:: Test Status
    :class: tip
@@ -148,7 +142,6 @@ Process get numeric output with awk
 .. code-block:: console
 
    $ fae "pipe_output.txt" get "number" | awk '{print $1 * 2}'
-   awk calculation correct
 
 .. admonition:: Test Status
    :class: tip
@@ -168,7 +161,6 @@ Copy metadata from one file to another via pipe
 .. code-block:: console
 
    $ fae "pipe_output.txt" get | fae "pipe_chain_dest.txt" set
-   Metadata copied via pipe
 
 .. admonition:: Test Status
    :class: tip

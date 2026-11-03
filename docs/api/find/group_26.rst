@@ -18,12 +18,11 @@ Find must translate a missing repository instead of leaking MetadataPathMapExcep
 
 .. code-block:: console
 
-   $ cd '<find-outside>' && FAE_DAEMON_AUTOSTART=0 fae ./outside.txt find 'foo == 1'
-   Exit code: 1
+   $ cd '<find-outside>' && FAE_DAEMON_AUTOSTART=0 fae ./outside.txt find 'foo == 1'; echo "exit=$?"
    ERROR Path './outside.txt' does not appear to be in a fae repo. Please run 'fae init' first, or cd into a directory that is a fae repo.
    Known repos are:
      find_test_dir
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -42,10 +41,9 @@ A query-parser failure in find must not expose MetadataQueryException.
 
 .. code-block:: console
 
-   $ cd 'find_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./file1.txt find 'foo =='
-   Exit code: 1
+   $ cd 'find_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./file1.txt find 'foo =='; echo "exit=$?"
    ERROR invalid expression '['.foo', <QueryOperator.EQUAL_TO: '=='>]' conditional ends with operator .foo
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -64,11 +62,10 @@ Find must report corrupt per-file metadata without leaking MetadataJSONException
 
 .. code-block:: console
 
-   $ cd 'find_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./file2.txt find 'name == "banana"'
-   Exit code: 65
+   $ cd 'find_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./file2.txt find 'name == "banana"'; echo "exit=$?"
    ERROR .fae/metadata/user/00000000.json: malformed JSON, Expecting property name enclosed in double quotes at line 1, column 2
    WARNING 1 file(s) skipped, contain formatting errors or invalid metadata (run `fae status` to see which)
-   completed without a Python traceback
+   exit=65
 
 .. admonition:: Test Status
    :class: tip
@@ -87,9 +84,8 @@ Run, expecting exit code 65
 
 .. code-block:: console
 
-   $ cd 'find_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./file2.txt find 'name == "banana"' 2>/dev/null
-   (exit code 65)
-   T19F-code Corrupt metadata reports partial results
+   $ cd 'find_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./file2.txt find 'name == "banana"' 2>/dev/null; echo "exit=$?"
+   exit=65
 
 .. admonition:: Test Status
    :class: tip
@@ -108,9 +104,9 @@ Run, expecting exit code 0
 
 .. code-block:: console
 
-   $ cd 'find_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./file1.txt find 'name == "apple"' 2>/dev/null
-   (exit code 0)
-   T19F-ok A healthy search still exits 0
+   $ cd 'find_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./file1.txt find 'name == "apple"' 2>/dev/null; echo "exit=$?"
+   file1.txt
+   exit=0
 
 .. admonition:: Test Status
    :class: tip

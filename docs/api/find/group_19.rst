@@ -13,6 +13,8 @@ DESIGN DECISIONS:
 - Recursive search (-r) finds both existing files and orphaned metadata
 - Mixed results (some existing, some orphaned) are valid and useful
 - The output filepath is the original path, even if file is deleted
+- \`fae <dir> -r rm\` removes orphaned metadata: it acts on what is tracked,
+  not on what is on disk
 
 Use cases: finding metadata for accidentally deleted files, auditing what
 metadata exists for files that were removed, recovery scenarios where files
@@ -139,4 +141,17 @@ Numeric queries work on orphaned metadata
    :class: tip
 
    ✓ This example is verified by test ``test_19_7``.
+
+
+.. _example_find_test_19_8:
+
+rm -r removes orphaned metadata
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Both files are gone; rm -r -y on their directory removes what was kept for them
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_19_8``.
 

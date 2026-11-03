@@ -10,7 +10,7 @@ Given metadata { "people": [ { "name": "bob" } ] }:
 
 DESIGN DECISIONS:
 
-- 'get .people.name' must return nothing. 'people' is an array, not an
+- 'get .people.name' must print nothing. 'people' is an array, not an
   object, so the segment 'name' has no meaning on it. Dot notation must not
   implicitly iterate or index into arrays; doing so would hide the real
   shape of the data from the user and make '.people.name' ambiguous when
@@ -19,8 +19,8 @@ DESIGN DECISIONS:
 - 'get .people[0].name' is the correct way to reach the value and must
   return "bob".
 
-- 'Nothing returned' is satisfied by either empty output or JSON null,
-  matching how a missing key is reported.
+- '.people.name' prints nothing and exits 3 (NOT\_FOUND), like any missing
+  key (group 35).
 
 
 .. _example_set_get_test_33_1:
@@ -28,7 +28,7 @@ DESIGN DECISIONS:
 Dot notation does not index into array
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-With people=[{"name": "bob"}], 'get .people.name' returns nothing because 'people' is an array and no bracket index was given
+With people=[{"name": "bob"}], 'get .people.name' prints nothing and exits 3 because 'people' is an array and no bracket index was given
 
 **Set metadata:**
 
@@ -40,8 +40,8 @@ With people=[{"name": "bob"}], 'get .people.name' returns nothing because 'peopl
 
 .. code-block:: console
 
-   $ fae "bracket_notation.txt" get .people.name
-   Nothing returned (empty or null)
+   $ fae "bracket_notation.txt" get .people.name; echo "exit=$?"
+   exit=3
 
 .. admonition:: Test Status
    :class: tip

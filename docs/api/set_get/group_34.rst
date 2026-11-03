@@ -25,9 +25,10 @@ DESIGN DECISIONS:
 - A slice always returns an array, even when it selects a single element
   (nums[0:1] is [1], not 1). This keeps the result shape predictable.
 
-- A slice followed by a property path selects that property from each
-  element in the range and returns them as an array:
-  people[0:2].name is ["alice","bob"].
+- A slice yields an array, so a property path cannot follow it directly:
+  people[0:2].name is refused (exit 1) with a hint. Add [] to take the
+  property from each element in the range: people[0:2][].name is
+  ["alice","bob"].
 
 - Slicing a non-array (an object or scalar) returns nothing and exits
   NOT\_FOUND (3), consistent with groups 33 and 35: bracket forms only
@@ -121,7 +122,7 @@ nums[:] returns the whole array
 
 .. code-block:: console
 
-   $ fae "slices.txt" get 'nums[:][]'
+   $ fae "slices.txt" get 'nums[:]'
    [
        1,
        2,

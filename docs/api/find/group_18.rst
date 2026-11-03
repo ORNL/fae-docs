@@ -170,8 +170,6 @@ Old metadata value no longer matches after update
 .. code-block:: console
 
    $ fae "persist_test_dir/doc1.txt" find 'status=="active"'
-   (Expected: empty)
-   Correctly returned empty
 
 .. admonition:: Test Status
    :class: tip
@@ -211,8 +209,6 @@ fae rm permanently removes metadata from .fae directory
 .. code-block:: console
 
    $ fae "persist_test_dir" -r find 'status=="archived"'
-   (Expected: empty)
-   Correctly returned empty
 
 .. admonition:: Test Status
    :class: tip

@@ -6,6 +6,5 @@ nums has three elements; nums[10] is absent
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get 'nums[10]'
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "exit_codes.txt" get 'nums[10]'; echo "exit=$?"
+   exit=3

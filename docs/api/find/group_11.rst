@@ -12,7 +12,9 @@ DESIGN DECISIONS:
 - Each file is evaluated independently against the query
 - Only matching files appear in output (filtering, not validation)
 - Files from different directories can be mixed in one command
-- Order of results may vary (implementation-dependent)
+- Results come in tracking order, the same every time for a given repository
+  and query; with several paths, each path's matches come in turn
+
 - This is the most explicit and predictable way to search specific files
 
 Multi-file arguments are useful when you know exactly which files to search,

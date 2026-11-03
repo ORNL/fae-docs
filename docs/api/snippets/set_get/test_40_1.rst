@@ -15,4 +15,3 @@ Every file find matches gets the key; paths go through stdin
            "stdin/c.txt": true
        }
    ]
-   Output contains expected text

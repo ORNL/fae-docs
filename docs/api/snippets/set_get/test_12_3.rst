@@ -12,4 +12,3 @@ Use number at start of key name (requires quotes)
        "last-name": "Doe",
        "123key": "value"
    }
-   Output contains expected substring

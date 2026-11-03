@@ -4,4 +4,3 @@ get keeps its existing answer to 'nothing found'
 
    $ printf '' | fae - get k; echo "exit=$?"
    exit=3
-   Output contains expected text

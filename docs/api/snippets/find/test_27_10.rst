@@ -7,4 +7,3 @@ Bracketed paths must agree too, so a fix cannot just break bare paths
 .. code-block:: console
 
    $ fae find_test_dir -r find 'nest.a[].b' 2>/dev/null
-   Cached and uncached results agree

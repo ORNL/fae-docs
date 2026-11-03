@@ -30,6 +30,10 @@ DESIGN DECISIONS:
 - stdout is reserved for values and stderr for actual errors; an ordinary miss
   produces no prose on either stream.
 
+- -v (verbose) is the way to be told why nothing was printed: the missing key
+  or the absence of metadata is named on stderr, and the exit code is still
+  3.
+
 
 .. _example_set_get_test_35_1:
 
@@ -48,10 +52,9 @@ A key that exists prints its value and exits 0
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get exists
+   $ fae "exit_codes.txt" get exists; echo "exit=$?"
    "yes"
-   (exit code: 0)
-   Exit code 0, stdout and stderr as expected
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -70,9 +73,8 @@ A key that does not exist produces no output and exits 3
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get missing
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "exit_codes.txt" get missing; echo "exit=$?"
+   exit=3
 
 .. admonition:: Test Status
    :class: tip
@@ -91,9 +93,8 @@ Missing key with leading dot
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get .missing
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "exit_codes.txt" get .missing; echo "exit=$?"
+   exit=3
 
 .. admonition:: Test Status
    :class: tip
@@ -118,9 +119,8 @@ config exists but config.nope does not
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get config.nope
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "exit_codes.txt" get config.nope; echo "exit=$?"
+   exit=3
 
 .. admonition:: Test Status
    :class: tip
@@ -139,9 +139,8 @@ exists is a string, so exists.deeper is absent
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get exists.deeper
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "exit_codes.txt" get exists.deeper; echo "exit=$?"
+   exit=3
 
 .. admonition:: Test Status
    :class: tip
@@ -166,10 +165,9 @@ A key explicitly set to null prints null and exits 0; it is not a miss
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get empty
+   $ fae "exit_codes.txt" get empty; echo "exit=$?"
    null
-   (exit code: 0)
-   Exit code 0, stdout and stderr as expected
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -194,9 +192,8 @@ After 'rm', the key is absent again
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get temp
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "exit_codes.txt" get temp; echo "exit=$?"
+   exit=3
 
 .. admonition:: Test Status
    :class: tip
@@ -221,9 +218,8 @@ nums has three elements; nums[10] is absent
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get 'nums[10]'
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "exit_codes.txt" get 'nums[10]'; echo "exit=$?"
+   exit=3
 
 .. admonition:: Test Status
    :class: tip
@@ -242,10 +238,9 @@ nums[1] is present and prints its value
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get 'nums[1]'
+   $ fae "exit_codes.txt" get 'nums[1]'; echo "exit=$?"
    2
-   (exit code: 0)
-   Exit code 0, stdout and stderr as expected
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -270,9 +265,8 @@ people has one element; people[5].name is absent
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get 'people[5].name'
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "exit_codes.txt" get 'people[5].name'; echo "exit=$?"
+   exit=3
 
 .. admonition:: Test Status
    :class: tip
@@ -291,9 +285,8 @@ people[0] exists but has no age
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get 'people[0].age'
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "exit_codes.txt" get 'people[0].age'; echo "exit=$?"
+   exit=3
 
 .. admonition:: Test Status
    :class: tip
@@ -312,9 +305,8 @@ A file with no metadata is silently skipped and exits 3
 
 .. code-block:: console
 
-   $ fae "no_metadata.txt" get anything
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "no_metadata.txt" get anything; echo "exit=$?"
+   exit=3
 
 .. admonition:: Test Status
    :class: tip
@@ -333,9 +325,8 @@ Same without a KEY: nothing to print, exit 3
 
 .. code-block:: console
 
-   $ fae "no_metadata.txt" get
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "no_metadata.txt" get; echo "exit=$?"
+   exit=3
 
 .. admonition:: Test Status
    :class: tip
@@ -354,14 +345,13 @@ One file has the key: exit 0, only the hit is printed, and the miss is silently 
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" "other.txt" get only_here
+   $ fae "exit_codes.txt" "other.txt" get only_here; echo "exit=$?"
    [
        {
            "other.txt": 1
        }
    ]
-   (exit code: 0)
-   Exit code 0, stdout and stderr as expected
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -380,9 +370,8 @@ No file has the key: exit 3 with no output
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" "other.txt" get nowhere
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "exit_codes.txt" "other.txt" get nowhere; echo "exit=$?"
+   exit=3
 
 .. admonition:: Test Status
    :class: tip
@@ -401,14 +390,13 @@ The file without metadata is silently skipped; the hit still exits 0
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" "no_metadata.txt" get exists
+   $ fae "exit_codes.txt" "no_metadata.txt" get exists; echo "exit=$?"
    [
        {
            "exit_codes.txt": "yes"
        }
    ]
-   (exit code: 0)
-   Exit code 0, stdout and stderr as expected
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -427,10 +415,9 @@ With stderr discarded, a miss produces zero bytes on stdout
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get missing 2>/dev/null | wc -c | tr -d ' '
+   $ fae "exit_codes.txt" get missing 2>/dev/null | wc -c | tr -d ' '; echo "exit=$?"
    0
-   (exit code: 0)
-   Exit code 0, stdout and stderr as expected
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -449,13 +436,54 @@ A script can branch on the exit code without parsing output
 
 .. code-block:: console
 
-   $ a=$(fae "exit_codes.txt" get exists >/dev/null 2>&1 && echo present || echo absent);      b=$(fae "exit_codes.txt" get missing >/dev/null 2>&1 && echo present || echo absent);      echo "[\"$a\",\"$b\"]"
+   $ a=$(fae "exit_codes.txt" get exists >/dev/null 2>&1 && echo present || echo absent);      b=$(fae "exit_codes.txt" get missing >/dev/null 2>&1 && echo present || echo absent);      echo "[\"$a\",\"$b\"]"; echo "exit=$?"
    ["present","absent"]
-   (exit code: 0)
-   Exit code 0, stdout and stderr as expected
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
 
    ✓ This example is verified by test ``test_35_18``.
+
+
+.. _example_set_get_test_35_19:
+
+With -v, a missing key is named on stderr
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+get -v reports why it printed nothing: the key that was not found, with the file, and still exits 3
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae exit_codes.txt get -v missing 2>&1; echo "exit=$?"
+   ERROR exit_codes.txt: key '.missing' not found
+   exit=3
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_35_19``.
+
+
+.. _example_set_get_test_35_20:
+
+With -v, a file with no metadata says so
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+get -v on a file that has no metadata at all reports that, and exits 3
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae no_metadata.txt get -v 2>&1; echo "exit=$?"
+   ERROR no_metadata.txt: no metadata
+   exit=3
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_35_20``.
 

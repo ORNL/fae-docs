@@ -28,8 +28,20 @@ Complete workflow: read JSON file, modify, save to metadata
 
 .. code-block:: console
 
-   $ cat file.json | jq 'modify' | fae set
-   Workflow completed successfully
+   $ echo '{"version": 1, "status": "draft"}' > draft.json
+
+**Command:**
+
+.. code-block:: console
+
+   $ cat draft.json | jq '.version = 2 | .status = "published"' | fae pipe_scenario1.txt set
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae pipe_scenario1.txt get version
+   2
 
 .. admonition:: Test Status
    :class: tip
@@ -44,12 +56,27 @@ Backup metadata via pipe
 
 Export metadata to backup file
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae pipe_backup_src.txt set '{"important": "data", "backup": true}'
+
 **Get metadata:**
 
 .. code-block:: console
 
-   $ fae "pipe_backup_src.txt" get > backup_file
-   Backup created successfully
+   $ fae pipe_backup_src.txt get > backup.json
+
+**Command:**
+
+.. code-block:: console
+
+   $ cat backup.json
+   {
+       "important": "data",
+       "backup": true
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -62,14 +89,26 @@ Export metadata to backup file
 Batch set from file
 ~~~~~~~~~~~~~~~~~~~
 
-Load metadata from JSON file
+Pipe a JSON file into set with cat, setting several keys at once
 
 **Command:**
 
 .. code-block:: console
 
-   $ cat batch.json | fae "pipe_batch.txt" set
-   Batch load successful
+   $ echo '{"batch": true, "items": ["one", "two", "three"], "count": 3}' > batch.json
+
+**Command:**
+
+.. code-block:: console
+
+   $ cat batch.json | fae pipe_batch.txt set
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae pipe_batch.txt get count
+   3
 
 .. admonition:: Test Status
    :class: tip
@@ -84,12 +123,20 @@ Export to CSV-like format
 
 Transform metadata to CSV via jq
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae pipe_export.txt set '{"name": "test", "value": 123, "active": true}'
+
 **Get metadata:**
 
 .. code-block:: console
 
    $ fae pipe_export.txt get | jq -r 'to_entries | .[] | "\(.key),\(.value)"'
-   CSV export successful
+   name,test
+   value,123
+   active,true
 
 .. admonition:: Test Status
    :class: tip
@@ -104,12 +151,24 @@ Conditional update via pipe
 
 Update value only if condition is met
 
-**Command:**
+**Set metadata:**
 
 .. code-block:: console
 
-   $ get | jq 'if count < threshold then count+1' | set
-   Conditional update worked
+   $ fae pipe_conditional.txt set '{"count": 5, "threshold": 10}'
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae pipe_conditional.txt get | jq 'if .count < .threshold then .count = .count + 1 else . end' | fae pipe_conditional.txt set
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae pipe_conditional.txt get count
+   6
 
 .. admonition:: Test Status
    :class: tip

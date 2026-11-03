@@ -3,18 +3,24 @@
 Removing/Deleting Values
 ========================
 
-Tests the ability to delete metadata keys and values.
+Sets up a document with top-level and nested keys to remove, and checks
+that every key is present before anything is removed. Removal itself is
+tested in the rm groups.
 
-DESIGN DECISIONS:
+HOW REMOVAL WORKS:
 
-- The 'rm' command removes a file's metadata
-- Individual keys may be removable via 'rm key'
-- Removing a nested key preserves siblings
-- Removing a key makes it 'not exist' (different from null)
-- Bulk removal of all metadata is supported
+- 'fae FILE rm KEY' removes that key and leaves the rest of the document
+  intact; a nested key (nested.remove) is removed without touching its
+  siblings
 
-Delete operations complete the CRUD lifecycle. Users need to be able
-to remove metadata they no longer want without removing the file itself.
+- 'fae FILE rm' with no key removes the file's whole metadata document
+- 'fae <dir> -r rm KEY' removes the key from every tracked file under the
+  directory
+
+- A removed key no longer exists (get exits 3), which is different from a
+  key stored as null
+
+Removing metadata never removes the file itself.
 
 
 .. _example_set_get_test_22_1:
@@ -37,7 +43,6 @@ Verify all keys are present before deletion tests
            "remove": "goes"
        }
    }
-   Output contains expected substring
 
 .. admonition:: Test Status
    :class: tip

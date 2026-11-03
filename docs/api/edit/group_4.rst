@@ -30,11 +30,10 @@ A damaged shard is a refusal, not a crash
    ERROR Unable to read fae records from .fae/metadata/user/00000000.json
        malformed JSON at line 8, column 47: Expecting property name enclosed in double quotes
            7 |     },
-           8 |     "aba18307-1f6f-45ae-8bcb-2e20e5b571a8": { oops
+           8 |     "68f83199-17e6-45ec-8e7a-8c0fe4dade1e": { oops
              |                                               ^
        likely in: b.txt
    exit=1
-   Custom validation passed
 
 .. admonition:: Test Status
    :class: tip
@@ -57,11 +56,10 @@ Exit 1, with where the parser stopped and the file the fault is likely in
    ERROR Unable to read fae records from .fae/metadata/user/00000000.json
        malformed JSON at line 8, column 47: Expecting property name enclosed in double quotes
            7 |     },
-           8 |     "aba18307-1f6f-45ae-8bcb-2e20e5b571a8": { oops
+           8 |     "68f83199-17e6-45ec-8e7a-8c0fe4dade1e": { oops
              |                                               ^
        likely in: b.txt
    exit=1
-   Custom validation passed
 
 .. admonition:: Test Status
    :class: tip
@@ -81,7 +79,6 @@ There is no document to hand it
 .. code-block:: console
 
    $ true
-   Custom validation passed
 
 .. admonition:: Test Status
    :class: tip

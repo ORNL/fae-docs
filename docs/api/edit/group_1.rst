@@ -42,8 +42,7 @@ fae ./new.txt edit registers new.txt and opens its document
 .. code-block:: console
 
    $ cd 'repo' && fae ./new.txt edit
-   (Command succeeded)
-   Command succeeded
+   INFO new.txt: no metadata yet; created an empty document
 
 .. admonition:: Test Status
    :class: tip
@@ -88,11 +87,9 @@ get on the freshly created file returns the empty document
 
 .. code-block:: console
 
-   $ (cd "repo" && fae "new.txt" get)
-   Expected:
-   {}
-   Actual:
-   {}
+   $ fae "new.txt" get
+   {
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -113,7 +110,6 @@ stderr carries an INFO line naming the created document
 
    $ cd 'repo' && touch other_info.txt && fae ./other_info.txt edit 2>&1
    INFO other_info.txt: no metadata yet; created an empty document
-   Custom validation passed
 
 .. admonition:: Test Status
    :class: tip
@@ -133,8 +129,7 @@ An editor that writes a document leaves it as the file's metadata
 .. code-block:: console
 
    $ cd 'repo' && FAE_REPO_EDITOR='write-editor' fae ./other.txt edit
-   (Command succeeded)
-   Command succeeded
+   INFO other.txt: no metadata yet; created an empty document
 
 .. admonition:: Test Status
    :class: tip
@@ -155,7 +150,6 @@ saved value is readable with get
 
    $ fae other.txt get created
    true
-   1.4a saved value is readable with get
 
 
 .. _example_edit_test_1_4b:
@@ -183,8 +177,7 @@ Directories are trackable; a lone directory is registered and opened
 .. code-block:: console
 
    $ cd 'repo' && fae ./newdir edit
-   (Command succeeded)
-   Command succeeded
+   INFO newdir: no metadata yet; created an empty document
 
 .. admonition:: Test Status
    :class: tip
@@ -230,8 +223,7 @@ A nested root is an ordinary entry in the repository that contains it
 .. code-block:: console
 
    $ cd 'repo' && fae ./child edit
-   (Command succeeded)
-   Command succeeded
+   INFO child: no metadata yet; created an empty document
 
 .. admonition:: Test Status
    :class: tip
@@ -289,10 +281,9 @@ The outermost root has nowhere to go; naming it fails cleanly
 
 .. code-block:: console
 
-   $ cd 'repo' && fae . edit
-   Exit code: 1
+   $ cd 'repo' && fae . edit; echo "exit=$?"
    ERROR repo is a repository root; it has no metadata of its own.
-   Command failed with expected error
+   exit=1
 
 .. admonition:: Test Status
    :class: tip

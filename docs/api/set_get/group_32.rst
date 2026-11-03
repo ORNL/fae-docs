@@ -19,8 +19,9 @@ DESIGN DECISIONS:
 - A bare INTEGER segment is still rejected (.numbers.20 -> error); slash
   support must not weaken the rule that array indices use [N] bracket syntax.
 
-NOT supported (documented limitation): a literal '.' inside a key name. '.' is
-the path delimiter, so .a.b is always two segments.
+A literal '.' cannot appear in an UNQUOTED segment: '.' is the path
+delimiter, so .a.b is always two segments. Quote the segment to keep the dot
+in the key name: ."a.b" names the single key a.b.
 
 
 .. _example_set_get_test_32_1:
@@ -190,9 +191,9 @@ A bare integer after a dot must still error (use [N]); slash support must not we
 
 .. code-block:: console
 
-   $ fae "slash_keys.txt" set .numbers.20="x"
-   (Command failed as expected)
-   Command failed as expected
+   $ fae "slash_keys.txt" set .numbers.20="x"; echo "exit=$?"
+   ERROR Invalid query syntax pattern: '.numbers.20' naked numeric values in dot key notation are unsupported.
+   exit=1
 
 .. admonition:: Test Status
    :class: tip

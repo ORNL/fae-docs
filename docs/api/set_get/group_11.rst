@@ -38,7 +38,6 @@ Set and retrieve complex nested JSON structure
 .. code-block:: console
 
    $ fae "complex.txt" get
-   Complex JSON structure set correctly
 
 .. admonition:: Test Status
    :class: tip

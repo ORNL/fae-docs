@@ -9,14 +9,18 @@ follow typical identifier rules.
 DESIGN DECISIONS:
 
 - Underscores in key names work with dot notation: first\_name
-- Hyphens in key names require JSON object syntax or bracket notation
+- Hyphens in key names need a quoted segment (.last-name) or JSON
+  object syntax
+
 - Keys starting with numbers require quoted JSON syntax
-- Keys containing dots require bracket notation or JSON syntax
+- Keys containing dots need a quoted segment (.dotted.key) or JSON
+  object syntax; there is no [key] bracket form
+
 - Any valid JSON string can be a key name
 
 The dot notation has limitations: it assumes keys are valid identifiers.
-For keys with special characters, users must use JSON object syntax or
-bracket notation. This tradeoff keeps the common case simple while still
+For keys with special characters, users must use a quoted segment
+(.last-name) or JSON object syntax. This tradeoff keeps the common case simple while still
 supporting all valid JSON.
 
 
@@ -68,7 +72,6 @@ Use hyphen in key name (requires quotes)
        "first_name": "John",
        "last-name": "Doe"
    }
-   Output contains expected substring
 
 .. admonition:: Test Status
    :class: tip
@@ -99,7 +102,6 @@ Use number at start of key name (requires quotes)
        "last-name": "Doe",
        "123key": "value"
    }
-   Output contains expected substring
 
 .. admonition:: Test Status
    :class: tip
@@ -112,7 +114,7 @@ Use number at start of key name (requires quotes)
 Key with dots
 ~~~~~~~~~~~~~
 
-Use dots in key name (requires bracket notation)
+Use dots in key name (needs a quoted segment such as ."dotted.key" or JSON object syntax)
 
 **Set metadata:**
 
@@ -131,7 +133,6 @@ Use dots in key name (requires bracket notation)
        "123key": "value",
        "dotted.key": "value"
    }
-   Output contains expected substring
 
 .. admonition:: Test Status
    :class: tip

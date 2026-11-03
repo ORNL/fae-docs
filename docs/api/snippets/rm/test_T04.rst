@@ -2,7 +2,6 @@ An outside path must be rejected without leaking RemoveException.
 
 .. code-block:: console
 
-   $ cd 'rm_attr_test_dir' && FAE_DAEMON_AUTOSTART=0 fae '<rm-outside>/outside.txt' rm
-   Exit code: 1
+   $ cd 'rm_attr_test_dir' && FAE_DAEMON_AUTOSTART=0 fae '<rm-outside>/outside.txt' rm; echo "exit=$?"
    ERROR File is not in a fae repo <rm-outside>/outside.txt
-   failed cleanly without a Python traceback
+   exit=1

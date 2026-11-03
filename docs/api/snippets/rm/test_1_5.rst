@@ -2,8 +2,19 @@ Will remove an item from the end of the array.
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"items":["a","b","c"]}
-   Actual:
-   {"items":["a","b","c"]}
+   $ fae fruits.txt set '.items=["a", "b", "c", "d"]'
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.items[-1]'
+
+.. code-block:: console
+
+   $ fae fruits.txt get
+   {
+       "items": [
+           "a",
+           "b",
+           "c"
+       ]
+   }

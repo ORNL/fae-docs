@@ -2,6 +2,5 @@ Same without a KEY: nothing to print, exit 3
 
 .. code-block:: console
 
-   $ fae "no_metadata.txt" get
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "no_metadata.txt" get; echo "exit=$?"
+   exit=3

@@ -8,4 +8,3 @@ fae - rm removes the key from each piped path
 
    $ fae stdin/c.txt get mix; echo "exit=$?"
    exit=3
-   Output contains expected text

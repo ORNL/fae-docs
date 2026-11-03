@@ -13,6 +13,7 @@ DESIGN DECISIONS:
 - Directory structure is preserved in the metadata paths
 - This enables 'undo' scenarios where a directory is restored
 - Metadata spans directory boundaries (stored per-file, not per-directory)
+- \`fae <dir> -r rm\` removes the metadata of a deleted directory's files
 
 This is particularly important for project workflows where directories may be
 archived, moved to backup, or accidentally deleted. The metadata survives.
@@ -127,4 +128,17 @@ Language metadata persists after directory deletion
    :class: tip
 
    ✓ This example is verified by test ``test_20_6``.
+
+
+.. _example_find_test_20_7:
+
+rm -r removes the metadata of a deleted directory
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+project\_a is gone: its four files' metadata goes, project\_b keeps its own
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_20_7``.
 

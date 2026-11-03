@@ -2,8 +2,16 @@ Removing the only child key leaves an empty parent object
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
-   Expected:
-   {"empty":{}}
-   Actual:
-   {"empty":{}}
+   $ fae nested.txt set '.empty.child="value"'
+
+.. code-block:: console
+
+   $ fae nested.txt rm '.empty.child'
+
+.. code-block:: console
+
+   $ fae nested.txt get
+   {
+       "empty": {
+       }
+   }

@@ -279,3 +279,7 @@ Examples generated from the ``find`` test suite.
    group_27
    group_28
    group_29
+   group_30
+   group_31
+   group_32
+   group_33

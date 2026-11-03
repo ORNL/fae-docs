@@ -8,4 +8,3 @@ A piped directory is recursed, exactly as if it were typed
 
    $ fae stdin/deep/inner.txt get rr
    1
-   Output contains expected text

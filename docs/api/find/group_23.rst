@@ -99,8 +99,6 @@ Parentheses can narrow results to empty set
 .. code-block:: console
 
    $ fae precedence_test_dir/*.txt find '(color=="red" and color=="blue") and size=="large"'
-   (Expected: empty)
-   Correctly returned empty
 
 .. admonition:: Test Status
    :class: tip

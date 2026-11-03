@@ -3,14 +3,14 @@
 JSON Input Formats
 ==================
 
-Tests various relaxed JSON input formats that may be accepted.
+Tests the relaxed JSON input formats that set accepts.
 
 DESIGN DECISIONS:
 
 - Strict JSON is always accepted
-- Unquoted keys may be accepted (relaxed parsing)
-- Single-quoted strings may be accepted in some contexts
-- Trailing commas may be tolerated
+- Unquoted keys are accepted ({ name: "test" })
+- Single-quoted strings are accepted ({ flavor: 'vanilla' })
+- Trailing commas are accepted ({ "item1": 1, })
 - Parser is lenient on input, strict on output
 
 The parser aims to be forgiving of common mistakes and variations.
@@ -74,7 +74,7 @@ Set JSON with single-quoted string values
 Trailing commas
 ~~~~~~~~~~~~~~~
 
-Set JSON with trailing commas (if supported)
+Set JSON with a trailing comma
 
 **Set metadata:**
 

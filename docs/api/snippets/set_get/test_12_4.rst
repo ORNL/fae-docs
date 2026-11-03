@@ -1,4 +1,4 @@
-Use dots in key name (requires bracket notation)
+Use dots in key name (needs a quoted segment such as ."dotted.key" or JSON object syntax)
 
 .. code-block:: console
 
@@ -13,4 +13,3 @@ Use dots in key name (requires bracket notation)
        "123key": "value",
        "dotted.key": "value"
    }
-   Output contains expected substring

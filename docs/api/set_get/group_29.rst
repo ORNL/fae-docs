@@ -27,8 +27,14 @@ Use process substitution for input
 
 .. code-block:: console
 
-   $ fae "pipe_proc_sub.txt" set < <(echo '{...}')
-   Process substitution worked
+   $ fae pipe_proc_sub.txt set < <(echo '{"process_sub": "input"}')
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae pipe_proc_sub.txt get process_sub
+   "input"
 
 .. admonition:: Test Status
    :class: tip
@@ -43,12 +49,27 @@ Process substitution for diff
 
 Use process substitution to compare outputs
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae proc_sub1.txt set '{"key": "value1"}'
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae proc_sub2.txt set '{"key": "value2"}'
+
 **Get metadata:**
 
 .. code-block:: console
 
-   $ diff <(fae file1 get key) <(fae file2 get key)
-   Diff detected difference
+   $ diff <(fae proc_sub1.txt get key) <(fae proc_sub2.txt get key)
+   1c1
+   < "value1"
+   ---
+   > "value2"
 
 .. admonition:: Test Status
    :class: tip
@@ -67,8 +88,17 @@ Merge JSON from multiple sources
 
 .. code-block:: console
 
-   $ jq -s 'add' <(echo '{a:1}') <(echo '{b:2}') | set
-   Inputs combined correctly
+   $ jq -s 'add' <(echo '{"a": 1}') <(echo '{"b": 2}') | fae proc_sub_combine.txt set
+
+**Command:**
+
+.. code-block:: console
+
+   $ fae proc_sub_combine.txt get
+   {
+       "a": 1,
+       "b": 2
+   }
 
 .. admonition:: Test Status
    :class: tip

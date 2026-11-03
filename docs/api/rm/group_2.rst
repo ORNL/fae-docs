@@ -27,15 +27,38 @@ Remove deeply nested key
 
 Remove a specific key from a deeply nested object
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.a.b.c.d="value"'
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.a.b.c.e="other"'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt rm '.a.b.c.d'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
-   Expected:
-   {"a":{"b":{"c":{"e":"other"}}}}
-   Actual:
-   {"a":{"b":{"c":{"e":"other"}}}}
+   $ fae nested.txt get
+   {
+       "a": {
+           "b": {
+               "c": {
+                   "e": "other"
+               }
+           }
+       }
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -50,15 +73,34 @@ Remove entire nested branch
 
 Remove an entire nested object branch
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.x.y.z="deep"'
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.x.w="shallow"'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt rm '.x.y'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
-   Expected:
-   {"x":{"w":"shallow"}}
-   Actual:
-   {"x":{"w":"shallow"}}
+   $ fae nested.txt get
+   {
+       "x": {
+           "w": "shallow"
+       }
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -73,15 +115,38 @@ Remove top-level key with children
 
 Remove a top-level key that contains nested children
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.config.debug=true'
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.config.verbose=false'
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.name="test"'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt rm '.config'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
-   Expected:
-   {"name":"test"}
-   Actual:
-   {"name":"test"}
+   $ fae nested.txt get
+   {
+       "name": "test"
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -96,15 +161,27 @@ Remove key leaves empty parent object
 
 Removing the only child key leaves an empty parent object
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.empty.child="value"'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt rm '.empty.child'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
-   Expected:
-   {"empty":{}}
-   Actual:
-   {"empty":{}}
+   $ fae nested.txt get
+   {
+       "empty": {
+       }
+   }
 
 .. admonition:: Test Status
    :class: tip

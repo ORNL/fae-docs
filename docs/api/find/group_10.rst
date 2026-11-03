@@ -29,9 +29,9 @@ Find command without query argument should fail
 
 .. code-block:: console
 
-   $ fae 'file1.txt' find
-   (Command failed as expected)
-   Command failed as expected
+   $ fae 'file1.txt' find; echo "exit=$?"
+   ERROR No query was specified, find expects a query i.e. foo == 'bar' .
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -50,9 +50,9 @@ Malformed query syntax should fail gracefully
 
 .. code-block:: console
 
-   $ fae 'file1.txt' find 'invalid query >>>'
-   (Command failed as expected)
-   Command failed as expected
+   $ fae 'file1.txt' find 'invalid query >>>'; echo "exit=$?"
+   ERROR invalid expression .invalid query >>>, operator has already been found forbidden characters found > after >, only a single operator is supported in each conditional.
+   exit=1
 
 .. admonition:: Test Status
    :class: tip

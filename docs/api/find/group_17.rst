@@ -91,8 +91,6 @@ Returns empty when no single element satisfies both conditions
 .. code-block:: console
 
    $ fae *.txt *.json find 'people[x].age>40 and people[x].department=="Engineering"'
-   (Expected: empty)
-   Correctly returned empty
 
 .. admonition:: Test Status
    :class: tip
@@ -233,8 +231,6 @@ Binding prevents match when conditions true for DIFFERENT elements
 .. code-block:: console
 
    $ fae "file3.json" find 'items[x].color=="red" and items[x].size==20'
-   (Expected: empty)
-   Correctly returned empty
 
 .. admonition:: Test Status
    :class: tip

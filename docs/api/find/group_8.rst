@@ -6,33 +6,32 @@ Directory Behavior
 Tests how the find command handles directory arguments with and without the
 -r flag. This clarifies the explicit contract around directory handling.
 
-DESIGN DECISIONS:
+BEHAVIOR:
 
-- Directory paths without -r are SILENTLY SKIPPED (not errors)
-- This prevents accidental recursive searches of large directories
-- Mixing files and directories: files are searched, directories skipped
-- -r flag enables recursive traversal of directory arguments
-- Subdirectory globs (dir/\*.txt) work for immediate children without -r
+- Without -r, a directory argument is tested as an entry itself (its own
+  metadata, if any); its contents are not searched and it is not an error
+
+- '.' without -r searches the immediate children of the current directory
+- Mixing files and directories: the files are searched, the directories'
+  contents are not
+
+- With -r, the named path and everything below it are searched
+- Subdirectory globs (dir/\*.txt) match immediate children without -r
 - Explicit file paths always work, regardless of nesting depth
-
-The 'skip directories' behavior was chosen over 'error on directories' to allow
-glob patterns that may include directories (e.g., /path/\*) to work gracefully.
 
 
 .. _example_find_test_8_1:
 
-Directory without -r skipped
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Directory without -r does not search its contents
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Passing a directory path without -r flag results in directory being skipped
+A directory path without -r is tested as an entry itself; the files inside it are not searched
 
 **Find files:**
 
 .. code-block:: console
 
    $ fae "subdir1" find 'category=="fruit"'
-   (Expected: empty)
-   Correctly returned empty
 
 .. admonition:: Test Status
    :class: tip
@@ -103,18 +102,16 @@ Directly specify a deeply nested file path
 
 .. _example_find_test_8_5:
 
-Multiple directories skipped
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Multiple directories without -r do not search their contents
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Multiple directory arguments without -r are all skipped
+Several directory arguments without -r are each tested as entries; the files inside them are not searched
 
 **Find files:**
 
 .. code-block:: console
 
    $ fae "subdir1" "subdir2" find 'category=="fruit"'
-   (Expected: empty)
-   Correctly returned empty
 
 .. admonition:: Test Status
    :class: tip
@@ -127,7 +124,7 @@ Multiple directory arguments without -r are all skipped
 Mix file and directory
 ~~~~~~~~~~~~~~~~~~~~~~
 
-When mixing files and directories, only files are searched without -r
+When mixing files and directories without -r, the files are searched and the directory's contents are not
 
 **Find files:**
 

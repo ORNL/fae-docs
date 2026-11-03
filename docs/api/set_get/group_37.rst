@@ -401,9 +401,9 @@ n=1; n+=2 is an error: += is the list operator, not arithmetic
 
 .. code-block:: console
 
-   $ fae "append.txt" set 'n+=2'
-   (Command failed as expected)
-   Command failed as expected
+   $ fae "append.txt" set 'n+=2'; echo "exit=$?"
+   ERROR append.txt: Cannot append to n: it holds a value, not a list
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -444,7 +444,6 @@ The message says what was not a list, and where
 
    $ fae "append.txt" set 'n+=2' 2>&1
    ERROR append.txt: Cannot append to n: it holds a value, not a list
-   Output contains expected substring
 
 .. admonition:: Test Status
    :class: tip
@@ -686,9 +685,10 @@ set '[1, 2]' is not a document; it used to REPLACE the document with a list
 
 .. code-block:: console
 
-   $ fae "notobject.txt" set '[1, 2]'
-   (Command failed as expected)
-   Command failed as expected
+   $ fae "notobject.txt" set '[1, 2]'; echo "exit=$?"
+   ERROR Metadata must be a JSON object, not a list: '[1, 2]'
+     To set one key use KEY=VALUE; to add to a list use KEY+=VALUE.
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -707,9 +707,10 @@ set 8 is not a document
 
 .. code-block:: console
 
-   $ fae "notobject.txt" set '8'
-   (Command failed as expected)
-   Command failed as expected
+   $ fae "notobject.txt" set '8'; echo "exit=$?"
+   ERROR Metadata must be a JSON object, not a value: '8'
+     To set one key use KEY=VALUE; to add to a list use KEY+=VALUE.
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -753,7 +754,6 @@ The message names the requirement and the alternatives
    $ fae "notobject.txt" set '[1, 2]' 2>&1
    ERROR Metadata must be a JSON object, not a list: '[1, 2]'
      To set one key use KEY=VALUE; to add to a list use KEY+=VALUE.
-   Output contains expected substring
 
 .. admonition:: Test Status
    :class: tip
@@ -772,9 +772,9 @@ tags[]=x is query syntax; use += to add or [n] to set one element
 
 .. code-block:: console
 
-   $ fae "notobject.txt" set 'tags[]=x'
-   (Command failed as expected)
-   Command failed as expected
+   $ fae "notobject.txt" set 'tags[]=x'; echo "exit=$?"
+   ERROR '[]' is query-only syntax and cannot be assigned: '.tags[]'. To add to a list use KEY+=VALUE; to set one element use KEY[n]=VALUE.
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -795,7 +795,6 @@ A sentence, not a traceback (it used to be 'unhashable type: list')
 
    $ fae "notobject.txt" set 'tags[]=x' 2>&1
    ERROR '[]' is query-only syntax and cannot be assigned: '.tags[]'. To add to a list use KEY+=VALUE; to set one element use KEY[n]=VALUE.
-   Output contains expected substring
 
 .. admonition:: Test Status
    :class: tip
@@ -853,4 +852,42 @@ Checked: test\_string\_equal: {"a":{"b":[0],"c":1},"t":["y","z"]}
    :class: tip
 
    ✓ This example is verified by test ``test_37_30d``.
+
+
+.. _example_set_get_test_37_31:
+
+Writing past the end pads the list with null
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+l has one element; l[4]=z puts z at index 4 and null at 1, 2 and 3
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae padded.txt set 'l=["a"]'
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae padded.txt set 'l[4]=z'
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae padded.txt get l
+   [
+       "a",
+       null,
+       null,
+       null,
+       "z"
+   ]
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_37_31``.
 

@@ -2,8 +2,23 @@ Remove a top-level key that contains nested children
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
-   Expected:
-   {"name":"test"}
-   Actual:
-   {"name":"test"}
+   $ fae nested.txt set '.config.debug=true'
+
+.. code-block:: console
+
+   $ fae nested.txt set '.config.verbose=false'
+
+.. code-block:: console
+
+   $ fae nested.txt set '.name="test"'
+
+.. code-block:: console
+
+   $ fae nested.txt rm '.config'
+
+.. code-block:: console
+
+   $ fae nested.txt get
+   {
+       "name": "test"
+   }

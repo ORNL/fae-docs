@@ -31,7 +31,6 @@ Pipe JSON object via stdin to set command
 .. code-block:: console
 
    $ echo '{"piped": "value"}' | fae "pipe_input.txt" set
-   Piped JSON set correctly
 
 .. admonition:: Test Status
    :class: tip
@@ -51,7 +50,6 @@ Pipe nested JSON object via stdin
 .. code-block:: console
 
    $ echo '{"user": {"name": "Alice"...}}' | fae "pipe_complex.txt" set
-   Complex piped JSON set correctly
 
 .. admonition:: Test Status
    :class: tip
@@ -71,7 +69,6 @@ Pipe JSON from file via cat
 .. code-block:: console
 
    $ cat temp.json | fae "pipe_from_cat.txt" set
-   Cat pipe worked correctly
 
 .. admonition:: Test Status
    :class: tip
@@ -91,7 +88,6 @@ Pipe JSON containing shell variable expansion
 .. code-block:: console
 
    $ echo "{\"dynamic\": \"$myvar\"}" | fae "pipe_variables.txt" set
-   Variable expansion worked
 
 .. admonition:: Test Status
    :class: tip
@@ -111,7 +107,6 @@ Pipe formatted multiline JSON
 .. code-block:: console
 
    $ cat << 'EOF' | fae "pipe_multiline.txt" set
-   Multiline JSON parsed correctly
 
 .. admonition:: Test Status
    :class: tip
@@ -131,7 +126,6 @@ Pipe JSON with array and access element
 .. code-block:: console
 
    $ echo '{"items": [1, 2, 3, 4, 5]}' | fae "pipe_array.txt" set
-   Piped array accessible
 
 .. admonition:: Test Status
    :class: tip
@@ -151,7 +145,6 @@ Transform JSON with jq before piping to set
 .. code-block:: console
 
    $ echo '{...}' | jq '{transformed: .original}' | fae "pipe_from_jq.txt" set
-   jq transformation piped correctly
 
 .. admonition:: Test Status
    :class: tip
@@ -171,7 +164,6 @@ Pipe simple key=value assignment
 .. code-block:: console
 
    $ echo 'piped_key="piped_value"' | fae "pipe_keyvalue.txt" set
-   key=value pipe worked
 
 .. admonition:: Test Status
    :class: tip
@@ -191,7 +183,6 @@ Pipe JSON containing command output
 .. code-block:: console
 
    $ echo "{\"hostname\": \"$(hostname)\"}" | fae "pipe_cmd_sub.txt" set
-   Command substitution worked
 
 .. admonition:: Test Status
    :class: tip
@@ -211,7 +202,6 @@ Pipe empty JSON object
 .. code-block:: console
 
    $ echo '{}' | fae "pipe_empty.txt" set
-   Empty object piped correctly
 
 .. admonition:: Test Status
    :class: tip

@@ -2,8 +2,18 @@ Remove Japanese text from array using index
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"langs":["English","中文"]}
-   Actual:
-   {"langs":["English","中文"]}
+   $ fae fruits.txt set '.langs=["English", "日本語", "中文"]'
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.langs[1]'
+
+.. code-block:: console
+
+   $ fae fruits.txt get
+   {
+       "langs": [
+           "English",
+           "中文"
+       ]
+   }

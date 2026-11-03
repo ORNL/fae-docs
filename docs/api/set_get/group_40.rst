@@ -15,6 +15,9 @@ DESIGN DECISIONS:
 - No paths on stdin: a warning on stderr, nothing changes, exit 0
   (get keeps exit 3, its existing 'nothing found')
 
+- '-' when stdin is a terminal (nothing piped in) is refused at once with
+  how to use it, exit 1, instead of waiting for typed input
+
 - With '-', stdin carries the paths, so set needs its metadata as an
   argument; 'fae - set' alone is an error
 
@@ -50,7 +53,6 @@ Every file find matches gets the key; paths go through stdin
            "stdin/c.txt": true
        }
    ]
-   Output contains expected text
 
 .. admonition:: Test Status
    :class: tip
@@ -71,7 +73,6 @@ The piped set only reaches the paths it was given
 
    $ fae stdin/d.txt get retry; echo "exit=$?"
    exit=3
-   Output contains expected text
 
 .. admonition:: Test Status
    :class: tip
@@ -92,7 +93,6 @@ Only the line ending is removed; the space is part of the name
 
    $ printf 'stdin/a b.txt\n' | fae - get status
    "failed"
-   Output contains expected text
 
 .. admonition:: Test Status
    :class: tip
@@ -119,7 +119,6 @@ A file named star\*.txt is set, as a name rather than a pattern
 
    $ fae 'stdin/star*.txt' get lit
    1
-   Output contains expected text
 
 .. admonition:: Test Status
    :class: tip
@@ -140,7 +139,6 @@ starX.txt would match star\*.txt as a pattern; it must be untouched
 
    $ fae stdin/starX.txt get lit; echo "exit=$?"
    exit=3
-   Output contains expected text
 
 .. admonition:: Test Status
    :class: tip
@@ -174,7 +172,6 @@ fae stdin/c.txt - set uses both the typed path and the piped one
            "stdin/d.txt": 1
        }
    ]
-   Output contains expected text
 
 .. admonition:: Test Status
    :class: tip
@@ -196,7 +193,6 @@ Nothing to do: a warning on stderr and exit 0
    $ printf '' | fae - set k=v; echo "exit=$?"
    WARNING no paths on standard input; nothing to do
    exit=0
-   Output contains expected text
 
 .. admonition:: Test Status
    :class: tip
@@ -220,7 +216,6 @@ With -, stdin carries the paths, so set without metadata is refused
      With `-`, standard input supplies the paths, so give the metadata on the command line:
      fae - set KEY=VALUE
    exit=1
-   Output contains expected text
 
 .. admonition:: Test Status
    :class: tip
@@ -247,7 +242,6 @@ fae - rm removes the key from each piped path
 
    $ fae stdin/c.txt get mix; echo "exit=$?"
    exit=3
-   Output contains expected text
 
 .. admonition:: Test Status
    :class: tip
@@ -274,7 +268,6 @@ A piped directory is recursed, exactly as if it were typed
 
    $ fae stdin/deep/inner.txt get rr
    1
-   Output contains expected text
 
 .. admonition:: Test Status
    :class: tip
@@ -295,7 +288,6 @@ get keeps its existing answer to 'nothing found'
 
    $ printf '' | fae - get k; echo "exit=$?"
    exit=3
-   Output contains expected text
 
 .. admonition:: Test Status
    :class: tip
@@ -322,10 +314,31 @@ The existing stdin document form is unchanged
 
    $ fae stdin/c.txt get doc
    1
-   Output contains expected text
 
 .. admonition:: Test Status
    :class: tip
 
    ✓ This example is verified by test ``test_40_12``.
+
+
+.. _example_set_get_test_40_13:
+
+- at a terminal, with nothing piped in, is refused at once
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Run at a prompt with nothing piped in, fae - get does not sit waiting for input: it says how - is used and exits 1
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae - get status; echo "exit=$?"
+   ERROR `-` reads paths from standard input, one per line; pipe them in,
+     e.g. `fae . find '...' | fae - set KEY=VALUE`.
+   exit=1
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_40_13``.
 

@@ -8,17 +8,18 @@ foundation of fae's metadata system.
 
 DESIGN DECISIONS:
 
-- Strings must be quoted with double quotes to distinguish from identifiers
+- A value that is not JSON, such as the bare word apple, is stored as a
+  string; double quotes make a value a string even when it looks like JSON
+
 - Spaces within quoted strings are preserved exactly
 - Empty strings are valid and distinct from null/missing
 - Special characters (!@#$%^&\*) are allowed within quoted strings
 - Escaped quotes (\\") allow quotes within string values
 - Overwriting an existing key replaces the value completely (no merge)
 
-The quoting requirement is intentional: it makes the syntax unambiguous and
-allows for future expansion of the expression language without breaking
-backward compatibility. Unquoted values are interpreted as numbers, booleans,
-or identifiers depending on their content.
+An unquoted value that is valid JSON keeps its JSON type: 42 is a number,
+true is a boolean and null is null. Anything else unquoted is stored as a
+string. To store the string 42 or true, put it in double quotes.
 
 
 .. _example_set_get_test_1_1:

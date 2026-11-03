@@ -11,7 +11,8 @@ DESIGN DECISIONS:
 - All properties are included, regardless of nesting depth
 - Output is valid JSON that could be piped back to set
 - Useful for backup, inspection, or transfer operations
-- Returns {} for files with no metadata
+- A file with no metadata prints nothing and exits 3 (NOT\_FOUND); a file
+  whose document is empty ({}) prints {}
 
 This is the 'dump everything' operation. Combined with piping to 'set',
 it enables metadata copy, backup, and bulk manipulation workflows.

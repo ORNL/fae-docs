@@ -8,4 +8,3 @@ Set string containing tab character
 
    $ fae "whitespace.txt" get "tabbed"
    "hello\tworld"
-   Output contains expected substring

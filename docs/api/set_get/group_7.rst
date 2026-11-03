@@ -9,7 +9,10 @@ DESIGN DECISIONS:
 
 - Objects use standard JSON syntax: { "key": value, ... }
 - Object keys must be strings (quoted in JSON literals)
-- Setting an object replaces the entire metadata with that structure
+- Setting a JSON object assigns each leaf it names; keys it does not name
+  are kept (use rm to delete them)
+
+- Naming a key directly (KEY='{...}') replaces that key's value
 - Individual properties can be accessed with key names
 - Empty objects {} are valid
 - Objects can be arbitrarily nested

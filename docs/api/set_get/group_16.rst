@@ -15,7 +15,9 @@ DESIGN DECISIONS:
 
 This behavior is critical for incremental metadata building. Users can
 add properties one at a time without worrying about losing previous work.
-Only setting a complete JSON object replaces everything.
+Setting a whole JSON object merges the same way: each leaf it names is
+assigned and keys it does not name are kept (use rm to delete them). Only
+naming a key directly (KEY='{...}') replaces that key's whole value.
 
 
 .. _example_set_get_test_16_1:

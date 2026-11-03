@@ -6,7 +6,6 @@ A key that exists prints its value and exits 0
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get exists
+   $ fae "exit_codes.txt" get exists; echo "exit=$?"
    "yes"
-   (exit code: 0)
-   Exit code 0, stdout and stderr as expected
+   exit=0

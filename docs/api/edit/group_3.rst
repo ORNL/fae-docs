@@ -37,11 +37,10 @@ An editor that saved broken JSON must not have it land
 
 .. code-block:: console
 
-   $ cd 'repo' && FAE_REPO_EDITOR='garbage-editor' fae ./bad.txt edit
-   Exit code: 1
+   $ cd 'repo' && FAE_REPO_EDITOR='garbage-editor' fae ./bad.txt edit; echo "exit=$?"
    ERROR bad.txt: the file is not valid JSON: Expecting value: line 2 column 1 (char 14)
-     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-09h2kw76.json
-   Command failed with expected error
+     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-8n6_m_as.json
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -61,8 +60,7 @@ the document is untouched
 .. code-block:: console
 
    $ fae bad.txt get keep
-   me
-   3.1a the document is untouched
+   "me"
 
 
 .. _example_edit_test_3_1b:
@@ -89,11 +87,10 @@ A JSON value that is not an object is refused
 
 .. code-block:: console
 
-   $ cd 'repo' && FAE_REPO_EDITOR='list-editor' fae ./bad.txt edit
-   Exit code: 1
+   $ cd 'repo' && FAE_REPO_EDITOR='list-editor' fae ./bad.txt edit; echo "exit=$?"
    ERROR bad.txt: the file must contain a single JSON object, got list
-     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-y6059xee.json
-   Command failed with expected error
+     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-7nht97ta.json
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -113,8 +110,7 @@ the document is still untouched
 .. code-block:: console
 
    $ fae bad.txt get keep
-   me
-   3.2a the document is still untouched
+   "me"
 
 
 .. _example_edit_test_3_3:
@@ -128,12 +124,11 @@ Somebody else wrote the document while the editor was open
 
 .. code-block:: console
 
-   $ cd 'repo' && FAE_REPO_EDITOR='conflicting-editor' fae ./raced.txt edit
-   Exit code: 1
+   $ cd 'repo' && FAE_REPO_EDITOR='conflicting-editor' fae ./raced.txt edit; echo "exit=$?"
    ERROR raced.txt: the document changed while you were editing, so nothing was saved.
-     Your edit is kept at scratch/fae-edit-raced.txt-5oes8mkz.json
+     Your edit is kept at scratch/fae-edit-raced.txt-c9lv4cnc.json
      Re-run the edit, or pass --force to apply it anyway.
-   Command failed with expected error
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -153,8 +148,7 @@ the other writer's value is the one that stands
 .. code-block:: console
 
    $ fae raced.txt get theirs
-   yes
-   3.3a the other writer's value is the one that stands
+   "yes"
 
 
 .. _example_edit_test_3_3b:
@@ -183,9 +177,8 @@ The error tells the user that --force applies the edit anyway
 
    $ cd 'repo' && FAE_REPO_EDITOR='conflicting-editor' CONFLICT_FILE=raced.txt fae ./raced.txt edit 2>&1
    ERROR raced.txt: the document changed while you were editing, so nothing was saved.
-     Your edit is kept at scratch/fae-edit-raced.txt-8_640efr.json
+     Your edit is kept at scratch/fae-edit-raced.txt-_0k8d8ku.json
      Re-run the edit, or pass --force to apply it anyway.
-   Custom validation passed
 
 .. admonition:: Test Status
    :class: tip
@@ -205,8 +198,7 @@ With no terminal to ask at, --force is how the user says overwrite it
 .. code-block:: console
 
    $ cd 'repo' && FAE_REPO_EDITOR='conflicting-editor' fae ./forced.txt edit --force
-   (Command succeeded)
-   Command succeeded
+   INFO forced.txt: metadata updated (forced)
 
 .. admonition:: Test Status
    :class: tip
@@ -226,8 +218,7 @@ the edit is what stands
 .. code-block:: console
 
    $ fae forced.txt get mine
-   yes
-   3.4a the edit is what stands
+   "yes"
 
 
 .. _example_edit_test_3_4b:
@@ -256,8 +247,7 @@ Refusing an edit is an error, not a crash
 
    $ cd 'repo' && FAE_REPO_EDITOR='garbage-editor' fae ./bad.txt edit 2>&1
    ERROR bad.txt: the file is not valid JSON: Expecting value: line 2 column 1 (char 14)
-     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-7e2x46sr.json
-   Custom validation passed
+     Nothing was saved. Your edit is kept at scratch/fae-edit-bad.txt-d_vphty3.json
 
 .. admonition:: Test Status
    :class: tip

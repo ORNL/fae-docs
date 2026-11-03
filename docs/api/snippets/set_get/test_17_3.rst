@@ -1,4 +1,4 @@
-Set JSON with trailing commas (if supported)
+Set JSON with a trailing comma
 
 .. code-block:: console
 

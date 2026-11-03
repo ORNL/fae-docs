@@ -9,8 +9,8 @@ the foundation of the query language.
 
 DESIGN DECISIONS:
 
-- Strings must be quoted with double quotes in queries to distinguish them from
-  identifiers and numeric values
+- String literals are quoted (double or single quotes) in queries to
+  distinguish them from identifiers and numeric values
 
 - Comparison is case-sensitive by design to match JSON semantics and provide
   predictable behavior
@@ -75,8 +75,6 @@ Search for non-existent name returns empty result
 .. code-block:: console
 
    $ fae *.txt *.json find 'name=="nonexistent"'
-   (Expected: empty)
-   Correctly returned empty
 
 .. admonition:: Test Status
    :class: tip

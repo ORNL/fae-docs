@@ -26,15 +26,29 @@ Remove UTF-8 element by index
 
 Remove Japanese text from array using index
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.langs=["English", "日本語", "中文"]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.langs[1]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"langs":["English","中文"]}
-   Actual:
-   {"langs":["English","中文"]}
+   $ fae fruits.txt get
+   {
+       "langs": [
+           "English",
+           "中文"
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -49,15 +63,29 @@ Remove emoji from array
 
 Remove emoji element from array
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.icons=["🍎", "🍌", "🍇"]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.icons[0]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"icons":["🍌","🍇"]}
-   Actual:
-   {"icons":["🍌","🍇"]}
+   $ fae fruits.txt get
+   {
+       "icons": [
+           "🍌",
+           "🍇"
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -72,15 +100,30 @@ Remove from mixed Unicode array
 
 Remove Chinese greeting from mixed content array by index
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.greetings=["Hello", "你好", "Bonjour", "🌍"]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.greetings[1]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"greetings":["Hello","Bonjour","🌍"]}
-   Actual:
-   {"greetings":["Hello","Bonjour","🌍"]}
+   $ fae fruits.txt get
+   {
+       "greetings": [
+           "Hello",
+           "Bonjour",
+           "🌍"
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip

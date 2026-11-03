@@ -1,4 +1,4 @@
-With people=[{"name": "bob"}], 'get .people.name' returns nothing because 'people' is an array and no bracket index was given
+With people=[{"name": "bob"}], 'get .people.name' prints nothing and exits 3 because 'people' is an array and no bracket index was given
 
 .. code-block:: console
 
@@ -6,5 +6,5 @@ With people=[{"name": "bob"}], 'get .people.name' returns nothing because 'peopl
 
 .. code-block:: console
 
-   $ fae "bracket_notation.txt" get .people.name
-   Nothing returned (empty or null)
+   $ fae "bracket_notation.txt" get .people.name; echo "exit=$?"
+   exit=3

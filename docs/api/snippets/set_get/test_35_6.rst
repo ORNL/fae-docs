@@ -6,7 +6,6 @@ A key explicitly set to null prints null and exits 0; it is not a miss
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get empty
+   $ fae "exit_codes.txt" get empty; echo "exit=$?"
    null
-   (exit code: 0)
-   Exit code 0, stdout and stderr as expected
+   exit=0

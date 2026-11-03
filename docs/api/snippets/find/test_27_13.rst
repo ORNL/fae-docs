@@ -7,4 +7,3 @@ The standard tags[] fixture, to catch collateral damage
 .. code-block:: console
 
    $ fae find_test_dir -r find 'tags[]=="sweet"' 2>/dev/null
-   Cached and uncached results agree

@@ -4,4 +4,3 @@ Only the line ending is removed; the space is part of the name
 
    $ printf 'stdin/a b.txt\n' | fae - get status
    "failed"
-   Output contains expected text

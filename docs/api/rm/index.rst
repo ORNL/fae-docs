@@ -84,3 +84,6 @@ Examples generated from the ``rm`` test suite.
    group_6
    group_7
    group_8
+   group_9
+   group_10
+   group_11

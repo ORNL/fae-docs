@@ -1,10 +1,10 @@
-Verify quoted string stays as string even if numeric-looking
+A quoted string stays a string even when it looks numeric
 
 .. code-block:: console
 
-   $ fae "types.txt" set 'zip="00123"'
+   $ fae f set 'zip="00123"'
 
 .. code-block:: console
 
-   $ fae "types.txt" get "zip"
+   $ fae f get zip
    "00123"

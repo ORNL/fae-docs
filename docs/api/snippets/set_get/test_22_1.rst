@@ -11,4 +11,3 @@ Verify all keys are present before deletion tests
            "remove": "goes"
        }
    }
-   Output contains expected substring

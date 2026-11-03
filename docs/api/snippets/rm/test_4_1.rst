@@ -2,8 +2,19 @@ Remove string element from array containing mixed types
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"mixed":[1,true,null]}
-   Actual:
-   {"mixed":[1,true,null]}
+   $ fae fruits.txt set '.mixed=[1, "two", true, null]'
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.mixed[1]'
+
+.. code-block:: console
+
+   $ fae fruits.txt get
+   {
+       "mixed": [
+           1,
+           true,
+           null
+       ]
+   }

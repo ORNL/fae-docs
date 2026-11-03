@@ -2,8 +2,18 @@ Remove emoji element from array
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"icons":["🍌","🍇"]}
-   Actual:
-   {"icons":["🍌","🍇"]}
+   $ fae fruits.txt set '.icons=["🍎", "🍌", "🍇"]'
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.icons[0]'
+
+.. code-block:: console
+
+   $ fae fruits.txt get
+   {
+       "icons": [
+           "🍌",
+           "🍇"
+       ]
+   }

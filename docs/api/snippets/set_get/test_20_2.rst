@@ -4,4 +4,3 @@ Attempt to set invalid JSON
 
    $ fae "errors.txt" set 'invalid json {{{{' 2>&1
    ERROR Unrecognized assignment syntax, missing ':' or '=' followed by value in invalid json {{{{
-   Info test - output: ERROR Unrecognized assignment syntax, missing ':' or '=' followed by value in invalid json {{{{

@@ -1,4 +1,4 @@
-When \* includes directories, they are skipped without -r flag
+When \* includes directories, their contents are not searched without -r
 
 .. code-block:: console
 

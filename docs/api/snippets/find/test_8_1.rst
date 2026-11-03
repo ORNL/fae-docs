@@ -1,7 +1,5 @@
-Passing a directory path without -r flag results in directory being skipped
+A directory path without -r is tested as an entry itself; the files inside it are not searched
 
 .. code-block:: console
 
    $ fae "subdir1" find 'category=="fruit"'
-   (Expected: empty)
-   Correctly returned empty

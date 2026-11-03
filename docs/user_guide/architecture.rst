@@ -136,13 +136,15 @@ Guarantees
        outside the group can never change it; whether they can read it
        depends on the sharing policy. FAE will not record metadata for a
        file that fewer people can read than can read the metadata. See
-       `Who can see shared metadata`_.
+       :ref:`shared-metadata-visibility`.
    * - Search
      - ``find`` works from the stored metadata, with or without the files
        present.
 
 Moving metadata with a file is not in this table: it is best effort, as
 described above.
+
+.. _shared-metadata-visibility:
 
 Who can see shared metadata
 ---------------------------

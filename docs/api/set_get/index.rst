@@ -136,3 +136,7 @@ Examples generated from the ``set_get`` test suite.
    group_38
    group_39
    group_40
+   group_41
+   group_42
+   group_43
+   group_44

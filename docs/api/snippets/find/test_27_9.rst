@@ -7,4 +7,3 @@ The exact disagreement that motivated this group
 .. code-block:: console
 
    $ fae find_test_dir -r find 'nest.a.b == 1' 2>/dev/null
-   Cached and uncached results agree

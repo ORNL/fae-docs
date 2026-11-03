@@ -11,8 +11,10 @@ DESIGN DECISIONS:
 
 - 'and' requires BOTH conditions to be true (intersection)
 - 'or' requires EITHER condition to be true (union)
-- Operators are case-insensitive keywords, not symbols (readability over brevity)
-- AND has higher precedence than OR (standard boolean algebra)
+- Operators are the lowercase keywords 'and' and 'or', not symbols (readability
+  over brevity); uppercase AND and OR are rejected
+
+- 'and' has higher precedence than 'or' (standard boolean algebra)
 - Parentheses can override precedence (tested in group 23)
 - Conditions can span different fields or the same field
 - Logical operators work with all query types: strings, numbers, nested keys

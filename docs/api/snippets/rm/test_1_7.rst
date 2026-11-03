@@ -2,8 +2,16 @@ Removing the only element from an array should leave an empty array
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"single":[]}
-   Actual:
-   {"single":[]}
+   $ fae fruits.txt set '.single=["only"]'
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.single[0]'
+
+.. code-block:: console
+
+   $ fae fruits.txt get
+   {
+       "single": [
+       ]
+   }

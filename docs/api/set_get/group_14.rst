@@ -10,7 +10,9 @@ DESIGN DECISIONS:
 - Leading and trailing spaces in strings are preserved
 - Tab characters (\\t) can be stored in strings
 - Newline characters (\\n) can be stored in strings
-- Whitespace is never trimmed from string values
+- Whitespace is never trimmed inside a quoted string (an unquoted value is
+  trimmed: 'name=  hi  ' stores "hi")
+
 - JSON escape sequences are interpreted correctly
 
 Whitespace preservation is critical for certain use cases (code snippets,
@@ -62,7 +64,6 @@ Set string containing tab character
 
    $ fae "whitespace.txt" get "tabbed"
    "hello\tworld"
-   Output contains expected substring
 
 .. admonition:: Test Status
    :class: tip
@@ -89,7 +90,6 @@ Set string containing newline character
 
    $ fae "whitespace.txt" get "multiline"
    "line1\nline2"
-   Output contains expected substring
 
 .. admonition:: Test Status
    :class: tip

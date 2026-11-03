@@ -24,6 +24,19 @@ Very long string
 
 Set and retrieve a 1000-character string
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae edge_cases.txt set "long=\"$(printf 'x%.0s' {1..1000})\""
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae edge_cases.txt get long | jq -r 'length'
+   1000
+
 .. admonition:: Test Status
    :class: tip
 

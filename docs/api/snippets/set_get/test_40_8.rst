@@ -7,4 +7,3 @@ With -, stdin carries the paths, so set without metadata is refused
      With `-`, standard input supplies the paths, so give the metadata on the command line:
      fae - set KEY=VALUE
    exit=1
-   Output contains expected text

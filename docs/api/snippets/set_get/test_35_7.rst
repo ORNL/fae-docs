@@ -6,6 +6,5 @@ After 'rm', the key is absent again
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get temp
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "exit_codes.txt" get temp; echo "exit=$?"
+   exit=3

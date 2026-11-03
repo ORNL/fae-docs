@@ -2,6 +2,5 @@ people[0] exists but has no age
 
 .. code-block:: console
 
-   $ fae "exit_codes.txt" get 'people[0].age'
-   (exit code: 3)
-   Exit code 3, stdout and stderr as expected
+   $ fae "exit_codes.txt" get 'people[0].age'; echo "exit=$?"
+   exit=3

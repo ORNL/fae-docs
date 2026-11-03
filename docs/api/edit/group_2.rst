@@ -37,8 +37,7 @@ tracked1, untracked, tracked2: the editor gets tracked1 then tracked2
 .. code-block:: console
 
    $ cd 'repo' && fae ./tracked1.txt ./untracked.txt ./tracked2.txt edit
-   (Command succeeded)
-   Command succeeded
+   WARNING untracked.txt: not tracked (no metadata to edit); skipping
 
 .. admonition:: Test Status
    :class: tip
@@ -85,7 +84,6 @@ stderr carries a WARNING line naming untracked.txt
 
    $ cd 'repo' && fae ./tracked1.txt ./untracked.txt ./tracked2.txt edit 2>&1
    WARNING untracked.txt: not tracked (no metadata to edit); skipping
-   Custom validation passed
 
 .. admonition:: Test Status
    :class: tip
@@ -105,8 +103,8 @@ A glob over a mixed directory edits only the tracked files
 .. code-block:: console
 
    $ cd 'repo' && fae ./* edit
-   (Command succeeded)
-   Command succeeded
+   WARNING child: not tracked (no metadata to edit); skipping
+   WARNING untracked.txt: not tracked (no metadata to edit); skipping
 
 .. admonition:: Test Status
    :class: tip
@@ -167,7 +165,6 @@ The output must not contain a Python traceback
    $ cd 'repo' && fae ./* edit 2>&1
    WARNING child: not tracked (no metadata to edit); skipping
    WARNING untracked.txt: not tracked (no metadata to edit); skipping
-   Custom validation passed
 
 .. admonition:: Test Status
    :class: tip
@@ -186,12 +183,11 @@ Two untracked paths are both skipped and the command fails cleanly
 
 .. code-block:: console
 
-   $ cd 'repo' && fae ./u1.txt ./u2.txt edit
-   Exit code: 1
+   $ cd 'repo' && fae ./u1.txt ./u2.txt edit; echo "exit=$?"
    WARNING u1.txt: not tracked (no metadata to edit); skipping
    WARNING u2.txt: not tracked (no metadata to edit); skipping
    ERROR Nothing to edit: none of the given paths has metadata.
-   Command failed with expected error
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -250,8 +246,7 @@ tracked1 and child: the editor gets tracked1 only
 .. code-block:: console
 
    $ cd 'repo' && fae ./tracked1.txt ./child edit
-   (Command succeeded)
-   Command succeeded
+   WARNING child: not tracked (no metadata to edit); skipping
 
 .. admonition:: Test Status
    :class: tip
@@ -285,7 +280,6 @@ stderr says child is not tracked, not that it is a repository root
 
    $ cd 'repo' && fae ./tracked1.txt ./child edit 2>&1
    WARNING child: not tracked (no metadata to edit); skipping
-   Custom validation passed
 
 .. admonition:: Test Status
    :class: tip
@@ -305,8 +299,7 @@ tracked1's metadata is unchanged
 .. code-block:: console
 
    $ fae tracked1.txt get name
-   one
-   2.5 tracked1's metadata is unchanged
+   "one"
 
 
 .. _example_edit_test_2_5a:
@@ -321,6 +314,5 @@ tracked2's metadata is unchanged
 .. code-block:: console
 
    $ fae tracked2.txt get name
-   two
-   2.5a tracked2's metadata is unchanged
+   "two"
 

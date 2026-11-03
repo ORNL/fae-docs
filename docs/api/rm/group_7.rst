@@ -26,14 +26,28 @@ Remove non-existent key fails
 
 Attempting to remove a key that doesn't exist should fail
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.name="apple"'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.nonexistent' 2>&1; echo "exit=$?"
+   ERROR Key not found: nonexistent
+   exit=1
+
 **Command:**
 
 .. code-block:: console
 
-   $ fae_rm_attr 'fruits.txt' '.nonexistent'
-   Exit code: 1
-   ERROR Key not found: nonexistent
-   Command failed with expected error
+   $ fae fruits.txt get
+   {
+       "name": "apple"
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -48,14 +62,31 @@ Out-of-bounds index fails
 
 Attempting to remove at index beyond array length should fail
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.items=["a", "b"]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.items[10]' 2>&1; echo "exit=$?"
+   ERROR Invalid list index: attempt to remove index 10 from ['a', 'b'] which is of length 2
+   exit=1
+
 **Command:**
 
 .. code-block:: console
 
-   $ fae_rm_attr 'fruits.txt' '.items[10]'
-   Exit code: 1
-   ERROR Invalid list index: attempt to remove index 10 from ['a', 'b'] which is of length 2
-   Command failed with expected error
+   $ fae fruits.txt get
+   {
+       "items": [
+           "a",
+           "b"
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -70,14 +101,30 @@ Non-existent nested path fails
 
 Attempting to remove from a path that doesn't exist should fail
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.a.b="value"'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.a.x.y' 2>&1; echo "exit=$?"
+   ERROR Key not found: x
+   exit=1
+
 **Command:**
 
 .. code-block:: console
 
-   $ fae_rm_attr 'fruits.txt' '.a.x.y'
-   Exit code: 1
-   ERROR Key not found: x
-   Command failed with expected error
+   $ fae fruits.txt get
+   {
+       "a": {
+           "b": "value"
+       }
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -92,14 +139,32 @@ Numeric dot notation fails
 
 Using .array.0 instead of .array[0] should fail with helpful message
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt set '.numbers=[1, 2, 3]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.numbers.0' 2>&1; echo "exit=$?"
+   ERROR Invalid path: numeric key '.0' must use bracket notation '[0]'
+   exit=1
+
 **Command:**
 
 .. code-block:: console
 
-   $ fae_rm_attr 'fruits.txt' '.numbers.0'
-   Exit code: 1
-   ERROR Invalid path: numeric key '.0' must use bracket notation '[0]'
-   Command failed with expected error
+   $ fae fruits.txt get
+   {
+       "numbers": [
+           1,
+           2,
+           3
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip

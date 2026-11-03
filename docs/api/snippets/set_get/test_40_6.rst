@@ -15,4 +15,3 @@ fae stdin/c.txt - set uses both the typed path and the piped one
            "stdin/d.txt": 1
        }
    ]
-   Output contains expected text

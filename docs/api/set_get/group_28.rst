@@ -10,7 +10,7 @@ DESIGN DECISIONS:
 - Invalid JSON piped to set produces clear error messages
 - Empty input is handled gracefully
 - Piping to invalid paths fails cleanly
-- Piping from files with no metadata returns empty/null
+- Getting from a file with no metadata prints nothing on stdout and exits 3
 - Errors don't corrupt existing data
 
 Error handling in pipes is critical because failures may be silent.
@@ -30,7 +30,6 @@ Attempt to pipe invalid JSON to set
 
    $ echo 'not valid json {{{' | fae "pipe_errors.txt" set 2>&1
    ERROR Unrecognized assignment syntax, missing ':' or '=' followed by value in not valid json {{{
-   Info test - output: ERROR Unrecognized assignment syntax, missing ':' or '=' followed by value in not valid json {{{
 
 .. admonition:: Test Status
    :class: tip
@@ -51,7 +50,6 @@ Pipe empty string to set (should handle gracefully)
 
    $ echo '' | fae "pipe_empty_input.txt" set 2>/dev/null; fae "pipe_empty_input.txt" get "existing" 2>/dev/null
    "data"
-   Info test - output: "data"
 
 .. admonition:: Test Status
    :class: tip
@@ -72,7 +70,6 @@ Attempt to pipe to non-existent path
 
    $ echo '{"test": 1}' | fae "/nonexistent/path/file.txt" set 2>&1
    ERROR File is not in a fae repo /nonexistent/path/file.txt
-   Info test - output: ERROR File is not in a fae repo /nonexistent/path/file.txt
 
 .. admonition:: Test Status
    :class: tip
@@ -92,7 +89,6 @@ Pipe output from file with no metadata
 .. code-block:: console
 
    $ fae "pipe_no_meta.txt" get 2>&1 | cat
-   Info test - output:
 
 .. admonition:: Test Status
    :class: tip

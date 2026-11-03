@@ -4,7 +4,7 @@ Terminal Traceback Regressions
 ==============================
 
 Every command may fail, but must emit a concise user-facing diagnostic rather
-than Python's terminal traceback. IDs refer to CLI\_TRACEBACK\_PATHWAYS.md.
+than Python's terminal traceback.
 
 
 .. _example_set_get_test_T03:
@@ -18,10 +18,9 @@ An outside path must be rejected without leaking GetException.
 
 .. code-block:: console
 
-   $ cd 'set_get_test' && FAE_DAEMON_AUTOSTART=0 fae 'set_get_test-outside/outside.txt' get
-   Exit code: 1
+   $ cd 'set_get_test' && FAE_DAEMON_AUTOSTART=0 fae 'set_get_test-outside/outside.txt' get; echo "exit=$?"
    ERROR File is not in a fae repo set_get_test-outside/outside.txt
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -40,10 +39,9 @@ Malformed colon syntax must be translated to a concise parse error.
 
 .. code-block:: console
 
-   $ cd 'case-set-parser' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt set 'foo:'
-   Exit code: 1
+   $ cd 'case-set-parser' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt set 'foo:'; echo "exit=$?"
    ERROR ERROR - looks like a missing value: {"foo": }
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -62,8 +60,7 @@ A query-parser failure in get must not expose MetadataQueryException.
 
 .. code-block:: console
 
-   $ cd 'case-get-query' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt get '()'
-   Exit code: 1
+   $ cd 'case-get-query' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt get '()'; echo "exit=$?"
    ERROR Expression names no key to look up: '.'
      A query is a key path, optionally compared, joined by and / or:
        .name
@@ -75,7 +72,7 @@ A query-parser failure in get must not expose MetadataQueryException.
        fae <path> get name
        fae <path> get details.color
        fae <path> get 'details.color == "red"'
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -94,13 +91,12 @@ Setting metadata on a FIFO must report unsupported input without a traceback.
 
 .. code-block:: console
 
-   $ cd 'case-fifo' && FAE_DAEMON_AUTOSTART=0 fae ./unusual-target set 'kind=fifo'
-   Exit code: 1
+   $ cd 'case-fifo' && FAE_DAEMON_AUTOSTART=0 fae ./unusual-target set 'kind=fifo'; echo "exit=$?"
    ERROR Unable to hash path because unsupported posix path type specified 'fifo'.
      fae records metadata about files and directories. A fifo,
      socket or device node has no contents to fingerprint, so
      there is nothing for a metadata record to refer to.
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -119,13 +115,12 @@ Corrupt mapping JSON must be reported without leaking serializer internals.
 
 .. code-block:: console
 
-   $ cd 'case-corrupt-map' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt get
-   Exit code: 1
-   ERROR Corrupt file encountered: case-corrupt-map/.fae/mapping/0000.json
+   $ cd 'case-corrupt-map' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt get; echo "exit=$?"
+   ERROR Failed to deserialize mapping metadata, malformed json likely, in .fae/mapping/0000.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
        malformed JSON at line 1, column 2: Expecting property name enclosed in double quotes
            1 | {
              | ^
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -144,9 +139,8 @@ get returns the user's metadata when only the FAE record is missing, without a t
 
 .. code-block:: console
 
-   $ cd 'case-missing-fae-metadata' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt get | grep -q '"foo": 1'
-   Exit code: 0
-   succeeded without a Python traceback
+   $ cd 'case-missing-fae-metadata' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt get | grep -q '"foo": 1'; echo "exit=$?"
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -165,13 +159,12 @@ Set must report corrupt metadata without leaking MetadataJSONException.
 
 .. code-block:: console
 
-   $ cd 'case-corrupt-user-metadata' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt set 'bar=2'
-   Exit code: 1
-   ERROR Failed to deserialize user metadata, malformed json likely, in .fae/metadata/user/00000000.json: Expecting property name enclosed in double quotes at line 1, column 2
+   $ cd 'case-corrupt-user-metadata' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt set 'bar=2'; echo "exit=$?"
+   ERROR Failed to deserialize user metadata, malformed json likely, in .fae/metadata/user/00000000.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
        malformed JSON at line 1, column 2: Expecting property name enclosed in double quotes
            1 | {
              | ^
-   failed cleanly without a Python traceback
+   exit=1
 
 .. admonition:: Test Status
    :class: tip
@@ -190,10 +183,9 @@ A non-string UUID must produce a schema diagnostic rather than TypeError.
 
 .. code-block:: console
 
-   $ cd 'case-bad-uuid-type' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt get
-   Exit code: 1
-   ERROR case-bad-uuid-type/.fae/mapping/0000.json: the file index maps 'input.txt' to a JSON int, expected an id string
-   failed cleanly without a Python traceback
+   $ cd 'case-bad-uuid-type' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt get; echo "exit=$?"
+   ERROR the file index maps 'input.txt' to a JSON int, expected an id string
+   exit=1
 
 .. admonition:: Test Status
    :class: tip

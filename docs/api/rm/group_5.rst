@@ -26,15 +26,40 @@ Remove from deeply nested array
 
 Remove element from array that is deeply nested in object hierarchy
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.config.settings.themes=["dark", "light", "auto"]'
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.config.settings.version=2'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt rm '.config.settings.themes[0]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
-   Expected:
-   {"config":{"settings":{"themes":["light","auto"],"version":2}}}
-   Actual:
-   {"config":{"settings":{"themes":["light","auto"],"version":2}}}
+   $ fae nested.txt get
+   {
+       "config": {
+           "settings": {
+               "themes": [
+                   "light",
+                   "auto"
+               ],
+               "version": 2
+           }
+       }
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -49,15 +74,50 @@ Multiple removals from same structure
 
 Perform multiple rm operations on the same nested structure
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.data.items=["a", "b", "c"]'
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.data.count=3'
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.data.active=true'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt rm '.data.items[1]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt rm '.data.count'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
-   Expected:
-   {"data":{"active":true,"items":["a","c"]}}
-   Actual:
-   {"data":{"items":["a","c"],"active":true}}
+   $ fae nested.txt get
+   {
+       "data": {
+           "items": [
+               "a",
+               "c"
+           ],
+           "active": true
+       }
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -72,15 +132,45 @@ Remove preserves sibling data
 
 Removing one key should not affect sibling keys
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.user.profile.name="John"'
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.user.profile.email="john@example.com"'
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt set '.user.settings.notify=true'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae nested.txt rm '.user.profile.email'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "nested.txt" get)
-   Expected:
-   {"user":{"profile":{"name":"John"},"settings":{"notify":true}}}
-   Actual:
-   {"user":{"profile":{"name":"John"},"settings":{"notify":true}}}
+   $ fae nested.txt get
+   {
+       "user": {
+           "profile": {
+               "name": "John"
+           },
+           "settings": {
+               "notify": true
+           }
+       }
+   }
 
 .. admonition:: Test Status
    :class: tip

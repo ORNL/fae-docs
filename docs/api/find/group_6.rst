@@ -8,11 +8,15 @@ for searching large project structures without manually specifying every file.
 
 DESIGN DECISIONS:
 
-- Without -r: only explicitly listed files are searched; directories are skipped
-- With -r: directories are traversed recursively, searching all contained files
+- Without -r: a directory argument is tested as an entry itself; its contents
+  are not searched ('.' searches its immediate children)
+
+- With -r: the named path and everything below it are searched
 - The -r flag mirrors familiar Unix tools (grep -r, find)
-- Recursive search respects .fae repository boundaries
-- Output paths are relative to the search root for readability
+- A recursive search from a parent also spans the subrepositories it has
+  recorded (--private adds your own unrecorded ones)
+
+- Output paths are relative to the directory fae was run from
 - Recursive search can start from any directory, not just the repo root
 
 The explicit opt-in for recursion (-r) prevents accidental searches of massive

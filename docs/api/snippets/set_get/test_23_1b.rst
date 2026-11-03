@@ -15,4 +15,3 @@ Store and retrieve document tags
        "version": 2.1,
        "draft": false
    }
-   Output contains expected substring

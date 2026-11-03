@@ -1,0 +1,1 @@
+An or-query touching all three groups of files finds each one once

@@ -8,4 +8,3 @@ A file named star\*.txt is set, as a name rather than a pattern
 
    $ fae 'stdin/star*.txt' get lit
    1
-   Output contains expected text

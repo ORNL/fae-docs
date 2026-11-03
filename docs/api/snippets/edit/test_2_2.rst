@@ -3,5 +3,5 @@
 .. code-block:: console
 
    $ cd 'repo' && fae ./* edit
-   (Command succeeded)
-   Command succeeded
+   WARNING child: not tracked (no metadata to edit); skipping
+   WARNING untracked.txt: not tracked (no metadata to edit); skipping

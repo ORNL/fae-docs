@@ -29,7 +29,6 @@ Use here document for JSON input
 .. code-block:: console
 
    $ fae "heredoc.txt" set << 'EOF'
-   Here document parsed correctly
 
 .. admonition:: Test Status
    :class: tip
@@ -49,7 +48,6 @@ Use here document with variable expansion
 .. code-block:: console
 
    $ fae "heredoc_expand.txt" set << EOF (with $myvalue)
-   Variable expanded in here doc
 
 .. admonition:: Test Status
    :class: tip
@@ -69,7 +67,6 @@ Use here string for simple JSON input
 .. code-block:: console
 
    $ fae "herestring.txt" set <<< '{"herestring": "test"}'
-   Here string parsed correctly
 
 .. admonition:: Test Status
    :class: tip
@@ -89,7 +86,6 @@ Use here document for complex nested JSON
 .. code-block:: console
 
    $ fae "heredoc_complex.txt" set << 'EOF' (complex nested)
-   Complex here doc parsed correctly
 
 .. admonition:: Test Status
    :class: tip

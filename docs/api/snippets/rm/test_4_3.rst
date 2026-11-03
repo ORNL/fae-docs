@@ -2,8 +2,18 @@ Remove null value from array
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"values":[1,3]}
-   Actual:
-   {"values":[1,3]}
+   $ fae fruits.txt set '.values=[1, null, 3]'
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.values[1]'
+
+.. code-block:: console
+
+   $ fae fruits.txt get
+   {
+       "values": [
+           1,
+           3
+       ]
+   }

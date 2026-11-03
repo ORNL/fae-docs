@@ -2,8 +2,18 @@ Remove the last element from an array using its index
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"colors":["red","green"]}
-   Actual:
-   {"colors":["red","green"]}
+   $ fae fruits.txt set '.colors=["red", "green", "blue"]'
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.colors[2]'
+
+.. code-block:: console
+
+   $ fae fruits.txt get
+   {
+       "colors": [
+           "red",
+           "green"
+       ]
+   }

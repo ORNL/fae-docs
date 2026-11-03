@@ -26,15 +26,33 @@ Remove object from array by index
 
 Remove an entire object from an array of objects
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae arrays.txt set '.users=[{"name": "Alice"}, {"name": "Bob"}, {"name": "Charlie"}]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae arrays.txt rm '.users[1]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "arrays.txt" get)
-   Expected:
-   {"users":[{"name":"Alice"},{"name":"Charlie"}]}
-   Actual:
-   {"users":[{"name":"Alice"},{"name":"Charlie"}]}
+   $ fae arrays.txt get
+   {
+       "users": [
+           {
+               "name": "Alice"
+           },
+           {
+               "name": "Charlie"
+           }
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -49,15 +67,34 @@ Remove property from object in array
 
 Remove a specific property from an object that is inside an array
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae arrays.txt set '.people=[{"name": "Alice", "age": 30}, {"name": "Bob", "age": 25}]'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae arrays.txt rm '.people[0].age'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "arrays.txt" get)
-   Expected:
-   {"people":[{"name":"Alice"},{"name":"Bob","age":25}]}
-   Actual:
-   {"people":[{"name":"Alice"},{"name":"Bob","age":25}]}
+   $ fae arrays.txt get
+   {
+       "people": [
+           {
+               "name": "Alice"
+           },
+           {
+               "name": "Bob",
+               "age": 25
+           }
+       ]
+   }
 
 .. admonition:: Test Status
    :class: tip
@@ -72,15 +109,38 @@ Remove from nested array in object
 
 Remove element from array that is nested inside an object
 
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae arrays.txt set '.team.members=["Alice", "Bob", "Charlie"]'
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae arrays.txt set '.team.name="Alpha"'
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ fae arrays.txt rm '.team.members[1]'
+
 **Command:**
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "arrays.txt" get)
-   Expected:
-   {"team":{"members":["Alice","Charlie"],"name":"Alpha"}}
-   Actual:
-   {"team":{"members":["Alice","Charlie"],"name":"Alpha"}}
+   $ fae arrays.txt get
+   {
+       "team": {
+           "members": [
+               "Alice",
+               "Charlie"
+           ],
+           "name": "Alpha"
+       }
+   }
 
 .. admonition:: Test Status
    :class: tip

@@ -2,8 +2,18 @@ Remove an element from the middle of an array
 
 .. code-block:: console
 
-   $ (cd "rm_attr_test_dir" && fae "fruits.txt" get)
-   Expected:
-   {"colors":["red","blue"]}
-   Actual:
-   {"colors":["red","blue"]}
+   $ fae fruits.txt set '.colors=["red", "green", "blue"]'
+
+.. code-block:: console
+
+   $ fae fruits.txt rm '.colors[1]'
+
+.. code-block:: console
+
+   $ fae fruits.txt get
+   {
+       "colors": [
+           "red",
+           "blue"
+       ]
+   }
