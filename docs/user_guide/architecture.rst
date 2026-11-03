@@ -151,63 +151,44 @@ Who can see shared metadata
 
 When a repository is shared with a group (``fae share set <group>``), FAE
 takes the permissions from the repository's root directory. An administrator
-chooses between two policies by how they prepare that directory.
+chooses between two policies by how they prepare that directory, and a
+repository created there with ``fae init`` adopts the policy by itself.
 
 **Group-only** (root prepared as ``2770``): only the group can read the
 metadata.
 
-.. code-block:: console
-
-   $ ls -ld /projects/run7
-   drwxrws--- 2 alice proj123 4096 Nov  2 10:00 /projects/run7
-   $ cd /projects/run7 && fae share status
-   Share policy
-       declared     shared with proj123
-       modes        directories 2770, files 0660
-       effective    the group 'proj123' (in sync)
-       tree         conforms
-       exposed      none
+.. include:: ../api/snippets/set_get/test_43_1.rst
 
 **Group-readable** (root prepared as ``2775``): the group can read and write
 the metadata, and **every user on the system can read it**, including file
 paths and content hashes.
 
-.. code-block:: console
-
-   $ ls -ld /projects/run8
-   drwxrwsr-x 2 alice proj123 4096 Nov  2 10:00 /projects/run8
-   $ cd /projects/run8 && fae share status
-   Share policy
-       declared     shared with proj123
-       modes        directories 2775, files 0664
-       effective    everyone (in sync)
-       tree         conforms
-       exposed      none
+.. include:: ../api/snippets/set_get/test_43_4.rst
 
 In both cases, users outside the group cannot change the metadata.
 
 **FAE refuses to publish what a file's permissions hide.** Recording metadata
 for a file publishes its path, a hash of its contents, and its metadata to
 everyone who can read the ``.fae`` directory. So FAE refuses, with exit code
-``78``, to record metadata for a file that those people cannot read:
+``78``, to record metadata for a file that those people cannot read. The
+message says who can read ``.fae``, shows the modes of the file and of
+``.fae``, and gives the ways to fix it:
 
-.. code-block:: console
+.. include:: ../api/snippets/set_get/test_43_2.rst
 
-   $ chmod 600 notes.csv
-   $ fae notes.csv set 'run="run1"'
-   ERROR refusing to write metadata for a file this repository would expose
+Once the file is readable by the same people, the same command succeeds:
 
-     The .fae directory is readable by the group 'proj123', but this
-     file is not. Recording metadata would publish the file's path, a hash
-     of its contents, and its metadata to users who cannot read the file
-     itself.
+.. include:: ../api/snippets/set_get/test_43_3.rst
 
-In a group-readable repository the message says the ``.fae`` directory is
-readable by *everyone*, and the same applies to a file that the group can
-read but other users cannot. Make the file readable to the same people
-(``chmod 640`` in a group-only repository, with the file belonging to the
-group; ``chmod 644`` in a group-readable one), or keep it outside the
-repository. Files created inside a shared repository belong to its group
-automatically, because the directories are setgid.
+In a group-readable repository the metadata is readable by everyone, so a
+file that only the group can read is refused too, and the suggested fix is
+``chmod a+r``:
+
+.. include:: ../api/snippets/set_get/test_43_5.rst
+
+The other fix, ``fae share set --private``, stops sharing the repository
+altogether. A file can also simply be kept outside the repository. Files
+created inside a shared repository belong to its group automatically, because
+the directories are setgid.
 
 See :doc:`sharing` for setting up and changing a sharing policy.
