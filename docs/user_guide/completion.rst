@@ -31,7 +31,26 @@ completion works.
 * Only bash and zsh are supported. For other shells, such as fish, ``fae
   setup`` says that it has no completion for them.
 
-To remove completion, delete the ``_fae_completion`` line from the startup
+**The line names the fae that ran fae setup, by its full path**, for example
+``/home/alice/fae-venv/bin/fae``. That is what lets completion work in a shell
+where FAE's virtual environment is not activated. It also means:
+
+* If you move, delete or rebuild that environment, Tab stops working, even
+  though ``fae`` itself still runs from the new one: zsh says the path is
+  missing, and bash offers nothing. Run ``fae setup`` again from the new
+  installation.
+* Running ``fae setup`` from a different installation adds another line
+  rather than replacing the old one. The last line in the file is the one
+  that is used.
+* On a cluster, your startup file is usually shared by every machine, but
+  that path may not exist on all of them, for example when FAE is installed
+  on a node-local disk or a filesystem some nodes do not mount. On a machine
+  where it does not exist, Tab does not work, even if a ``fae`` on your
+  ``PATH`` does. Where it does exist, Tab uses that installation even if
+  your ``PATH`` finds a different one. Install FAE at a path every machine
+  you complete on can reach, such as your home directory (see :doc:`hpc`).
+
+To remove completion, delete every ``_fae_completion`` line from the startup
 file.
 
 What completes where
@@ -186,9 +205,10 @@ value no file holds any more, is still offered until you rebuild:
 
    $ fae cache build tab-completion
 
-``fae cache status`` reports when the completion cache is out of date. If a
-key once held a long or varied string, it offers ``""`` from then on;
-rebuilding resets it.
+Run ``fae cache build`` after removing metadata to stop offering keys and
+values that no file holds. ``fae cache status`` cannot always tell you when
+this is needed: it never reports stale values, and it reports stale keys only
+when the find cache is up to date, which any change to metadata undoes.
 
 Which repository's keys you get
 -------------------------------
