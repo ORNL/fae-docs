@@ -34,6 +34,7 @@ FAE complements *Constellation* (data publishing), covering the ingestion and lo
    user_guide/basic_usage
    user_guide/completion
    user_guide/custom_plugins
+   user_guide/ingest_plans
    user_guide/daemon
    user_guide/status
    user_guide/sharing

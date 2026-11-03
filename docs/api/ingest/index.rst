@@ -133,6 +133,7 @@ Ingest plans
 Without a plan, the plugins' own ``plugin.json`` rules decide which plugin
 reads each path, and its metadata is stored on that path. A plan, given with
 ``--plan FILE``, is a TOML file of rules that decide this per path instead.
+See :doc:`../../user_guide/ingest_plans` for a step-by-step guide.
 A rule can:
 
 * choose the plugins for paths matching a pattern (``from`` and

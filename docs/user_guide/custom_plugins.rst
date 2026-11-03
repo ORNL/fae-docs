@@ -477,7 +477,8 @@ More
 ``plugin.json`` can also claim whole directories, describe every file in a
 directory in one run, declare parameters and input files (``--param`` and
 ``--input``), and say where the plugin is published. ``--plan`` routes files
-to plugins with a TOML file instead of per-command options. See
+to plugins with a TOML file instead of per-command options (see
+:doc:`ingest_plans`). See
 :ref:`plugin-configuration` for every field and :doc:`../api/ingest/index`
 for these features.
 
