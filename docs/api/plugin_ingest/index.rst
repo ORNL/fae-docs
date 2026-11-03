@@ -1,14 +1,15 @@
-Plugin Ingestion Examples
-=========================
+Plugin and Ingest Examples
+==========================
 
-Examples of installing an ingest plugin and of ``fae <path> ingest``, which
-runs a plugin over a file and stores the keys it declares in ``provides``.
-See :doc:`../ingest/index` for the reference.
+Examples of ``fae plugin`` and ``fae <path> ingest`` from the
+``plugin_ingest`` test suite, which covers both commands. The references are
+:doc:`../plugin/index` and :doc:`../ingest/index`; the plugin examples are
+groups 1 and 19, and the ingest examples groups 2 to 19.
 
 .. _examples_plugin_ingest:
 
-Plugin Ingest Examples
-----------------------
+Examples
+--------
 
 Examples generated from the ``plugin_ingest`` test suite.
 

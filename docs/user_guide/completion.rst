@@ -6,6 +6,12 @@ keys that exist in your repository, the operators that fit where you are in a
 query, and the values those keys actually hold, in ``bash`` and ``zsh``,
 whether or not you quote the query.
 
+How the cache works, and tested examples: :doc:`../api/completion/index`.
+Building the cache: :ref:`cmd-fae-cache`.
+
+.. Example output on this page is verified by hand (the candidates offered,
+   not the shell's layout); pending test-suite snippets.
+
 .. code-block:: console
 
    $ fae . find .<Tab>
@@ -15,45 +21,7 @@ whether or not you quote the query.
    $ fae . find .status == <Tab>
    done     failed   running
 
-Setting it up
--------------
-
-``fae setup`` adds one line to your shell's startup file: ``~/.bashrc`` for
-bash, ``~/.zshrc`` for zsh. Open a new shell (or ``source`` the file) and
-completion works.
-
-* The file for your login shell is created if it does not exist. The other
-  supported shell gets the line too, if its startup file already exists.
-* Running ``fae setup`` again does not add a second copy.
-* The line is a small stub. Nothing runs when your shell starts; FAE is only
-  called the first time you press :kbd:`Tab` on a ``fae`` command, so shell
-  startup stays fast.
-* Only bash and zsh are supported. For other shells, such as fish, ``fae
-  setup`` says that it has no completion for them.
-
-**The line names the fae that ran fae setup, by its full path**, for example
-``/home/alice/fae-venv/bin/fae``. That is what lets completion work in a shell
-where FAE's virtual environment is not activated. It also means:
-
-* If you move, delete or rebuild that environment, Tab stops working, even
-  though ``fae`` itself still runs from the new one: zsh says the path is
-  missing, and bash offers nothing. Run ``fae setup`` again from the new
-  installation.
-* Running ``fae setup`` from a different installation adds another line
-  rather than replacing the old one. The last line in the file is the one
-  that is used.
-* On a cluster, your startup file is usually shared by every machine, but
-  that path may not exist on all of them, for example when FAE is installed
-  on a node-local disk or a filesystem some nodes do not mount. On a machine
-  where it does not exist, Tab does not work, even if a ``fae`` on your
-  ``PATH`` does. Where it does exist, Tab uses that installation even if
-  your ``PATH`` finds a different one. Install FAE at a path every machine
-  you complete on can reach, such as your home directory (see :doc:`hpc`).
-
-To remove completion, delete every ``_fae_completion`` line from the startup
-file.
-
-What completes where
+What Completes Where
 --------------------
 
 .. list-table::
@@ -89,6 +57,44 @@ What completes where
    * - ``fae cache``, ``fae share``, ``fae subrepo``, ...
      - Their subcommands and options, for example ``build``, ``status`` and
        ``clear`` for ``cache``.
+
+Setting It Up
+-------------
+
+``fae setup`` adds one line to your shell's startup file: ``~/.bashrc`` for
+bash, ``~/.zshrc`` for zsh. Open a new shell (or ``source`` the file) and
+completion works.
+
+* The file for your login shell is created if it does not exist. The other
+  supported shell gets the line too, if its startup file already exists.
+* Running ``fae setup`` again does not add a second copy.
+* The line is a small stub. Nothing runs when your shell starts; FAE is only
+  called the first time you press :kbd:`Tab` on a ``fae`` command, so shell
+  startup stays fast.
+* Only bash and zsh are supported. For other shells, such as fish, ``fae
+  setup`` says that it has no completion for them.
+
+**The line names the fae that ran fae setup, by its full path**, for example
+``/home/bob/fae-venv/bin/fae``. That is what lets completion work in a shell
+where FAE's virtual environment is not activated. It also means:
+
+* If you move, delete or rebuild that environment, Tab stops working, even
+  though ``fae`` itself still runs from the new one: zsh says the path is
+  missing, and bash offers nothing. Run ``fae setup`` again from the new
+  installation.
+* Running ``fae setup`` from a different installation adds another line
+  rather than replacing the old one. The last line in the file is the one
+  that is used.
+* On a cluster, your startup file is usually shared by every machine, but
+  that path may not exist on all of them, for example when FAE is installed
+  on a node-local disk or a filesystem some nodes do not mount. On a machine
+  where it does not exist, Tab does not work, even if a ``fae`` on your
+  ``PATH`` does. Where it does exist, Tab uses that installation even if
+  your ``PATH`` finds a different one. Install FAE at a path every machine
+  you complete on can reach, such as your home directory (see :doc:`hpc`).
+
+To remove completion, delete every ``_fae_completion`` line from the startup
+file.
 
 Keys
 ----
@@ -179,7 +185,7 @@ value you want may still be in your metadata: type it in full.
    $ fae run1.h5 set tags+=<Tab>
    calibrated   raw
 
-Quoted or unquoted, both work
+Quoted or Unquoted, Both Work
 -----------------------------
 
 Completion gives the same suggestions whether or not the query is in quotes.
@@ -203,7 +209,7 @@ so you can keep typing the rest of the query:
 Parentheses work in both forms, and completion keeps track of how many are
 open, so ``)`` is offered only when one needs closing.
 
-zsh shows suggestions in groups
+Zsh Shows Suggestions in Groups
 -------------------------------
 
 In zsh, suggestions are grouped under headings: *commands*, *metadata
@@ -214,7 +220,7 @@ and ``[]``). Notes such as "more values exist" are shown below the groups.
 If you have set a ``format`` style for zsh completion, your style is used
 for the headings.
 
-Keeping suggestions up to date
+Keeping Suggestions Up to Date
 ------------------------------
 
 Keys and values are remembered as metadata is written with ``set`` or
@@ -231,7 +237,7 @@ values that no file holds. ``fae cache status`` cannot always tell you when
 this is needed: it never reports stale values, and it reports stale keys only
 when the find cache is up to date, which any change to metadata undoes.
 
-Which repository's keys you get
+Which Repository's Keys You Get
 -------------------------------
 
 Completion uses the repository you are working in, the one containing your
@@ -246,11 +252,45 @@ record it.
 
 Outside any repository there are no keys or values to offer.
 
-Limits
-------
+Troubleshooting
+---------------
+
+Tab Offers Nothing
+^^^^^^^^^^^^^^^^^^
+
+* **No new shell since** ``fae setup``. Open one, or ``source`` the startup
+  file.
+* **The installation that ran** ``fae setup`` **has moved or been rebuilt.**
+  Run ``fae setup`` again from the new one (see `Setting It Up`_).
+* **On a cluster node where that installation's path does not exist.**
+  Install FAE at a path every machine can reach.
+* **Outside a repository,** or in a repository with no metadata yet, there
+  are no keys or values to offer. ``cd`` into the repository first (see
+  `Which Repository's Keys You Get`_).
+* **Another shell.** Only bash and zsh are supported.
+
+Completion never fails a command: if something goes wrong while completing,
+it offers nothing.
+
+Removed Keys or Values Are Still Offered
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Run ``fae cache build tab-completion`` (see `Keeping Suggestions Up to
+Date`_).
+
+Limitations
+-----------
 
 * ``ingest --use`` does not complete plugin names.
 * Paths are completed from the files on disk, so files that have been moved
   or deleted are not offered, even if they still have metadata.
 * Completion never fails a command. If something goes wrong while
   completing, it offers nothing.
+
+See Also
+--------
+
+* :doc:`../api/completion/index`: how the cache works, and tested examples
+* :ref:`cmd-fae-cache`: building and checking the cache
+* :doc:`../api/find/index`: the query syntax being completed
+* :doc:`hpc`: installing FAE where every node can reach it

@@ -1,7 +1,8 @@
 CLI Reference
 =============
 
-Complete command-line interface reference for FAE.
+The options, exit codes and conventions shared by every FAE command, and the
+two command families. Introduced in :doc:`../user_guide/basic_usage`.
 
 Global Options
 --------------
@@ -12,12 +13,12 @@ These options are available for all commands:
 
    -h, --help          Show help message and exit
 
-Reading Paths from Standard Input
+Reading Paths From Standard Input
 ---------------------------------
 
 ``get``, ``set``, ``rm``, ``find`` and ``ingest`` accept ``-`` in place of a
 path: the paths are then read from standard input, one per line, so the output
-of ``fae find`` can be piped into them. See :ref:`pipelines`.
+of ``fae <path> find`` can be piped into them. See :ref:`pipelines`.
 
 .. _exit-codes:
 
@@ -46,7 +47,8 @@ cases they should handle differently.
      - Fix the command.
    * - ``3``
      - ``get`` found nothing: the key is absent, or the file has no
-       metadata. Not an error; stdout is empty and stderr says which.
+       metadata. Not an error; nothing is printed unless you add ``-v``, which
+       says which on stderr.
      - Treat as "not found".
    * - ``65``
      - ``find`` printed results, but skipped metadata it could not read.
@@ -69,12 +71,25 @@ cases they should handle differently.
 Commands
 --------
 
-FAE cli has two interfaces one for general FAE repo commands and metadata commands. Metadata operations/commands are always specified after a POSIX path.
+FAE has two families of command:
+
+**Repository Commands** name the command first and act on the repository you
+are in, or on FAE itself:
+
+.. code-block:: console
+
+   $ fae <command> [subcommand] [options]
+
+**Metadata Commands** name one or more paths first, then the action:
+
+.. code-block:: console
+
+   $ fae <path>... [-r] <action> [arguments]
 
 .. toctree::
    :maxdepth: 3
-   :caption: Operational Modes
+   :caption: Command Families
 
-   ./operations
-   ./metadata_operations
+   repository_commands
+   metadata_commands
 

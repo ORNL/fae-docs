@@ -5,14 +5,16 @@ FAE's background daemon watches your repositories and, when a file is moved
 with an ordinary command such as ``mv``, moves its metadata along with it. It
 also keeps the content hash FAE stores for each file up to date.
 
+Full syntax, options and exit codes: :ref:`cmd-fae-daemon`.
+
 The daemon is **optional**. Setting, viewing, editing, removing, searching
 and ingesting metadata all work without it. It is a convenience, done on a
-best-effort basis (see `Best effort, by design`_), and you can turn it off
-(see `Turning the daemon off`_).
+best-effort basis (see `Best Effort, by Design`_), and you can turn it off
+(see `Turning the Daemon Off`_).
 
-.. Example output on this page was captured by hand from FAE 3.7; the test
-   suite does not record daemon output for the docs. Paths are shown as
-   /path/to/... and the host name as <host>.
+.. Example output on this page not taken from a test is verified by hand against the release these docs describe; pending
+   test-suite snippets. Paths
+   are shown as /path/to/... and the host name as <host>.
 
 What the Daemon Does
 --------------------
@@ -44,16 +46,14 @@ where the file may have gone:
        data.csv
            possible move:  results/data.csv  (identical content)
 
-With the daemon running, the same move carries the metadata to the new path:
+With the daemon running, the same move carries the metadata to the new path.
+Here a file in ``repo_a`` is renamed:
 
-.. code-block:: console
+.. include:: ../api/snippets/mv/test_25_2.rst
 
-   $ fae data.csv set 'author="Jane"'
-   $ mv data.csv results/data.csv
-   $ fae results/data.csv get author
-   "Jane"
+.. include:: ../api/snippets/mv/test_25_2a.rst
 
-What it follows
+What It Follows
 ^^^^^^^^^^^^^^^
 
 .. list-table::
@@ -81,7 +81,7 @@ What it follows
    * - Create a file
      - Nothing. New files are not tracked until you give them metadata.
 
-What it does not follow
+What It Does Not Follow
 ^^^^^^^^^^^^^^^^^^^^^^^
 
 * **A move to a directory outside every repository.** The metadata stays at
@@ -89,7 +89,7 @@ What it does not follow
 * **Anything that happened while the daemon was not running.** A daemon
   does not look for moves or changes made before it started, so those files
   stay orphaned, and their stored hashes stay out of date (see
-  `When the Daemon Was Not Running`_).
+  `Metadata Did Not Follow a Moved File`_).
 * **Moves on another machine.** Each machine runs its own daemon and sees only
   its own changes (see `Running on a Cluster`_).
 * **Hard-linked files** (files with more than one name). Their moves are never
@@ -101,7 +101,7 @@ What it does not follow
 When the daemon cannot follow a move, it records the reason only in its log.
 Nothing tells you at the time; ``fae status`` shows the orphan afterwards.
 
-Best effort, by design
+Best Effort, by Design
 ^^^^^^^^^^^^^^^^^^^^^^
 
 Moving metadata with a file is a **convenience, not a guarantee**. The daemon
@@ -133,16 +133,11 @@ to recognise that the new file is the old one. It uses, in this order:
   removing or renaming a direct child changes it; editing file contents or
   anything deeper inside does not.
 - **The name**, for empty files and empty directories, which have no content
-  to hash.
+  to hash (see Limitations_).
 
 Each stored hash records the algorithm that produced it. A hash made with a
 different algorithm is "not comparable" and is not used for matching, rather
 than being a false mismatch.
-
-**Known limitation**: moves of empty files or directories between
-filesystems rely only on name matching, which can match the wrong file. See
-`Roadmap <roadmap.html>`_ for planned improvements using extended
-attributes.
 
 Starting and Stopping
 ---------------------
@@ -157,10 +152,10 @@ responding:
 .. code-block:: console
 
    $ fae setup
-   Daemon started (v3.7.2).
+   Daemon started (v<version>).
 
-It prints ``Daemon already running (v3.7.2).`` when the right version is
-already running, and ``Daemon replaced with v3.7.2.`` when it replaced one.
+It prints ``Daemon already running (v<version>).`` when the right version is
+already running, and ``Daemon replaced with v<version>.`` when it replaced one.
 
 So that the daemon starts again after a reboot, ``fae setup`` also adds one
 ``@reboot`` entry to your user crontab that starts the daemon from the
@@ -171,10 +166,10 @@ and carries on:
 
 .. code-block:: text
 
-   no crontab @reboot launcher was installed: <reason>.
+   WARNING no crontab @reboot launcher was installed: <reason>.
      The daemon will not start by itself after a reboot; the next fae command that needs it starts it (or run `fae daemon start`).
 
-Starting automatically
+Starting Automatically
 ^^^^^^^^^^^^^^^^^^^^^^
 
 You rarely need to start the daemon yourself. ``fae <path> set``, ``get``,
@@ -187,11 +182,16 @@ warning and carries on without the daemon:
 
    WARNING unable to ensure fae daemon is running: <reason>
 
+.. note::
+
+   **Unverified example.** The wording of this warning is confirmed in the
+   FAE source, but it could not be reproduced in a run.
+
 Replacing an out-of-date daemon stops it first, which can add up to about 30
 seconds to that one command. ``fae status`` and the other repository commands
 never start the daemon.
 
-Turning the daemon off
+Turning the Daemon Off
 ^^^^^^^^^^^^^^^^^^^^^^
 
 Set ``daemon.autostart`` to ``false`` in your user config file,
@@ -212,30 +212,28 @@ entry. Setup says so, and lists any entry left by an earlier setup:
    INFO daemon.autostart is off (FAE_DAEMON_AUTOSTART): no daemon was started and no @reboot launcher registered.
      Run `fae daemon start` to start one by hand.
      Your crontab still has a fae launcher from an earlier setup, which starts the daemon at boot; remove it with `crontab -e` if it should not:
-       @reboot /path/to/venv/bin/python3 /path/to/venv/lib/python3.12/site-packages/fae/bin/fae_daemon.py
+       @reboot /path/to/venv/bin/fae-daemon
 
 Turning autostart off does not stop a daemon that is already running; run
 ``fae daemon stop``.
 
-``fae daemon``
-^^^^^^^^^^^^^^
+Starting and Stopping by Hand
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: console
 
    $ fae daemon start
-   Daemon started (v3.7.2).
+   Daemon started (v<version>).
    $ fae daemon start
-   Daemon already running (v3.7.2).
+   Daemon already running (v<version>).
    $ fae daemon restart
-   Daemon restarted (v3.7.2).
+   Daemon restarted (v<version>).
    $ fae daemon stop
    Daemon stopped.
 
-``start`` makes sure a daemon of the installed version is running and leaves
-a healthy one alone, so it is safe to run repeatedly, for example in a batch
-job's prologue (with ``stop`` in the epilogue). ``restart`` always replaces
-the running daemon. ``stop`` asks the daemon to finish its work and exit, and
-kills it if it has not exited after 15 seconds.
+``start`` is safe to run repeatedly, for example in a batch job's prologue
+(with ``stop`` in the epilogue). ``restart`` always replaces the running
+daemon.
 
 Killing the daemon yourself, even with ``kill -9``, does not stop the next
 ``fae daemon start`` from working. But anything it was in the middle of, such
@@ -247,41 +245,17 @@ Checking the Daemon
 ``fae daemon status`` reports the daemon on this machine, and the global
 state directory it belongs to:
 
-.. code-block:: console
+.. include:: ../api/snippets/mv/test_10_2.rst
 
-   $ fae daemon status
-   HEALTHY pid=3334284 version=3.7.2 global_state=/home/alice/.fae-global
-
-.. list-table::
-   :header-rows: 1
-   :widths: 22 78
-
-   * - State
-     - Meaning
-   * - ``HEALTHY``
-     - Running and responding.
-   * - ``STOPPED``
-     - No daemon is running.
-   * - ``STALE``
-     - Running, but has stopped responding. ``fae daemon restart`` replaces
-       it.
-   * - ``UNKNOWN``
-     - FAE cannot tell; see `Platforms`_.
-   * - ``DUPLICATE_DAEMON``
-     - More than one daemon of yours is running on this machine (one line
-       each), followed by ``DUPLICATE DAEMONS DETECTED (this host only)`` and
-       which one to stop. Two daemons write metadata at the same time; stop
-       the extra one.
-
-``fae daemon status`` shows the daemon's version but does not compare it with
-yours. ``fae status``, run in a repository, does: it warns when the daemon
-is older than the FAE you are running, and says whether the daemon is
-watching this repository:
+The states it can report are listed in :ref:`cmd-fae-daemon`. It shows the
+daemon's version but does not compare it with yours. ``fae status``, run in a
+repository, does: it warns when the daemon is older than the FAE you are
+running, and says whether the daemon is watching this repository:
 
 .. code-block:: text
 
    Daemon Service Health (<host>)
-       HEALTHY v3.7.2 — watching this repository
+       HEALTHY v<version> — watching this repository
 
 A repository the daemon is not watching is shown as ``NOT watching this
 repository``, usually because you have not run ``fae init`` in it yourself
@@ -298,8 +272,8 @@ is present on this machine:
 
    $ fae daemon repos
    Registered repositories, as seen from <host>:
-     present  /path/to/projA
-     absent   /path/to/projB  (ENOENT)
+     present  /data/run7
+     absent   /path/to/project  (ENOENT)
 
 The reason for an absent repository is the system's error name (``ENOENT``
 means it does not exist; ``ESTALE``, ``EIO`` or ``EACCES`` usually mean a
@@ -315,9 +289,9 @@ terminal it needs ``--yes``, and ``--dry-run`` only lists:
 
    $ fae daemon prune --dry-run
    No longer exist on <host>:
-     /path/to/projB
+     /path/to/project
 
-   The registry (/home/alice/.fae-global/repositories.json) is shared by every host that uses this state directory; a removed entry is removed for all of them. No repository files are touched.
+   The registry (/home/bob/.fae-global/repositories.json) is shared by every host that uses this state directory; a removed entry is removed for all of them. No repository files are touched.
    Dry run: nothing removed.
 
 .. warning::
@@ -332,8 +306,27 @@ terminal it needs ``--yes``, and ``--dry-run`` only lists:
 Removing an entry does not touch the repository; ``fae init`` in it adds it
 back.
 
-When the Daemon Was Not Running
--------------------------------
+Running on a Cluster
+--------------------
+
+There is one daemon per user per machine, and each sees only its own
+machine's changes. Starting daemons on login nodes, using them in batch jobs,
+and the other cluster considerations are covered in :doc:`hpc`.
+
+**Use one global state directory per machine.** A daemon serves one global
+state directory, and FAE is designed to run only one daemon of yours on a
+machine. If you use several state directories (``FAE_GLOBAL_STATE_ROOT``), a
+daemon for one may refuse to start while a daemon for another is running (see
+`The Daemon Will Not Start`_).
+
+The daemon's lock file and log are kept in your global state directory (see
+:ref:`daemon-files`).
+
+Troubleshooting
+---------------
+
+Metadata Did Not Follow a Moved File
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 If the daemon was not running when files were moved, renamed or edited:
 
@@ -349,70 +342,47 @@ If the daemon was not running when files were moved, renamed or edited:
   --rehash`` brings every hash up to date (see :doc:`status`).
 
 Starting the daemon afterwards fixes neither: it only follows what happens
-from then on.
+from then on. The daemon's log records every move it could not follow (see
+:ref:`daemon-files`).
 
-Running on a Cluster
---------------------
+.. _daemon-state-dirs:
 
-There is one daemon per user per machine, and each sees only its own
-machine's changes. Starting daemons on login nodes, using them in batch jobs,
-and the other cluster considerations are covered in :doc:`hpc`.
+The Daemon Will Not Start
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
-**Use one global state directory per machine.** A daemon serves one global
-state directory, and FAE is designed to run only one daemon of yours on a
-machine. If you use several state directories (``FAE_GLOBAL_STATE_ROOT``), a
-daemon for one may refuse to start while a daemon for another is running. If
-it does, ``fae daemon start`` reports only:
+If you use several global state directories (``FAE_GLOBAL_STATE_ROOT``), a
+daemon for one refuses to start while a daemon for another is running, and
+``fae daemon start`` reports only:
 
 .. code-block:: text
 
    ERROR Daemon exited with code 1 before becoming healthy.
 
 The reason is in the daemon log of the state directory you were starting it
-for (see `Files`_): ``a fae daemon is already running against a different
-global state directory``, with the process ID and directory of the one
-running. Stop that daemon first, using its own state directory:
+for (see :ref:`daemon-files`): ``a fae daemon is already running against a
+different global state directory``, with the process ID and directory of the
+one running. Stop that daemon first, using its own state directory:
 ``FAE_GLOBAL_STATE_ROOT=<its root> fae daemon stop``.
 
-Platforms
----------
+``fae daemon status`` showing ``UNKNOWN`` means FAE cannot read the process
+table; see the platform notes under :ref:`cmd-fae-daemon`.
 
-The daemon runs on any POSIX system. To find, identify and stop daemon
-processes, FAE reads ``/proc`` where it is mounted (Linux), and otherwise runs
-the POSIX ``ps`` command (macOS and the BSDs).
-
-Without ``/proc``:
-
-* **Install** ``lsof`` **if your system does not have it.** macOS ships
-  ``lsof``; most BSDs do not install it by default. FAE uses it to tell which
-  global state directory a running daemon belongs to. Without it, FAE still
-  recognizes your own daemon, but cannot identify a second daemon of yours
-  started with a different ``FAE_GLOBAL_STATE_ROOT``, and treats it as
-  belonging to another state directory (see `Running on a Cluster`_).
-* **Daemon start times are known to the second**, rather than exactly. FAE
-  uses them to make sure it never signals a process that merely reuses an old
-  daemon's process ID.
-
-If the process table cannot be read at all, commands still run: FAE decides
-whether a daemon is running from its lock file alone, cannot detect
-duplicates, and a failed start is a warning.
-
-Files
------
-
-The daemon keeps its files in your global state directory, named after the
-machine (see :ref:`global-state`):
-
-* ``fae_daemon_<host>.lock``: held while the daemon runs; also records its
-  process ID, version and a heartbeat.
-* ``logs/fae_daemon_<host>.log``: its log, rotated at 10 MiB, keeping two old
-  copies. Moves it followed, and moves it could not, are recorded here.
-
-In each repository it watches, it writes ``.fae/watch_token.<host>.<uid>``,
-which identifies the daemon watching it. Git ignores it.
+.. _daemon-limitations:
 
 Limitations
 -----------
 
-→ See `Roadmap <roadmap.html>`_ for known limitations, including support for
-parallel filesystems.
+* **Empty files and directories** moved between filesystems are matched by
+  name alone (see `How Moves Are Matched`_), which can match the wrong file.
+  :doc:`roadmap` describes planned improvements using extended attributes.
+* **Moves are followed only as they happen**, on the machine where they
+  happen (see `What It Does Not Follow`_).
+
+See Also
+--------
+
+* :ref:`cmd-fae-daemon`: syntax, subcommands, status states and platforms
+* :doc:`status`: finding orphaned metadata and out-of-date hashes
+* :doc:`hpc`: daemons on login nodes and in batch jobs
+* :ref:`daemon-files`: the daemon's lock file and log
+* :doc:`../api/mv/index`: tested examples of moves

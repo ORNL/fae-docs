@@ -1,6 +1,12 @@
 Installation
 ============
 
+FAE is a Python package with one command, ``fae``. Install it into its own
+virtual environment, then run ``fae setup`` once on each machine you use.
+
+Full syntax of ``fae setup`` and ``fae version``: :ref:`cmd-fae-setup`. Next
+step: :doc:`quickstart`.
+
 Requirements
 ------------
 
@@ -10,7 +16,7 @@ Requirements
 * bash or zsh, for tab completion. FAE itself runs from any shell; only
   completion is limited to these two (see :doc:`completion`).
 
-Installation from PyPI
+Installation From PyPI
 ----------------------
 
 The package is published as ``fae-olcf``; the command it installs is ``fae``.
@@ -21,11 +27,16 @@ The package is published as ``fae-olcf``; the command it installs is ``fae``.
    $ source ~/fae-venv/bin/activate
    $ pip install fae-olcf
 
+.. note::
+
+   **Unverified example.** ``fae-olcf`` is not on the public PyPI index, so this could not be
+   run here; use the package index your site provides.
+
 Install FAE into its own virtual environment. The package pins exact versions
 of its dependencies, so installing it into an environment you use for other
 work can upgrade or downgrade packages that environment already has.
 
-Installation from Source
+Installation From Source
 ------------------------
 
 This is not the recommended approach.
@@ -40,6 +51,11 @@ This is not the recommended approach.
 Replace ``<version>`` with the version you built. ``bazel-bin`` keeps the
 wheels from earlier builds, so name the file explicitly rather than using a
 wildcard.
+
+.. note::
+
+   **Unverified example.** The repository needs ``code.ornl.gov`` credentials, so the clone and
+   build could not be run here. The wheel name matches the build definition.
 
 .. _installation-setup:
 
@@ -102,7 +118,16 @@ Verify Installation
 .. code-block:: console
 
    $ fae version
-   3.7.2
+   <version>
 
 ``fae version`` prints the installed version. To check the optional daemon,
 run ``fae daemon status`` (see :doc:`daemon`).
+
+See Also
+--------
+
+* :doc:`quickstart`: a first repository, step by step
+* :ref:`cmd-fae-setup`: what ``fae setup`` does, and its exit status
+* :doc:`daemon`: the optional background daemon
+* :doc:`completion`: tab completion in bash and zsh
+* :doc:`hpc`: installing on systems with several login nodes

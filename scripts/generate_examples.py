@@ -33,6 +33,11 @@ from typing import Optional
 
 # Every default suite of run_all_suites.sh (DEFAULT_SUITES there). shared and
 # fsprobe are left out: they need a provisioned multi-user environment.
+#
+# plugin_ingest covers two commands, `fae plugin` and `fae <path> ingest`.
+# The suite may be split into `plugin` and `ingest`;
+# when that lands, replace 'plugin_ingest' here with 'plugin' and 'ingest' so
+# the examples are written into docs/api/plugin/ and docs/api/ingest/.
 CATEGORIES = [
     'completion', 'edit', 'find', 'mv', 'plugin_ingest', 'rm', 'set_get',
     'tracebacks',
@@ -396,13 +401,12 @@ def generate_category_index(category: str, groups: list[tuple[str, str]]) -> str
         category: Category name
         groups: List of (group_num, title) tuples
     """
-    title = category.replace('_', ' ').title()
-
+    # Every command page ends with a section titled just "Examples" (STYLE.md).
     rst_lines = [
         f".. _examples_{category}:",
         "",
-        f"{title} Examples",
-        "-" * (len(title) + 9),
+        "Examples",
+        "--------",
         "",
         f"Examples generated from the ``{category}`` test suite.",
         "",

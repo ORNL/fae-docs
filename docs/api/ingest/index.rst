@@ -1,11 +1,11 @@
-Ingest
-======
+``ingest``
+==========
 
 ``fae <path> ingest`` runs the installed plugin that handles each path and
-stores the metadata it returns. :doc:`../../user_guide/custom_plugins`
-explains plugins, installing and trusting them, and how ingest stores
-metadata; this page is the reference for the command and its advanced
-features. ``fae <path> ingest --help`` describes all of it in full.
+stores the metadata it returns. Introduced in
+:doc:`../../user_guide/custom_plugins`, which also explains installing and
+trusting plugins and how ingest stores metadata. The examples at the end come
+from the test suite. ``fae <path> ingest --help`` describes all of it in full.
 
 Syntax
 ------
@@ -21,12 +21,15 @@ Syntax
 ``-`` reads the paths from standard input (see :ref:`pipelines`). ``-r`` does
 not descend into nested repositories, which use their own plugins.
 
+Options
+-------
+
 .. list-table::
    :header-rows: 1
    :widths: 28 72
 
    * - Option
-     - Meaning
+     - Effect
    * - ``--use PLUGIN[SPEC]``
      - Run this plugin, whatever the path is called. An optional version
        requirement in pip's form (``'fae_nwchem>=0.1,<1'``) is checked
@@ -45,7 +48,7 @@ not descend into nested repositories, which use their own plugins.
        passed as an absolute path. Repeatable.
    * - ``--plan FILE``
      - Route paths to plugins with the TOML plan in ``FILE`` (see
-       `Ingest plans`_). Cannot be combined with ``--use`` or ``--from``.
+       `Ingest Plans`_). Cannot be combined with ``--use`` or ``--from``.
    * - ``--force``
      - Replace a key the plugin does not own: one you set, or one another
        plugin wrote.
@@ -59,16 +62,7 @@ not descend into nested repositories, which use their own plugins.
      - Also explain the defaults ingest applies, such as the thread
        settings of warm-fork plugins.
 
-Exit status
------------
-
-Ingest exits ``1`` only when **no** path was ingested. A path that no plugin
-handles is a warning, not an error. When some paths fail and others succeed,
-each failure is reported and ingest exits ``0``:
-
-.. include:: ../snippets/plugin_ingest/test_7_3c.rst
-
-Parameters and inputs
+Parameters and Inputs
 ---------------------
 
 A plugin can declare ``parameters`` (a JSON Schema for its settings) and
@@ -85,7 +79,7 @@ A value the plugin's schema does not allow is refused:
 A plugin that declares neither refuses both options. See
 :ref:`examples_plugin_ingest_group_15` for more.
 
-Directory plugins
+Directory Plugins
 -----------------
 
 A plugin with ``dir_rules`` in its ``plugin.json`` reads a directory as one
@@ -111,7 +105,7 @@ carrying a key the plugin does not declare) is refused on its own, and the
 rest are still stored. A plugin that exits with an error stores nothing. See
 :ref:`examples_plugin_ingest_group_7`.
 
-CPU budget
+CPU Budget
 ----------
 
 ``FAE_CONCURRENCY`` (the ``concurrency`` setting) is the number of plugin
@@ -127,7 +121,7 @@ plugin process. If you set one yourself, ingest warns when that many threads
 per process, times the processes running at once, is more than the machine's
 CPUs. See :ref:`examples_plugin_ingest_group_8`.
 
-Ingest plans
+Ingest Plans
 ------------
 
 Without a plan, the plugins' own ``plugin.json`` rules decide which plugin
@@ -158,14 +152,46 @@ plan. A run reports the paths the plan skipped:
 .. include:: ../snippets/plugin_ingest/test_9_10b.rst
 
 ``fae <path> ingest --help`` walks one tree through a complete plan, and
-describes pattern syntax and what each path is relative to. Tested examples:
+describes pattern syntax and what each path is relative to.
 
-* :ref:`examples_plugin_ingest_group_9` (plans)
-* :ref:`examples_plugin_ingest_group_10` (claiming directories)
-* :ref:`examples_plugin_ingest_group_11` (scopes)
-* :ref:`examples_plugin_ingest_group_12` (``from`` and ``to``)
-* :ref:`examples_plugin_ingest_group_13` (``many``)
-* :ref:`examples_plugin_ingest_group_14` (path types)
-* :ref:`examples_plugin_ingest_group_16` (values in plans)
-* :ref:`examples_plugin_ingest_group_17` (the worked example)
-* :ref:`examples_plugin_ingest_group_18` (plans in a workflow)
+Exit Status
+-----------
+
+Ingest exits ``1`` only when **no** path was ingested. A path that no plugin
+handles is a warning, not an error. When some paths fail and others succeed,
+each failure is reported and ingest exits ``0``:
+
+.. include:: ../snippets/plugin_ingest/test_7_3c.rst
+
+See :ref:`exit-codes` for the codes shared by all commands.
+
+.. _examples_ingest:
+
+Examples
+--------
+
+.. The plugin_ingest test suite covers both `fae plugin` and `fae <path>
+   ingest`. Until it is split, the examples for this
+   page are in its groups below; remove this section when the generator
+   writes an `ingest` suite here.
+
+The ``ingest`` examples are in the ``plugin_ingest`` test suite:
+
+* :ref:`examples_plugin_ingest_group_2`: ingesting through a plugin
+* :ref:`examples_plugin_ingest_group_3`: paths no plugin handles
+* :ref:`examples_plugin_ingest_group_4`: provenance and re-ingest
+* :ref:`examples_plugin_ingest_group_5`: paths from standard input
+* :ref:`examples_plugin_ingest_group_6`: directories claimed by their contents
+* :ref:`examples_plugin_ingest_group_7`: plugins that describe a whole subtree
+* :ref:`examples_plugin_ingest_group_8`: the CPU budget
+* :ref:`examples_plugin_ingest_group_9`: plans
+* :ref:`examples_plugin_ingest_group_10`: claiming directories in a plan
+* :ref:`examples_plugin_ingest_group_11`: scopes
+* :ref:`examples_plugin_ingest_group_12`: ``from`` and ``to``
+* :ref:`examples_plugin_ingest_group_13`: ``many``
+* :ref:`examples_plugin_ingest_group_14`: path types
+* :ref:`examples_plugin_ingest_group_15`: parameters and inputs
+* :ref:`examples_plugin_ingest_group_16`: values in plans
+* :ref:`examples_plugin_ingest_group_17`: the worked example
+* :ref:`examples_plugin_ingest_group_18`: plans in a workflow
+* :ref:`examples_plugin_ingest_group_19`: the quickstart

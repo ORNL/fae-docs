@@ -9,10 +9,9 @@ deliverables. One plugin rarely covers the whole of such a dataset. A plan
 combines several plugins into one ingest you can run again, and keeps it in a
 file you can review, commit and share.
 
-This page explains what a plan does, describes every setting a plan file can
-contain, and then builds a complete plan one rule at a time. For the command
-options, see :doc:`../api/ingest/index`. For writing the plugins a plan runs,
-see :doc:`custom_plugins`.
+Full syntax of ``--plan`` and the other ingest options:
+:doc:`../api/ingest/index`. Writing the plugins a plan runs:
+:doc:`custom_plugins`.
 
 .. Every command output on this page is a test-suite snippet from the
    plugin_ingest suite (groups 9 to 18). The plan files shown are copied
@@ -99,7 +98,7 @@ A plan file has four kinds of entries:
    plugins = ["fae_cfg"]
 
 ``version``
-   Required. The plan format version. FAE 3.7.2 reads ``version = 1``, and a
+   Required. The plan format version. FAE reads ``version = 1``, and a
    plan with any other version is refused with an error naming the version
    this FAE reads.
 
@@ -366,7 +365,7 @@ reads only files cannot be used on a directory:
 
 .. include:: ../api/snippets/plugin_ingest/test_10_9a.rst
 
-Step 5: Describe a Repeated Layout with a Scope
+Step 5: Describe a Repeated Layout With a Scope
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Every simulation run directory has the same inner layout: ``run.info``,
@@ -468,7 +467,7 @@ The Complete Plan
 The ``# rule N`` comments are optional. Ingest numbers rules by their
 position, and its messages use those numbers.
 
-Step 7: Check the Plan with a Dry Run
+Step 7: Check the Plan With a Dry Run
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Always dry-run a new plan first. ``--dry-run`` writes nothing. It first
@@ -607,7 +606,7 @@ Captures pair sources and targets across directories. Here each
 ``A/foo_3.txt`` has no ``B/bam_3.txt``, so the report counts one source with
 ``No target``. ``B/bam_7.txt`` has no source, so it is read on its own.
 
-Merging Many Sources into One Target
+Merging Many Sources Into One Target
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Several sources adding to one target is an error unless the rule says

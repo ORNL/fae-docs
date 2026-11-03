@@ -1,11 +1,14 @@
 Architecture and Guarantees
 ===========================
 
-This page explains the few design decisions that decide whether your
-metadata stays attached to your files, and lists what FAE guarantees. Details
-live on the pages linked from each section.
+A few design decisions decide whether your metadata stays attached to your
+files. Each is described here with what follows from it, and the section
+`Guarantees`_ lists what FAE promises.
 
-How FAE identifies a file
+The concepts behind them: :doc:`concepts`. Details live on the pages linked
+from each section.
+
+How FAE Identifies a File
 -------------------------
 
 FAE stores metadata against a file's **path within the repository**, not
@@ -21,7 +24,7 @@ What follows from that:
   still returns paths when the files themselves are not present, for example
   when only a dataset's ``.fae`` directory has been downloaded.
 
-When metadata follows a file
+When Metadata Follows a File
 ----------------------------
 
 Files are moved with ordinary tools such as ``mv`` or ``git mv``; there is
@@ -71,11 +74,14 @@ the contents are now different:
    }
 
 ``results.csv`` now holds run 2's data with run 1's metadata, and
-``fae status`` reports nothing wrong, because the tracked path is present.
+``fae status`` reports nothing wrong, because the tracked path is present:
+
+.. include:: ../api/snippets/mv/test_27_2.rst
+
 When you replace a file this way, update its metadata yourself; ``fae
 results.csv rm`` with no keys removes all of it.
 
-Concurrency and failures
+Concurrency and Failures
 ------------------------
 
 **Simultaneous changes are not lost.** ``set``, ``rm`` and ``ingest`` lock
@@ -86,8 +92,13 @@ changes land:
 
 .. code-block:: console
 
-   alice$ fae data.nw set 'reviewed_by="alice"'
-   bob$   fae data.nw set 'priority=1'          # waits for Alice's, then applies
+   susan$ fae data.nw set 'reviewed_by="susan"'
+   bob$   fae data.nw set 'priority=1'          # waits for Susan's, then applies
+
+.. note::
+
+   **Unverified example.** It needs two users, which could not be run here. One user running the
+   two commands at once, three times, kept both keys every time.
 
 **edit never overwrites a change made while you were editing.** If the
 metadata changes while ``fae <path> edit`` has it open in your editor, nothing
@@ -148,7 +159,7 @@ described above.
 
 .. _shared-metadata-visibility:
 
-Who can see shared metadata
+Who Can See Shared Metadata
 ---------------------------
 
 When a repository is shared with a group (``fae share set <group>``), FAE
@@ -194,3 +205,11 @@ created inside a shared repository belong to its group automatically, because
 the directories are setgid.
 
 See :doc:`sharing` for setting up and changing a sharing policy.
+
+See Also
+--------
+
+* :doc:`concepts`: the ideas FAE is built on
+* :doc:`daemon`: how moves are followed, and when they are not
+* :doc:`sharing`: who can see shared metadata, and changing it
+* :doc:`hpc`: locking across nodes on shared filesystems

@@ -1,34 +1,20 @@
-Find
-====
+``find``
+========
 
-``find`` prints the paths whose metadata matches a query. This page is the
-full reference; the test examples at the end of the page show these cases as
-the test suite records them.
+``find`` prints the paths whose metadata matches a query. Introduced in
+:doc:`../../user_guide/basic_usage`. The examples at the end come from the
+test suite.
 
-.. Outputs on this page not taken from a test were captured by hand from FAE
-   3.7.2 on 2026-11-03, in a scratch repository.
+.. Output on this page not taken from a test is verified by hand against the release these docs describe; pending
+   test-suite snippets.
 
-The ``find`` Command
---------------------
-
-Basic Syntax
-^^^^^^^^^^^^
+Syntax
+------
 
 .. code-block:: console
 
    $ fae <path>... [-r] find [--private] '<query>'
    $ fae - find '<query>'
-
-.. list-table::
-   :header-rows: 1
-   :widths: 20 80
-
-   * - Option
-     - Effect
-   * - ``--private``
-     - Also search subrepositories only you can read. Without it, the
-       results are the ones anyone with this checkout would get (see
-       :doc:`../../user_guide/subrepos`).
 
 **Where it looks.** Without ``-r``, ``find`` tests only the paths you give.
 ``.`` is the exception: it stands for the entries directly inside the current
@@ -46,13 +32,19 @@ given metadata. It is the same every time for the same repository and query,
 whether or not the find cache is used, but can change as the repository
 grows. Pipe through ``sort`` for alphabetical order.
 
-**Exit status.** ``0`` whether or not anything matched; a search that matches
-nothing prints nothing. ``1`` for a query that cannot be parsed:
+Options
+-------
 
-.. code-block:: console
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
 
-   $ fae . find '.count >'
-   ERROR invalid expression '['.count', <QueryOperator.GREATER_THAN: '>'>]' conditional ends with operator .count
+   * - Option
+     - Effect
+   * - ``--private``
+     - Also search subrepositories only you can read. Without it, the
+       results are the ones anyone with this checkout would get (see
+       :doc:`../../user_guide/subrepos`).
 
 Query Syntax
 ------------
@@ -137,7 +129,7 @@ Logical Operators
 C)``. Use parentheses to say otherwise. There is no ``not``; it is read as
 part of a key, and the error message says so in confusing terms.
 
-Testing whether a key exists
+Testing Whether a Key Exists
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 A key on its own, with no comparison, matches every path that **has** the
@@ -150,7 +142,7 @@ an empty object:
 
 This differs from jq, where ``select(.status)`` drops ``false`` and ``null``.
 
-Missing keys
+Missing Keys
 ^^^^^^^^^^^^
 
 How a comparison treats a path that lacks the key depends on the operator and
@@ -239,15 +231,15 @@ A path that ends at an array still matches: ``tags`` matches a file whose
 ``tags`` key holds a list.
 
 **Named bindings** tie several conditions to the *same* array element. With
-plain ``[]``, each condition may be satisfied by a different element:
+plain ``[]``, each condition may be satisfied by a different element. Here
+``items`` is ``[{"color": "red", "size": 10}, {"color": "blue", "size": 20}]``:
+one item is red and another has size 20, so plain ``[]`` matches:
 
-.. code-block:: console
+.. include:: ../snippets/find/test_17_12.rst
 
-   # someone over 30, and someone (possibly someone else) who is a PI
-   $ fae . -r find 'people[].age > 30 and people[].role == "PI"'
+With a binding, the same item must be both, and none is, so nothing matches:
 
-   # one person who is both over 30 and a PI
-   $ fae . -r find 'people[p].age > 30 and people[p].role == "PI"'
+.. include:: ../snippets/find/test_17_11.rst
 
 A binding name is any identifier (``p``, ``x``, ``person``). Using different
 names, such as ``[x]`` and ``[y]``, lets the conditions match different
@@ -256,8 +248,8 @@ elements.
 .. Array and binding rules are asserted by fae_test_suite/tests/find test
    groups 15 (indexes), 17 (named bindings) and 27 (plain paths stop at
    arrays; one [] per level). The quoting, escaping and quoted-key examples
-   were run by hand on 2026-10-02; the old bracket form .["special-key"]
-   fails with "Invalid query syntax".
+   are verified by hand; the old bracket form .["special-key"] fails with
+   "Invalid query syntax".
 
 Parentheses for Grouping
 ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -283,7 +275,7 @@ works whether or not the files are present. For large repositories:
 
 .. _find-cache:
 
-The find cache
+The Find Cache
 ^^^^^^^^^^^^^^
 
 The find cache lets ``find`` skip metadata that cannot possibly match a
@@ -332,12 +324,40 @@ To turn the cache off, set ``find_cache.enabled`` to ``false`` or
    it stale; reads do not; status verifies), test_find_cache_equivalence.py
    (cached and uncached results agree exactly; the cache narrows the corpus;
    FAE_FIND_CACHE=0 disables it) and fae_test_suite/tests/find group 27.
-   Sample output from a real run on 2026-10-02.
+   The sample output is verified by hand.
+
+Exit Status
+-----------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 10 90
+
+   * - Code
+     - Meaning
+   * - ``0``
+     - The search ran, whether or not anything matched; a search that
+       matches nothing prints nothing.
+   * - ``1``
+     - The query cannot be parsed, or the path is not in a repository.
+   * - ``2``
+     - The command line could not be parsed, for example ``-r`` after
+       ``find``.
+   * - ``65``
+     - Results were printed, but metadata that could not be read was
+       skipped. The results are usable but may be incomplete; run
+       ``fae status``.
+
+A query that cannot be parsed:
+
+.. include:: ../snippets/find/test_T12F.rst
+
+See :ref:`exit-codes` for the codes shared by all commands.
 
 .. _examples_find:
 
-Find Examples
--------------
+Examples
+--------
 
 Examples generated from the ``find`` test suite.
 

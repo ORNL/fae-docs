@@ -1,4 +1,4 @@
-Publishing a Dataset with FAE
+Publishing a Dataset With FAE
 =============================
 
 A dataset published on `Constellation <https://doi.ccs.ornl.gov/>`_, the
@@ -12,14 +12,30 @@ when a dataset is terabytes in size.
 The same applies to any way of sharing a dataset: an archive, a Globus
 collection, or a git repository (see :ref:`versioning-with-git`).
 
-.. Example output on this page was captured from FAE 3.7; paths are shown
-   relative to the dataset.
+The commands used here are described in :doc:`../api/find/index` and
+:doc:`../api/set_get/index`.
 
-Before Publishing
------------------
+.. Example output on this page is verified by hand against the release these docs describe; pending
+   test-suite snippets. Paths are shown relative to
+   the dataset.
 
-Check the metadata
-^^^^^^^^^^^^^^^^^^
+Know What You Are Publishing
+----------------------------
+
+**Publishing** ``.fae`` **publishes everything it records about every
+tracked path**, including paths that are not part of the published data:
+
+* every tracked path and file name;
+* a content hash of every tracked file;
+* every key anyone set or any plugin extracted, including working notes.
+
+Before packaging, list what is tracked (``fae . -r get --paths``), and remove
+the metadata of anything that should not go out with ``fae <path> rm``. If
+part of the tree must stay private, publish it from a separate repository, or
+from a subrepository that the parent does not record (see :doc:`subrepos`).
+
+Checking the Metadata
+---------------------
 
 Search for what readers will search for, and check that the files you expect
 come back:
@@ -55,21 +71,6 @@ searching ``experiment.temperature`` will not find files tagged
    ``fae . -r set`` gives the key to every **directory** under ``.`` as well
    as every file. That is often what you want for a dataset-wide key such as
    a licence, but it means directories appear in search results too.
-
-Know what you are publishing
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-**Publishing** ``.fae`` **publishes everything it records about every
-tracked path**, including paths that are not part of the published data:
-
-* every tracked path and file name;
-* a content hash of every tracked file;
-* every key anyone set or any plugin extracted, including working notes.
-
-Before packaging, list what is tracked (``fae . -r get --paths``), and remove
-the metadata of anything that should not go out with ``fae <path> rm``. If
-part of the tree must stay private, publish it from a separate repository, or
-from a subrepository that the parent does not record (see :doc:`subrepos`).
 
 Packaging
 ---------
@@ -126,29 +127,8 @@ the dataset's layout, so they can be passed straight to a download.
 
 **3. Download the files you need**, by those paths, with the same tool.
 
-**Things to expect in a metadata-only download:**
-
-* ``fae status`` reports every file as orphaned, because none of the files
-  are present:
-
-  .. code-block:: text
-
-     Metadata
-         5 tracked, 0 present, 5 orphaned
-
-     Orphaned Metadata Detected
-         data/experiments/nd_001.h5
-             no matching file found in this repository
-         ...
-
-  This is expected. As you download files into place, they are counted as
-  present.
-* The downloaded files have your own permissions, so ``fae share status`` may
-  report that the record and the files disagree. Decide who should read your
-  copy with ``fae share set --private`` or ``fae share set <group>`` (see
-  :doc:`sharing`).
-* Run ``fae init`` once in the directory if you will change metadata or move
-  files there, so your daemon watches it (see :doc:`concepts`).
+Run ``fae init`` once in the directory if you will change metadata or move
+files there, so your daemon watches it (see :doc:`concepts`).
 
 Versioning the Metadata
 -----------------------
@@ -156,3 +136,42 @@ Versioning the Metadata
 ``.fae`` holds plain JSON and is designed to be committed to git, with or
 without the data it describes. See :ref:`versioning-with-git` for what is
 committed, what is ignored, and what to do after cloning.
+
+Troubleshooting
+---------------
+
+Every File Is Reported as Orphaned
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In a metadata-only download, ``fae status`` reports every file as orphaned,
+because none of the files are present:
+
+.. code-block:: text
+
+   Metadata
+       5 tracked, 0 present, 5 orphaned
+
+   Orphaned Metadata Detected
+       data/experiments/nd_001.h5
+           no matching file found in this repository
+       ...
+
+This is expected. As you download files into place, they are counted as
+present.
+
+Share Status Reports a Conflict After Downloading
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The downloaded files have your own permissions, so ``fae share status`` may
+report that the record and the files disagree. Decide who should read your
+copy with ``fae share set --private`` or ``fae share set <group>`` (see
+:doc:`sharing`).
+
+See Also
+--------
+
+* :ref:`versioning-with-git`: what is committed, and what to do after cloning
+* :doc:`sharing`: deciding who can read your copy
+* :doc:`subrepos`: keeping part of a tree out of a published repository
+* :doc:`custom_plugins`: approving the plugins a dataset includes
+* :doc:`../api/find/index`: the query syntax readers will use

@@ -1,7 +1,8 @@
 Error Handling
 ==============
 
-Every command can fail, and when it does it reports a concise error rather
-than a Python traceback. These examples come from the regression tests that
-hold FAE to that: each shows a command that is expected to fail, and what it
-says instead.
+Every command reports a concise error when it fails, never a Python
+traceback. Error messages and exit codes are described with each command,
+and the shared codes in :ref:`exit-codes`. The examples at the end come from
+the regression tests that hold FAE to this: each shows a command that is
+expected to fail, and what it says instead.

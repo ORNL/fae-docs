@@ -4,14 +4,43 @@
 # A command-line tool for local metadata management on POSIX filesystems
 
 import os
+import re
 import sys
+from pathlib import Path
+
+
+def _fae_version_from_tests():
+    """The FAE version the documented test outputs were recorded with.
+
+    This is the only place the docs learn the version: pages use |release|,
+    and hand-written output uses <version>. The version comes from the test
+    snippets (make generate-examples), so it can never disagree with the
+    examples. Preferred source: a snippet recording `fae version`
+    (the test suite does not record one yet). Until it exists: the version the
+    daemon reports in the `fae daemon status` snippets.
+    """
+    snippets = Path(__file__).parent / 'api' / 'snippets'
+    files = sorted(snippets.glob('*/*.rst'))
+    for f in files:
+        m = re.search(r'^\s*\$ fae version\s*\n\s*(\d+\.\d+\.\d+\S*)\s*$',
+                      f.read_text(), re.M)
+        if m:
+            return m.group(1)
+    for f in files:
+        m = re.search(r'^\s*HEALTHY .*\bversion=(\d+\.\d+\.\d+\S*)',
+                      f.read_text(), re.M)
+        if m:
+            return m.group(1)
+    raise RuntimeError(
+        'No FAE version found in docs/api/snippets; run `make generate-examples`.')
+
 
 # -- Project information -----------------------------------------------------
 project = 'FAE'
-copyright = '2025, Oak Ridge National Laboratory'
+copyright = 'Oak Ridge National Laboratory'
 author = 'OLCF Data Management Team'
-release = '3.7.2'
-version = '3.7'
+release = _fae_version_from_tests()
+version = '.'.join(release.split('.')[:2])
 
 # -- General configuration ---------------------------------------------------
 extensions = [

@@ -2,13 +2,12 @@ Diagnosing Damaged JSON Documents
 =================================
 
 :Status: Implemented
-:Date: 2026-10-05
 :Code: ``fae/json_diagnosis.py``
 
 Almost everything FAE stores is a JSON document. This page describes how FAE
 explains one that will not parse: what it says, and where.
 
-The problem
+The Problem
 -----------
 
 One stray word typed into a metadata shard produced this from ``fae
@@ -37,7 +36,7 @@ Goals
 * Keep the change small, and handle the problem one way.
 * Cost nothing when nothing is wrong.
 
-The design
+The Design
 ----------
 
 **One module, two forms of one explanation.** ``json_diagnosis`` produces:
@@ -78,7 +77,7 @@ raises ``from`` it and puts the short form in its own message, so:
 Nothing is diagnosed on a healthy read, and nothing is diagnosed that is not
 printed.
 
-Where each command says it
+Where Each Command Says It
 --------------------------
 
 * **A command that cannot continue** (``set`` on a damaged shard, ``edit``,
@@ -100,7 +99,7 @@ Where each command says it
   short form, once per process. Every command reads the policy (the umask
   backstop runs first), so every command that needs the file says so.
 
-What it does not cover
+What It Does Not Cover
 ----------------------
 
 The other documents whose readers fall back silently -- ``subrepo.json``, the

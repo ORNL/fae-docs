@@ -1,9 +1,13 @@
 Basic Usage
 ===========
 
-This section covers the fundamental operations for managing metadata with FAE.
+FAE keeps metadata about your files as JSON documents. Six metadata commands
+set, read, remove, edit, search and extract it; this page shows each in use.
 
-Every file command has the same shape: the paths come first, then any
+Full syntax and options: :doc:`../api/metadata_commands`. New to FAE? Start
+with :doc:`quickstart`.
+
+Every metadata command has the same shape: the paths come first, then any
 ``-r``, then the action and its arguments:
 
 .. code-block:: console
@@ -20,6 +24,8 @@ The actions are ``set``, ``get``, ``rm``, ``edit``, ``find`` and ``ingest``.
    FAE |release|. Each shows the commands a test ran and the output it
    recorded. The tests use short file names such as ``f`` and ``data.txt``;
    a command with ``; echo "exit=$?"`` after it shows the exit code as well.
+
+.. _setting-metadata:
 
 Setting Metadata
 ----------------
@@ -134,6 +140,8 @@ Use the same type for a key across files. ``find`` compares the number
 .. include:: ../api/snippets/find/test_31_1.rst
 
 .. include:: ../api/snippets/find/test_31_2.rst
+
+.. _getting-metadata:
 
 Getting Metadata
 ----------------
@@ -251,6 +259,8 @@ below, each variable names a small test editor that prints its own name:
 
 See :doc:`../api/edit/index` for these cases as the tests record them.
 
+.. _finding-metadata:
+
 Finding Files and Directories Matching Metadata
 -----------------------------------------------
 
@@ -263,8 +273,8 @@ Quote the whole query in single quotes; unquoted, the shell reads ``>`` and
 ``<`` as redirection. A search that matches nothing prints nothing and exits
 ``0``. See :doc:`../api/find/index` for the full query syntax.
 
-Where find looks
-^^^^^^^^^^^^^^^^
+Where ``find`` Looks
+^^^^^^^^^^^^^^^^^^^^
 
 Without ``-r``, ``find`` tests only the paths you give it. ``.`` is the one
 exception: it stands for the entries directly inside the current directory.
@@ -284,7 +294,7 @@ Add ``-r`` to search everything under a path:
 
 .. include:: ../api/snippets/find/test_32_4.rst
 
-The order of the results
+The Order of the Results
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
 Results are not printed in alphabetical order. In a small repository they
@@ -298,7 +308,7 @@ alphabetical:
 
 .. include:: ../api/snippets/find/test_33_4.rst
 
-Files that are not on disk
+Files That Are Not on Disk
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``find`` reads only the ``.fae`` directory, never the files themselves. It
@@ -403,6 +413,8 @@ Without ``-``, ``set`` still reads a whole JSON document from standard input:
 
       $ printf 'f1.txt\nf2.txt\nf3.txt\n' | fae - set 'tagged=true'
 
+   .. Verified by hand; pending test-suite snippets.
+
    or give each ``set`` in a script an empty standard input:
    ``fae "$f" set 'tagged=true' < /dev/null``. ``get``, ``rm`` and ``find`` do
    not read standard input unless you pass ``-``.
@@ -430,3 +442,35 @@ FAE refuses to record metadata for a file that fewer people can read than
 can read the metadata. See :ref:`shared-metadata-visibility` for both, and
 :doc:`sharing` for the full behavior, including what happens after a clone
 and how to stop sharing.
+
+Troubleshooting
+---------------
+
+``get`` Prints Nothing
+^^^^^^^^^^^^^^^^^^^^^^
+
+The file has no metadata, or not that key; ``get`` exits ``3``. Add ``-v`` to
+be told which (see `Nothing Found`_).
+
+``find`` Prints Files That Do Not Exist
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``find`` reads only ``.fae``, so it prints the paths of files that were
+deleted or moved while no daemon was watching (see
+`Files That Are Not on Disk`_). ``fae status`` lists them.
+
+Only the First File Is Set in a Loop
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``set`` reads all of standard input when it is not a terminal, so in a
+``while read`` loop the first ``set`` swallows the rest of the list. Pipe the
+paths to ``fae - set`` instead (see `Using fae in Pipelines`_).
+
+See Also
+--------
+
+* :doc:`../api/metadata_commands`: every metadata command, with full syntax
+* :doc:`../api/find/index`: the query language
+* :doc:`custom_plugins`: extracting metadata with ``ingest``
+* :doc:`sharing`: sharing a repository with a group
+* :doc:`status`: checking a repository

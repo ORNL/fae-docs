@@ -1,13 +1,13 @@
-Set and Get Commands
-====================
+``set`` and ``get``
+===================
 
-This page is the full reference for ``set`` and ``get``. :doc:`../../user_guide/basic_usage`
-introduces both; the test examples at the end of the page show every case
-below as the test suite records it.
+``set`` writes metadata and ``get`` reads it. Introduced in
+:doc:`../../user_guide/basic_usage`. The examples at the end come from the
+test suite.
 
-.. Outputs on this page not taken from a test were captured by hand from FAE
-   3.7.2 on 2026-11-03, in a scratch repository. Error messages print absolute
-   paths; the repository's path is shown as /data/run7.
+.. Output on this page not taken from a test is verified by hand against the release these docs describe; pending
+   test-suite snippets. Error messages print absolute paths; the
+   repository's path is shown as /data/run7.
 
 The ``set`` Command
 -------------------
@@ -28,7 +28,9 @@ Syntax
 
 **One assignment per command.** The assignment forms take exactly one
 ``KEY=VALUE``. A second one is not a second key: it is joined to the first
-value, and the result is refused:
+value, with a space. If the result is a plain string, it is stored as one
+value, silently: ``fae a.txt set status=done count=11`` stores
+``{"status": "done count=11"}``. Otherwise it is refused:
 
 .. code-block:: console
 
@@ -36,14 +38,15 @@ value, and the result is refused:
    ERROR Unparseable metadata expression: '"1 b="x""'
 
    ❌ Failed to parse value for key 'a': "1 b="x""
+   ...
 
 To set several keys in one command, give a JSON object instead (see
 `Documents`_).
 
 **Several paths** get the same assignment: ``fae a.txt b.txt set k=1``.
 
-The rule: set assigns
-^^^^^^^^^^^^^^^^^^^^^
+The Rule: ``set`` Assigns
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The key you name becomes exactly the value you give; every key you do not
 name is left alone. Running the same ``set`` twice leaves the same document.
@@ -57,7 +60,7 @@ unless you index into it.
    $ fae f set 'sim.steps[1]=7'      # element 1 is 7; the others are untouched
    $ fae f set 'sim={"temp": 310}'   # sim IS {"temp": 310} now; sim.steps is gone
 
-Value types
+Value Types
 ^^^^^^^^^^^
 
 A value that parses as JSON is stored as that JSON. Anything else that is a
@@ -129,7 +132,7 @@ Keys
   ``["a"]`` gives ``["a", null, null, null, "z"]``. A list that does not
   exist yet is created and padded the same way.
 
-Appending with +=
+Appending With +=
 ^^^^^^^^^^^^^^^^^
 
 ``KEY+=VALUE`` adds to the list at ``KEY``: ``["a", "b"] += "c"`` gives
@@ -151,7 +154,7 @@ outright. The document must be a JSON object; keys need not be quoted
 (``'{ key: "value" }'`` works). A ``null`` in a document stores ``null``; to
 delete a key, use ``rm``.
 
-Standard input
+Standard Input
 ^^^^^^^^^^^^^^
 
 .. warning::
@@ -188,8 +191,8 @@ every file and directory beneath it**, including ones that had no metadata:
 (output condensed). ``-r set`` also writes into subrepositories below the
 directory; see :doc:`../../user_guide/subrepos`.
 
-What set refuses, and what it does not
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+What ``set`` Refuses, and What It Does Not
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 * **Symbolic links** are refused; FAE keeps no metadata on links:
 
@@ -208,10 +211,29 @@ What set refuses, and what it does not
   people can read than can read the metadata (see
   :ref:`shared-metadata-visibility`).
 
-``set`` prints nothing when it succeeds, and exits ``0``. The sharing
-refusal exits ``78``, and any command in a shared repository you are not
-allowed into exits ``77`` (see :doc:`../../user_guide/sharing`). The other
-refusals above exit ``1``.
+Exit Status
+^^^^^^^^^^^
+
+``set`` prints nothing when it succeeds.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 10 90
+
+   * - Code
+     - Meaning
+   * - ``0``
+     - The metadata was set, or ``-`` received no paths.
+   * - ``1``
+     - Nothing was set: a value that cannot be parsed, a document that is
+       not a JSON object, ``+=`` on a key that is not a list, ``[]`` in an
+       assignment, a special file such as a FIFO, damaged stored metadata,
+       or ``-`` with no metadata argument.
+   * - ``78``
+     - The repository is shared and the file is readable by fewer people
+       than the metadata would be (see :doc:`../../user_guide/sharing`).
+
+See :ref:`exit-codes` for the codes shared by all commands.
 
 The ``get`` Command
 -------------------
@@ -223,6 +245,9 @@ Syntax
 
    $ fae <path>... [-r] get [-a] [-v] [-p | --no-paths] [--private] ['KEY']
    $ fae - get ['KEY']
+
+Options
+^^^^^^^
 
 .. list-table::
    :header-rows: 1
@@ -246,7 +271,7 @@ Syntax
 There is no ``--json`` option: the output is always JSON. On a terminal it
 is coloured; piped, it is plain JSON, ready for ``jq``.
 
-What it prints
+What It Prints
 ^^^^^^^^^^^^^^
 
 * **No key:** the whole document.
@@ -291,39 +316,37 @@ What it prints
   internal UUID, content hash and hash algorithm, file type, modification
   time, inode, device and creation time), then your metadata.
 
-Exit status
+Exit Status
 ^^^^^^^^^^^
 
 .. list-table::
    :header-rows: 1
-   :widths: 15 85
+   :widths: 10 90
 
-   * - Status
+   * - Code
      - Meaning
    * - ``0``
      - Something was printed. A key set to ``null`` counts: ``get`` prints
        ``null``.
+   * - ``1``
+     - An error, such as no repository.
    * - ``3``
      - Nothing to print: no path had metadata, or none had the key. Nothing
        is printed either, unless you add ``-v``.
-   * - ``1``
-     - An error, such as no repository.
 
-.. code-block:: console
+.. include:: ../snippets/set_get/test_35_13.rst
 
-   $ fae empty.txt get; echo "exit=$?"
-   exit=3
-   $ fae empty.txt get -v
-   ERROR empty.txt: no metadata
+.. include:: ../snippets/set_get/test_35_20.rst
 
 ``get`` returns ``0`` even if the metadata it read was damaged; ``fae
-status`` reports damage.
+status`` reports damage. See :ref:`exit-codes` for the codes shared by all
+commands.
 
 
 .. _examples_set_get:
 
-Set Get Examples
-----------------
+Examples
+--------
 
 Examples generated from the ``set_get`` test suite.
 

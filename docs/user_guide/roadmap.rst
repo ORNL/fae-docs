@@ -1,7 +1,10 @@
 Roadmap
 =======
 
-Planned features and improvements for FAE.
+Planned features and improvements for FAE. What FAE cannot do today is
+listed in the Limitations section of each User Guide page, for example
+:ref:`daemon <daemon-limitations>`, :ref:`HPC <hpc-limitations>` and
+:ref:`plugins <plugin-limitations>`.
 
 Extended Attribute (xattr) File Tagging
 ---------------------------------------
@@ -40,21 +43,9 @@ Support for defining and validating metadata schemas, ensuring consistency acros
 
 This will be particularly valuable for collaborative projects and datasets intended for publication on Constellation.
 
-Known Limitations
-=================
+See Also
+--------
 
-Parallel Filesystem Support
----------------------------
-
-FAE has been tested and confirmed working on OLCF Data Transfer Nodes (DTNs), including cross-repository moves between Lustre filesystems and DTN local storage.
-
-GPFS has not been tested. If you encounter issues on GPFS or other parallel filesystems, please report them.
-
-See :doc:`hpc` for how FAE behaves on shared filesystems and what the multi-user test suite has covered.
-
-Global Plugin Installation
---------------------------
-
-Plugins are currently installed per-repository only. Each FAE repository maintains its own plugin set in ``.fae/plugins/ingest/<name>/``.
-
-Global plugin installation (shared across repositories) is not currently supported.
+* :doc:`about`: the project and its goals
+* :doc:`daemon`: how moves are matched today
+* :doc:`publishing`: publishing datasets on Constellation

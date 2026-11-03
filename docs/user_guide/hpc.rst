@@ -3,11 +3,13 @@ HPC and Shared Filesystems
 
 FAE is built for HPC centres: home directories and project spaces on shared
 or parallel filesystems such as NFS and Lustre, used from many login,
-data-transfer and compute nodes, by several people at once. This page
-collects the design decisions that matter in that setting and what each one
-means for you. Details live on the linked pages.
+data-transfer and compute nodes, by several people at once. Each section
+below gives one design decision that matters there, what it means for you,
+and the page with the details.
 
-One daemon per user per node
+Settings and the files FAE keeps: :doc:`../api/configuration`.
+
+One Daemon per User per Node
 ----------------------------
 
 Moving metadata with a file relies on filesystem events, and the kernel only
@@ -21,8 +23,8 @@ shared repository, run side by side without interfering. Your daemon's lock
 and log are named after the node, so one home directory shared across nodes
 holds a separate lock and log for each.
 
-**Starting at boot.** ``fae setup`` installs a single ``@reboot`` entry in
-your crontab (re-running it does not add another, and other cron jobs are
+**Starting at boot.** Unless ``daemon.autostart`` is off, ``fae setup``
+installs a single ``@reboot`` entry in your crontab (re-running it does not add another, and other cron jobs are
 left alone). Crontabs are kept per node, so run ``fae setup`` on each node you
 use. Where user crontabs are not allowed, setup warns and carries on; rely on
 lazy start or the job-script pattern below.
@@ -54,6 +56,10 @@ daemon is already running: it leaves a healthy, current daemon alone.
    mv raw/run_042.h5 processed/
    fae daemon stop           # optional: stop it when the job ends
 
+.. note::
+
+   **Unverified example.** It needs a batch scheduler, which could not be run here.
+
 **Large trees.** The daemon uses one inotify watch per directory. On very
 large trees this can reach the Linux per-user limit
 (``fs.inotify.max_user_watches``), which is a kernel setting your system
@@ -66,62 +72,9 @@ it on*, for every node. Run it from a node that can see all your
 repositories, and take care with repositories under node-local directories
 such as ``/tmp`` (see :doc:`daemon`).
 
-Batch jobs
-----------
-
-A batch job has no terminal, which changes three things:
-
-* **Plugins you have not approved are skipped.** Ingest cannot ask whether to
-  trust a plugin, so it skips the files of any plugin you have not approved
-  and exits ``1`` if nothing was ingested. Approve plugins beforehand, on a
-  login node, with ``fae plugin trust`` (see :doc:`custom_plugins`).
-* **Give** ``set`` **an empty standard input** in job scripts and loops:
-  ``fae "$f" set 'k=v' < /dev/null``, or pipe the paths to ``fae - set``. ``set``
-  reads all of standard input when it is not a terminal, so in a ``while read``
-  loop it swallows the rest of the list, and where standard input is left open
-  it waits (see :ref:`pipelines`).
-* **Prompts are skipped or refused.** ``fae share set`` goes ahead without
-  asking. ``fae plugin install`` over an installed plugin cancels, and
-  ``fae daemon prune`` refuses, unless given ``--yes``.
-
-**Ingest uses the CPUs you give it.** ``FAE_CONCURRENCY`` is the number of
-plugin processes ingest runs at once. Set it to what the job reserved, for
-example ``FAE_CONCURRENCY=$SLURM_CPUS_PER_TASK fae . -r ingest``; plugins are
-told their share (see :doc:`../api/ingest/index`).
-
-Shared project spaces
----------------------
-
-A repository created with ``fae init`` in a group-owned project directory
-with the setgid bit and group write is shared with that group from the
-start. Every member can then read and write all of its metadata, including
-the paths and content hashes of every tracked file. See :doc:`sharing` for
-the full rules, including what FAE refuses to record.
-
-**Users and groups must match across nodes.** The filesystem stores numeric
-user and group IDs. A user or group with a different number on another node
-is, to the filesystem, a different user or group, so the same account must
-have the same uid, and the share group the same gid, on every node that uses
-the repository.
-
-**Repairing permissions is limited to what you own.** Only a file's owner
-(or root) can change its mode or group. In a repository several people have
-written to, ``fae share set`` repairs what it can, names every entry it could
-not repair together with its owner, and exits ``73``. Each named owner then
-runs ``fae share set`` once.
-
-**Copies and clones are not shared.** The sharing policy is stored per
-machine and is not committed to git, and a clone's files get your umask. Run
-``fae share set <group>`` in a fresh clone or copy to share it, or ``fae
-share set --private`` to keep it to yourself (see :ref:`versioning-with-git`).
-
-**Every member runs fae init once.** The list of repositories a daemon
-watches is per user, so each member of the group runs ``fae init`` in the
-repository's root, once, to add it to their own list (see :doc:`concepts`).
-
 .. _locking-across-nodes:
 
-Locking across nodes
+Locking Across Nodes
 --------------------
 
 FAE keeps simultaneous writers from damaging each other's changes with
@@ -161,12 +114,17 @@ another:
    node1$ flock -x /project/phoenix/locktest -c 'sleep 30'
    node2$ flock -n -x /project/phoenix/locktest -c 'echo ACQUIRED' || echo BLOCKED
 
+.. note::
+
+   **Unverified example.** It needs two nodes, which could not be run here; on one node the
+   second command prints ``BLOCKED``.
+
 ``BLOCKED`` means locks are coherent across nodes. ``ACQUIRED`` means they are
 not: write to a repository from one node at a time, or ask your system
 administrators about the mount options. Some sites choose ``localflock`` on
 purpose, to reduce load on the filesystem.
 
-Locking and simultaneous writers
+Locking and Simultaneous Writers
 --------------------------------
 
 Several users, on several nodes, can change metadata in the same repository
@@ -176,7 +134,79 @@ so both changes land; ``edit`` never overwrites a change made while you were
 editing. A ``fae`` process killed while holding a lock never leaves metadata
 half-written, and other users can continue. See :doc:`architecture`.
 
-Home directory quotas
+Keeping Load on the Metadata Server Low
+---------------------------------------
+
+On a parallel filesystem, every file created and every ``stat`` or ``open``
+is work for the metadata server. FAE's storage is designed around that:
+
+* **Few files in .fae.** Metadata is packed into shard files of at most
+  about 1,024 entries each, and the number of shards doubles as a repository
+  grows, so ``.fae`` holds far fewer files than the repository tracks. See
+  :doc:`../api/configuration`.
+* **Searches read shards, not files.** ``find`` reads each shard once
+  without taking a lock, rather than opening one file per tracked path.
+* **The find cache is built on request.** ``fae cache build`` creates a
+  cache that lets ``find`` skip metadata that cannot match. It is never built
+  as a side effect of other commands. See :ref:`find-cache`.
+* **fae status is time-boxed.** By default it spends about one second
+  checking the repository and reports what it found; ``fae status --scan``
+  checks everything. See :doc:`status`.
+
+Batch Jobs
+----------
+
+A batch job has no terminal, which changes three things:
+
+* **Plugins you have not approved are skipped.** Ingest cannot ask whether to
+  trust a plugin, so it skips the files of any plugin you have not approved
+  and exits ``1`` if nothing was ingested. Approve plugins beforehand, on a
+  login node, with ``fae plugin trust`` (see :doc:`custom_plugins`).
+* **Give** ``set`` **an empty standard input** in job scripts and loops:
+  ``fae "$f" set 'k=v' < /dev/null``, or pipe the paths to ``fae - set``. ``set``
+  reads all of standard input when it is not a terminal, so in a ``while read``
+  loop it swallows the rest of the list, and where standard input is left open
+  it waits (see :ref:`pipelines`).
+* **Prompts are skipped or refused.** ``fae share set`` goes ahead without
+  asking. ``fae plugin install`` over an installed plugin cancels, and
+  ``fae daemon prune`` refuses, unless given ``--yes``.
+
+**Ingest uses the CPUs you give it.** ``FAE_CONCURRENCY`` is the number of
+plugin processes ingest runs at once. Set it to what the job reserved, for
+example ``FAE_CONCURRENCY=$SLURM_CPUS_PER_TASK fae . -r ingest``; plugins are
+told their share (see :doc:`../api/ingest/index`).
+
+Shared Project Spaces
+---------------------
+
+A repository created with ``fae init`` in a group-owned project directory
+with the setgid bit and group write is shared with that group from the
+start. Every member can then read and write all of its metadata, including
+the paths and content hashes of every tracked file. See :doc:`sharing` for
+the full rules, including what FAE refuses to record.
+
+**Users and groups must match across nodes.** The filesystem stores numeric
+user and group IDs. A user or group with a different number on another node
+is, to the filesystem, a different user or group, so the same account must
+have the same uid, and the share group the same gid, on every node that uses
+the repository.
+
+**Repairing permissions is limited to what you own.** Only a file's owner
+(or root) can change its mode or group. In a repository several people have
+written to, ``fae share set`` repairs what it can, names every entry it could
+not repair together with its owner, and exits ``73``. Each named owner then
+runs ``fae share set`` once.
+
+**Copies and clones are not shared.** The sharing policy is stored per
+machine and is not committed to git, and a clone's files get your umask. Run
+``fae share set <group>`` in a fresh clone or copy to share it, or ``fae
+share set --private`` to keep it to yourself (see :ref:`versioning-with-git`).
+
+**Every member runs fae init once.** The list of repositories a daemon
+watches is per user, so each member of the group runs ``fae init`` in the
+repository's root, once, to add it to their own list (see :doc:`concepts`).
+
+Home Directory Quotas
 ---------------------
 
 Home directories on HPC systems are often small. Two things FAE keeps there
@@ -198,51 +228,77 @@ FAE at a path every node you work on can reach, such as your home directory,
 or completion stops working on nodes that cannot see it (see
 :doc:`completion`).
 
-Keeping load on the metadata server low
----------------------------------------
-
-On a parallel filesystem, every file created and every ``stat`` or ``open``
-is work for the metadata server. FAE's storage is designed around that:
-
-* **Few files in .fae.** Metadata is packed into shard files of at most
-  about 1,024 entries each, and the number of shards doubles as a repository
-  grows, so ``.fae`` holds far fewer files than the repository tracks. See
-  :doc:`../api/configuration`.
-* **Searches read shards, not files.** ``find`` reads each shard once
-  without taking a lock, rather than opening one file per tracked path.
-* **The find cache is built on request.** ``fae cache build`` creates a
-  cache that lets ``find`` skip metadata that cannot match. It is never built
-  as a side effect of other commands. See :ref:`find-cache`.
-* **fae status is time-boxed.** By default it spends about one second
-  checking the repository and reports what it found; ``fae status --scan``
-  checks everything. See :doc:`status`.
-
-What has been tested
+What Has Been Tested
 --------------------
 
 The multi-user test suite (``fae_test_suite/tests/shared``) drives two real
-user accounts against one repository. Its most recent recorded runs are
-listed below. They predate FAE |release|; treat them as a record of what has
-been tried, not as a result for this version.
+user accounts against one repository. Its recorded runs, listed below, were
+made on earlier releases; treat them as a record of what has been tried, not
+as a result for the current release.
 
 .. list-table::
    :header-rows: 1
-   :widths: 20 16 12 52
+   :widths: 25 15 60
 
    * - Environment
-     - FAE version
      - Nodes
      - Result
    * - Local disk
-     - 3.0.0
      - 1
      - All checks passed
    * - NFS
-     - 2.2.0
      - 2
-     - 84 passed, 1 failed (a subrepository check)
+     - All but one check passed (a subrepository check failed)
    * - Lustre (virtual machines)
-     - 0.6.3
      - 2
      - Passed
 
+Troubleshooting
+---------------
+
+Changes Lost When Writing From Several Nodes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The filesystem's locks are probably enforced only within each node. Check
+the mount options, and test the mount from two nodes (see
+`Locking Across Nodes`_). Until it is fixed, write to the repository from one
+node at a time.
+
+Writes Fail With "Function Not Implemented"
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The Lustre client is mounted without ``flock`` or ``localflock``, so locks
+are not available at all. Ask your system administrators for the ``flock``
+mount option (see `Locking Across Nodes`_).
+
+Moves in a Large Tree Are Not Followed
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The daemon may have reached the per-user inotify limit
+(``fs.inotify.max_user_watches``). Directories it cannot watch are named in
+the daemon log (see :ref:`daemon-files`); ask your system administrator to
+raise the limit.
+
+.. _hpc-limitations:
+
+Limitations
+-----------
+
+* **FAE does not detect a mount whose locks are node-local**, and does not
+  warn (see `Locking Across Nodes`_).
+* **Parallel filesystems.** FAE has been tested and confirmed working on OLCF
+  Data Transfer Nodes (DTNs), including cross-repository moves between Lustre
+  filesystems and DTN local storage. GPFS has not been tested. If you
+  encounter issues on GPFS or other parallel filesystems, please report them.
+* **Moves are followed only on a node where your daemon is running** (see
+  `One Daemon per User per Node`_).
+
+See Also
+--------
+
+* :doc:`daemon`: what the daemon follows, and running it
+* :doc:`sharing`: sharing a repository with a group
+* :doc:`architecture`: concurrency and what FAE guarantees
+* :doc:`status`: checking a repository after work on other nodes
+* :doc:`../api/configuration`: ``FAE_CONCURRENCY``, ``FAE_PLUGIN_STORE`` and
+  ``FAE_GLOBAL_STATE_ROOT``

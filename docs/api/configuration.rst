@@ -2,7 +2,11 @@ Configuration
 =============
 
 Every FAE setting can be set with an environment variable or in a config
-file: one in the repository, one for you.
+file: one in the repository, one for you. The files FAE keeps on disk, in
+each repository and in your global state directory, are described below.
+
+.. Example output on this page is verified by hand against the release these docs describe; pending
+   test-suite snippets.
 
 Settings
 --------
@@ -40,7 +44,7 @@ first:
 
 There are no command-line options for these settings.
 
-Config files
+Config Files
 ^^^^^^^^^^^^
 
 ``.fae/config.json``
@@ -58,7 +62,9 @@ use (the wrong type, an unknown key, a key not allowed in that file, or a file
 that is not valid JSON) is reported once and ignored, and the next source in
 the order applies. A bad setting never stops a command.
 
-A dotted setting name is a nested object in the file:
+A dotted setting name is a nested object in the file. This example is a user
+file; in a repository's ``.fae/config.json``, ``editor`` and
+``daemon.autostart`` are ignored with a warning:
 
 .. code-block:: json
 
@@ -71,7 +77,7 @@ A dotted setting name is a nested object in the file:
      "daemon": {"autostart": false}
    }
 
-Available settings
+Available Settings
 ^^^^^^^^^^^^^^^^^^
 
 .. list-table::
@@ -115,7 +121,7 @@ that runs on the machine of whoever clones it. For the same reason your own
 ``daemon.autostart`` is user-only because the daemon is per user, and it may
 be started before any repository is involved.
 
-Environment-only variables
+Environment-Only Variables
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 These locate the config files themselves, or decide which code FAE runs, so
@@ -224,10 +230,10 @@ directory (see :ref:`global-state`).
 
 
 Storage Structure
-------------------
+-----------------
 
 Local Repository (``.fae/``)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Every store that grows with the number of tracked files is *sharded*: entries
 are packed into JSON shard files of roughly 1,024 entries each, and the shard
@@ -244,6 +250,7 @@ tracked path would cost four inodes per file.
    ├── config.json                     # Repository settings (optional, committed; see Settings)
    ├── subrepo.json                    # Child repositories recorded in this one (see Nested repositories)
    ├── fae-cache.keys                  # Tab-completion key cache (derived, git-ignored)
+   ├── fae-cache.values                # Tab-completion value cache (derived, git-ignored)
    ├── fae-cache.find.sqlite           # Find cache, built by `fae cache build` (derived, git-ignored)
    ├── watch_token.<host>.<uid>        # Identifies the daemon watching this repo (git-ignored)
    ├── mapping/
@@ -262,6 +269,7 @@ tracked path would cost four inodes per file.
    ├── ingest/
    │   └── registry.json               # For each plugin@version, the keys it provides
    ├── status/                         # Written by `fae status`: last scan summary, damage markers
+   ├── schema/                         # Created empty by fae init
    └── plugins/
        └── ingest/
            ├── <plugin_name>/          # One installed plugin
@@ -271,8 +279,10 @@ tracked path would cost four inodes per file.
            │   └── requirements.txt    # Plugin dependencies
            └── ...
 
-Each shard has a ``.<shard>.lock`` file beside it, used for locking and
-ignored by git. Shard and lock files are FAE's internal format: read them
+The tree leaves out lock files. Each shard, each ``manifest.json``, the
+caches and each plugin's ``plugin.json`` have a hidden ``.<name>.lock`` file
+beside them, and each store has a ``.growth.lock``; all are used for locking
+and ignored by git. ``ingest/registry.json`` appears after the first ingest. Shard and lock files are FAE's internal format: read them
 freely, but change metadata only through ``fae`` commands (including
 ``fae <path> edit``), because a hand edit to a shard bypasses locking and can
 affect every entry in it. ``fae mapping get <path>`` shows the UUID a path is
@@ -283,7 +293,7 @@ file) are refused by current FAE versions and must be re-created.
 
 .. _versioning-with-git:
 
-Versioning ``.fae`` with git
+Versioning ``.fae`` With Git
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``.fae`` is designed to be committed to git, with or without the data it
@@ -342,12 +352,32 @@ and the CLI must use the same location.
    ├── repositories.json              # Repositories this user has registered (fae init)
    ├── .repositories.json.lock        # Lock guarding concurrent writes to repositories.json
    ├── plugin_trust.json              # The plugins you trust, by content hash ($FAE_PLUGIN_TRUST_FILE)
+   ├── .plugin_trust.json.lock        # Lock guarding concurrent writes to plugin_trust.json
    └── plugins/                       # Plugin store ($FAE_PLUGIN_STORE)
        ├── src/<hash>/                # Read-only private copy of each trusted plugin; ingest runs this
-       └── env/<key>/                 # Python environments, shared by plugins with identical requirements
+       ├── env/<key>/                 # Python environments, shared by plugins with identical requirements
+       ├── stat/                      # FAE's internal bookkeeping for the store
+       └── tmp/                       # Work area for installs
 
 The lock and log are named by host, so one home directory shared across
 several login nodes holds a separate daemon lock and log for each node.
+
+.. _daemon-files:
+
+Daemon Files
+~~~~~~~~~~~~
+
+The daemon keeps its files in the global state directory, named after the
+machine:
+
+* ``fae_daemon_<host>.lock``: held while the daemon runs; also records its
+  process ID, version and a heartbeat.
+* ``logs/fae_daemon_<host>.log``: its log, rotated at 10 MiB, keeping two old
+  copies. Moves it followed, and moves it could not, are recorded here.
+
+In each repository it watches, it writes ``.fae/watch_token.<host>.<uid>``,
+which identifies the daemon watching it. Git ignores it. See
+:doc:`../user_guide/daemon`.
 
 The directory is private to its user:
 
@@ -398,13 +428,14 @@ user document:
    $ fae data.csv get --all
    [
        {
-           "uuid": "540e67f0-7f0f-4e72-8353-4cc543542c26",
-           "hash": "84209a9dbba935659c1a39c5ae51c20cfbfd4383bdd1a655c3e57605304c565d",
+           "uuid": "<uuid>",
+           "hash": "<hash>",
            "hash_algo": "file-blake3-content-v1",
            "posix_type": "file",
-           "modified": 1790958490884423858,
-           "inode": 680725,
-           "device": 2096
+           "modified": <mtime_ns>,
+           "inode": <inode>,
+           "device": <device>,
+           "birth_time_ns": <birth_time_ns>
        },
        {
            "author": "Jane Doe",
@@ -429,9 +460,14 @@ user document:
      - File mtime in nanoseconds when the hash was last computed
    * - ``inode`` / ``device``
      - Used to recognise renames on the same filesystem
+   * - ``birth_time_ns``
+     - File creation time in nanoseconds, where the filesystem records it;
+       checked with the inode so that a reused inode is not taken for the
+       same file
    * - ``ingest``
-     - Present after ingest: the ``plugin@version`` entries that wrote keys
-       in the user document (details in ``.fae/ingest/registry.json``)
+     - Present after ingest: one ``"<plugin> <version>"`` entry for each
+       plugin that wrote keys in the user document (details in
+       ``.fae/ingest/registry.json``)
 
 On disk, each shard entry wraps its document with a generation counter that
 FAE uses to detect concurrent writes:
@@ -439,7 +475,7 @@ FAE uses to detect concurrent writes:
 .. code-block:: json
 
    {
-       "540e67f0-7f0f-4e72-8353-4cc543542c26": {
+       "<uuid>": {
            "v": 4,
            "record": {"author": "Jane Doe", "...": "..."}
        }

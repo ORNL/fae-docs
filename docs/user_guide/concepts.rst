@@ -1,9 +1,12 @@
 Core Concepts
 =============
 
-FAE (File Attribute Extensions) is a lightweight, Python-based command-line tool for managing file metadata on POSIX filesystems. It works entirely on the local filesystem, making it suitable for secure or air-gapped HPC environments; the one exception is installing a plugin from a URL (see :doc:`about`).
+The ideas FAE is built on: metadata kept beside your data rather than inside
+it, how files are tracked, and how the repository, daemon, queries and
+plugins fit together.
 
-→ See :doc:`about` for background on the project and its goals.
+Background on the project and its goals: :doc:`about`. The commands:
+:doc:`../api/cli_reference`.
 
 Decoupled Metadata
 ------------------
@@ -59,7 +62,7 @@ Set ``FAE_GLOBAL_STATE_ROOT`` to keep it somewhere other than your home director
 
    .. code-block:: console
 
-      $ cd /projects/shared/run7
+      $ cd /project/phoenix
       $ fae init
 
    On an existing ``.fae``, ``fae init`` changes no metadata and keeps the
@@ -92,12 +95,7 @@ FAE associates metadata with files using UUIDs stored in the mapping. How files 
 
    To bring every hash up to date, run:
 
-   .. code-block:: console
-
-      $ fae status --rehash
-      ...
-      Hashes
-          2 tracked files rehashed, 1 record updated
+   .. include:: ../api/snippets/mv/test_28_1.rst
 
    ``--rehash`` reads every tracked file on disk in full, so it takes as long as reading all of your data. It updates only FAE's own records; your metadata is never changed. See :doc:`status`.
 
@@ -163,9 +161,18 @@ Global plugin installation is not currently supported—each repository maintain
 
 → See :doc:`custom_plugins` for how plugins are structured and how to write one.
 
-Integration with Constellation
+Integration With Constellation
 ------------------------------
 
 FAE complements *Constellation*, the OLCF data publishing platform. Constellation publishes and describes datasets as a whole. A dataset published there can include its ``.fae`` directory, and anyone who downloads that directory can search the metadata of the individual files with ``fae <path> find``, in the terms of the dataset's own scientific domain, before downloading the data itself.
 
 → See :doc:`publishing` for publishing a dataset with its metadata and searching a downloaded one, and :doc:`about` for how FAE and Constellation fit together.
+
+See Also
+--------
+
+* :doc:`about`: the project and its goals
+* :doc:`architecture`: the design decisions behind these concepts, and what
+  FAE guarantees
+* :doc:`basic_usage`: the metadata commands in use
+* :doc:`../api/configuration`: the complete directory layout and file formats

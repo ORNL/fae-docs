@@ -3,6 +3,9 @@ About
 
 FAE (File Attribute Extensions) is a lightweight, Python-based command-line tool and background daemon for managing file metadata on POSIX filesystems. Developed at the Oak Ridge Leadership Computing Facility (OLCF), FAE addresses gaps in existing data management systems by providing local metadata management without network dependencies and automated metadata tracking for dynamic datasets.
 
+Get started: :doc:`installation`, then :doc:`quickstart`. Planned work:
+:doc:`roadmap`.
+
 The Name
 --------
 
@@ -53,3 +56,11 @@ Integration
 -----------
 
 FAE is designed to complement *Constellation*, the OLCF data publishing platform for curated datasets. Constellation publishes and describes datasets as a whole; it does not provide search over the domain-specific metadata of the individual files inside a dataset. FAE fills that gap: the keys and values recorded for each file, whether set by hand or extracted by a plugin, can be searched with ``fae <path> find`` using the terms of the user's own scientific domain. See :doc:`publishing` for publishing a dataset's ``.fae`` directory and searching one you have downloaded.
+
+See Also
+--------
+
+* :doc:`concepts`: the ideas FAE is built on
+* :doc:`hpc`: FAE on shared and parallel filesystems
+* :doc:`publishing`: publishing a dataset with its metadata
+* :doc:`roadmap`: planned features

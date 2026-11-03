@@ -5,23 +5,32 @@ A plugin extracts metadata from a file automatically. ``fae <path> ingest``
 finds the installed plugin that handles a file, runs it, and stores what it
 returns as the file's metadata, alongside anything you set by hand.
 
-Plugins are installed **per repository**: each repository has its own set,
-and a nested repository does not use its parent's (see :doc:`subrepos`).
+Full syntax and options: :doc:`../api/plugin/index` and
+:doc:`../api/ingest/index`.
 
-.. Examples on this page marked "captured" were run by hand against FAE
-   3.7, because the test suite does not record them yet; the rest are
-   test-suite snippets. Captured paths are shown as /path/to/project.
+.. Examples on this page not taken from a test are verified by hand against the release these docs describe; pending
+   test-suite snippets. Hand-written
+   paths are shown as /path/to/project.
+
+How Plugins Work
+----------------
+
+* **Plugins are installed per repository**: each repository has its own set,
+  and a nested repository does not use its parent's (see :doc:`subrepos`).
+* **Each user approves a plugin before it runs** for them, and the approval
+  is tied to the plugin's exact content (see `Trusting Plugins`_).
+* **Each user has their own Python environment** for each plugin, built from
+  its ``requirements.txt`` (see `Each Plugin's Python Environment`_).
+* **Ingest owns the keys a plugin writes**, and re-ingesting replaces them
+  (see `How Ingest Stores Metadata`_).
 
 Installing and Listing Plugins
 ------------------------------
 
-Install a plugin from inside the repository that will use it:
+Install a plugin from inside the repository that will use it. Here the
+NWChem plugin is installed from a directory beside the repository:
 
-.. code-block:: console
-
-   $ fae plugin install ../src/linecount
-   linecount: unverifiable: plugin.json declares no remote
-   Installed plugin linecount   0.1.0
+.. include:: ../api/snippets/plugin_ingest/test_19_5.rst
 
 ``fae plugin install`` accepts:
 
@@ -58,19 +67,15 @@ A newer version installs without asking.
 
 List what is installed:
 
-.. code-block:: console
-
-   $ fae plugin ls
-   Plugins:
-    - linecount : 0.1.0   environment: ok   trust: trusted   cf5106a2b4bc
+.. include:: ../api/snippets/plugin_ingest/test_19_6.rst
 
 ``environment`` says whether the plugin's Python environment is built and
 usable; ``trust`` and the hash are explained below.
 
-``fae plugin`` has three subcommands: ``ls``, ``install`` and ``trust``.
-There is no command to remove a plugin.
+``fae plugin`` has three subcommands: ``ls``, ``install`` and ``trust`` (see
+:doc:`../api/plugin/index`). There is no command to remove a plugin.
 
-Each plugin's Python environment
+Each Plugin's Python Environment
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Installing a plugin builds a private Python environment for it from its
@@ -99,32 +104,17 @@ is:
   trusted, even if its version number did not change.
 
 ``fae plugin install`` trusts what it installs. ``fae plugin ls`` shows each
-plugin's state for you:
+plugin's state for you: ``trusted``, ``untrusted`` (someone else installed it)
+or ``changed`` (its files changed since you approved it); see
+:ref:`plugin-trust-states`.
 
-``trusted``
-   You approved this exact content.
-``untrusted``
-   Someone else installed it, and you have not approved it.
-``changed``
-   You approved it, but its files have changed since.
-
-**When a plugin is not trusted, ingest skips the files it would handle.** At
-a terminal, ingest first shows you the plugin and asks whether to trust it.
-Without a terminal, as in a batch job, it skips them and says how to approve
-it:
-
-.. code-block:: console
-
-   $ fae run2.log ingest
-   0 files matched for ingestion; 0 parallel ingestion workers; execution mode: one-shot.
-   ERROR linecount 0.1.0 in /path/to/project is not trusted on your account (content 34525ab064ec) -- 1 target not ingested.
-     Review and approve it with:  cd /path/to/project && fae plugin trust linecount
-   ERROR nothing was ingested: all 1 file(s) failed.
+**When a plugin is not trusted, ingest skips the files it would handle**
+(see `Ingest Skips Files: Plugin Not Trusted`_).
 
 ``fae plugin trust NAME`` shows what you are approving: where the plugin is,
 every file in it with its size, exactly what pip will install, and, if you
 approved an earlier version, which files changed. At a terminal it then asks
-``Trust linecount 0.1.0 (34525ab064ec) on your account? [y/N]``; the default
+``Trust linecount 0.1.0 (<hash>) on your account? [y/N]``; the default
 is no. Without a terminal it shows the same review and refuses, so that
 nothing is approved by accident; add ``--yes`` to approve:
 
@@ -132,10 +122,10 @@ nothing is approved by accident; add ``--yes`` to approve:
 
    $ fae plugin trust linecount --yes
    linecount 0.1.0   (not trusted on your account)
-     content    blake3:34525ab064ec711c9f2c2caebf541299a83802dc59ef2703ae8cd6f63256b60e
+     content    blake3:<hash>
      location   /path/to/project/.fae/plugins/ingest/linecount
-     files      3, 645 bytes
-       446  bin/plugin.py
+     files      3, 630 bytes
+       431  bin/plugin.py
        199  plugin.json
          0  requirements.txt
      requirements.txt   what pip will install, in full:
@@ -143,7 +133,7 @@ nothing is approved by accident; add ``--yes`` to approve:
      SOURCE     none declared in plugin.json
      unverifiable: plugin.json declares no remote
      A match proves only that this copy is what that URL serves; it is worth what you know of the URL.
-   Trusted linecount 0.1.0 (34525ab064ec).
+   Trusted linecount 0.1.0 (<hash>).
      Next, build its environment:  cd /path/to/project && fae plugin install
 
 ``fae plugin trust --all`` reviews every installed plugin at once.
@@ -187,7 +177,7 @@ Ingest one file, several, or a whole tree with ``-r``:
    - /path/to/project/run1.log using linecount plugin
 
    $ fae . -r ingest
-   2 files matched for ingestion; 2 parallel ingestion workers; execution mode: one-shot.
+   2 files matched for ingestion; <n> parallel ingestion workers; execution mode: one-shot.
    Files and Directories Ingested:
    - /path/to/project/run2.log using linecount plugin
 
@@ -196,7 +186,7 @@ Ingest one file, several, or a whole tree with ``-r``:
 A file whose metadata the plugin reproduces exactly is left alone and counted
 as **up to date**. The plugin still runs on it.
 
-Which plugin handles a file
+Which Plugin Handles a File
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Each plugin's ``plugin.json`` says which files it handles (see
@@ -212,9 +202,7 @@ Each plugin's ``plugin.json`` says which files it handles (see
 If more than one plugin is still left, the **first by name** is used, and
 ingest says so:
 
-.. code-block:: text
-
-   INFO .ex is claimed by another_ex and my_example; chose another_ex (first by name). Name one explicitly with --use.
+.. include:: ../api/snippets/plugin_ingest/test_11_8.rst
 
 .. warning::
 
@@ -222,22 +210,10 @@ ingest says so:
    plugin ingest uses for them, including for files already ingested. Name
    the plugin with ``--use`` when it matters.
 
-A file you name that no plugin handles is a warning, and nothing is
-ingested. With ``-r``, such files are counted instead:
+A file that no plugin handles is not ingested (see
+`A File Is Not Ingested: No Plugin Handles It`_).
 
-.. code-block:: console
-
-   $ fae notes.md ingest
-   0 files matched for ingestion; 0 parallel ingestion workers; execution mode: one-shot.
-   WARNING /path/to/project/notes.md: no ingest plugin in /path/to/project matches this file.
-     Name one explicitly with --use <plugin>, or see `fae plugin ls`.
-
-   $ fae . -r ingest
-   ...
-   Skipped, no plugin claims these extensions:
-     .md              1 file
-
-Choosing the plugin: ``--use``
+Choosing the Plugin: ``--use``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``--use NAME`` runs the named plugin whatever the file is called. It can also
@@ -248,7 +224,7 @@ version does not satisfy it, nothing runs:
 
 .. include:: ../api/snippets/plugin_ingest/test_2_7a.rst
 
-Metadata from another file: ``--from``
+Metadata From Another File: ``--from``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``--from FILE`` runs the plugin on ``FILE`` and stores the result on the path
@@ -263,62 +239,12 @@ The plugin is chosen by ``FILE``'s name, unless you add ``--use``. ``FILE``
 itself gains no metadata. ``--from`` can be repeated; metadata from several
 inputs is combined key by key, the later input winning.
 
-Checking first: ``--dry-run``
+Checking First: ``--dry-run``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``--dry-run`` runs the plugins, writes nothing, and shows which keys would be
 added, replaced, removed or left alone, and the document that would result
 (``--json`` prints the same as JSON).
-
-How ingest stores metadata
---------------------------
-
-A plugin's keys are stored at the **top level** of the file's document,
-exactly as if you had set them by hand, and are searched the same way. Each
-plugin declares the top-level keys it writes (its ``provides``), and FAE
-records that it **owns** them.
-
-**Re-ingesting replaces what the plugin owns, and keeps the rest.**
-
-* Each key the plugin writes replaces the whole of that key's value; nothing
-  is merged into it.
-* A key the plugin wrote before and no longer writes is removed.
-* Keys you set yourself, and keys other plugins own, are kept.
-
-Changing a key a plugin owns is allowed, but ingest will put it back, and
-``set``, ``rm`` and ``edit`` say so:
-
-.. code-block:: console
-
-   $ fae run1.log set 'linecount.lines=99'
-   INFO 'linecount' was written by linecount 0.1.0; running ingest will replace your value.
-   $ fae run1.log rm linecount
-   INFO 'linecount' was written by linecount 0.1.0; running ingest will restore it.
-
-**Ingest never silently overwrites a key it does not own.** If a key the
-plugin writes already holds a value you set, or one another plugin wrote,
-ingest stops for that file. ``--force`` replaces it:
-
-.. code-block:: console
-
-   $ fae hand.log set 'linecount="mine"'
-   $ fae hand.log ingest
-   1 file matched for ingestion; 1 parallel ingestion worker; execution mode: one-shot.
-   ERROR /path/to/project/hand.log: 'linecount' was not written by linecount; ingesting would replace it.
-     Re-run with --force to replace it.
-   ERROR nothing was ingested: all 1 file(s) failed.
-
-**A new major version of a plugin is refused** over metadata an older major
-version wrote (``1.2.0`` to ``1.3.0`` is fine; ``1.x`` to ``2.0.0`` is not),
-because its keys may mean something different. ``--upgrade`` replaces it:
-
-.. include:: ../api/snippets/plugin_ingest/test_4_14.rst
-
-.. note::
-
-   **Check the messages, not only the exit status.** Ingest exits with an
-   error only when **no** file was ingested. If some files fail and others
-   succeed, it reports each failure and exits ``0``.
 
 Writing a Plugin
 ----------------
@@ -358,7 +284,6 @@ metadata as **one JSON object** on standard output:
    import json
    import sys
 
-
    def main(argv=None):
        argv = sys.argv if argv is None else argv
        path = argv[1]
@@ -370,7 +295,6 @@ metadata as **one JSON object** on standard output:
        }
        print(json.dumps({"linecount": metadata}))
        return 0
-
 
    if __name__ == "__main__":
        sys.exit(main())
@@ -397,7 +321,7 @@ declared:
    $ fae . -r find 'linecount.lines > 3'
    run1.log
 
-The rules a plugin must follow
+The Rules a Plugin Must Follow
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 * **It is a Python program at** ``bin/plugin.py``. FAE runs it with the
@@ -441,7 +365,7 @@ They are installed into the plugin's environment when the plugin is
 installed (see `Each plugin's Python environment`_), and shown in full to
 anyone approving it.
 
-Faster start-up: warm fork
+Faster Start-Up: Warm Fork
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 By default each file starts a new Python process (``execution mode:
@@ -463,7 +387,7 @@ settings of common numerical libraries (``OMP_NUM_THREADS``,
 default to ``1`` unless you set them. Writing ``main(argv)`` as in the
 example above makes a plugin work either way.
 
-How many plugins run at once
+How Many Plugins Run at Once
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Ingest runs up to ``FAE_CONCURRENCY`` plugin processes at once (the
@@ -482,20 +406,7 @@ to plugins with a TOML file instead of per-command options (see
 :ref:`plugin-configuration` for every field and :doc:`../api/ingest/index`
 for these features.
 
-Limits
-------
-
-* **No time or output limit.** A plugin that hangs makes ingest hang, and its
-  output is held in memory.
-* **No sandbox.** A plugin runs as you, with your environment, your files and
-  your network access. Trust only plugins you have reviewed.
-* **A broken plugin can stop a whole run.** A plugin with no
-  ``bin/plugin.py`` installs without complaint, but ``fae . -r ingest`` then
-  fails, including for files other plugins handle.
-* **A file that does not exist is still passed to the plugin**, so the error
-  you see is the plugin's own.
-
-Example: the NWChem Plugin
+Example: The NWChem Plugin
 --------------------------
 
 The NWChem plugin, ``fae_nwchem``, reads NWChem input decks (``.nw``) and
@@ -509,3 +420,127 @@ through installing and using it. Its metadata is searched under that key:
 A plugin that uses a machine-learning model works the same way: load the
 model in ``main``, from a path relative to ``__file__``, classify the file,
 and print the result under the plugin's key.
+
+How Ingest Stores Metadata
+--------------------------
+
+A plugin's keys are stored at the **top level** of the file's document,
+exactly as if you had set them by hand, and are searched the same way. Each
+plugin declares the top-level keys it writes (its ``provides``), and FAE
+records that it **owns** them.
+
+**Re-ingesting replaces what the plugin owns, and keeps the rest.**
+
+* Each key the plugin writes replaces the whole of that key's value; nothing
+  is merged into it.
+* A key the plugin wrote before and no longer writes is removed.
+* Keys you set yourself, and keys other plugins own, are kept.
+
+Changing a key a plugin owns is allowed, but ingest will put it back, and
+``set``, ``rm`` and ``edit`` say so:
+
+.. code-block:: console
+
+   $ fae run1.log set 'linecount.lines=99'
+   INFO 'linecount' was written by linecount 0.1.0; running ingest will replace your value.
+   $ fae run1.log rm linecount
+   INFO run1.log: no metadata left, no longer tracked
+   INFO 'linecount' was written by linecount 0.1.0; running ingest will restore it.
+
+**Ingest never silently overwrites a key it does not own.** If a key the
+plugin writes already holds a value you set, or one another plugin wrote,
+ingest stops for that file; ``--force`` replaces it (see
+`Ingest Refuses to Replace a Key`_).
+
+**A new major version of a plugin is refused** over metadata an older major
+version wrote (``1.2.0`` to ``1.3.0`` is fine; ``1.x`` to ``2.0.0`` is not),
+because its keys may mean something different. ``--upgrade`` replaces it:
+
+.. include:: ../api/snippets/plugin_ingest/test_4_14.rst
+
+.. warning::
+
+   **Check the messages, not only the exit status.** Ingest exits with an
+   error only when **no** file was ingested. If some files fail and others
+   succeed, it reports each failure and exits ``0``.
+
+Troubleshooting
+---------------
+
+Ingest Skips Files: Plugin Not Trusted
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**When a plugin is not trusted, ingest skips the files it would handle.** At
+a terminal, ingest first shows you the plugin and asks whether to trust it.
+Without a terminal, as in a batch job, it skips them and says how to approve
+it:
+
+.. code-block:: console
+
+   $ fae run2.log ingest
+   0 files matched for ingestion; 0 parallel ingestion workers; execution mode: one-shot.
+   ERROR linecount 0.1.0 in /path/to/project is not trusted on your account (content <hash>) -- 1 target not ingested.
+     Review and approve it with:  cd /path/to/project && fae plugin trust linecount
+   ERROR nothing was ingested: all 1 file(s) failed.
+
+A File Is Not Ingested: No Plugin Handles It
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A file you name that no plugin handles is a warning, and nothing is
+ingested. With ``-r``, such files are counted instead:
+
+.. code-block:: console
+
+   $ fae notes.md ingest
+   0 files matched for ingestion; 0 parallel ingestion workers; execution mode: one-shot.
+   WARNING /path/to/project/notes.md: no ingest plugin in /path/to/project matches this file.
+     Name one explicitly with --use <plugin>, or see `fae plugin ls`.
+
+   $ fae . -r ingest
+   ...
+   Skipped, no plugin claims these extensions:
+     .md              1 file
+
+Ingest Refuses to Replace a Key
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Ingest never silently overwrites a key it does not own.** If a key the
+plugin writes already holds a value you set, or one another plugin wrote,
+ingest stops for that file. ``--force`` replaces it:
+
+.. code-block:: console
+
+   $ fae hand.log set 'linecount="mine"'
+   $ fae hand.log ingest
+   1 file matched for ingestion; 1 parallel ingestion worker; execution mode: one-shot.
+   ERROR /path/to/project/hand.log: 'linecount' was not written by linecount; ingesting would replace it.
+     Re-run with --force to replace it.
+   ERROR nothing was ingested: all 1 file(s) failed.
+
+.. _plugin-limitations:
+
+Limitations
+-----------
+
+* **No time or output limit.** A plugin that hangs makes ingest hang, and its
+  output is held in memory.
+* **No sandbox.** A plugin runs as you, with your environment, your files and
+  your network access. Trust only plugins you have reviewed.
+* **A broken plugin can stop a whole run.** A plugin with no
+  ``bin/plugin.py`` installs without complaint, but ``fae . -r ingest`` then
+  fails, including for files other plugins handle.
+* **A file that does not exist is still passed to the plugin**, so the error
+  you see is the plugin's own.
+* **No global installation.** Plugins are installed per repository only,
+  in ``.fae/plugins/ingest/<name>/``; a plugin cannot be installed once and
+  shared across repositories.
+
+See Also
+--------
+
+* :doc:`../api/plugin/index`: ``fae plugin`` syntax, options and trust states
+* :doc:`../api/ingest/index`: ``ingest`` options, directory plugins, the CPU
+  budget and plans
+* :doc:`ingest_plans`: routing files to plugins with a plan
+* :ref:`plugin-configuration`: every ``plugin.json`` field
+* :doc:`quickstart`: installing and using the NWChem plugin
