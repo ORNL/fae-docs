@@ -129,7 +129,9 @@ Guarantees
        users can continue.
    * - Concurrent use
      - Several users writing to the same file's metadata at the same time
-       get no errors and no corrupted metadata.
+       get no errors and no corrupted metadata, provided the filesystem's
+       locks work across the machines they write from (see
+       :ref:`locking-across-nodes`).
    * - Sharing
      - In a shared repository, everyone in the group can read and write all
        of the metadata, including file paths and content hashes. Users

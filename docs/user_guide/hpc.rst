@@ -23,31 +23,71 @@ holds a separate lock and log for each.
 
 **Starting at boot.** ``fae setup`` installs a single ``@reboot`` entry in
 your crontab (re-running it does not add another, and other cron jobs are
-left alone). Run ``fae setup`` on each node you use. Where user crontabs are
-not allowed, rely on lazy start or the job-script pattern below.
+left alone). Crontabs are kept per node, so run ``fae setup`` on each node you
+use. Where user crontabs are not allowed, setup warns and carries on; rely on
+lazy start or the job-script pattern below.
 
-**Lazy start.** Every metadata command starts a daemon if none is running,
-or replaces one running an older version. If that fails, the command prints
-a warning and still runs. Set ``FAE_DAEMON_AUTOSTART=0`` to turn lazy start
-off.
+**Lazy start.** ``fae <path> set``, ``get``, ``rm``, ``edit``, ``find`` and
+``ingest``, and ``fae init``, start a daemon if none is running on the node,
+or replace one running an older version. If that fails, the command prints a
+warning and still runs. ``fae status`` never starts one. To turn lazy start
+off everywhere, set it in your user config file, which every node shares
+through your home directory:
+
+.. code-block:: json
+
+   {"daemon": {"autostart": false}}
+
+or set ``FAE_DAEMON_AUTOSTART=0`` in the environment. See :doc:`daemon`.
 
 **In batch jobs.** Start the daemon at the beginning of a job that moves
 files, and stop it at the end. ``fae daemon start`` is safe to call when a
 daemon is already running: it leaves a healthy, current daemon alone.
+``fae setup`` must have been run once (on any node) beforehand.
 
 .. code-block:: bash
 
    #!/bin/bash
    #SBATCH ...
    fae daemon start          # ensure this node's daemon is running
-   cd /project/pheonix
+   cd /project/phoenix
    mv raw/run_042.h5 processed/
    fae daemon stop           # optional: stop it when the job ends
 
 **Large trees.** The daemon uses one inotify watch per directory. On very
 large trees this can reach the Linux per-user limit
 (``fs.inotify.max_user_watches``), which is a kernel setting your system
-administrator controls.
+administrator controls. Directories it cannot watch are named in the daemon
+log, and moves in them are not followed.
+
+**Your repository list is shared by every node.** ``fae daemon prune``
+removes the entries of repositories that no longer exist *on the node you run
+it on*, for every node. Run it from a node that can see all your
+repositories, and take care with repositories under node-local directories
+such as ``/tmp`` (see :doc:`daemon`).
+
+Batch jobs
+----------
+
+A batch job has no terminal, which changes three things:
+
+* **Plugins you have not approved are skipped.** Ingest cannot ask whether to
+  trust a plugin, so it skips the files of any plugin you have not approved
+  and exits ``1`` if nothing was ingested. Approve plugins beforehand, on a
+  login node, with ``fae plugin trust`` (see :doc:`custom_plugins`).
+* **Give** ``set`` **an empty standard input** in job scripts and loops:
+  ``fae "$f" set 'k=v' < /dev/null``, or pipe the paths to ``fae - set``. ``set``
+  reads all of standard input when it is not a terminal, so in a ``while read``
+  loop it swallows the rest of the list, and where standard input is left open
+  it waits (see :ref:`pipelines`).
+* **Prompts are skipped or refused.** ``fae share set`` goes ahead without
+  asking. ``fae plugin install`` over an installed plugin cancels, and
+  ``fae daemon prune`` refuses, unless given ``--yes``.
+
+**Ingest uses the CPUs you give it.** ``FAE_CONCURRENCY`` is the number of
+plugin processes ingest runs at once. Set it to what the job reserved, for
+example ``FAE_CONCURRENCY=$SLURM_CPUS_PER_TASK fae . -r ingest``; plugins are
+told their share (see :doc:`../api/ingest/index`).
 
 Shared project spaces
 ---------------------
@@ -75,16 +115,88 @@ machine and is not committed to git, and a clone's files get your umask. Run
 ``fae share set <group>`` in a fresh clone or copy to share it, or ``fae
 share set --private`` to keep it to yourself (see :ref:`versioning-with-git`).
 
+**Every member runs fae init once.** The list of repositories a daemon
+watches is per user, so each member of the group runs ``fae init`` in the
+repository's root, once, to add it to their own list (see :doc:`concepts`).
+
+.. _locking-across-nodes:
+
+Locking across nodes
+--------------------
+
+FAE keeps simultaneous writers from damaging each other's changes with
+``flock`` locks on small files inside ``.fae``. **On a shared filesystem
+those locks protect writers on different nodes only if the filesystem honours
+them across nodes.** On a mount where locks are enforced only within each
+node, every single-node use works, but two nodes writing the same repository
+at the same time can lose changes. FAE cannot tell these mounts apart, and
+does not warn.
+
+**Lustre.** The client mount option decides it, and it is set per client
+node:
+
+* ``flock``: locks are coherent across the cluster. Required for using one
+  repository from several nodes at once.
+* ``localflock``: locks work, but only within each node. **Not safe** for
+  writing from several nodes.
+* neither (``noflock``, the default): locks fail with "Function not
+  implemented", and FAE commands that write report an error.
+
+Check on each node you use:
+
+.. code-block:: console
+
+   $ grep lustre /proc/mounts
+
+**NFS.** The Linux NFS client implements ``flock`` with the NFS lock
+protocol, so locks are coherent across nodes when locking works on the mount.
+Mounts with ``nolock``, or with ``local_lock=flock`` or ``local_lock=all``,
+keep locks within the node, with the same risk as ``localflock``.
+
+**To test a mount directly**, hold a lock on one node and try to take it on
+another:
+
+.. code-block:: console
+
+   node1$ flock -x /project/phoenix/locktest -c 'sleep 30'
+   node2$ flock -n -x /project/phoenix/locktest -c 'echo ACQUIRED' || echo BLOCKED
+
+``BLOCKED`` means locks are coherent across nodes. ``ACQUIRED`` means they are
+not: write to a repository from one node at a time, or ask your system
+administrators about the mount options. Some sites choose ``localflock`` on
+purpose, to reduce load on the filesystem.
+
 Locking and simultaneous writers
 --------------------------------
 
 Several users, on several nodes, can change metadata in the same repository
-at the same time. If another writer changes a file's metadata while you save,
-FAE re-reads it and applies your change on top, so both changes land; if it
-cannot get a turn after several retries it exits ``75`` without saving
-anything, and the command is safe to re-run. A ``fae`` process killed while
-holding a lock never leaves metadata half-written, and other users can
-continue. See :doc:`architecture`.
+at the same time, on a filesystem whose locks work across nodes (see
+`Locking across nodes`_). ``set``, ``rm`` and ``ingest`` wait for each other,
+so both changes land; ``edit`` never overwrites a change made while you were
+editing. A ``fae`` process killed while holding a lock never leaves metadata
+half-written, and other users can continue. See :doc:`architecture`.
+
+Home directory quotas
+---------------------
+
+Home directories on HPC systems are often small. Two things FAE keeps there
+can grow:
+
+* **Plugin environments.** Each plugin's Python environment is kept in your
+  global state directory, ``~/.fae-global/plugins``. Set ``FAE_PLUGIN_STORE``
+  to keep them on a larger filesystem, for example a project or scratch area
+  that every node you ingest from can reach.
+* **The daemon log**, which is rotated at 10 MiB with two old copies, per
+  node.
+
+``FAE_GLOBAL_STATE_ROOT`` moves the whole global state directory. Use one
+global state directory for each machine, and the same one for the daemon and
+your commands (see :doc:`daemon`).
+
+**Tab completion names the fae it was set up with, by full path.** Install
+FAE at a path every node you work on can reach, such as your home directory,
+or completion stops working on nodes that cannot see it (see
+:doc:`completion`).
 
 Keeping load on the metadata server low
 ---------------------------------------
@@ -109,7 +221,9 @@ What has been tested
 --------------------
 
 The multi-user test suite (``fae_test_suite/tests/shared``) drives two real
-user accounts against one repository. Its most recent recorded runs:
+user accounts against one repository. Its most recent recorded runs are
+listed below. They predate FAE |release|; treat them as a record of what has
+been tried, not as a result for this version.
 
 .. list-table::
    :header-rows: 1

@@ -65,11 +65,11 @@ cannot write to. For using a shared repository across many nodes, see
    shown. For that reason FAE refuses to record a file that the group could
    not read on its own (see `Files the group cannot read`_).
 
-Example: Bob and Susan in the pheonix project
+Example: Bob and Susan in the phoenix project
 ---------------------------------------------
 
 Bob and Susan are both members of the ``avengers`` group. Their project space
-is ``/project/pheonix``, prepared the usual way: owned by ``avengers``, mode
+is ``/project/phoenix``, prepared the usual way: owned by ``avengers``, mode
 ``2770``.
 
 **Bob creates the repository.** Because the directory is prepared for
@@ -77,7 +77,7 @@ sharing, ``fae init`` records a shared policy with no further steps:
 
 .. code-block:: console
 
-   bob$ cd /project/pheonix
+   bob$ cd /project/phoenix
    bob$ fae init
    bob$ fae share status          # reports: shared with avengers
 
@@ -90,7 +90,7 @@ and the hashes of files she edits are not updated.
 
 .. code-block:: console
 
-   susan$ cd /project/pheonix
+   susan$ cd /project/phoenix
    susan$ fae init
 
 **Both work with the same metadata.** Each sees what the other wrote:
@@ -123,7 +123,7 @@ group, and nothing in the repository changes:
      This repository is shared with the group 'avengers', and you are
      not a member of it.
 
-     repository:   /project/pheonix/.fae
+     repository:   /project/phoenix/.fae
      your groups:  ...
 
      Ask an administrator to add you to 'avengers', then try again.

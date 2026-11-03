@@ -115,7 +115,7 @@ Concurrency
 
 FAE coordinates access to the ``.fae`` directory with advisory ``flock(2)`` locks on ``.lock`` files kept beside the files they protect. Every ``fae`` command and the daemon take these locks, so several FAE processes can work on the same repository at once. A program that writes to ``.fae`` without going through ``fae`` does not take them, and can conflict with FAE.
 
-Whether ``flock`` locks are honoured across machines depends on the filesystem; see :doc:`hpc`.
+Whether ``flock`` locks are honoured across machines depends on the filesystem and how it is mounted. On a Lustre mount with ``localflock``, or an NFS mount with ``nolock``, they are not, and writers on different nodes can lose each other's changes; see :ref:`locking-across-nodes`.
 
 Metadata Queries
 ----------------
