@@ -1,9 +1,11 @@
 Quickstart
 ==========
 
-A first repository, one step at a time: create it, attach metadata by hand
-and with a plugin, search it, and check it. Each step links to the page that
-covers it in full.
+This quickstart walks through the basics of working with an FAE repository.
+You’ll create a repository, add metadata manually and with a plugin, search
+that metadata, and check the repository status. Each step includes a link to
+the full documentation for that topic. It assumes FAE is already installed; if
+not, start with the Installation guide.
 
 It assumes FAE is installed (see :doc:`installation`).
 
@@ -40,9 +42,8 @@ NWChem input files in this directory, ``water.nw`` and ``methane.nw``. More:
 Setting Metadata
 ----------------
 
-Assign metadata to a file with ``set``, one key and its value per command.
-Put the whole assignment in single quotes, so the shell passes it to FAE
-unchanged:
+Use set to attach metadata to a file. You can set a single key-value pair, pass
+a complete JSON object directly, or load metadata from a .json file.
 
 .. include:: ../api/snippets/plugin_ingest/test_19_2.rst
 
@@ -63,9 +64,14 @@ More: :ref:`getting-metadata`.
 Extracting Metadata With a Plugin
 ---------------------------------
 
-Plugins extract metadata from files automatically. They are installed per
-repository, from inside it. Here, the NWChem plugin is cloned next to the
-project directory:
+Plugins extract metadata from files automatically. If you regularly extract the
+same metadata from a standard file format, you can use a community plugin or
+write your own. Plugins are installed per repository, not globally. When you
+run fae plugin install, FAE looks for the closest .fae directory from your
+current location and installs the plugin into that repository, so run the
+command from somewhere inside the repository you want to use. 
+
+Here, we start by cloning the NWChem plugin next to the project directory:
 
 .. code-block:: console
 
@@ -97,9 +103,11 @@ More, including ingesting one file, trusting plugins and writing your own:
 Finding Files
 -------------
 
-Search metadata with ``find``. It prints the path of every file whose metadata
-matches the query. Quote the query in single quotes, and put ``-r`` before
-``find`` to search everything under the path:
+Use find to search by metadata. It prints the path of each matching file. You
+can write the query with or without quotes, though quotes are often convenient
+for more complex expressions. Tab completion can help you explore available
+keys and values as you build the query. Put -r before find to search
+recursively under a path.
 
 .. include:: ../api/snippets/plugin_ingest/test_19_10.rst
 
