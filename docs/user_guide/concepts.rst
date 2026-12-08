@@ -159,55 +159,123 @@ The background daemon is optional. FAE's core features (setting, viewing, editin
 Concurrency
 -----------
 
-FAE coordinates access to the ``.fae`` directory with advisory ``flock(2)`` locks on ``.lock`` files kept beside the files they protect. Every ``fae`` command and the daemon take these locks, so several FAE processes can work on the same repository at once. A program that writes to ``.fae`` without going through ``fae`` does not take them, and can conflict with FAE.
+FAE is designed so that multiple fae commands, and the daemon, can safely use
+the same repository at the same time. In normal use, this means you can run FAE
+commands without worrying that they will interfere with each other.
 
-Whether ``flock`` locks are honoured across machines depends on the filesystem and how it is mounted. On a Lustre mount with ``localflock``, or an NFS mount with ``nolock``, they are not, and writers on different nodes can lose each other's changes; see :ref:`locking-across-nodes`.
+Problems can happen if some other program writes directly to the .fae directory
+instead of going through fae, because FAE cannot coordinate with tools that
+bypass it.
+
+If your repository is on a shared filesystem, protection may also depend on how
+that filesystem is configured. On some mounts, such as Lustre with localflock
+or NFS with nolock, coordination does not work reliably across different
+machines. In that case, changes made from different nodes can overwrite each
+other. See :ref:`locking-across-nodes`.
 
 Metadata Queries
 ----------------
 
-FAE supports complex queries over metadata using a jq like syntax:
+FAE supports queries over metadata using a syntax modelled on jq paths:
 
 .. code-block:: console
 
    $ fae . -r find 'model.convergence < 1.0e-4 and scf.method == "b3lyp"'
 
+A query is a condition on a file's metadata, and ``find`` prints every file
+that satisfies it, once. If you know jq or Python, the path notation and
+comparisons will look familiar, but FAE is a smaller language and does not
+copy jq or Python everywhere. The differences are listed under
+:ref:`query-differences` below.
+
 **Query features:**
 
-- Dot and bracket notation for nested keys (``model.parameters.basis``, ``runs[0].status``); the leading dot is optional
+- Dot and bracket notation for nested keys (``model.parameters.basis``,
+  ``runs[0].status``); the leading dot is optional. Negative indexes count
+  from the end (``runs[-1].status``) and slices are supported (``runs[1:3]``).
+- A bare key tests that the key exists (``temperature``), with no comparison
+  needed.
 - ``[]`` to match when any element of a list satisfies a condition (``runs[].status == "failed"``)
 - Comparison operators: ``==``, ``!=``, ``<``, ``<=``, ``>``, ``>=``
 - Logical operators ``and`` and ``or``; there is no ``not`` operator yet (see :doc:`../api/find/index`)
 - Parentheses for grouping
-- Named bindings, which tie several conditions to the same list element: ``people[p].age > 30 and people[p].role == "PI"`` matches only when one person satisfies both
+- Named bindings, which tie several conditions to the same list element:
+  ``people[p].age > 30 and people[p].role == "PI"`` matches only when one
+  person satisfies both. With plain ``[]``, each condition may be satisfied by
+  a different person.
+
+**Where FAE differs from jq and Python:**
+
+- **Arrays are never entered implicitly.** A plain path steps through objects
+  only, so ``a.b`` does not match ``{"a": [{"b": 1}]}``. Write ``a[].b`` to
+  look at every element or ``a[0].b`` to pick one. jq and Python raise an
+  error here; FAE reports no match.
+- **Missing data is not an error.** A missing key, an out-of-range index or a
+  key on a non-object is simply "no match", where Python raises an exception.
+- **Comparisons do not cross types.** ``<`` and ``>`` compare numbers only
+  with numbers, so a string value never satisfies ``> 10`` (jq would order a
+  string above every number).
+- **A file matches once.** ``find`` returns each path once however many list
+  elements satisfy the query, so you never need jq's ``select(any(...))`` to
+  avoid duplicates.
+- **Queries select files, not values.** There are no pipes, arithmetic or
+  functions. Use ``fae <path> get`` to read values.
+- **Quote your query.** ``<`` and ``>`` are shell redirects, and ``[]``, ``*``
+  and ``()`` have shell meanings too; wrap the query in single quotes.
 
 **Key caching**: FAE records the metadata keys you use, enabling tab completion. Consistent key naming improves both discoverability and query effectiveness.
 
 **Offline search**: ``find`` reads only the ``.fae`` directory, never the data files, so it works even when the data files are not on the local filesystem. This enables a workflow where users download only the ``.fae`` repository from a large published dataset, query it locally to identify files of interest, and selectively download only what they need.
 
-.. note::
+.k note::
 
    Because ``find`` never checks the data files, it prints every path whose metadata matches, including paths whose files are not on disk. If you need only files that exist, check the results before using them; ``fae status`` lists tracked files that are missing.
 
 Plugin Architecture
 -------------------
 
-FAE supports modular plugins for domain-specific metadata extraction. Plugins are installed per repository, in ``.fae/plugins/ingest/<name>/``. A plugin is a program that reads a file and returns metadata as JSON, so the architecture can support many kinds of extraction, for example:
-
-- Parsing parameters from domain-specific file formats, such as simulation input decks
-- Recording the context a file was produced in
-- Classifying files, potentially with machine-learning models
+**Why plugins exist.** Scientific data files often contain metadata that is
+useful for searching. It may be embedded in the file format itself, or
+recorded in the input script that produced the file, such as a simulation
+input deck. These files usually follow a standardised format, so the values
+can be read reliably, but extracting them and entering them manually with
+``fae <path> set`` is tedious and error-prone across large collections of
+files. The plugin system automates this extraction. A plugin knows how to
+read one kind of file and returns its contents as metadata. Each plugin
+declares which files and directories it handles, by file name, extension, or
+the names of the files directly inside a directory, so that ``ingest`` can
+select the appropriate plugin for each file.
 
 .. code-block:: console
 
    $ fae plugin install <path-to-plugin>
    $ fae *.nw -r ingest
 
-Each plugin runs in a Python environment built from the plugin's ``requirements.txt`` and kept in your global state directory, not in the repository. Its ``plugin.json`` manifest names the plugin, its version, the metadata keys it provides, and the files it handles. A plugin runs only once you have approved its exact content: installing it approves it, and a plugin someone else installed must be reviewed with ``fae plugin trust`` first.
+**Why plugins are modular and local to the repository.** Each repository
+carries its own set of plugins, and no plugin is installed globally. This
+design supports scientific reproducibility. The code that produced a
+repository's metadata travels with the repository, so anyone who uses it can
+inspect how each value was extracted, and FAE records which plugin and
+version wrote each key. A plugin is a program that reads a file and prints
+metadata as JSON, so the same architecture supports many kinds of extraction,
+for example:
 
-Global plugin installation is not currently supported—each repository maintains its own plugin set.
+- Parsing parameters from domain-specific file formats, such as simulation
+  input decks
+- Recording the context in which a file was produced
 
-→ See :doc:`custom_plugins` for how plugins are structured and how to write one.
+**How plugins are run.** A plugin never runs inside FAE's own process.
+``ingest`` starts each plugin as a separate process that receives a file path
+and returns JSON, and it runs many of these at once, so a large collection of
+files is processed in parallel. A plugin therefore needs no knowledge of FAE
+or of concurrency: it reads one file and prints its result.
+
+Because a plugin is code that runs with the permissions of the user who runs
+it, each user must approve a plugin before it runs for them.
+
+→ See :doc:`custom_plugins` for installing, trusting and using plugins and
+for writing one, including how many plugins run at once, and :doc:`hpc` for
+setting the CPU budget in batch jobs.
 
 Integration With Constellation
 ------------------------------
