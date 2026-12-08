@@ -1,9 +1,10 @@
 Core Concepts
 =============
 
-The ideas FAE is built on: metadata kept beside your data rather than inside
-it, how files are tracked, and how the repository, daemon, queries and
-plugins fit together.
+Before using FAE in depth, it helps to understand the basic model it is built
+on. This section explains how FAE stores and tracks metadata, how repository
+state is organized, what the daemon is responsible for, and how querying and
+plugins support common workflows.
 
 Background on the project and its goals: :doc:`about`. The commands:
 :doc:`../api/cli_reference`.
@@ -11,7 +12,11 @@ Background on the project and its goals: :doc:`about`. The commands:
 Decoupled Metadata
 ------------------
 
-Traditional metadata tools (ExifTool, eyeD3, kid3-cli) embed metadata within files. FAE stores metadata separately in a ``.fae`` directory alongside your data.
+Traditional approaches embed metadata within files: as attributes in
+self-describing formats such as HDF5, netCDF, and FITS (written with tools like
+h5py, NCO, or Astropy), or as tags written by format-specific editors such as
+ExifTool. FAE stores metadata separately in a .fae directory alongside your
+data.
 
 **Why decouple metadata from files?**
 
@@ -24,29 +29,55 @@ Traditional metadata tools (ExifTool, eyeD3, kid3-cli) embed metadata within fil
 
 **Tradeoffs to understand:**
 
-- Metadata does not travel with files automatically when copied outside a FAE repository
-- Orphaned metadata can occur if files are moved while the daemon isn't running, or moved outside the repository (detected by ``fae status``)
+- Metadata belongs to a path, not to file contents. A copy, even within the
+  repository, starts with no metadata, and a file written over a tracked path,
+  such as rerun output with the same name, keeps the old file's metadata
+  without warning
+- Metadata does not travel with files copied outside a FAE repository unless
+  the .fae directory goes with them
+- Orphaned metadata can occur if files are moved on a machine where your daemon
+  isn't running, or moved outside the repository (detected by ``fae status``)
+- find searches only stored metadata, so it can return paths of files that have
+  been deleted or were never downloaded
+- Safe concurrent writes from several nodes require a filesystem whose locks
+  work across nodes (see Locking Across Nodes)
+- Sharing a repository gives the whole group read and write access to all of
+  its metadata, including file paths and content hashes
 
 Repository Structure
 --------------------
 
-FAE keeps state in two places: a ``.fae`` directory in each repository, and a global state directory for each user.
+FAE keeps state in two places: a ``.fae`` directory in each repository, and a
+global state directory for each user.
 
 **Local Repository** (``.fae/``)
 
 Created by ``fae init`` at the top of each directory tree where you want to track metadata. It holds:
 
-- The **mapping** from each tracked path to the internal UUID its metadata is stored under
-- The **metadata** itself, in two stores: your documents, and FAE's own record of each file (content hash, inode, modification time, which plugins ingested it). Both stores, like the mapping, are *sharded*: each JSON file holds the entries of many tracked files, so the number of files under ``.fae`` grows far more slowly than the number of files tracked.
-- **Caches** that speed up tab completion and ``find``. They are derived from the metadata and can be rebuilt at any time.
+- The **mapping**, which is how FAE finds a file's metadata. It records each
+  tracked file's path and the internal ID its metadata is saved under, so
+  FAE can translate ``data/run1.h5`` to that file's metadata.
+- **Your metadata**: the keys and values you set, and those extracted by
+  plugins.
+- **FAE's records** of each tracked file: its content hash, inode,
+  modification time, and which plugins ingested it. FAE uses these to
+  recognize a file after it moves, and you never edit them directly.
+- **Caches** that speed up tab completion and ``find``. They are derived from
+  the metadata and can be rebuilt at any time.
 - **Installed plugins**, each with its own virtual environment
-- **Repository settings**: ``config.json``, which is shared with everyone who uses the repository, and ``local.json``, which stays with this copy
+- **Repository settings**: ``config.json``, which is shared with everyone who
+  uses the repository, and ``local.json``, which stays with this copy
 
-``fae init`` also writes a ``.gitignore`` that excludes everything machine-local or derived, so the ``.fae`` directory can be versioned with git; see :ref:`versioning-with-git`.
+``fae init`` also writes a ``.gitignore`` that excludes everything
+machine-local or derived, so the ``.fae`` directory can be versioned with git;
+see :ref:`versioning-with-git`.
 
 **Global State** (``~/.fae-global/``)
 
-Each user has one global state directory, outside any repository. FAE refuses to use one that belongs to another user or that other users can write to. It holds:
+``~/.fae-global`` belongs to you alone. It is "global" only in the sense that
+it applies across all of your repositories, not across users: every user has
+their own, and FAE refuses to use one that belongs to another user or that
+other users can write to. It lives outside any repository and holds:
 
 - ``repositories.json``: every repository you have run ``fae init`` on. These are the repositories your daemon watches. FAE also uses it to find nested repositories (see :doc:`subrepos`).
 - ``config.json``: your user settings (see :doc:`../api/configuration`)
@@ -56,8 +87,11 @@ Set ``FAE_GLOBAL_STATE_ROOT`` to keep it somewhere other than your home director
 
 .. important::
 
-   **Working in a repository someone else created.** The list of repositories
-   is per user, so a shared ``.fae`` that a colleague created is not on yours.
+   **Run fae init in any repository someone else created.** Until you do,
+   your daemon does not watch it, so files you move or rename there lose
+   their metadata, which stays behind at the old path. ``set``, ``get``
+   and ``find`` keep working, so nothing warns you this is happening.
+
    Run ``fae init`` once in the repository's root:
 
    .. code-block:: console
@@ -65,39 +99,53 @@ Set ``FAE_GLOBAL_STATE_ROOT`` to keep it somewhere other than your home director
       $ cd /project/phoenix
       $ fae init
 
-   On an existing ``.fae``, ``fae init`` changes no metadata and keeps the
-   repository's sharing policy; it only adds the repository to your list.
-   Until you do, ``set``, ``get`` and ``find`` still work, but your daemon
-   does not watch the repository: files you move, rename or delete there keep
-   their metadata at the old path, and the hashes of files you edit are not
-   updated. ``fae status`` shows whether the daemon is watching it, and
-   ``fae status --rehash`` brings the hashes of files edited in the meantime
-   up to date. See :doc:`sharing`.
+   On an existing repository this changes no metadata and keeps its sharing
+   policy. It only adds the repository to your own list of repositories,
+   which is what your daemon watches. Each user has their own list, so a
+   colleague creating the repository does not add it to yours.
 
-Both tiers use human-readable formats (JSON, plain text) that can be inspected without FAE tooling. Change metadata only through ``fae`` commands, though: editing a shard by hand bypasses FAE's locking and can affect every entry in that shard.
+   If you have already worked there without it, ``fae status`` shows any
+   orphaned metadata and whether the daemon is watching the repository, and
+   ``fae status --rehash`` updates the stored hashes of files you edited in
+   the meantime. See :doc:`sharing`.
+
+
+Both ``~/.fae-global`` and each repository's ``.fae`` directory contents are
+stored as human-readable files (JSON and plain text), so you can inspect them
+without FAE. Change the metadata in ``.fae`` only through ``fae`` commands,
+though.  Avoid editing its JSON files by hand bypasses FAE's locking, and because
+each file holds the entries for many tracked files, one mistake can make the
+metadata of all of them unreadable. 
 
 → See :doc:`../api/configuration` for the complete directory layout and file formats.
 
-File Identification and Tracking
---------------------------------
+File and Directory Identification and Tracking
+----------------------------------------------
 
-FAE associates metadata with files using UUIDs stored in the mapping. How files are identified depends on context:
+FAE associates metadata with files and directories using UUIDs stored in the
+mapping. A directory can carry its own metadata, just as a file can, and is
+tracked the same way. How files and directories are identified depends on
+context:
 
-**For stationary files**: Identification is based on relative path within the FAE repository.
+**For stationary files and directories:** Identification is based on relative
+path within the FAE repository.
 
-**For moved files**: The background daemon, when it is running, recognises the file at its new path by inode, content hash or name. See :ref:`move-matching` for the full rules.
+**For moved files and directories:** The background daemon, when it is
+running, recognises an item at its new path and carries its metadata across,
+including the metadata of everything inside a moved directory. See
+:ref:`how-moves-are-matched` for the rules.
 
-**When files are modified**: Changing a file's contents does not affect its metadata association. The daemon, if it is running, updates the content hash FAE stores for the file.
+**When files are modified:** Editing a file never breaks its metadata.
+Metadata is looked up by path, so ``fae <path>`` returns the same metadata
+after an edit as before, with or without a daemon. Only FAE's stored
+fingerprint of the file (its content hash and modification time) can go out of
+date, and only a running daemon keeps it current.
 
-.. note::
-
-   The stored content hash is kept up to date only by a running daemon. If a file is changed while no daemon is watching the repository, its stored hash keeps describing the old contents; ``fae <path> set``, ``ingest`` and a plain ``fae status`` do not refresh it. The hash is how a moved file is recognised, by the daemon and by ``fae status`` when it suggests where an orphaned file may have moved ("identical content"), so a stale hash can make a move go unrecognised.
-
-   To bring every hash up to date, run:
-
-   .. include:: ../api/snippets/mv/test_28_1.rst
-
-   ``--rehash`` reads every tracked file on disk in full, so it takes as long as reading all of your data. It updates only FAE's own records; your metadata is never changed. See :doc:`status`.
+That matters only if the file is later moved without a daemon watching, when
+FAE may not recognise the move. See :ref:`how-moves-are-matched` and
+:ref:`metadata-did-not-follow` (the troubleshooting entry), and run
+``fae status --rehash`` to refresh every fingerprint (it reads all of your
+data and never changes your metadata).
 
 Background Daemon
 -----------------

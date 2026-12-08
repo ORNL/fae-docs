@@ -1,6 +1,12 @@
 Ingest Plans
 ============
 
+For a complete, minimal extractor, see :doc:`custom_plugins`: the XYZ atoms
+plugin prints ``{"atoms": {"elements": ["H", "O"], "count": 3}}``.
+Ingest parses that printed JSON and applies ``atoms`` to the target's
+metadata. A plan changes which plugin receives which files and arguments;
+it uses the same JSON output interface.
+
 An **ingest plan** is a TOML file that tells ``fae <path> ingest`` which
 plugins to run on which paths, with which settings, and where to store what
 they extract. Plans are for datasets with a known format and layout, such as a

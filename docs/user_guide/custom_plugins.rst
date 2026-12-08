@@ -28,7 +28,9 @@ Installing and Listing Plugins
 ------------------------------
 
 Install a plugin from inside the repository that will use it. Here the
-NWChem plugin is installed from a directory beside the repository:
+NWChem plugin is installed from a directory beside the repository. Its
+quickstart excerpts are from a previous run; that group was skipped in the
+latest suite run:
 
 .. include:: ../api/snippets/plugin_ingest/test_19_5.rst
 
@@ -160,9 +162,32 @@ nothing is approved by accident; add ``--yes`` to approve:
 recording an approval. It is meant for automated environments such as CI,
 where the plugins are known; do not set it in an interactive shell.
 
-A plugin that other users can write to (it, or a directory above it, is
-world-writable) could be changed by anyone, so approving or installing it
-needs ``--allow-world-writable`` as well.
+Why Approval Must Be Explicit on a Shared System
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Bob may install a plugin in a shared repository, but that does not authorize
+it to run as Sally. Running it gives the program Sally's filesystem and
+network access, including access outside the shared project. A malicious
+plugin could read her private files, modify data or send information away.
+Dependencies installed while building its environment can also execute code.
+Sally must review the source and requirements, run ``fae plugin trust NAME``,
+then run ``fae plugin install`` to build her environment. Installation from a
+source is itself an approval by the installing user; joining a repository
+is not.
+
+If Bob edits an installed plugin, its content hash changes and Sally's old
+approval no longer authorizes it. Review the changes before approving again.
+FAE executes a private copy of approved content, but approval does not sandbox
+that code or prove it is safe.
+
+Avoid world-writable plugin files and parent directories. An unrelated user
+could edit the code or replace a file via a writable parent, turning Sally's
+next review into approval of someone else's program. FAE requires
+``--allow-world-writable`` in addition to approval or installation for such
+paths. This override accepts the exposure; it does not secure the source.
+Keep plugins in a directory controlled by trusted project members and limit
+who can change them. ``FAE_PLUGIN_TRUST=all`` bypasses the individual review
+that protects Sally in this scenario.
 
 Ingesting Files
 ---------------
@@ -249,77 +274,92 @@ added, replaced, removed or left alone, and the document that would result
 Writing a Plugin
 ----------------
 
-A plugin is a directory:
+This minimal plugin reads an XYZ coordinate file and reports the element
+symbols it contains. It uses only Python's standard library. It assumes a
+valid XYZ file: an atom count, a comment line, then one atom per line.
+
+Create this directory beside your data repository:
 
 .. code-block:: text
 
-   linecount/
-   ├── plugin.json          # required: name, version, and the keys it writes
-   ├── bin/
-   │   └── plugin.py        # required: the program ingest runs
-   └── requirements.txt     # optional: Python packages it needs
+   atoms/
+   ├── plugin.json
+   └── bin/
+       └── plugin.py
 
-``plugin.json`` names the plugin, the top-level keys it writes, and the files
-it handles:
+``plugin.json`` declares which files it handles and which top-level metadata
+key it may write:
 
 .. code-block:: json
 
    {
-     "name": "linecount",
+     "name": "atoms",
      "version": "0.1.0",
-     "provides": ["linecount"],
-     "description": "Counts the lines and bytes of a text file",
-     "file_rules": {
-       "supported_extensions": [".log"]
-     }
+     "provides": ["atoms"],
+     "description": "Lists element symbols in an XYZ coordinate file",
+     "file_rules": {"supported_extensions": [".xyz"]}
    }
 
-``bin/plugin.py`` reads the file named by its first argument and prints its
-metadata as **one JSON object** on standard output:
+``bin/plugin.py`` reads the supplied path and prints JSON to standard output:
 
 .. code-block:: python
-
-   """Example FAE plugin: count the lines and bytes of a text file."""
 
    import json
    import sys
 
    def main(argv=None):
        argv = sys.argv if argv is None else argv
-       path = argv[1]
-       with open(path, "rb") as f:
-           data = f.read()
-       metadata = {
-           "lines": data.count(b"\n"),
-           "bytes": len(data),
-       }
-       print(json.dumps({"linecount": metadata}))
+       with open(argv[1], encoding="utf-8") as source:
+           count = int(source.readline())
+           source.readline()  # XYZ comment
+           symbols = [source.readline().split()[0] for _ in range(count)]
+       print(json.dumps({"atoms": {"elements": sorted(set(symbols)),
+                                   "count": count}}))
        return 0
 
    if __name__ == "__main__":
        sys.exit(main())
 
-Run it by hand to check it before installing:
+For ``water.xyz`` containing:
+
+.. code-block:: text
+
+   3
+   water molecule
+   O 0.000 0.000 0.000
+   H 0.758 0.000 0.504
+   H -0.758 0.000 0.504
+
+running the program directly prints:
 
 .. code-block:: console
 
-   $ python3 linecount/bin/plugin.py run1.log
-   {"linecount": {"lines": 4, "bytes": 25}}
+   $ python3 ../atoms/bin/plugin.py water.xyz
+   {"atoms": {"elements": ["H", "O"], "count": 3}}
 
-Once installed and ingested, the metadata is under the key the plugin
-declared:
+From an initialized repository, install it, ingest the molecule, then read
+the stored key:
 
 .. code-block:: console
 
-   $ fae run1.log get
+   $ fae plugin install ../atoms
+   $ fae water.xyz ingest
+   $ fae water.xyz get atoms
    {
-       "linecount": {
-           "lines": 4,
-           "bytes": 25
-       }
+       "elements": [
+           "H",
+           "O"
+       ],
+       "count": 3
    }
-   $ fae . -r find 'linecount.lines > 3'
-   run1.log
+
+FAE captures the program's printed JSON, checks that it is an object and that
+its top-level keys are declared in ``provides``, then stores those keys on
+``water.xyz``. The plugin never opens ``.fae`` or calls a FAE API. It can be
+tested independently because printing JSON is the interface. Keep debug
+messages off standard output: extra text prevents JSON parsing. A failed
+process does not contribute metadata. Re-ingesting replaces the keys this
+plugin owns; manually set keys remain subject to the conflict rules below.
 
 The Rules a Plugin Must Follow
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -76,24 +76,32 @@ Packaging
 ---------
 
 Include the ``.fae`` directory with the data, or publish it on its own as a
-small metadata package:
+small metadata package. Use the exclusions below for either archive; add
+``data/ README.md`` to the archive inputs when distributing the data too.
+
+Include ``.fae/fae-cache.*`` in the published package. A ready-built cache
+speeds up searches and completion, especially for a metadata-only download,
+and saves readers from having to rebuild it. Before packaging, finish all
+metadata changes and run ``fae cache build``. Package a stable repository:
+stop writers while building the cache and making the archive.
+
+Exclude machine-local state, locks and plugin environments instead:
 
 .. code-block:: console
 
-   $ tar -cf my_dataset.tar data/ README.md .fae/
-   $ tar -cf my_dataset_metadata.tar .fae/
-
-Leave out what ``.fae/.gitignore`` lists. Those files are derived from the
-rest or belong to your machine, and FAE ignores or rebuilds them on the
-reader's side:
-
-.. code-block:: console
-
+   $ fae cache build
    $ tar -cf my_dataset_metadata.tar \
-         --exclude='.fae/fae-cache.*' --exclude='*.lock' \
+         --exclude='*.lock' \
          --exclude='.fae/watch_token*' --exclude='.fae/local.json' \
          --exclude='.fae/plugins/ingest/*/venv' \
          .fae/
+
+A cache is derived data, not the authoritative metadata. FAE checks its
+freshness; a transfer or later metadata change can invalidate it. In that
+case readers can still search the JSON metadata and rebuild the cache for
+faster subsequent searches. Including it avoids an unnecessary rebuild when
+the downloaded cache remains usable. Git's ignore rules serve a different
+purpose from a publication archive; do not use them to exclude the cache.
 
 Installed plugins (``.fae/plugins/ingest/``) are included. Readers who want
 to ingest with them must review and approve them first (see

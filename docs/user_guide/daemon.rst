@@ -124,20 +124,53 @@ A filesystem reports most moves as a single rename. A move between
 filesystems arrives as a deletion followed by a creation, and the daemon has
 to recognise that the new file is the old one. It uses, in this order:
 
-- **The file's identity**: its device and inode, checked against its
-  creation or modification time so that a reused inode is not mistaken for
-  the same file.
-- **Its content hash** (BLAKE3), for files with content. The new file must
-  appear within about 8 seconds of the old one disappearing.
-- **For directories, a hash of the names of their direct children.** Adding,
-  removing or renaming a direct child changes it; editing file contents or
-  anything deeper inside does not.
-- **The name**, for empty files and empty directories, which have no content
-  to hash (see Limitations_).
+- **The file's identity:** its device and inode. This match does not use the
+  content hash, so a plain rename is recognised even when the stored hash is
+  out of date. Because the kernel reuses freed inodes, a matching inode is
+  accepted only if it is the same file: the birth time must match where the
+  filesystem reports one, and otherwise the modification time must equal the
+  one FAE recorded. A different birth time or modification time means a new
+  file, and the metadata is not moved.
+- **Its content hash (BLAKE3)**, for files with content, when the inode does
+  not match (a copy followed by a delete, or a move to another filesystem).
+  The new file must appear within about 8 seconds of the old one disappearing.
+- **For directories, a hash of the names of their direct children**, within
+  the same window. Files and subdirectories both count; contents are never
+  read. Adding, removing or renaming a direct child changes it; editing file
+  contents or anything deeper does not.
+- **The name,** for empty files and empty directories, which have no content
+  to hash. The new path must appear within a fraction of a second of the
+  delete (see Limitations_).
 
-Each stored hash records the algorithm that produced it. A hash made with a
-different algorithm is "not comparable" and is not used for matching, rather
-than being a false mismatch.
+Equal content or an equal name is not enough on its own. When both paths have
+filesystem identities on the same device and they are known to be different
+files, the pairing is refused. Deleting one file and creating an identical
+file elsewhere does not transfer the deleted file's metadata to an unrelated
+file. A new name for a file that still exists under its old name (a hard link)
+is never a move.
+
+When any check refuses a match, FAE does nothing rather than guess. The
+metadata stays at the old path as an orphan, and ``fae status`` lists it with
+any candidate new locations.
+
+**Stale fingerprints.** A file's stored hash and modification time are kept
+current only by a running daemon. A file edited while none was running keeps
+its old values (a directory's hash goes stale the same way when entries are
+added, removed or renamed). Looking up metadata at the file's current path is
+unaffected. If the file is later moved:
+
+* On a filesystem that reports birth times, a plain rename is still
+  recognised by its inode.
+* Where birth times are unavailable, the stale modification time makes the
+  daemon treat the inode as reused, and the move is refused.
+* A move that needs the hash (a copy-and-delete or a cross-filesystem move)
+  finds nothing, and ``fae status`` reports no "identical content" match for
+  the orphan.
+
+``fae status --rehash`` refreshes the hash, modification time and identity
+FAE has recorded for every tracked file on disk. Run it before such a move,
+not after: once the move has been missed, the record is orphaned and
+``--rehash`` does not visit it.
 
 Starting and Stopping
 ---------------------

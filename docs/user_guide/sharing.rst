@@ -112,10 +112,10 @@ matter in practice:
   that no longer matches what is on disk is reported and treated as unshared
   until it is repaired, never assumed to still be in force.
 
-Example: Bob and Susan in the Phoenix Project
+Example: Bob and Sally in the Phoenix Project
 ---------------------------------------------
 
-Bob and Susan are both members of the ``avengers`` group. Their project space
+Bob and Sally are both members of the ``avengers`` group. Their project space
 is ``/project/phoenix``, prepared the usual way: owned by ``avengers``, mode
 ``2770``.
 
@@ -128,17 +128,17 @@ sharing, ``fae init`` records a shared policy with no further steps:
    bob$ fae init
    bob$ fae share status          # reports: shared with avengers
 
-**Susan joins.** She runs ``fae init`` in the same directory. This does not
+**Sally joins.** She runs ``fae init`` in the same directory. This does not
 re-create or change the repository, or its sharing policy; it adds the
-repository to Susan's own list of repositories. Every member needs to do this
-once: without it, ``set``, ``get`` and ``find`` still work, but Susan's daemon
+repository to Sally's own list of repositories. Every member needs to do this
+once: without it, ``set``, ``get`` and ``find`` still work, but Sally's daemon
 does not watch the repository, so files she moves there lose their metadata
 and the hashes of files she edits are not updated.
 
 .. code-block:: console
 
-   susan$ cd /project/phoenix
-   susan$ fae init
+   sally$ cd /project/phoenix
+   sally$ fae init
 
 .. note::
 
@@ -150,12 +150,12 @@ and the hashes of files she edits are not updated.
 .. code-block:: console
 
    bob$ fae ./a.txt set 'owner="bob"'
-   susan$ fae ./a.txt get owner
+   sally$ fae ./a.txt get owner
    "bob"
 
-   susan$ fae ./b.txt set 'owner="susan"'
+   sally$ fae ./b.txt set 'owner="sally"'
    bob$ fae ./b.txt get owner
-   "susan"
+   "sally"
 
 .. note::
 
@@ -165,7 +165,7 @@ and the hashes of files she edits are not updated.
 Both can also write to the same file's metadata at the same time; one waits
 for the other, and both changes land (see :doc:`architecture`).
 
-**Each runs their own daemon.** Bob's and Susan's daemons can watch the same
+**Each runs their own daemon.** Bob's and Sally's daemons can watch the same
 repository side by side, and stopping one does not affect the other.
 
 **Someone outside the group is refused.** In a group-only (``2770``)
@@ -190,7 +190,7 @@ refused with ``77``.
 
 **Bob takes the repository private.** ``fae share set --private`` makes
 ``.fae`` owner-only (``0700``) so only Bob can enter it. The group on ``.fae``
-stays ``avengers``; it is the mode that shuts Susan out, and she can no longer
+stays ``avengers``; it is the mode that shuts Sally out, and she can no longer
 read the metadata. She gets the same ``77`` error as an outsider, which says
 she is not a member of ``avengers``, although she is; it is the repository
 that has stopped being shared. Re-sharing restores her access:
@@ -198,9 +198,9 @@ that has stopped being shared. Re-sharing restores her access:
 .. code-block:: console
 
    bob$ fae share set --private
-   susan$ fae ./a.txt get          # fails: the repository is private
+   sally$ fae ./a.txt get          # fails: the repository is private
    bob$ fae share set avengers
-   susan$ fae ./a.txt get          # works again
+   sally$ fae ./a.txt get          # works again
 
 .. note::
 
@@ -208,10 +208,52 @@ that has stopped being shared. Re-sharing restores her access:
    both roles gave the results described.
 
 **A copy or clone is not shared.** The policy is stored per machine and is
-not committed to git. Susan has no access to a fresh clone of the repository
+not committed to git. Sally has no access to a fresh clone of the repository
 until someone runs ``fae share set avengers`` in it. Whoever clones it should
 decide its policy straight away (see `After copying or cloning a
 repository`_).
+
+Example: What Bob's Umask Means for Sally
+-----------------------------------------
+
+Bob wants Sally to edit metadata, while keeping the project hidden from
+users outside ``avengers``. He chooses a shared policy with directories
+``2770`` and files ``0660``. The leading ``2`` sets setgid: new entries inherit
+the directory's group. It does not make Sally the owner of Bob's files.
+Directory read lists names, execute permits traversal, and write with execute
+permits creating, renaming and deleting entries. File read and write control
+reading and changing the file's contents.
+
+* **Bob uses umask 077.** Ordinarily a new file starts as ``0600`` and Sally
+  cannot read it. Under the shared FAE policy, FAE maintains ``0660`` on its
+  metadata files and ``2770`` on directories, so Sally can read and update
+  Bob's metadata despite his restrictive umask.
+* **Sally uses umask 022.** Ordinary files she creates may be readable by
+  everyone. FAE still applies the recorded modes under ``.fae``; outsiders
+  cannot traverse its ``2770`` directories. The policy does not change the
+  permissions of Sally's scientific data outside ``.fae``.
+* **Bob wants Sally to read but not edit.** Group sharing does not provide
+  that role: members get read and write access to all metadata. A ``2775``
+  policy allows outsiders to read, but members still have write access.
+* **Bob makes the repository private.** Mode ``0700`` on ``.fae`` prevents
+  Sally from traversing it, even if she owns some files deeper inside. POSIX
+  checks every directory on the path. Other copies Sally already made remain
+  hers; changing permissions cannot revoke downloaded information.
+* **Bob tries to repair Sally's file modes.** Membership in ``avengers`` lets
+  him write a group-writable file, but does not generally let him ``chmod``
+  a file Sally owns. Sally must repair her entries if FAE reports them during
+  ``fae share set``. Directory write can also permit replacing or deleting a
+  file without owning it, so shared metadata requires mutual trust.
+
+These scenarios describe standard POSIX mode bits. Parent directory access,
+filesystem ACLs and site policies can further affect effective access. An
+umask only removes permissions at creation; it neither changes existing files
+nor grants access through an inaccessible parent directory.
+
+.. note::
+
+   **Unverified example.** These scenarios require two user accounts and the
+   project group's permissions on a shared filesystem.
 
 Managing the Sharing Policy
 ---------------------------
@@ -571,7 +613,7 @@ A Command Fails With Exit Code 77
 
 ``77`` means *you* are not allowed in this repository: you are not a member
 of the group it is shared with, or the repository has been made private by
-its owner (see the Bob and Susan example above). Retrying does not help; ask
+its owner (see the Bob and Sally example above). Retrying does not help; ask
 to be added to the group, or ask the owner to share the repository again.
 
 ``set`` Fails With Exit Code 78

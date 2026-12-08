@@ -42,6 +42,13 @@ through your home directory:
 
 or set ``FAE_DAEMON_AUTOSTART=0`` in the environment. See :doc:`daemon`.
 
+**Site policies.** HPC centres may clear out background services when a
+login session ends, a job finishes, or a node is cleaned up. Check your site's
+policy before relying on a persistent daemon. Run ``fae daemon status`` on
+the node where you will move files, and start it within the permitted job or
+session. Restarting it later cannot recover filesystem events missed while
+it was stopped; check ``fae status`` for orphaned metadata after such a gap.
+
 **In batch jobs.** Start the daemon at the beginning of a job that moves
 files, and stop it at the end. ``fae daemon start`` is safe to call when a
 daemon is already running: it leaves a healthy, current daemon alone.
