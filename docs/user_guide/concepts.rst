@@ -64,7 +64,9 @@ Created by ``fae init`` at the top of each directory tree where you want to trac
   recognize a file after it moves, and you never edit them directly.
 - **Caches** that speed up tab completion and ``find``. They are derived from
   the metadata and can be rebuilt at any time.
-- **Installed plugins**, each with its own virtual environment
+- **Installed plugins**: the plugin code, kept in ``.fae/plugins/``. Each
+  user's Python environments are built from it and kept in users own global
+  state directory, not in the .fae directory (see :doc:`custom_plugins`).
 - **Repository settings**: ``config.json``, which is shared with everyone who
   uses the repository, and ``local.json``, which stays with this copy
 
@@ -82,6 +84,9 @@ other users can write to. It lives outside any repository and holds:
 - ``repositories.json``: every repository you have run ``fae init`` on. These are the repositories your daemon watches. FAE also uses it to find nested repositories (see :doc:`subrepos`).
 - ``config.json``: your user settings (see :doc:`../api/configuration`)
 - The daemon's lock file and log, named after the machine they belong to, once a daemon has run
+- ``plugins/``: your Python environment for each installed plugin
+  (``FAE_PLUGIN_STORE`` moves it)
+- ``plugin_trust.json``: which plugin content you have approved
 
 Set ``FAE_GLOBAL_STATE_ROOT`` to keep it somewhere other than your home directory.
 
@@ -109,13 +114,11 @@ Set ``FAE_GLOBAL_STATE_ROOT`` to keep it somewhere other than your home director
    ``fae status --rehash`` updates the stored hashes of files you edited in
    the meantime. See :doc:`sharing`.
 
-
-Both ``~/.fae-global`` and each repository's ``.fae`` directory contents are
-stored as human-readable files (JSON and plain text), so you can inspect them
-without FAE. Change the metadata in ``.fae`` only through ``fae`` commands,
-though.  Avoid editing its JSON files by hand bypasses FAE's locking, and because
-each file holds the entries for many tracked files, one mistake can make the
-metadata of all of them unreadable. 
+Both ``~/.fae-global`` and each repository's ``.fae`` directory are stored as
+human-readable files (JSON and plain text), so you can inspect them without
+FAE. Change metadata only through ``fae`` commands. Editing the JSON files by
+hand bypasses FAE's locking, and because each file holds the entries for many
+tracked files, one mistake can make the metadata of all of them unreadable.
 
 → See :doc:`../api/configuration` for the complete directory layout and file formats.
 

@@ -1,8 +1,10 @@
 Basic Usage
 ===========
 
-FAE keeps metadata about your files as JSON documents. Six metadata commands
-set, read, remove, edit, search and extract it; this page shows each in use.
+FAE keeps metadata about your files as JSON documents, and six commands work
+with it: ``set``, ``get``, ``rm``, ``edit``, ``find`` and ``ingest``. Together
+they let you add, read, remove, edit, search and extract metadata, and this
+page shows each in use.
 
 Full syntax and options: :doc:`../api/metadata_commands`. New to FAE? Start
 with :doc:`quickstart`.
@@ -14,8 +16,8 @@ Every metadata command has the same shape: the paths come first, then any
 
    $ fae <path>... [-r] <action> [arguments]
 
-The actions are ``set``, ``get``, ``rm``, ``edit``, ``find`` and ``ingest``.
-``-r`` (recursive) must come **before** the action; see
+With any of these commands, ``-r`` (recursive) must come **before** the command
+name; see
 `Where find looks`_.
 
 .. note::
@@ -227,35 +229,52 @@ the details.
 Editing Metadata
 ----------------
 
-``fae <file> edit`` opens the file's metadata in your editor, as JSON.
+For changes that are awkward to make with ``set``, such as restructuring
+nested values or reviewing a whole document at once, ``fae <file> edit`` opens
+the file's metadata in a text editor, as JSON. When you save and close the
+editor, FAE checks that the result is a single valid JSON object and applies
+it.
 
-**Which editor opens.** The first of these that is set:
+**Which editor opens.** FAE does not have an editor of its own. It looks for
+one in the places below, in this order, and uses the first that is set:
 
 #. the ``FAE_REPO_EDITOR`` environment variable;
-#. the ``editor`` setting in your user ``config.json``;
+#. the ``editor`` setting in your user configuration file,
+   ``~/.fae-global/config.json`` (for example ``{"editor": "nano"}``);
 #. the ``VISUAL`` environment variable;
 #. the ``EDITOR`` environment variable;
 #. ``vi``.
 
-The ``editor`` setting is read only from your user configuration, never from
-a repository's ``.fae/config.json``, so a repository you clone cannot choose
-what runs on your machine (see :ref:`settings-precedence`). In the test
-below, each variable names a small test editor that prints its own name:
-
-.. include:: ../api/snippets/edit/test_6_1.rst
+The ``editor`` setting is read only from your own configuration file, never
+from a repository's ``.fae/config.json``, so a repository you clone cannot
+choose what runs on your machine (see :ref:`settings-precedence`).
 
 **When you save and quit:**
 
-* what you saved replaces the file's metadata, provided it is still a JSON
-  object; quitting without saving changes nothing;
-* if what you saved is not a JSON object, it is refused. At a terminal you
-  can fix it or discard it; otherwise ``edit`` exits with an error, and your
-  work is kept in a file the message names;
-* if someone else changed the metadata while you were editing, ``edit``
-  does not overwrite their change. At a terminal it asks whether to apply
-  yours anyway, cancel, or reopen from the current version. Otherwise nothing
-  is saved, your version is kept in a file the message names, and ``edit``
-  exits with an error. ``--force`` applies your version without asking.
+When you save and close the editor:
+
+* If what you saved is a valid JSON object, it replaces the file's metadata.
+  If you quit without saving, nothing changes.
+* If what you saved is not a valid JSON object, nothing is saved. A valid
+  object looks like ``{"key": "value"}``. Neither a syntax mistake, such as a
+  missing comma, nor a different kind of value, such as the list ``[1, 2]``, is
+  accepted. FAE then does one of two things:
+
+  - At a terminal, it tells you what is wrong and asks whether to fix it or
+    discard your changes. If you choose to fix it, the editor reopens on your
+    version. If you choose to discard, the metadata stays as it was.
+  - Without a terminal, such as in a script, it cannot ask. It stops with an
+    error and leaves the metadata as it was. The error gives the path of a
+    file that holds your edit, so your work is not lost.
+* If someone else changed the metadata while you were editing, ``edit`` does
+  not overwrite their change.
+
+  - At a terminal, it asks whether to apply your version anyway, reopen the
+    editor on the current version, or cancel.
+  - Without a terminal, it stops with an error and saves nothing. The error
+    gives the path of a file that holds your version.
+
+  ``--force`` applies your version without asking.
 
 See :doc:`../api/edit/index` for these cases as the tests record them.
 
@@ -269,9 +288,56 @@ file or directory whose metadata matches the query, one per line:
 
 .. include:: ../api/snippets/find/test_1_1.rst
 
-Quote the whole query in single quotes; unquoted, the shell reads ``>`` and
-``<`` as redirection. A search that matches nothing prints nothing and exits
-``0``. See :doc:`../api/find/index` for the full query syntax.
+A search that matches nothing prints nothing and exits ``0``. See
+:doc:`../api/find/index` for the full query syntax.
+
+**Quoting the query.** The shell reads your command line before FAE does, and
+several characters in a query mean something to the shell: ``>`` and ``<``
+redirect, ``[]`` and ``*`` expand to file names, and ``( )`` start a subshell.
+FAE accepts the query unquoted, in single quotes or in double quotes, and
+joins unquoted words with spaces. The three styles differ in how much the
+shell can change before FAE sees the query.
+
+**Unquoted** suits simple queries with no special characters:
+
+.. code-block:: console
+
+   $ fae . find temperature
+   $ fae . find status == converged
+   $ fae . find store.price \> 10
+
+It is the quickest to type, and each word is completed on its own. The costs
+are that every special character needs a backslash (``\>``), a ``[]`` may be
+replaced by a matching file name, and quote marks around a value are removed by
+the shell, so a value containing a space (``name == "Maine Coon"``) is split
+into two words and the query breaks.
+
+**Single quotes** pass the query to FAE exactly as written:
+
+.. code-block:: console
+
+   $ fae . find 'store.book[].price > 10 and store.book[].author == "Jane"'
+
+Nothing inside is changed by the shell, so ``>``, ``[]``, ``( )`` and values
+containing spaces all work, and you can use double quotes for string values
+inside. This is the safest default, and the one to use for anything with
+brackets or comparisons. The one limit is that a single quote cannot appear
+inside the query.
+
+**Double quotes** protect ``>``, ``<``, ``[]`` and ``( )`` too, but the shell
+still replaces variables (``$name``) and some other characters inside them:
+
+.. code-block:: console
+
+   $ fae . find "temperature > $limit"
+   $ fae . find "status == 'converged' and store.book[].price > 10"
+
+Use them when you want the shell to fill in a value, as with ``$limit`` above.
+Inside double quotes, write string values in single quotes (as shown) or bare;
+the query parser accepts both, and this avoids escaping each double quote
+(``\"``). The costs are that variables and backticks are expanded whether you
+meant it or not, and in an interactive bash shell ``!`` can trigger history
+expansion.
 
 Where ``find`` Looks
 ^^^^^^^^^^^^^^^^^^^^
@@ -296,11 +362,6 @@ Add ``-r`` to search everything under a path:
 
 The Order of the Results
 ^^^^^^^^^^^^^^^^^^^^^^^^
-
-Results are not printed in alphabetical order. In a small repository they
-come in the order the files were first given metadata:
-
-.. include:: ../api/snippets/find/test_33_1.rst
 
 The order is the same every time you run the same search, but it can change
 as the repository grows. Pipe the output through ``sort`` if you need it
@@ -389,35 +450,51 @@ Without ``-``, ``set`` still reads a whole JSON document from standard input:
 
 .. warning::
 
-   **set reads standard input even when you give KEY=VALUE.** Whenever
-   standard input is not a terminal, ``fae <path> set KEY=VALUE`` first reads
-   all of it, and only then applies the ``KEY=VALUE``. This has two effects
-   in scripts:
+   **In a script or loop, give each** ``set`` **its own empty input, or use**
+   ``-``. ``set`` can take its metadata from a pipe, so whenever standard input
+   is not a terminal it reads all of it first, even when you also give
+   ``KEY=VALUE``. That causes two problems in scripts.
 
-   * **In a** ``while read`` **loop, set swallows the rest of the list.** Here
-     only ``f1.txt`` is set; the first ``set`` reads the other two lines, and
-     every command exits ``0``:
+   **A** ``while read`` **loop stops after the first file.** The loop and
+   ``set`` share the same input, so ``set`` consumes the lines the loop was
+   about to read:
 
-     .. code-block:: console
+   .. code-block:: console
 
-        $ printf 'f1.txt\nf2.txt\nf3.txt\n' | while read f; do fae "$f" set 'tagged=true'; done
+      $ printf 'f1.txt\nf2.txt\nf3.txt\n' | while read f; do fae "$f" set 'tagged=true'; done
 
-   * **set waits for standard input to close.** Where it is left open, as
-     under some job runners or ``ssh`` without ``-n``, ``set`` does not return
-     until it closes.
+   The loop reads ``f1.txt`` and runs ``set``, which reads and discards
+   ``f2.txt`` and ``f3.txt``. The loop then finds nothing left. Only
+   ``f1.txt`` is tagged, and every command exits ``0``, so nothing reports
+   the two files that were skipped.
 
-   Pipe the paths to ``fae - set`` instead, which reads only paths from
-   standard input:
+   **A** ``set`` **can wait forever.** If standard input is left open, as under
+   some job runners and ``ssh`` without ``-n``, ``set`` does not return until
+   it is closed.
+
+   **What to do instead.** The simplest fix is to give FAE the paths on
+   standard input with ``-`` and no loop. Then standard input carries only the
+   paths, and the metadata comes from the argument:
 
    .. code-block:: console
 
       $ printf 'f1.txt\nf2.txt\nf3.txt\n' | fae - set 'tagged=true'
 
-   .. Verified by hand; pending test-suite snippets.
+   **If you need a loop,** for example to run other commands for each file,
+   add ``< /dev/null`` to the ``set`` command:
 
-   or give each ``set`` in a script an empty standard input:
-   ``fae "$f" set 'tagged=true' < /dev/null``. ``get``, ``rm`` and ``find`` do
-   not read standard input unless you pass ``-``.
+   .. code-block:: console
+
+      $ printf 'f1.txt\nf2.txt\nf3.txt\n' | while read f; do
+      >   fae "$f" set 'tagged=true' < /dev/null
+      > done
+
+   ``/dev/null`` is a special file that is always empty. The ``<``
+   redirects the standard input of that one ``fae`` command, so ``set`` reads
+   from ``/dev/null`` and not from the pipe that carries your list of files.
+   It reads nothing, finishes at once, and then uses ``tagged=true`` from the
+   command line. The pipe is untouched, so on each pass the loop's ``read``
+   takes the next file name, and all three files are tagged.
 
 **ingest** treats piped paths as paths you named, so a file that no plugin
 handles is reported, just as if you had typed it. A ``.`` read from standard

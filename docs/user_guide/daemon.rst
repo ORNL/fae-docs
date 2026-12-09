@@ -163,9 +163,13 @@ unaffected. If the file is later moved:
   recognised by its inode.
 * Where birth times are unavailable, the stale modification time makes the
   daemon treat the inode as reused, and the move is refused.
-* A move that needs the hash (a copy-and-delete or a cross-filesystem move)
-  finds nothing, and ``fae status`` reports no "identical content" match for
-  the orphan.
+* A move that needs the hash is not recognised. In practice that means a move
+  to another filesystem. Moves between filesystems are look like creation and
+  deletion events as opposed to move events. The copy has a different inode, so
+  the two are known to be different files. FAE compares the stored hash with
+  the hash of the file at its new path, and a stale hash describes the old
+  contents, so the two differ. The metadata stays at the old path as an orphan,
+  and ``fae status`` reports no "identical content" match for it.
 
 ``fae status --rehash`` refreshes the hash, modification time and identity
 FAE has recorded for every tracked file on disk. Run it before such a move,
