@@ -1,5 +1,3 @@
-Retrieve all metadata including nested structures
-
 .. code-block:: console
 
    $ fae "get_all_nested.txt" get

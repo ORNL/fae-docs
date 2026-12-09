@@ -1,5 +1,3 @@
-9.4b Hidden file - source cleaned
-
 .. code-block:: console
 
    $ fae repo_a/.hidden_file get; echo "exit=$?"

@@ -1,5 +1,3 @@
-n=1; n+=2 is an error: += is the list operator, not arithmetic
-
 .. code-block:: console
 
    $ fae "append.txt" set 'n+=2'; echo "exit=$?"

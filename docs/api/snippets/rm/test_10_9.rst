@@ -1,5 +1,3 @@
-No recursive rm prints a traceback.
-
 .. code-block:: console
 
    $ cd 'rm_attr_test_dir' && fae nosuch -r rm -y </dev/null; echo "exit=$?"

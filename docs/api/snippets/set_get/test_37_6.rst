@@ -1,5 +1,3 @@
-tags[-1]=z writes the last element
-
 .. code-block:: console
 
    $ fae "lists.txt" set 'tags[-1]=z'

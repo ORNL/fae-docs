@@ -1,5 +1,3 @@
-Every file find matches gets the key; paths go through stdin
-
 .. code-block:: console
 
    $ fae stdin -r find '.status == "failed"' | fae - set retry=true

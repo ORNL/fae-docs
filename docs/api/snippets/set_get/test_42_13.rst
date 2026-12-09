@@ -1,5 +1,3 @@
-No link case prints a traceback.
-
 .. code-block:: console
 
    $ cd 'set_get_test' && fae l.txt ingest --dry-run </dev/null; echo "exit=$?"

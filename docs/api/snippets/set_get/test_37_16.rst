@@ -1,5 +1,3 @@
-'{"sim": {"temp": 310}}' says the same as sim.temp=310
-
 .. code-block:: console
 
    $ fae "documents.txt" set '{"sim": {"temp": 310}}'

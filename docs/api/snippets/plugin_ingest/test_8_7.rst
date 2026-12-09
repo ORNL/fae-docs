@@ -1,5 +1,3 @@
-FAE\_CONCURRENCY=1 must still run a parallel plugin, with FAE\_PLUGIN\_WORKERS=1.
-
 .. code-block:: console
 
    $ cd 'repo' && FAE_CONCURRENCY=1 fae pkgB ingest; echo "exit=$?"

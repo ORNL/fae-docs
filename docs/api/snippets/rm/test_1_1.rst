@@ -1,5 +1,3 @@
-Remove the first element from a simple array using index [0]
-
 .. code-block:: console
 
    $ fae fruits.txt set '.colors=["red", "green", "blue"]'

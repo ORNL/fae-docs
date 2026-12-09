@@ -1,5 +1,3 @@
-Metadata persists after entire project directory removed
-
 .. code-block:: console
 
    $ fae "dir_persist_test" -r find 'type=="source"'

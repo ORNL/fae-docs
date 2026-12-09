@@ -1,5 +1,3 @@
-6.3a Numeric - integer
-
 .. code-block:: console
 
    $ fae repo_b/types.txt get count

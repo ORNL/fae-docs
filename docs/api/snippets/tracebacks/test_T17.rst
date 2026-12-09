@@ -1,5 +1,3 @@
-Status must validate mapping shape before attempting dictionary operations.
-
 .. code-block:: console
 
    $ cd 'mapping-shape' && fae status; echo "exit=$?"

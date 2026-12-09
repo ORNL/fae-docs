@@ -1,5 +1,3 @@
-The message says what was not a list, and where
-
 .. code-block:: console
 
    $ fae "append.txt" set 'n+=2' 2>&1

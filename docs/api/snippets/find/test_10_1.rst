@@ -1,5 +1,3 @@
-Find command without query argument should fail
-
 .. code-block:: console
 
    $ fae 'file1.txt' find; echo "exit=$?"

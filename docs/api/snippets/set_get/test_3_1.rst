@@ -1,5 +1,3 @@
-Set and retrieve boolean true
-
 .. code-block:: console
 
    $ fae "booleans.txt" set 'active=true'

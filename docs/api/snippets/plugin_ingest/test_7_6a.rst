@@ -1,5 +1,3 @@
-Run, expecting exit code 1
-
 .. code-block:: console
 
    $ cd 'repo' && fae obj ingest; echo "exit=$?"

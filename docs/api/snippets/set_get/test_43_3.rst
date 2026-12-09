@@ -1,5 +1,3 @@
-chmod 640 gives the group read access, and the same set is accepted
-
 .. code-block:: console
 
    $ chmod 640 f

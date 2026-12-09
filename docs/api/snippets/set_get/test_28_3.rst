@@ -1,5 +1,3 @@
-Attempt to pipe to non-existent path
-
 .. code-block:: console
 
    $ echo '{"test": 1}' | fae "/nonexistent/path/file.txt" set 2>&1

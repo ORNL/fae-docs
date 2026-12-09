@@ -1,5 +1,3 @@
-set 8 is not a document
-
 .. code-block:: console
 
    $ fae "notobject.txt" set '8'; echo "exit=$?"

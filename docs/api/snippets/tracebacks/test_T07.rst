@@ -1,5 +1,3 @@
-An explicit unknown plugin must produce a concise diagnostic.
-
 .. code-block:: console
 
    $ cd 'actions' && fae ./untracked.txt ingest --use definitely-not-installed; echo "exit=$?"

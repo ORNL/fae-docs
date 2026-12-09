@@ -1,5 +1,3 @@
-Run from a subdirectory, the results are relative to it
-
 .. code-block:: console
 
    $ (cd subdir1 && printf '.\n' | fae - -r find 'price > 1')

@@ -1,5 +1,3 @@
-The second find searches only what the first one matched
-
 .. code-block:: console
 
    $ fae . -r find 'category=="fruit"' | fae - find 'price > 10'

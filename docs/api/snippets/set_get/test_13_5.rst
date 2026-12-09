@@ -1,5 +1,3 @@
-Set and retrieve accented Latin characters
-
 .. code-block:: console
 
    $ fae "unicode.txt" set 'french="café résumé naïve"'

@@ -1,5 +1,3 @@
-tags+=c adds c to the end
-
 .. code-block:: console
 
    $ fae "append.txt" set 'tags+=c'

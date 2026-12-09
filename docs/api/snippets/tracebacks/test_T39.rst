@@ -1,5 +1,3 @@
-A damaged mapping manifest must be refused like a damaged mapping shard, not leak JSONDecodeError.
-
 .. code-block:: console
 
    $ cd 'mapping-manifest' && fae ./input.txt get; echo "exit=$?"

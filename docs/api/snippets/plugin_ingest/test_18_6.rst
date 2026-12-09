@@ -1,5 +1,3 @@
-Run, expecting exit code 0
-
 .. code-block:: console
 
    $ fae . -r ingest --plan plans/dd.toml --dry-run; echo "exit=$?"

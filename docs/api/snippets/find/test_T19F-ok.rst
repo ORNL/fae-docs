@@ -1,5 +1,3 @@
-Run, expecting exit code 0
-
 .. code-block:: console
 
    $ cd 'find_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./file1.txt find 'name == "apple"' 2>/dev/null; echo "exit=$?"

@@ -1,5 +1,3 @@
-17.2b .\_plots.csv has nothing
-
 .. code-block:: console
 
    $ fae repo/site1/._plots.csv get; echo "exit=$?"

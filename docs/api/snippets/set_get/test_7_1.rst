@@ -1,5 +1,3 @@
-Set and retrieve a simple JSON object
-
 .. code-block:: console
 
    $ fae "objects.txt" set '{ "name": "John", "age": 30 }'

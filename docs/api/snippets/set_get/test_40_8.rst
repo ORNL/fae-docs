@@ -1,5 +1,3 @@
-With -, stdin carries the paths, so set without metadata is refused
-
 .. code-block:: console
 
    $ printf 'stdin/c.txt\n' | fae - set; echo "exit=$?"

@@ -1,5 +1,3 @@
-Recursive search finds both existing files and orphaned metadata
-
 .. code-block:: console
 
    $ fae "orphan_test_dir" -r find 'expire_days>=0'

@@ -1,5 +1,3 @@
-The shell turns run\_id="8" into run\_id=8 before fae sees it, so fae stores the number 8
-
 .. code-block:: console
 
    $ fae f set run_id="8"

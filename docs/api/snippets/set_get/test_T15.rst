@@ -1,5 +1,3 @@
-Corrupt mapping JSON must be reported without leaking serializer internals.
-
 .. code-block:: console
 
    $ cd 'case-corrupt-map' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt get; echo "exit=$?"

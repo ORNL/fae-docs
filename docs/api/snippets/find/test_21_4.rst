@@ -1,5 +1,3 @@
-All metadata persists after removing middle of tree
-
 .. code-block:: console
 
    $ fae "deep_nest_test" -r find 'depth>=0'

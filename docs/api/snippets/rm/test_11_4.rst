@@ -1,5 +1,3 @@
-After its last key is removed, the repository no longer maps the file to a uuid
-
 .. code-block:: console
 
    $ fae mapping get last.txt 2>&1; echo "exit=$?"

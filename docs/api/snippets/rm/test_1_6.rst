@@ -1,5 +1,3 @@
-Will remove an item from the array and indexing backwards.
-
 .. code-block:: console
 
    $ fae fruits.txt set '.items=["a", "b", "c", "d"]'

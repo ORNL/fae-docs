@@ -1,5 +1,3 @@
-Removing the only element from an array should leave an empty array
-
 .. code-block:: console
 
    $ fae fruits.txt set '.single=["only"]'

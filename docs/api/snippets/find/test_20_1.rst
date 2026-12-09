@@ -1,5 +1,3 @@
-Recursive find in nested directory structure
-
 .. code-block:: console
 
    $ fae "dir_persist_test" -r find 'project=="alpha"'

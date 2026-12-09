@@ -1,5 +1,3 @@
-An unmatched --from input must be a warning, not PluginManagerInferenceRuntimeException.
-
 .. code-block:: console
 
    $ cd 'actions' && fae ./tracked.txt ingest --from ./source.unknown; echo "exit=$?"

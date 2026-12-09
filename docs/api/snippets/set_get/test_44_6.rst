@@ -1,5 +1,3 @@
-Control: the [] form the cache stores is found
-
 .. code-block:: console
 
    $ FAE_FIND_CACHE=0 fae './*' get '.items[].name'

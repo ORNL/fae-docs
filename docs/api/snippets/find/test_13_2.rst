@@ -1,5 +1,3 @@
-Recursive search combined with AND operator
-
 .. code-block:: console
 
    $ fae "find_test_dir" -r find 'category=="fruit" and price>12'

@@ -1,5 +1,3 @@
-A missing editor must be described without leaking EditException.
-
 .. code-block:: console
 
    $ cd 'actions' && FAE_REPO_EDITOR=definitely-not-an-editor fae ./tracked.txt edit; echo "exit=$?"

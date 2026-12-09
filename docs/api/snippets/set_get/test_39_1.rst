@@ -1,5 +1,3 @@
-Each file in the damaged shard is reported naming the shard and where the parser stopped
-
 .. code-block:: console
 
    $ cd 'case-get' && fae . get x

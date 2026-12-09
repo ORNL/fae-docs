@@ -1,5 +1,3 @@
-Run, expecting exit code 1
-
 .. code-block:: console
 
    $ fae ./pinned.tlog ingest --use 'fae_testplug>=1.0'; echo "exit=$?"

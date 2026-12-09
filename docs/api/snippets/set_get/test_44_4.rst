@@ -1,5 +1,3 @@
-Not just index 0
-
 .. code-block:: console
 
    $ FAE_FIND_CACHE=0 fae './*' get '.arr[1]'

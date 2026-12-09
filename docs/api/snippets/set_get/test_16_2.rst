@@ -1,5 +1,3 @@
-Update single property without affecting others
-
 .. code-block:: console
 
    $ fae "updates.txt" set 'b=20'

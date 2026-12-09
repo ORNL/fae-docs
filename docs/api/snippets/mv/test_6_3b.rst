@@ -1,5 +1,3 @@
-6.3b Numeric - float
-
 .. code-block:: console
 
    $ fae repo_b/types.txt get price

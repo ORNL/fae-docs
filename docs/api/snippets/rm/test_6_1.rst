@@ -1,5 +1,3 @@
-Remove Japanese text from array using index
-
 .. code-block:: console
 
    $ fae fruits.txt set '.langs=["English", "日本語", "中文"]'

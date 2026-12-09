@@ -1,5 +1,3 @@
-The README's worked plan dry-runs without a traceback.
-
 .. code-block:: console
 
    $ cd 'repo' && fae . -r ingest --plan 'plans/uas.toml' --dry-run; echo "exit=$?"

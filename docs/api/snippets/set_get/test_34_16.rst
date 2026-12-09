@@ -1,5 +1,3 @@
-Slicing a non-array value prints nothing and exits NOT\_FOUND (3), consistent with groups 33 and 35
-
 .. code-block:: console
 
    $ fae "slices.txt" set 'meta={"k": "v"}'

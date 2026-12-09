@@ -1,5 +1,3 @@
-9.3b .\_plots.csv was skipped
-
 .. code-block:: console
 
    $ fae repo/site1/._plots.csv get; echo "exit=$?"

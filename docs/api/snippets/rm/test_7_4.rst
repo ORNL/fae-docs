@@ -1,5 +1,3 @@
-Using .array.0 instead of .array[0] should fail with helpful message
-
 .. code-block:: console
 
    $ fae fruits.txt set '.numbers=[1, 2, 3]'

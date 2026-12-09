@@ -1,5 +1,3 @@
-Built after the last write, so get below really uses it
-
 .. code-block:: console
 
    $ fae cache status find

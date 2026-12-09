@@ -1,5 +1,3 @@
-Perform multiple rm operations on the same nested structure
-
 .. code-block:: console
 
    $ fae nested.txt set '.data.items=["a", "b", "c"]'

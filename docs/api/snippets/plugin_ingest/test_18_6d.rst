@@ -1,5 +1,3 @@
-Run, expecting exit code 1
-
 .. code-block:: console
 
    $ fae site/x.csv ingest --plan plans/dd.toml --use fae_csv; echo "exit=$?"

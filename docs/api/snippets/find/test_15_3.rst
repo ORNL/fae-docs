@@ -1,5 +1,3 @@
-All files match when condition is broad enough
-
 .. code-block:: console
 
    $ fae *.txt *.json find 'people[].age>0'

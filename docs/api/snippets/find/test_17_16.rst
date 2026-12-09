@@ -1,5 +1,3 @@
-OR between a binding condition and an unrelated one matches either side
-
 .. code-block:: console
 
    $ fae *.txt *.json find 'people[x].age>40 or name=="carrot"'

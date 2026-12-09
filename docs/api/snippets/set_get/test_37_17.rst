@@ -1,5 +1,3 @@
-'{"sim": {"steps": [9]}}' makes sim.steps [9] and keeps sim.temp
-
 .. code-block:: console
 
    $ fae "documents.txt" set '{"sim": {"steps": [9]}}'

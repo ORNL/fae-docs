@@ -1,5 +1,3 @@
-A query-parser failure in get must not expose MetadataQueryException.
-
 .. code-block:: console
 
    $ cd 'case-get-query' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt get '()'; echo "exit=$?"

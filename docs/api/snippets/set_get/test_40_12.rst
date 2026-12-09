@@ -1,5 +1,3 @@
-The existing stdin document form is unchanged
-
 .. code-block:: console
 
    $ echo '{"doc": 1}' | fae stdin/c.txt set

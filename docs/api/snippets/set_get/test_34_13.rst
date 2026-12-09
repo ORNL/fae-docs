@@ -1,5 +1,3 @@
-Slicing an array of objects returns the whole objects in range
-
 .. code-block:: console
 
    $ fae "slices.txt" set 'people=[{"name": "alice"}, {"name": "bob"}, {"name": "carol"}]'

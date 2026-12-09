@@ -1,5 +1,3 @@
-Nothing to do: a warning on stderr and exit 0
-
 .. code-block:: console
 
    $ printf '' | fae - set k=v; echo "exit=$?"

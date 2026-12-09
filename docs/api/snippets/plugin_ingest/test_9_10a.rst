@@ -1,5 +1,3 @@
-A plan file that does not exist is a refusal, never a traceback.
-
 .. code-block:: console
 
    $ cd 'repo' && fae . -r ingest --plan 'plans/missing.toml'; echo "exit=$?"

@@ -1,5 +1,3 @@
-A subtree plugin printing one object must be refused without a traceback.
-
 .. code-block:: console
 
    $ cd 'repo' && fae obj ingest; echo "exit=$?"

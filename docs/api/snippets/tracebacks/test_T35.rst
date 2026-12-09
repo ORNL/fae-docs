@@ -1,5 +1,3 @@
-A dependency fae imports only when a command needs it (jq, for get) must be reported as missing, never dumped as an import traceback.
-
 .. code-block:: console
 
    $ cd 'import-block' && PYTHONPATH='import-block' fae input.txt get kind; echo "exit=$?"

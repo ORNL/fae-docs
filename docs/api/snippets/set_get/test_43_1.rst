@@ -1,5 +1,3 @@
-The directory is group-owned and setgid, 2770. fae init adopts that: the repository is shared with the group, directories 2770 and files 0660
-
 .. code-block:: console
 
    $ stat -c '%a %G' .

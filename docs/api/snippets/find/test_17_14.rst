@@ -1,5 +1,3 @@
-Binding preserves element context across complex expressions
-
 .. code-block:: console
 
    $ fae *.txt find 'products[p].price>75 and products[p].stock>25'

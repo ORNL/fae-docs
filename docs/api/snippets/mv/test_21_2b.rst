@@ -1,5 +1,3 @@
-21.2b Large file - line\_count preserved
-
 .. code-block:: console
 
    $ fae repo_b/large_content.txt get line_count

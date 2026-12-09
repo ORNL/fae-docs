@@ -1,5 +1,3 @@
-Operand order does not matter
-
 .. code-block:: console
 
    $ fae *.txt *.json find 'name=="carrot" or people[x].age>40'

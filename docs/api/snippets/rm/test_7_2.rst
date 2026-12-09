@@ -1,5 +1,3 @@
-Attempting to remove at index beyond array length should fail
-
 .. code-block:: console
 
    $ fae fruits.txt set '.items=["a", "b"]'

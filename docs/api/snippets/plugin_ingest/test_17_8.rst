@@ -1,5 +1,3 @@
-The README's worked plan runs without a traceback.
-
 .. code-block:: console
 
    $ cd 'repo' && fae . -r ingest --plan 'plans/uas.toml'; echo "exit=$?"

@@ -1,5 +1,3 @@
-18.5b ... and writes nothing on them
-
 .. code-block:: console
 
    $ fae repo/plans/dd.toml get; echo "exit=$?"

@@ -1,5 +1,3 @@
-Run, expecting exit code 1
-
 .. code-block:: console
 
    $ fae ./run.tlog ingest; echo "exit=$?"

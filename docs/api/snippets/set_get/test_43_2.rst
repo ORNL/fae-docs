@@ -1,5 +1,3 @@
-With the repository shared, set refuses to record metadata for a file only its owner can read, and exits 78
-
 .. code-block:: console
 
    $ chmod 600 f

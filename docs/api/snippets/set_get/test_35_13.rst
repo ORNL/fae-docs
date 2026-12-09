@@ -1,5 +1,3 @@
-Same without a KEY: nothing to print, exit 3
-
 .. code-block:: console
 
    $ fae "no_metadata.txt" get; echo "exit=$?"

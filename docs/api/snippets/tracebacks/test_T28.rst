@@ -1,5 +1,3 @@
-A special file in a plugin package must not leak shutil.SpecialFileError.
-
 .. code-block:: console
 
    $ cd 'plugins' && fae plugin install 'special-file-plugin'; echo "exit=$?"

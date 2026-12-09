@@ -1,5 +1,3 @@
-A plan merging many sources runs without a traceback.
-
 .. code-block:: console
 
    $ cd 'repo' && fae . -r ingest --plan 'plans/example5.toml'; echo "exit=$?"

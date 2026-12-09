@@ -1,5 +1,3 @@
-Restructure data using jq
-
 .. code-block:: console
 
    $ fae pipe_extract.txt set '{"person": {"firstName": "John", "lastName": "Doe", "age": 30}}'

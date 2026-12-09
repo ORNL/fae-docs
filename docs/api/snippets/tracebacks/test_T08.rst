@@ -1,5 +1,3 @@
-Ingest must reject an outside target without leaking IngestException.
-
 .. code-block:: console
 
    $ cd 'actions' && fae 'outside/outside.txt' ingest --use working; echo "exit=$?"

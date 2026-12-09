@@ -1,5 +1,3 @@
-No file has the key: exit 3 with no output
-
 .. code-block:: console
 
    $ fae "exit_codes.txt" "other.txt" get nowhere; echo "exit=$?"

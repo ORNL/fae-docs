@@ -1,1 +1,0 @@
-A symbolic link is refused by ingest as by set

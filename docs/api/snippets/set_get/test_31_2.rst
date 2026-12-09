@@ -1,5 +1,3 @@
-Export metadata to backup file
-
 .. code-block:: console
 
    $ fae pipe_backup_src.txt set '{"important": "data", "backup": true}'

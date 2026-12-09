@@ -1,5 +1,3 @@
-A disappearing directory during status must be reported without FileNotFoundError.
-
 .. code-block:: console
 
    $ cd 'scan-race' && PYTHONPATH='scandir-injection' FAE_TEST_SCANDIR_TARGET='scan-race' fae status; echo "exit=$?"

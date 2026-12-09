@@ -1,5 +1,3 @@
-A plan handing its plugins parameters and inputs runs without a traceback.
-
 .. code-block:: console
 
    $ cd 'repo' && fae site -r ingest --plan 'plans/values.toml'; echo "exit=$?"

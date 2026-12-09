@@ -1,5 +1,3 @@
-Remove element from array that is nested inside an object
-
 .. code-block:: console
 
    $ fae arrays.txt set '.team.members=["Alice", "Bob", "Charlie"]'

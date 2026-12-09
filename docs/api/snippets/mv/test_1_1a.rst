@@ -1,5 +1,3 @@
-1.1a Metadata exists in source repo
-
 .. code-block:: console
 
    $ fae repo_a/file1.txt get

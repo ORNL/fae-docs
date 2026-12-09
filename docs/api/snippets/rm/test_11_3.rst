@@ -1,5 +1,3 @@
-With its only key gone the document is empty, and rm says the file is no longer tracked
-
 .. code-block:: console
 
    $ fae last.txt set 'only=1'

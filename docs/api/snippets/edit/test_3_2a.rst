@@ -1,5 +1,3 @@
-3.2a the document is still untouched
-
 .. code-block:: console
 
    $ fae bad.txt get keep

@@ -1,5 +1,3 @@
-Use -r flag to recursively search all files in directory tree
-
 .. code-block:: console
 
    $ fae "find_test_dir" -r find 'category=="fruit"'

@@ -1,5 +1,3 @@
-A plan naming its bases runs without a traceback.
-
 .. code-block:: console
 
    $ cd 'repo' && fae runs -r ingest --plan 'plans/sidecar.toml'; echo "exit=$?"

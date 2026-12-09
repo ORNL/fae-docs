@@ -1,5 +1,3 @@
-Verify all keys are present before deletion tests
-
 .. code-block:: console
 
    $ fae "delete.txt" get

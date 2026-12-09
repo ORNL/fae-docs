@@ -1,5 +1,3 @@
-Store and retrieve document tags
-
 .. code-block:: console
 
    $ fae "document.pdf" get "document"

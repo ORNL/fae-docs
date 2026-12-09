@@ -1,5 +1,3 @@
-Use process substitution to compare outputs
-
 .. code-block:: console
 
    $ fae proc_sub1.txt set '{"key": "value1"}'

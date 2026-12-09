@@ -1,5 +1,3 @@
-A plan that re-routes an ingested file is a refusal, never a traceback.
-
 .. code-block:: console
 
    $ cd 'repo' && fae site -r ingest --plan plans/all_csv.toml; echo "exit=$?"

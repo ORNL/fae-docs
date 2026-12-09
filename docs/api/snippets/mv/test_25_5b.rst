@@ -1,5 +1,3 @@
-25.5b The link has none
-
 .. code-block:: console
 
    $ fae repo_a/h2.txt get; echo "exit=$?"

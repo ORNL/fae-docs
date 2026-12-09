@@ -1,5 +1,3 @@
-Remove a specific key from a deeply nested object
-
 .. code-block:: console
 
    $ fae nested.txt set '.a.b.c.d="value"'

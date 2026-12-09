@@ -1,5 +1,3 @@
-A plugin that exits non-zero after printing records must fail without a traceback.
-
 .. code-block:: console
 
    $ cd 'repo' && fae crash ingest; echo "exit=$?"

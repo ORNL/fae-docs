@@ -1,5 +1,3 @@
-Attempting to remove from a path that doesn't exist should fail
-
 .. code-block:: console
 
    $ fae fruits.txt set '.a.b="value"'

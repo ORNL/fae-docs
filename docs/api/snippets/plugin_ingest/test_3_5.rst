@@ -1,5 +1,3 @@
-Naming a plugin that is not installed must be refused without a traceback.
-
 .. code-block:: console
 
    $ cd 'repo' && fae ./sample.tlog ingest --use fae-does-not-exist; echo "exit=$?"

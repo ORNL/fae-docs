@@ -1,5 +1,3 @@
-Add new property without affecting existing ones
-
 .. code-block:: console
 
    $ fae "updates.txt" set 'd=4'

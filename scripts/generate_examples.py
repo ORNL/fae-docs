@@ -253,9 +253,6 @@ def generate_test_snippet(test_dir: Path, category: str, output_dir: Path) -> Op
 
     rst_lines = []
 
-    if test_info['description']:
-        rst_lines.extend([rst_escape(test_info['description']), ""])
-
     unique_pairs = deduplicate_output_pairs(output_pairs)
 
     for pair in unique_pairs:

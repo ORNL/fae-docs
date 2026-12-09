@@ -1,5 +1,3 @@
-Completion parser selection must reject an invalid COMP\_POINT without traceback.
-
 .. code-block:: console
 
    $ _ARGCOMPLETE=1 COMP_LINE='fae ' COMP_POINT=not-an-integer fae; echo "exit=$?"

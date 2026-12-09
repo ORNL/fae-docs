@@ -1,5 +1,3 @@
-An editor launch failure must be translated from OSError.
-
 .. code-block:: console
 
    $ cd 'actions' && FAE_REPO_EDITOR='bad-editor' fae ./tracked.txt edit; echo "exit=$?"

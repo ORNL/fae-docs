@@ -1,5 +1,3 @@
-Set JSON with a trailing comma
-
 .. code-block:: console
 
    $ fae "json_formats.txt" set '{ "item1": 1, "item2": 2, }'

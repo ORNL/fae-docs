@@ -1,5 +1,3 @@
-Set and retrieve a negative float
-
 .. code-block:: console
 
    $ fae "numbers.txt" set 'loss=-123.45'

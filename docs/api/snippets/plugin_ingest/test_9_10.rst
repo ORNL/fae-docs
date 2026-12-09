@@ -1,5 +1,3 @@
-A plan that cannot be read is a refusal, never a traceback.
-
 .. code-block:: console
 
    $ cd 'repo' && fae . -r ingest --plan 'plans/syntax.toml'; echo "exit=$?"

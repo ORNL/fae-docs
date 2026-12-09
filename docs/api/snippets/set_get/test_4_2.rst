@@ -1,5 +1,3 @@
-Set None value (converts to null)
-
 .. code-block:: console
 
    $ fae "nulls.txt" set 'none=None'

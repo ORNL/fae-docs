@@ -1,5 +1,3 @@
-Piped JSON is a document too
-
 .. code-block:: console
 
    $ echo '{"sim": {"steps": [4, 5]}}' | fae "documents.txt" set

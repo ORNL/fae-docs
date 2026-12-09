@@ -1,5 +1,3 @@
-Pipe empty JSON object
-
 .. code-block:: console
 
    $ echo '{}' | fae "pipe_empty.txt" set

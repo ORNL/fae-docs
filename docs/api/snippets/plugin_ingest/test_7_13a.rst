@@ -1,5 +1,3 @@
-A record naming a path outside the directory must be refused without a traceback.
-
 .. code-block:: console
 
    $ cd 'repo' && fae esc ingest; echo "exit=$?"

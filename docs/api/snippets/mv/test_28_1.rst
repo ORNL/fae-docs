@@ -1,5 +1,3 @@
-a.txt changed while no daemon was running; --rehash hashes both tracked files and updates one record
-
 .. code-block:: console
 
    $ echo one > a.txt

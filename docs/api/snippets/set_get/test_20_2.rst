@@ -1,5 +1,3 @@
-Attempt to set invalid JSON
-
 .. code-block:: console
 
    $ fae "errors.txt" set 'invalid json {{{{' 2>&1

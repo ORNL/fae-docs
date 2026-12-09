@@ -1,5 +1,3 @@
-Update existing nested value
-
 .. code-block:: console
 
    $ fae "nested.txt" set 'user.name="Bob"'

@@ -1,5 +1,3 @@
-b.txt, then a.txt, then c.txt were given metadata, and find lists them in that order, not alphabetically
-
 .. code-block:: console
 
    $ fae b.txt set 'k=1'
