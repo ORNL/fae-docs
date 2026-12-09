@@ -82,7 +82,7 @@ Dir with content - source file\_a cleaned
 .. code-block:: console
 
    $ fae repo_a/content_dir/file_a.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_22_1f:
@@ -97,7 +97,7 @@ Dir with content - source file\_b cleaned
 .. code-block:: console
 
    $ fae repo_a/content_dir/file_b.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_22_1g:
@@ -112,7 +112,7 @@ Dir with content - source file\_c cleaned
 .. code-block:: console
 
    $ fae repo_a/content_dir/file_c.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_22_2a:
@@ -180,7 +180,7 @@ Nested content - source top.txt cleaned
 .. code-block:: console
 
    $ fae repo_a/nested_content/top.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_22_2f:
@@ -195,7 +195,7 @@ Nested content - source mid.txt cleaned
 .. code-block:: console
 
    $ fae repo_a/nested_content/level1/mid.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_22_2g:
@@ -210,7 +210,7 @@ Nested content - source deep.txt cleaned
 .. code-block:: console
 
    $ fae repo_a/nested_content/level1/level2/deep.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_22_3a:
@@ -367,7 +367,7 @@ Mixed dir - source with\_content cleaned
 .. code-block:: console
 
    $ fae repo_a/mixed_content/with_content.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_22_4f:
@@ -382,7 +382,7 @@ Mixed dir - source empty\_file cleaned
 .. code-block:: console
 
    $ fae repo_a/mixed_content/empty_file.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_22_4g:
@@ -397,7 +397,7 @@ Mixed dir - source data.json cleaned
 .. code-block:: console
 
    $ fae repo_a/mixed_content/data.json get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_22_5a:
@@ -563,7 +563,7 @@ Large content dir - source file 1 cleaned
 .. code-block:: console
 
    $ fae repo_a/large_content_dir/file_1.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_22_6f:
@@ -578,7 +578,7 @@ Large content dir - source file 8 cleaned
 .. code-block:: console
 
    $ fae repo_a/large_content_dir/file_8.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_22_6g:
@@ -593,7 +593,7 @@ Large content dir - source file 15 cleaned
 .. code-block:: console
 
    $ fae repo_a/large_content_dir/file_15.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_22_7:

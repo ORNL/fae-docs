@@ -74,7 +74,7 @@ Large dir - source file 1 cleaned
 .. code-block:: console
 
    $ fae repo_a/large_dir/file_1.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_15_1e:
@@ -89,7 +89,7 @@ Large dir - source file 5 cleaned
 .. code-block:: console
 
    $ fae repo_a/large_dir/file_5.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_15_1f:
@@ -104,5 +104,5 @@ Large dir - source file 10 cleaned
 .. code-block:: console
 
    $ fae repo_a/large_dir/file_10.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 

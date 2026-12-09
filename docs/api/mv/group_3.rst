@@ -63,7 +63,7 @@ Source metadata cleaned - move\_dir/inside.txt
 .. code-block:: console
 
    $ fae repo_a/move_dir/inside.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_3_2a:
@@ -123,7 +123,7 @@ Source cleaned - multi\_dir/file\_a
 .. code-block:: console
 
    $ fae repo_a/multi_dir/file_a.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_3_2e:
@@ -138,7 +138,7 @@ Source cleaned - multi\_dir/file\_b
 .. code-block:: console
 
    $ fae repo_a/multi_dir/file_b.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_3_2f:
@@ -153,7 +153,7 @@ Source cleaned - multi\_dir/file\_c
 .. code-block:: console
 
    $ fae repo_a/multi_dir/file_c.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_3_3a:
@@ -213,7 +213,7 @@ Source cleaned - nested/top.txt
 .. code-block:: console
 
    $ fae repo_a/nested/top.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_3_3e:
@@ -228,7 +228,7 @@ Source cleaned - nested/level1/mid.txt
 .. code-block:: console
 
    $ fae repo_a/nested/level1/mid.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
 
 .. _example_mv_test_3_3f:
@@ -243,5 +243,5 @@ Source cleaned - nested/level1/level2/deep.txt
 .. code-block:: console
 
    $ fae repo_a/nested/level1/level2/deep.txt get; echo "exit=$?"
-   exit=1
+   exit=3
 
