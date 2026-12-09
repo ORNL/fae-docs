@@ -306,11 +306,11 @@ shell can change before FAE sees the query.
    $ fae . find status == converged
    $ fae . find store.price \> 10
 
-It is the quickest to type, and each word is completed on its own. The costs
-are that every special character needs a backslash (``\>``), a ``[]`` may be
-replaced by a matching file name, and quote marks around a value are removed by
-the shell, so a value containing a space (``name == "Maine Coon"``) is split
-into two words and the query breaks.
+It is the quickest to type. The costs are that every special character needs a
+backslash (``\>``), a ``[]`` may be replaced by a matching file name, and
+quote marks around a value are removed by the shell, so a value containing a
+space (``name == "Maine Coon"``) is split into two words and the query breaks.
+Tab completion adds the backslashes for you (see :doc:`completion`).
 
 **Single quotes** pass the query to FAE exactly as written:
 
@@ -338,6 +338,9 @@ the query parser accepts both, and this avoids escaping each double quote
 (``\"``). The costs are that variables and backticks are expanded whether you
 meant it or not, and in an interactive bash shell ``!`` can trigger history
 expansion.
+
+**Tab completion** works with all three styles and suggests keys, operators and
+values as you type the query. See :doc:`completion`.
 
 Where ``find`` Looks
 ^^^^^^^^^^^^^^^^^^^^

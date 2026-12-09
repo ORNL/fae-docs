@@ -1,7 +1,15 @@
 Plugins
 =======
 
-A plugin extracts metadata from a file automatically. ``fae <path> ingest``
+Scientific data files often contain metadata that is useful for searching. It
+may be embedded in the file format itself, such as in an HDF5 or NetCDF file,
+or recorded in the input script that produced the file, such as a simulation
+input deck. These files usually follow a standard format, so the values can
+be read reliably, but copying them out and entering them with
+``fae <path> set`` is tedious and error-prone across many files.
+
+A plugin does this for you. It is a small program that knows how to read one
+kind of file and returns what it finds as metadata. ``fae <path> ingest``
 finds the installed plugin that handles a file, runs it, and stores what it
 returns as the file's metadata, alongside anything you set by hand.
 
@@ -11,6 +19,75 @@ Full syntax and options: :doc:`../api/plugin/index` and
 .. Examples on this page not taken from a test are verified by hand against the release these docs describe; pending
    test-suite snippets. Hand-written
    paths are shown as /path/to/project.
+
+Your First Plugin
+-----------------
+
+The simplest possible plugin stores ``{"hello": "world"}`` as the metadata of
+every file it is run on. It reads nothing from the file, but it shows every
+step of creating, installing and using a plugin. A plugin is a directory
+containing two files. Create it beside your data repository:
+
+.. code-block:: text
+
+   hello/
+   ├── plugin.json
+   └── bin/
+       └── plugin.py
+
+``plugin.json`` says what the plugin is called, which metadata key it writes,
+and which files it handles:
+
+.. code-block:: json
+
+   {
+     "name": "hello",
+     "version": "0.1.0",
+     "provides": ["hello"],
+     "file_rules": {"supported_extensions": ["*"]}
+   }
+
+``"*"`` means any file, whatever its extension. ``provides`` lists the
+top-level keys the plugin is allowed to write.
+
+``bin/plugin.py`` is the program. FAE runs it with the path of each file and
+stores whatever JSON it prints. This one ignores the path:
+
+.. code-block:: python
+
+   print('{"hello": "world"}')
+
+From inside an initialized repository, install the plugin and ingest a file:
+
+.. code-block:: console
+
+   $ fae plugin install ../hello
+   hello: unverifiable: plugin.json declares no remote
+   Installed plugin hello   0.1.0
+
+   $ fae a.txt ingest
+   1 file matched for ingestion; 1 parallel ingestion worker; execution mode: one-shot.
+   Files and Directories Ingested:
+   - /path/to/project/a.txt using hello plugin
+
+   $ fae a.txt get
+   {
+       "hello": "world"
+   }
+
+Run ``fae . -r ingest`` to ingest every file under the current directory,
+and search the result like any other metadata:
+
+.. code-block:: console
+
+   $ fae . -r find 'hello == "world"'
+   a.txt
+   b.csv
+
+Installing a plugin also approves it for you to run (see `Trusting Plugins`_),
+and ``fae plugin ls`` shows what is installed. A plugin with no dependencies
+needs no ``requirements.txt``. A real plugin reads the file at the path it is
+given, as the example in `Writing a Plugin`_ does.
 
 How Plugins Work
 ----------------
@@ -28,9 +105,7 @@ Installing and Listing Plugins
 ------------------------------
 
 Install a plugin from inside the repository that will use it. Here the
-NWChem plugin is installed from a directory beside the repository. Its
-quickstart excerpts are from a previous run; that group was skipped in the
-latest suite run:
+NWChem plugin is installed from a directory beside the repository.
 
 .. include:: ../api/snippets/plugin_ingest/test_19_5.rst
 
@@ -192,7 +267,13 @@ that protects Sally in this scenario.
 Ingesting Files
 ---------------
 
-Ingest one file, several, or a whole tree with ``-r``:
+``ingest`` is the command that puts plugins to work. For each file you name, it
+chooses an installed plugin that handles that file, runs the plugin on it, and
+stores what the plugin returns as the file's metadata. It only works once a
+plugin is installed and approved for you (see `Installing and Listing
+Plugins`_ and `Trusting Plugins`_). You can ingest one file, several, or a
+whole tree with ``-r``. The subsections below explain how FAE chooses the
+plugin, how to choose one yourself, and how to preview the result.
 
 .. code-block:: console
 
@@ -210,6 +291,72 @@ Ingest one file, several, or a whole tree with ``-r``:
 
 A file whose metadata the plugin reproduces exactly is left alone and counted
 as **up to date**. The plugin still runs on it.
+
+Matching Rules
+^^^^^^^^^^^^^^
+
+A plugin's ``plugin.json`` says which files and directories it handles. Files
+are described under ``file_rules`` and directories under ``dir_rules``. Both
+use the same optional lists:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
+
+   * - Key
+     - Meaning
+   * - ``supported_extensions``
+     - Handle files with these extensions. An extension includes its dot
+       (``".xyz"``), and ``"*"`` means any file. Only the last extension
+       counts, so ``archive.tar.gz`` has the extension ``.gz``.
+   * - ``supported_filenames``
+     - Handle files with exactly these names, such as ``"INCAR"``. Names are
+       case-sensitive.
+   * - ``unsupported_extensions``
+     - Never handle files with these extensions, even if another rule would
+       match.
+   * - ``unsupported_filenames``
+     - Never handle files with these names, even if another rule would match.
+   * - ``contains``
+     - ``dir_rules`` only. Handle a directory when every name listed is
+       directly inside it. A name may be a file or a directory.
+
+A directory claimed by ``dir_rules`` is processed as one unit, not file by
+file. Here are some common rules.
+
+Every file with one extension:
+
+.. code-block:: json
+
+   "file_rules": {"supported_extensions": [".xyz"]}
+
+A file with a particular name, wherever it is:
+
+.. code-block:: json
+
+   "file_rules": {"supported_filenames": ["INCAR"]}
+
+Every file except log files:
+
+.. code-block:: json
+
+   "file_rules": {
+     "supported_extensions": ["*"],
+     "unsupported_extensions": [".log"]
+   }
+
+A directory that holds particular files, whatever it is called:
+
+.. code-block:: json
+
+   "dir_rules": {"contains": ["INCAR", "POSCAR"]}
+
+The more specific a rule is, the more weight it has: a ``contains`` match
+beats an exact file name, which beats an extension, which beats ``"*"``. If a
+directory satisfies the ``contains`` lists of several plugins, the plugin with
+the longest list wins. If several plugins still match equally, the first by name
+is used and ingest says so. See `Which Plugin Handles a File`_ for the order.
+:ref:`plugin-configuration` describes every field in ``plugin.json``.
 
 Which Plugin Handles a File
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -1,10 +1,18 @@
 Tab Completion
 ==============
 
-FAE's tab completion knows your metadata. Press :kbd:`Tab` and it offers the
-keys that exist in your repository, the operators that fit where you are in a
-query, and the values those keys actually hold, in ``bash`` and ``zsh``,
-whether or not you quote the query.
+Usability was a central concern in designing FAE, because metadata is only
+worth keeping if it is easy to enter and to search. Tab completion is one of
+the ways FAE meets that goal. Queries refer to keys and values you chose
+yourself, which are easy to misremember or mistype, and completion removes most
+of that burden by knowing your metadata.
+
+Press :kbd:`Tab` and FAE offers the keys that exist in your repository, the
+operators that fit where you are in a query, and the values those keys
+actually hold. It follows the structure of the query as you type it, tracking
+which piece comes next and how many parentheses are open, so it suggests only
+what is valid at that point. It works in ``bash`` and ``zsh``, whether or not
+you quote the query.
 
 How the cache works, and tested examples: :doc:`../api/completion/index`.
 Building the cache: :ref:`cmd-fae-cache`.
@@ -61,40 +69,33 @@ What Completes Where
 Setting It Up
 -------------
 
+**Completion is tied to one installation of FAE.** ``fae setup`` records the
+location of the ``fae`` you ran it from, so Tab works even in a shell where
+FAE's virtual environment is not active. Most people have one installation
+and never need to think about this. It matters if you move FAE or keep more
+than one copy.
+
+**If Tab stops working** after you move, delete or rebuild FAE, run
+``fae setup`` again from the installation you want to use.
+
+**If you have more than one installation,** Tab uses the one you ran
+``fae setup`` from most recently, whichever copy of ``fae`` you actually run.
+Older entries stay in the startup file but have no effect. To switch to a
+different installation, run ``fae setup`` from it. To tidy up, delete the old
+``_fae_completion`` lines from your startup file.
+
+**On a cluster,** your startup file is usually shared by every machine, but
+FAE may not be installed at the same path on all of them, for example when it
+is on a node-local disk. On a machine where the path does not exist, Tab does
+not work. Install FAE at a path every machine can reach, such as your home
+directory (see :doc:`hpc`).
+
+To remove completion entirely, delete every ``_fae_completion`` line from the
+startup file.
+
 ``fae setup`` adds one line to your shell's startup file: ``~/.bashrc`` for
 bash, ``~/.zshrc`` for zsh. Open a new shell (or ``source`` the file) and
 completion works.
-
-* The file for your login shell is created if it does not exist. The other
-  supported shell gets the line too, if its startup file already exists.
-* Running ``fae setup`` again does not add a second copy.
-* The line is a small stub. Nothing runs when your shell starts; FAE is only
-  called the first time you press :kbd:`Tab` on a ``fae`` command, so shell
-  startup stays fast.
-* Only bash and zsh are supported. For other shells, such as fish, ``fae
-  setup`` says that it has no completion for them.
-
-**The line names the fae that ran fae setup, by its full path**, for example
-``/home/bob/fae-venv/bin/fae``. That is what lets completion work in a shell
-where FAE's virtual environment is not activated. It also means:
-
-* If you move, delete or rebuild that environment, Tab stops working, even
-  though ``fae`` itself still runs from the new one: zsh says the path is
-  missing, and bash offers nothing. Run ``fae setup`` again from the new
-  installation.
-* Running ``fae setup`` from a different installation adds another line
-  rather than replacing the old one. The last line in the file is the one
-  that is used.
-* On a cluster, your startup file is usually shared by every machine, but
-  that path may not exist on all of them, for example when FAE is installed
-  on a node-local disk or a filesystem some nodes do not mount. On a machine
-  where it does not exist, Tab does not work, even if a ``fae`` on your
-  ``PATH`` does. Where it does exist, Tab uses that installation even if
-  your ``PATH`` finds a different one. Install FAE at a path every machine
-  you complete on can reach, such as your home directory (see :doc:`hpc`).
-
-To remove completion, delete every ``_fae_completion`` line from the startup
-file.
 
 Keys
 ----
@@ -161,6 +162,13 @@ the values that key holds across the repository:
 
 ``>``, ``<``, ``>=`` and ``<=`` offer only numbers. A text value that would
 otherwise read as a number or a keyword is offered with quotes.
+
+**Numbers are offered as a range, not a list.** For each key, completion
+remembers only the smallest and largest number it has seen, so it cannot
+suggest every value. The two numbers show you what range your data covers,
+and you type the one you want. In bash they are listed but not inserted, since
+they have nothing in common; start typing a digit and the list narrows as usual.
+If a key has only ever held one number, that single number is offered.
 
 **Not every string is offered.** Completion remembers at most 20 different
 strings for each key, the first 20 it sees. It also leaves out a string

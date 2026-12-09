@@ -230,10 +230,38 @@ can grow:
 global state directory for each machine, and the same one for the daemon and
 your commands (see :doc:`daemon`).
 
-**Tab completion names the fae it was set up with, by full path.** Install
-FAE at a path every node you work on can reach, such as your home directory,
-or completion stops working on nodes that cannot see it (see
-:doc:`completion`).
+Where You Install FAE
+---------------------
+
+On most clusters your home directory is shared by every login, data-transfer
+and compute node, and so are your shell startup file and your FAE settings.
+FAE remembers where it was installed, so it works best when it is installed at
+a path that is the same on every node you use.
+
+**Where to install.** Choose a location that every node can reach at the same
+path, such as your home directory or a shared project space. Avoid node-local
+locations such as ``/tmp`` or ``/usr/local``, which exist only on one machine.
+If your site mounts the same filesystem at different paths on different nodes,
+choose a path that is the same everywhere, or ask your system administrators
+for one.
+
+**What you see when the path differs.**
+
+* **Tab completion works on some nodes and not on others.**
+* **A plugin works on one node but running the fae ingest commands reports its
+  environment as unusable on another.** Check with ``fae plugin ls``.
+
+**How to fix it.**
+
+* If FAE is installed on a node-local disk, reinstall it at a path every node
+  can reach, then run ``fae setup`` again.
+* If the same installation appears at different paths on different nodes, ask
+  your system administrators for a common path.
+* For a plugin that is unusable on one node, run ``fae plugin install`` from
+  that node to rebuild its environment.
+* Run ``fae setup`` once, after FAE is in its final location, and not on
+  each node: running it on a second node adds a second entry, and only the
+  last one is used.
 
 What Has Been Tested
 --------------------
