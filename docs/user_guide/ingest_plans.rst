@@ -1,19 +1,25 @@
 Ingest Plans
 ============
 
-For a complete, minimal extractor, see :doc:`custom_plugins`: the XYZ atoms
-plugin prints ``{"atoms": {"elements": ["H", "O"], "count": 3}}``.
-Ingest parses that printed JSON and applies ``atoms`` to the target's
-metadata. A plan changes which plugin receives which files and arguments;
-it uses the same JSON output interface.
+In the previous chapter on plugins, you saw how FAE can automate the ingestion
+of metadata from raw data files. It chooses a plugin for each file based on its
+file extension, its name, or the contents of its directory. Ingest plans go
+beyond that, for datasets that follow a standardized layout on the filesystem
+and need more sophisticated patterns than a single plugin can match. Examples
+are a published data package, a simulation's run directories, or a field
+campaign's deliverables. Different parts of such a dataset need different
+plugins and settings, and sometimes the metadata should be read from one file
+and stored on another, such as a run's input file describing its output files.
 
-An **ingest plan** is a TOML file that tells ``fae <path> ingest`` which
-plugins to run on which paths, with which settings, and where to store what
-they extract. Plans are for datasets with a known format and layout, such as a
-published data package, a simulation's run directories, or a field campaign's
-deliverables. One plugin rarely covers the whole of such a dataset. A plan
-combines several plugins into one ingest you can run again, and keeps it in a
-file you can review, commit and share.
+An **ingest plan** is a TOML file in which each rule names the files or
+directories to extract metadata from, the plugin to use, and the files or
+directories to store the result on. A plan combines several plugins into a
+single ingest that you can run again, and it lives in a file you can review,
+commit and share.
+
+A plan does not change what a plugin is. Each plugin still reads a file and
+prints JSON, and ingest stores the result as usual. The plan only decides which
+plugin receives which files and arguments.
 
 Full syntax of ``--plan`` and the other ingest options:
 :doc:`../api/ingest/index`. Writing the plugins a plan runs:
@@ -68,14 +74,20 @@ ordinary ingest does, and asks the plan about each path:
 4. **A claimed directory is read once, as a whole**, and nothing beneath it is
    offered to any other rule or plugin.
 
-The whole plan is checked before any file is visited. This covers TOML
-syntax, the plan version, unknown keys, the ``[plugins]`` version
-requirements, every plugin a rule names, and every parameter a rule gives.
-A mistake refuses the whole run, names the file, line and key, and writes
-nothing (see `When a Plan Is Refused`_).
+Before it reads any file, FAE checks the plan. It looks at:
+
+* the TOML syntax and the plan ``version``;
+* unknown keys;
+* the plugin versions required in ``[plugins]``;
+* every plugin a rule names;
+* every parameter a rule gives.
+
+If any check fails, ingest stops. It names the file, line and key at fault and
+writes nothing (see `When a Plan Is Refused`_). A few problems can only be
+found once a path is matched. Those are reported for that path alone.
 
 ``--plan`` cannot be combined with ``--use`` or ``--from``, because the plan
-already decides which plugin runs where:
+already decides which plugin runs on which files:
 
 .. include:: ../api/snippets/plugin_ingest/test_18_6d.rst
 
@@ -125,6 +137,20 @@ A plan file has four kinds of entries:
    ``[[scope.rule]]`` entries use patterns relative to each such directory,
    so you describe the layout once, wherever it occurs. See
    `Step 5: Describe a Repeated Layout with a Scope`_.
+
+This example plan says four things. First, it was written for FAE plugin
+format ``version = 1``, and it requires that the installed ``fae_essdive_dd``
+plugin be version 0.1 or a later 0.x release. Without that version, ingest
+stops before reading anything. Second, every ``.csv`` file anywhere in the
+tree is read by the ``fae_csv`` plugin, and what the plugin returns is stored
+on that same file. Third, any directory directly inside ``runs/`` that holds a
+file named ``run.info`` is treated as a run directory. Fourth, inside each run
+directory, every ``.cfg`` file in its ``in/`` subdirectory is read by the
+``fae_cfg`` plugin, and the result is stored on that file. Files that none of
+these rules mention, such as ``run.info`` itself, are handled by automatic
+plugin selection, as they would be without a plan. This is a sketch showing
+one entry of each kind. The walkthrough below builds a fuller plan one rule at
+a time.
 
 Rule Keys
 ^^^^^^^^^
