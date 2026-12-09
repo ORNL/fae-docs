@@ -3,7 +3,7 @@ Moving Files
 
 Files are moved with the ordinary ``mv`` command, and the FAE daemon carries
 their metadata to the new path. Introduced in
-:doc:`../../user_guide/daemon`. The examples at the end come from the test
+:doc:`../../user_guide/daemon`. The examples in the final appendix come from the test
 suite.
 
 How It Works

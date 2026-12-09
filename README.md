@@ -92,8 +92,11 @@ make generate-examples TEST_SUITE_DIR=/path/to/fae_test_suite/tests
 This imports all eight default suites -- completion, edit, find, mv,
 plugin_ingest, rm, set_get and tracebacks -- into `docs/api/<suite>/`
 (`group_N.rst` per test group, `index.rst`) and `docs/api/snippets/<suite>/`
-(one includable snippet per test). Pages from a previous import are removed
-first, so tests that no longer exist do not linger. Hand-written introductions
+(one includable snippet per test). Full test groups are linked from the final Test Case Appendix; command pages
+link there and guide pages include command/output excerpts. Pages from a
+previous import are removed first, so tests that no longer exist do not linger.
+If a group is present but skipped (no command records), its previously captured
+examples are retained with a visible note; they are not results of the latest run. Hand-written introductions
 live in `docs/api/<suite>/precursor_index.rst`; `index.rst` is rebuilt from it
 on every import, so do not edit `index.rst` directly.
 

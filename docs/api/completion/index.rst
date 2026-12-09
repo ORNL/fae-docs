@@ -19,19 +19,4 @@ How It Works
 * **Checking it.** ``fae cache status tab-completion`` shows what the cache
   holds (see :ref:`cmd-fae-cache`).
 
-.. _examples_completion:
-
-Examples
---------
-
-Examples generated from the ``completion`` test suite.
-
-.. toctree::
-   :maxdepth: 2
-
-   group_1
-   group_2
-   group_3
-   group_4
-   group_5
-   group_6
+See :ref:`appendix_completion` for the complete test cases.

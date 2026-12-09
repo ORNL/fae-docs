@@ -115,8 +115,8 @@ raised a bare ``JSONDecodeError`` (it is now the usual corrupt-file refusal),
 and a shard found damaged while *writing* was named after the lock manager's
 temporary copy (it is now named after the shard).
 
-Testing
--------
+Appendix: Test Coverage
+-----------------------
 
 ``tests/test_json_diagnosis.py`` covers both forms on strings and files
 (indented and compact JSON, long lines, strings that contain braces and

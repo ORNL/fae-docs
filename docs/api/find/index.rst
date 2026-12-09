@@ -2,7 +2,7 @@
 ========
 
 ``find`` prints the paths whose metadata matches a query. Introduced in
-:doc:`../../user_guide/basic_usage`. The examples at the end come from the
+:doc:`../../user_guide/basic_usage`. The examples in the final appendix come from the
 test suite.
 
 .. Output on this page not taken from a test is verified by hand against the release these docs describe; pending
@@ -354,45 +354,4 @@ A query that cannot be parsed:
 
 See :ref:`exit-codes` for the codes shared by all commands.
 
-.. _examples_find:
-
-Examples
---------
-
-Examples generated from the ``find`` test suite.
-
-.. toctree::
-   :maxdepth: 2
-
-   group_1
-   group_2
-   group_3
-   group_4
-   group_5
-   group_6
-   group_7
-   group_8
-   group_9
-   group_10
-   group_11
-   group_12
-   group_13
-   group_14
-   group_15
-   group_16
-   group_17
-   group_18
-   group_19
-   group_20
-   group_21
-   group_23
-   group_24
-   group_25
-   group_26
-   group_27
-   group_28
-   group_29
-   group_30
-   group_31
-   group_32
-   group_33
+See :ref:`appendix_find` for the complete test cases.

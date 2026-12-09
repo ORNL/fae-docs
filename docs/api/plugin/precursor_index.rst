@@ -97,7 +97,7 @@ Examples
 
 .. The plugin_ingest test suite covers both `fae plugin` and `fae <path>
    ingest`. Until it is split, the examples for this
-   page are in its groups below; remove this section when the generator
+   page are in the final appendix; remove this section when the generator
    writes a `plugin` suite here.
 
 The ``fae plugin`` examples are in the ``plugin_ingest`` test suite:

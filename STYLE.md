@@ -97,7 +97,7 @@ page or a comment.
 - Underline characters, in order: `=` page title, `-` section, `^`
   subsection, `~` sub-subsection. Never skip a level.
 - One `=` title per page.
-- The examples section generated from tests is titled `Examples`.
+- Complete test cases belong in the final Test Case Appendix. Guide and reference pages use focused command/output excerpts, without test status boxes.
 
 ## Callouts
 
@@ -155,7 +155,7 @@ See Also
   any that don't apply, never reorder.
 - `Troubleshooting`, `Limitations` and `See Also` are literal headings, in
   that order, at the end. Leave out the first two if empty; `See Also` is
-  always present.
+  always present. A local test coverage appendix, if needed, follows See Also.
 - The full skeleton applies to the task pages (basic_usage, daemon, sharing,
   subrepos, completion, status, custom_plugins, hpc, publishing). Other
   guide pages (about, installation, quickstart, concepts, architecture,
@@ -169,7 +169,7 @@ See Also
 ===========
 
 One sentence: what the command does. Introduced in :doc:`<guide page>`. The
-examples at the end come from the test suite.
+complete test cases are in the final appendix.
 
 .. <provenance comment, if the page has hand-captured output>
 
@@ -201,7 +201,7 @@ Exit Status
 
 Between Options and Exit Status come any topic sections the command needs
 (and `Subcommands` before Options for a command that has them, such as
-`fae plugin`). The generated `Examples` section follows. A page covering two commands
+`fae plugin`). A link to the final Test Case Appendix follows. A page covering two commands
 (`set` and `get`) has one `-` section per command and the sections above as
 `^` subsections. Pages for things that are not a fae action (`mv`,
 completion, tracebacks) replace Syntax and Options with `How It Works`.

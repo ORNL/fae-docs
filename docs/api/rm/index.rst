@@ -3,7 +3,7 @@
 
 ``rm`` removes metadata: one key, or all of a path's metadata; it never
 touches the file itself. Introduced in :doc:`../../user_guide/basic_usage`.
-The examples at the end come from the test suite.
+The examples in the final appendix come from the test suite.
 
 .. Output on this page not taken from a test is verified by hand against the release these docs describe; pending
    test-suite snippets. Error messages print absolute paths; the
@@ -169,24 +169,4 @@ Exit Status
 error: a missing key, a key on an untracked path, a symbolic link, or more
 than one key. See :ref:`exit-codes` for the codes shared by all commands.
 
-.. _examples_rm:
-
-Examples
---------
-
-Examples generated from the ``rm`` test suite.
-
-.. toctree::
-   :maxdepth: 2
-
-   group_1
-   group_2
-   group_3
-   group_4
-   group_5
-   group_6
-   group_7
-   group_8
-   group_9
-   group_10
-   group_11
+See :ref:`appendix_rm` for the complete test cases.

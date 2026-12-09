@@ -2,7 +2,7 @@
 ========
 
 ``find`` prints the paths whose metadata matches a query. Introduced in
-:doc:`../../user_guide/basic_usage`. The examples at the end come from the
+:doc:`../../user_guide/basic_usage`. The examples in the final appendix come from the
 test suite.
 
 .. Output on this page not taken from a test is verified by hand against the release these docs describe; pending

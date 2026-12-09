@@ -3,7 +3,7 @@
 
 ``fae <path> edit`` opens a file's metadata in your editor as a JSON document
 and stores what you save. Introduced in :doc:`../../user_guide/basic_usage`.
-The examples at the end come from the test suite.
+The examples in the final appendix come from the test suite.
 
 Syntax
 ------
@@ -121,7 +121,7 @@ Damaged Metadata
 ----------------
 
 If the stored metadata cannot be read, ``edit`` reports where and refuses to
-open it rather than presenting a partial document. The examples below
+open it rather than presenting a partial document. The appendix examples
 (group 4) show the messages.
 
 Exit Status

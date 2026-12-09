@@ -3,7 +3,7 @@
 
 ``rm`` removes metadata: one key, or all of a path's metadata; it never
 touches the file itself. Introduced in :doc:`../../user_guide/basic_usage`.
-The examples at the end come from the test suite.
+The examples in the final appendix come from the test suite.
 
 .. Output on this page not taken from a test is verified by hand against the release these docs describe; pending
    test-suite snippets. Error messages print absolute paths; the

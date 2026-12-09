@@ -4,7 +4,7 @@
 ``fae <path> ingest`` runs the installed plugin that handles each path and
 stores the metadata it returns. Introduced in
 :doc:`../../user_guide/custom_plugins`, which also explains installing and
-trusting plugins and how ingest stores metadata. The examples at the end come
+trusting plugins and how ingest stores metadata. The examples in the final appendix come
 from the test suite. ``fae <path> ingest --help`` describes all of it in full.
 
 Syntax
@@ -172,7 +172,7 @@ Examples
 
 .. The plugin_ingest test suite covers both `fae plugin` and `fae <path>
    ingest`. Until it is split, the examples for this
-   page are in its groups below; remove this section when the generator
+   page are in the final appendix; remove this section when the generator
    writes an `ingest` suite here.
 
 The ``ingest`` examples are in the ``plugin_ingest`` test suite:

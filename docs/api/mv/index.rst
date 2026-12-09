@@ -3,7 +3,7 @@ Moving Files
 
 Files are moved with the ordinary ``mv`` command, and the FAE daemon carries
 their metadata to the new path. Introduced in
-:doc:`../../user_guide/daemon`. The examples at the end come from the test
+:doc:`../../user_guide/daemon`. The examples in the final appendix come from the test
 suite.
 
 How It Works
@@ -23,41 +23,4 @@ How It Works
 
 See :ref:`move-matching` for how the daemon recognises a moved file.
 
-.. _examples_mv:
-
-Examples
---------
-
-Examples generated from the ``mv`` test suite.
-
-.. toctree::
-   :maxdepth: 2
-
-   group_1
-   group_2
-   group_3
-   group_4
-   group_5
-   group_6
-   group_7
-   group_8
-   group_9
-   group_10
-   group_11
-   group_12
-   group_13
-   group_14
-   group_15
-   group_16
-   group_17
-   group_18
-   group_19
-   group_20
-   group_21
-   group_22
-   group_23
-   group_24
-   group_25
-   group_26
-   group_27
-   group_28
+See :ref:`appendix_mv` for the complete test cases.

@@ -398,24 +398,7 @@ def generate_category_index(category: str, groups: list[tuple[str, str]]) -> str
         category: Category name
         groups: List of (group_num, title) tuples
     """
-    # Every command page ends with a section titled just "Examples" (STYLE.md).
-    rst_lines = [
-        f".. _examples_{category}:",
-        "",
-        "Examples",
-        "--------",
-        "",
-        f"Examples generated from the ``{category}`` test suite.",
-        "",
-        ".. toctree::",
-        "   :maxdepth: 2",
-        "",
-    ]
-
-    for group_num, _ in sorted(groups, key=lambda x: int(x[0])):
-        rst_lines.append(f"   group_{group_num}")
-
-    return '\n'.join(rst_lines)
+    return f"See :ref:`appendix_{category}` for the complete test cases.\n"
 
 
 def generate_main_index(categories: list[str]) -> str:
@@ -561,3 +544,22 @@ def main():
 
 if __name__ == '__main__':
     main()
+    appendix_dir = output_dir.parent / 'appendix'
+    appendix_dir.mkdir(exist_ok=True)
+    entries = []
+    for category in categories_processed:
+        title = category.replace('_', ' ').title()
+        groups = sorted((output_dir / category).glob('group_*.rst'),
+                        key=lambda p: int(p.stem.split('_')[1]))
+        content = [f'.. _appendix_{category}:', '', title, '=' * len(title), '',
+                   f'.. _examples_{category}:', '', '.. toctree::',
+                   '   :maxdepth: 2', '']
+        content.extend(f'   ../api/{category}/{g.stem}' for g in groups)
+        (appendix_dir / f'{category}.rst').write_text('\n'.join(content) + '\n')
+        entries.append(f'   {category}')
+    (appendix_dir / 'index.rst').write_text(
+        'Test Case Appendix\n==================\n\n'
+        'Complete command sequences, captured output and test results live here.\n'
+        'The guide and reference use excerpts from these records to explain individual features.\n\n'
+        '.. toctree::\n   :maxdepth: 2\n\n' + '\n'.join(entries) + '\n')
+
