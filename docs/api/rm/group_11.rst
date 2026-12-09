@@ -191,7 +191,7 @@ A file with an empty object left is still tracked
 .. code-block:: console
 
    $ fae mapping get nested.txt
-   a66421ff-aff5-460d-be00-69a139d303bc
+   00000000-0000-4000-8000-000000000001
 
 .. admonition:: Test Status
    :class: tip
