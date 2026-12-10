@@ -4,6 +4,10 @@ CLI Reference
 The options, exit codes and conventions shared by every FAE command, and the
 two command families. Introduced in :doc:`../user_guide/basic_usage`.
 
+Run commands from a directory that still exists. If the current working
+directory was deleted, FAE refuses to start and asks you to change to an
+existing directory before retrying.
+
 Global Options
 --------------
 

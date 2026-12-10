@@ -1,3 +1,5 @@
+All alpha project metadata accessible after directory deletion
+
 .. code-block:: console
 
    $ fae "dir_persist_test" -r find 'project=="alpha"'

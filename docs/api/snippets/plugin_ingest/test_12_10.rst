@@ -1,3 +1,5 @@
+A plan adding one file's metadata to another runs without a traceback.
+
 .. code-block:: console
 
    $ cd 'repo' && fae . -r ingest --plan 'plans/example4.toml'; echo "exit=$?"

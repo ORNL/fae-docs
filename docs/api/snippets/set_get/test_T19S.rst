@@ -1,3 +1,5 @@
+Set must report corrupt metadata without leaking MetadataJSONException.
+
 .. code-block:: console
 
    $ cd 'case-corrupt-user-metadata' && FAE_DAEMON_AUTOSTART=0 fae ./input.txt set 'bar=2'; echo "exit=$?"

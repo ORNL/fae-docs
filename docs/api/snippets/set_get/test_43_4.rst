@@ -1,3 +1,5 @@
+The directory is group-owned and setgid, 2775. fae init adopts that: directories 2775 and files 0664, so everyone can read the metadata
+
 .. code-block:: console
 
    $ stat -c '%a %G' .

@@ -22,8 +22,6 @@ verification, testing the full end-to-end scenario.
 Dir with content - file\_a metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.1a Dir with content - file\_a metadata
-
 **Get metadata:**
 
 .. code-block:: console
@@ -36,8 +34,6 @@ Dir with content - file\_a metadata
 
 Dir with content - file\_b metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.1b Dir with content - file\_b metadata
 
 **Get metadata:**
 
@@ -52,8 +48,6 @@ Dir with content - file\_b metadata
 Dir with content - file\_c metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.1c Dir with content - file\_c metadata
-
 **Get metadata:**
 
 .. code-block:: console
@@ -62,20 +56,10 @@ Dir with content - file\_c metadata
    "c"
 
 
-.. _example_mv_test_22_1d:
-
-Dir move - file contents preserved
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.1d Dir move - file contents preserved
-
-
 .. _example_mv_test_22_1e:
 
 Dir with content - source file\_a cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.1e Dir with content - source file\_a cleaned
 
 **Command:**
 
@@ -90,8 +74,6 @@ Dir with content - source file\_a cleaned
 Dir with content - source file\_b cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.1f Dir with content - source file\_b cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -104,8 +86,6 @@ Dir with content - source file\_b cleaned
 
 Dir with content - source file\_c cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.1g Dir with content - source file\_c cleaned
 
 **Command:**
 
@@ -120,8 +100,6 @@ Dir with content - source file\_c cleaned
 Nested content - top level
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.2a Nested content - top level
-
 **Get metadata:**
 
 .. code-block:: console
@@ -134,8 +112,6 @@ Nested content - top level
 
 Nested content - mid level
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.2b Nested content - mid level
 
 **Get metadata:**
 
@@ -150,8 +126,6 @@ Nested content - mid level
 Nested content - deep level
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.2c Nested content - deep level
-
 **Get metadata:**
 
 .. code-block:: console
@@ -160,20 +134,10 @@ Nested content - deep level
    2
 
 
-.. _example_mv_test_22_2d:
-
-Nested dir - deep file content preserved
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.2d Nested dir - deep file content preserved
-
-
 .. _example_mv_test_22_2e:
 
 Nested content - source top.txt cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.2e Nested content - source top.txt cleaned
 
 **Command:**
 
@@ -188,8 +152,6 @@ Nested content - source top.txt cleaned
 Nested content - source mid.txt cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.2f Nested content - source mid.txt cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -203,8 +165,6 @@ Nested content - source mid.txt cleaned
 Nested content - source deep.txt cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.2g Nested content - source deep.txt cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -217,8 +177,6 @@ Nested content - source deep.txt cleaned
 
 Chain move with content - A->B
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.3a Chain move with content - A->B
 
 **Command:**
 
@@ -236,8 +194,6 @@ Chain move with content - A->B
 Chain move with content - B->C
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.3b Chain move with content - B->C
-
 **Command:**
 
 .. code-block:: console
@@ -254,8 +210,6 @@ Chain move with content - B->C
 Chain move - origin preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.3c Chain move - origin preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -264,20 +218,10 @@ Chain move - origin preserved
    "repo_a"
 
 
-.. _example_mv_test_22_3d:
-
-Chain move - content preserved through chain
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.3d Chain move - content preserved through chain
-
-
 .. _example_mv_test_22_3e:
 
 Chain content - source A cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.3e Chain content - source A cleaned
 
 **Command:**
 
@@ -292,8 +236,6 @@ Chain content - source A cleaned
 Chain content - source B cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.3f Chain content - source B cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -306,8 +248,6 @@ Chain content - source B cleaned
 
 Mixed dir - content file metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.4a Mixed dir - content file metadata
 
 **Get metadata:**
 
@@ -322,8 +262,6 @@ Mixed dir - content file metadata
 Mixed dir - empty file metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.4b Mixed dir - empty file metadata
-
 **Get metadata:**
 
 .. code-block:: console
@@ -337,8 +275,6 @@ Mixed dir - empty file metadata
 Mixed dir - json file metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.4c Mixed dir - json file metadata
-
 **Get metadata:**
 
 .. code-block:: console
@@ -347,20 +283,10 @@ Mixed dir - json file metadata
    "json"
 
 
-.. _example_mv_test_22_4d:
-
-Mixed dir - file sizes preserved correctly
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.4d Mixed dir - file sizes preserved correctly
-
-
 .. _example_mv_test_22_4e:
 
 Mixed dir - source with\_content cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.4e Mixed dir - source with\_content cleaned
 
 **Command:**
 
@@ -375,8 +301,6 @@ Mixed dir - source with\_content cleaned
 Mixed dir - source empty\_file cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.4f Mixed dir - source empty\_file cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -389,8 +313,6 @@ Mixed dir - source empty\_file cleaned
 
 Mixed dir - source data.json cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.4g Mixed dir - source data.json cleaned
 
 **Command:**
 
@@ -405,8 +327,6 @@ Mixed dir - source data.json cleaned
 Rapid content moves - file 1
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.5a Rapid content moves - file 1
-
 **Get metadata:**
 
 .. code-block:: console
@@ -419,8 +339,6 @@ Rapid content moves - file 1
 
 Rapid content moves - file 2
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.5b Rapid content moves - file 2
 
 **Get metadata:**
 
@@ -435,8 +353,6 @@ Rapid content moves - file 2
 Rapid content moves - file 3
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.5c Rapid content moves - file 3
-
 **Get metadata:**
 
 .. code-block:: console
@@ -445,20 +361,10 @@ Rapid content moves - file 3
    3
 
 
-.. _example_mv_test_22_5d:
-
-Rapid moves - all content preserved
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.5d Rapid moves - all content preserved
-
-
 .. _example_mv_test_22_5e:
 
 Rapid content - source file 1 cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.5e Rapid content - source file 1 cleaned
 
 **Command:**
 
@@ -473,8 +379,6 @@ Rapid content - source file 1 cleaned
 Rapid content - source file 2 cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.5f Rapid content - source file 2 cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -487,8 +391,6 @@ Rapid content - source file 2 cleaned
 
 Rapid content - source file 3 cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.5g Rapid content - source file 3 cleaned
 
 **Command:**
 
@@ -503,8 +405,6 @@ Rapid content - source file 3 cleaned
 Large content dir - first file
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.6a Large content dir - first file
-
 **Get metadata:**
 
 .. code-block:: console
@@ -517,8 +417,6 @@ Large content dir - first file
 
 Large content dir - middle file
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.6b Large content dir - middle file
 
 **Get metadata:**
 
@@ -533,8 +431,6 @@ Large content dir - middle file
 Large content dir - last file
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.6c Large content dir - last file
-
 **Get metadata:**
 
 .. code-block:: console
@@ -543,20 +439,10 @@ Large content dir - last file
    15
 
 
-.. _example_mv_test_22_6d:
-
-Large content dir - content integrity
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.6d Large content dir - content integrity
-
-
 .. _example_mv_test_22_6e:
 
 Large content dir - source file 1 cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.6e Large content dir - source file 1 cleaned
 
 **Command:**
 
@@ -571,8 +457,6 @@ Large content dir - source file 1 cleaned
 Large content dir - source file 8 cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-22.6f Large content dir - source file 8 cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -585,8 +469,6 @@ Large content dir - source file 8 cleaned
 
 Large content dir - source file 15 cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-22.6g Large content dir - source file 15 cleaned
 
 **Command:**
 
@@ -601,17 +483,10 @@ Large content dir - source file 15 cleaned
 Daemon alive after content file operations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Check the daemon is running
-
 **Command:**
 
 .. code-block:: console
 
    $ fae daemon status
-   HEALTHY pid=4133311 version=3.7.2 global_state=~/.fae-global
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_22_7``.
+   HEALTHY pid=12345 version=3.7.2 global_state=~/.fae-global
 

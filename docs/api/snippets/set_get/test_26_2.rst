@@ -1,3 +1,5 @@
+Construct JSON from shell command outputs
+
 .. code-block:: console
 
    $ echo "one two three" > pipe_build.txt

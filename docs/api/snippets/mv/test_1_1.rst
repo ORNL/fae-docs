@@ -1,3 +1,5 @@
+Move a file with metadata from repo A to repo B
+
 .. code-block:: console
 
    $ touch repo_a/file1.txt

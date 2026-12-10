@@ -1,3 +1,5 @@
+A scope directory a rule claims is an error, never a traceback.
+
 .. code-block:: console
 
    $ cd 'repo' && fae . -r ingest --plan 'plans/claimed_scope.toml'; echo "exit=$?"

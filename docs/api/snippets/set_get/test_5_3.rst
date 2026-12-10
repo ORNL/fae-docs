@@ -1,3 +1,5 @@
+Set and retrieve an empty array
+
 .. code-block:: console
 
    $ fae "arrays.txt" set 'empty=[]'

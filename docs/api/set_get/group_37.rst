@@ -801,58 +801,6 @@ A sentence, not a traceback (it used to be 'unhashable type: list')
    ✓ This example is verified by test ``test_37_29``.
 
 
-.. _example_set_get_test_37_30a:
-
-Running \`set a.b=[9]\` twice equals once
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: {"a":{"b":[9]},"t":["x"]}
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_37_30a``.
-
-
-.. _example_set_get_test_37_30b:
-
-Running \`set a.b[0]=0\` twice equals once
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: {"a":{"b":[0]},"t":["x"]}
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_37_30b``.
-
-
-.. _example_set_get_test_37_30c:
-
-Running \`set a.c=1\` twice equals once
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: {"a":{"b":[0],"c":1},"t":["x"]}
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_37_30c``.
-
-
-.. _example_set_get_test_37_30d:
-
-Running \`set t=["y", "z"]\` twice equals once
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: {"a":{"b":[0],"c":1},"t":["y","z"]}
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_37_30d``.
-
-
 .. _example_set_get_test_37_31:
 
 Writing past the end pads the list with null

@@ -1,3 +1,5 @@
+Updated metadata still findable after second deletion
+
 .. code-block:: console
 
    $ fae "persist_test_dir" -r find 'status=="archived"'

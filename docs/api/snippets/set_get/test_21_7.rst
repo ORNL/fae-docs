@@ -1,3 +1,5 @@
+00123 is neither JSON nor a word; set refuses it and exits 1 rather than guess
+
 .. code-block:: console
 
    $ fae f set 'code=00123' 2>&1; echo "exit=$?"

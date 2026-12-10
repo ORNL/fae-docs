@@ -1,3 +1,5 @@
+Use number at start of key name (requires quotes)
+
 .. code-block:: console
 
    $ fae "special_keys.txt" set '{ "123key": "value" }'

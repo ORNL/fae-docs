@@ -1,3 +1,5 @@
+The outermost root has nowhere to go; naming it fails cleanly
+
 .. code-block:: console
 
    $ cd 'repo' && fae . edit; echo "exit=$?"

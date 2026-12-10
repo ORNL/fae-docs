@@ -48,7 +48,6 @@ Set Get
    ../api/set_get/group_38
    ../api/set_get/group_39
    ../api/set_get/group_40
-   ../api/set_get/group_41
    ../api/set_get/group_42
    ../api/set_get/group_43
    ../api/set_get/group_44

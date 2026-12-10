@@ -207,7 +207,10 @@ copy jq or Python everywhere. The differences are listed under
   person satisfies both. With plain ``[]``, each condition may be satisfied by
   a different person.
 
-**Where FAE differs from jq and Python:**
+.. _query-differences:
+
+Where FAE Differs From jq and Python
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 - **Arrays are never entered implicitly.** A plain path steps through objects
   only, so ``a.b`` does not match ``{"a": [{"b": 1}]}``. Write ``a[].b`` to

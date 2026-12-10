@@ -23,8 +23,6 @@ be seamless. The user shouldn't notice any difference from cross-repo moves.
 Internal move preserves metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-5.1a Internal move preserves metadata
-
 **Command:**
 
 .. code-block:: console
@@ -40,8 +38,6 @@ Internal move preserves metadata
 Internal move value correct
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-5.1b Internal move value correct
-
 **Get metadata:**
 
 .. code-block:: console
@@ -55,8 +51,6 @@ Internal move value correct
 Internal move - original location cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-5.1c Internal move - original location cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -69,8 +63,6 @@ Internal move - original location cleaned
 
 Rename preserves metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~
-
-5.2a Rename preserves metadata
 
 **Command:**
 
@@ -86,8 +78,6 @@ Rename preserves metadata
 
 Old name has no metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~
-
-5.2b Old name has no metadata
 
 **Command:**
 

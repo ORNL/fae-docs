@@ -1,3 +1,5 @@
+Update value only if condition is met
+
 .. code-block:: console
 
    $ fae pipe_conditional.txt set '{"count": 5, "threshold": 10}'

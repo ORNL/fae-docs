@@ -1,3 +1,5 @@
+All deleted files' metadata remains in .fae directory
+
 .. code-block:: console
 
    $ fae "persist_test_dir" -r find 'project=="alpha" or project=="beta"'

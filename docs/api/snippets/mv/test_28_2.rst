@@ -1,3 +1,5 @@
+Every record is up to date now
+
 .. code-block:: console
 
    $ fae status --rehash

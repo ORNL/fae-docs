@@ -155,19 +155,6 @@ nest.a[].b must not reach through [[{...}]]
    ✓ This example is verified by test ``test_27_6``.
 
 
-.. _example_find_test_27_7:
-
-Cache is fresh before differential tests
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: fresh
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_27_7``.
-
-
 .. _example_find_test_27_8:
 
 Bare path through an object
@@ -343,19 +330,6 @@ An empty result must be empty both ways
    ✓ This example is verified by test ``test_27_14``.
 
 
-.. _example_find_test_27_15:
-
-Cache reports stale after a write
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: stale
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_27_15``.
-
-
 .. _example_find_test_27_16:
 
 Stale cache still returns correct results
@@ -374,19 +348,6 @@ A stale cache must fall back, never hide a newly written file
    :class: tip
 
    ✓ This example is verified by test ``test_27_16``.
-
-
-.. _example_find_test_27_17:
-
-Cache is fresh again after rebuild
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: fresh
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_27_17``.
 
 
 .. _example_find_test_27_18:

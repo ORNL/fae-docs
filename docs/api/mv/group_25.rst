@@ -32,6 +32,18 @@ With the daemon still working through the burst, a file is tagged and moved to a
 
 .. code-block:: console
 
+   $ fae - set 'bulk=1' < 150 paths
+
+**Remove metadata:**
+
+.. code-block:: console
+
+   $ for i in 1..1500: touch burst/b$i.txt; rm -rf scratch
+
+**Set metadata:**
+
+.. code-block:: console
+
    $ touch file1.txt; fae file1.txt set 'name="test_file"'; fae file1.txt set 'value=42'
 
 **Command:**
@@ -45,8 +57,6 @@ With the daemon still working through the burst, a file is tagged and moved to a
 
 Metadata exists in destination repo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-25.1a Metadata exists in destination repo
 
 **Command:**
 
@@ -64,8 +74,6 @@ Metadata exists in destination repo
 Metadata value preserved (name)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-25.1b Metadata value preserved (name)
-
 **Get metadata:**
 
 .. code-block:: console
@@ -78,8 +86,6 @@ Metadata value preserved (name)
 
 Metadata value preserved (value)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-25.1c Metadata value preserved (value)
 
 **Get metadata:**
 
@@ -94,19 +100,12 @@ Metadata value preserved (value)
 Metadata removed from source location
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-25.1d Metadata removed from source location
-
 **Command:**
 
 .. code-block:: console
 
    $ fae repo_a/file1.txt get; echo "exit=$?"
    exit=3
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_25_1d``.
 
 
 .. _example_mv_test_25_2:
@@ -128,8 +127,6 @@ A tagged file renamed inside its repository keeps its metadata at the new name o
 Metadata follows the rename
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-25.2a Metadata follows the rename
-
 **Get metadata:**
 
 .. code-block:: console
@@ -143,8 +140,6 @@ Metadata follows the rename
 The old name is no longer tracked
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-25.2b The old name is no longer tracked
-
 **Command:**
 
 .. code-block:: console
@@ -152,18 +147,11 @@ The old name is no longer tracked
    $ fae repo_a/orig.txt get; echo "exit=$?"
    exit=3
 
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_25_2b``.
-
 
 .. _example_mv_test_25_3:
 
 The unrelated file received no metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-25.3 The unrelated file received no metadata
 
 **Command:**
 
@@ -171,11 +159,6 @@ The unrelated file received no metadata
 
    $ fae repo_b/x.txt get; echo "exit=$?"
    exit=3
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_25_3``.
 
 
 .. _example_mv_test_25_4:
@@ -197,27 +180,12 @@ Deleting a tagged file and recreating the path -- what an editor's save-by-repla
 The path keeps its metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-25.4a The path keeps its metadata
-
 **Get metadata:**
 
 .. code-block:: console
 
    $ fae repo_a/r.txt get kept
    "yes"
-
-
-.. _example_mv_test_25_4b:
-
-No move of a path onto itself
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-A file's own earlier event is never the other half of its move
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_25_4b``.
 
 
 .. _example_mv_test_25_5:
@@ -239,8 +207,6 @@ Linking a tagged file leaves the metadata where it was; linking and removing the
 The original keeps its metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-25.5a The original keeps its metadata
-
 **Get metadata:**
 
 .. code-block:: console
@@ -254,7 +220,7 @@ The original keeps its metadata
 The link has none
 ~~~~~~~~~~~~~~~~~
 
-25.5b The link has none
+Link and remove the original together: a move
 
 **Command:**
 
@@ -275,8 +241,6 @@ The link has none
 The surviving name carries it
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-25.5c The surviving name carries it
-
 **Get metadata:**
 
 .. code-block:: console
@@ -290,8 +254,6 @@ The surviving name carries it
 The removed name is no longer tracked
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-25.5d The removed name is no longer tracked
-
 **Command:**
 
 .. code-block:: console
@@ -299,41 +261,16 @@ The removed name is no longer tracked
    $ fae repo_a/h3.txt get; echo "exit=$?"
    exit=3
 
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_25_5d``.
-
-
-.. _example_mv_test_25_6:
-
-The daemon logged no failure while behind
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Events for the deleted scratch repository are discarded, not raised; no move fails
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_25_6``.
-
 
 .. _example_mv_test_25_7:
 
 Daemon alive after moves behind a backlog
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Check the daemon is running
-
 **Command:**
 
 .. code-block:: console
 
    $ fae daemon status
-   HEALTHY pid=4133311 version=3.7.2 global_state=~/.fae-global
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_25_7``.
+   HEALTHY pid=12345 version=3.7.2 global_state=~/.fae-global
 

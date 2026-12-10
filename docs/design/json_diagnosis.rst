@@ -1,11 +1,9 @@
 Diagnosing Damaged JSON Documents
 =================================
 
-:Status: Implemented
-:Code: ``fae/json_diagnosis.py``
-
-Almost everything FAE stores is a JSON document. This page describes how FAE
-explains one that will not parse: what it says, and where.
+When stored JSON is damaged, FAE names the file on disk, locates the parser
+error and shows nearby text. Use that location to repair the document before
+retrying the command.
 
 The Problem
 -----------

@@ -1,3 +1,5 @@
+--rehash needs the full scan --no-scan skips: a usage error, exit 2
+
 .. code-block:: console
 
    $ fae status --rehash --no-scan 2>&1; echo "exit=$?"

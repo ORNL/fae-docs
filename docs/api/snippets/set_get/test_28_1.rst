@@ -1,3 +1,5 @@
+Attempt to pipe invalid JSON to set
+
 .. code-block:: console
 
    $ echo 'not valid json {{{' | fae "pipe_errors.txt" set 2>&1

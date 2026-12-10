@@ -1,3 +1,5 @@
+A claim naming a plugin without dir\_rules is a refusal, never a traceback.
+
 .. code-block:: console
 
    $ cd 'repo' && fae PaintRock_UAS ingest --plan 'plans/fileplug.toml'; echo "exit=$?"

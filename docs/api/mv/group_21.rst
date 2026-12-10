@@ -23,8 +23,6 @@ content and real metadata, moved between repositories.
 File with content - metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-21.1a File with content - metadata moved
-
 **Command:**
 
 .. code-block:: console
@@ -41,8 +39,6 @@ File with content - metadata moved
 File with content - author preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-21.1b File with content - author preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -51,20 +47,10 @@ File with content - author preserved
    "John Doe"
 
 
-.. _example_mv_test_21_1c:
-
-File content preserved after move
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.1c File content preserved after move
-
-
 .. _example_mv_test_21_1d:
 
 Content file - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.1d Content file - source cleaned
 
 **Command:**
 
@@ -78,8 +64,6 @@ Content file - source cleaned
 
 Large file - metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.2a Large file - metadata moved
 
 **Command:**
 
@@ -97,8 +81,6 @@ Large file - metadata moved
 Large file - line\_count preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-21.2b Large file - line\_count preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -107,20 +89,10 @@ Large file - line\_count preserved
    500
 
 
-.. _example_mv_test_21_2c:
-
-Large file content preserved
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.2c Large file content preserved
-
-
 .. _example_mv_test_21_2d:
 
 Large content - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.2d Large content - source cleaned
 
 **Command:**
 
@@ -134,8 +106,6 @@ Large content - source cleaned
 
 JSON file - metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.3a JSON file - metadata moved
 
 **Command:**
 
@@ -153,8 +123,6 @@ JSON file - metadata moved
 JSON file - schema\_version preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-21.3b JSON file - schema\_version preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -163,20 +131,10 @@ JSON file - schema\_version preserved
    "1.0"
 
 
-.. _example_mv_test_21_3c:
-
-JSON file content preserved
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.3c JSON file content preserved
-
-
 .. _example_mv_test_21_3d:
 
 JSON file - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.3d JSON file - source cleaned
 
 **Command:**
 
@@ -190,8 +148,6 @@ JSON file - source cleaned
 
 Script file - metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.4a Script file - metadata moved
 
 **Command:**
 
@@ -209,8 +165,6 @@ Script file - metadata moved
 Script file - interpreter preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-21.4b Script file - interpreter preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -219,20 +173,10 @@ Script file - interpreter preserved
    "bash"
 
 
-.. _example_mv_test_21_4c:
-
-Script content preserved
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.4c Script content preserved
-
-
 .. _example_mv_test_21_4d:
 
 Script file - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.4d Script file - source cleaned
 
 **Command:**
 
@@ -246,8 +190,6 @@ Script file - source cleaned
 
 Special content file - metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.5a Special content file - metadata moved
 
 **Command:**
 
@@ -265,8 +207,6 @@ Special content file - metadata moved
 Special content - has\_unicode preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-21.5b Special content - has\_unicode preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -275,20 +215,10 @@ Special content - has\_unicode preserved
    true
 
 
-.. _example_mv_test_21_5c:
-
-Unicode content preserved
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.5c Unicode content preserved
-
-
 .. _example_mv_test_21_5d:
 
 Special content - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.5d Special content - source cleaned
 
 **Command:**
 
@@ -302,8 +232,6 @@ Special content - source cleaned
 
 CSV file - metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.6a CSV file - metadata moved
 
 **Command:**
 
@@ -321,8 +249,6 @@ CSV file - metadata moved
 CSV file - row\_count preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-21.6b CSV file - row\_count preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -331,20 +257,10 @@ CSV file - row\_count preserved
    3
 
 
-.. _example_mv_test_21_6c:
-
-CSV content preserved
-~~~~~~~~~~~~~~~~~~~~~
-
-21.6c CSV content preserved
-
-
 .. _example_mv_test_21_6d:
 
 CSV file - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.6d CSV file - source cleaned
 
 **Command:**
 
@@ -358,8 +274,6 @@ CSV file - source cleaned
 
 Tiny file - metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.7a Tiny file - metadata moved
 
 **Command:**
 
@@ -376,8 +290,6 @@ Tiny file - metadata moved
 Tiny file - size preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-21.7b Tiny file - size preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -386,20 +298,10 @@ Tiny file - size preserved
    "tiny"
 
 
-.. _example_mv_test_21_7c:
-
-Tiny file content preserved
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.7c Tiny file content preserved
-
-
 .. _example_mv_test_21_7d:
 
 Tiny file - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.7d Tiny file - source cleaned
 
 **Command:**
 
@@ -413,8 +315,6 @@ Tiny file - source cleaned
 
 Binary-like file - metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.8a Binary-like file - metadata moved
 
 **Command:**
 
@@ -432,8 +332,6 @@ Binary-like file - metadata moved
 Binary-like file - encoding preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-21.8b Binary-like file - encoding preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -447,8 +345,6 @@ Binary-like file - encoding preserved
 Binary-like file - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-21.8c Binary-like file - source cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -461,8 +357,6 @@ Binary-like file - source cleaned
 
 Whitespace file - metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.9a Whitespace file - metadata moved
 
 **Command:**
 
@@ -479,8 +373,6 @@ Whitespace file - metadata moved
 Whitespace file - content\_type preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-21.9b Whitespace file - content\_type preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -493,8 +385,6 @@ Whitespace file - content\_type preserved
 
 Whitespace file - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-21.9c Whitespace file - source cleaned
 
 **Command:**
 

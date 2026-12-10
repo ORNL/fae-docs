@@ -23,38 +23,10 @@ document: \`get --all\` shows it as "ingest": ["fae\_testplug 0.1.0"].
 Group 4 covers what that record is for.
 
 
-.. _example_plugin_ingest_test_2_1:
-
-A supported file is ingested
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: sample.tlog
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_1``.
-
-
-.. _example_plugin_ingest_test_2_2:
-
-The inferred plugin is named
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: fae\_testplug
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_2``.
-
-
 .. _example_plugin_ingest_test_2_3:
 
 An extracted value is stored at the top level
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-2.3 An extracted value is stored at the top level
 
 **Get metadata:**
 
@@ -69,8 +41,6 @@ An extracted value is stored at the top level
 Every extracted key is stored
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-2.4 Every extracted key is stored
-
 **Get metadata:**
 
 .. code-block:: console
@@ -84,8 +54,6 @@ Every extracted key is stored
 The plugin's own fields are stored
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-2.5 The plugin's own fields are stored
-
 **Get metadata:**
 
 .. code-block:: console
@@ -94,38 +62,10 @@ The plugin's own fields are stored
    "test-plugin"
 
 
-.. _example_plugin_ingest_test_2_5a:
-
-The record names the plugin and its version
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: fae\_testplug 0.1.0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_5a``.
-
-
-.. _example_plugin_ingest_test_2_6:
-
---use names the plugin to run
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: fae\_testplug
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_6``.
-
-
 .. _example_plugin_ingest_test_2_7:
 
 --use stores what the plugin produced
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-2.7 --use stores what the plugin produced
 
 **Get metadata:**
 
@@ -140,8 +80,6 @@ Checked: test\_output\_contains: fae\_testplug
 An unsatisfied --use specifier exits non-zero
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Run, expecting exit code 1
-
 **Command:**
 
 .. code-block:: console
@@ -153,44 +91,11 @@ Run, expecting exit code 1
    ERROR nothing was ingested: all 1 file(s) failed.
    exit=1
 
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_7a``.
-
-
-.. _example_plugin_ingest_test_2_7b:
-
-The refusal names the installed version
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: fae\_testplug 0.1.0 is installed
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_7b``.
-
-
-.. _example_plugin_ingest_test_2_7c:
-
-The refusal names what --use asked for
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: asked for fae\_testplug>=1.0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_7c``.
-
 
 .. _example_plugin_ingest_test_2_7d:
 
 A refused run stores nothing
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-2.7d A refused run stores nothing
 
 **Command:**
 
@@ -205,8 +110,6 @@ A refused run stores nothing
 A satisfied --use specifier ingests as usual
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-2.7e A satisfied --use specifier ingests as usual
-
 **Get metadata:**
 
 .. code-block:: console
@@ -215,25 +118,10 @@ A satisfied --use specifier ingests as usual
    "500"
 
 
-.. _example_plugin_ingest_test_2_8:
-
-An unrecognised file is reported as skipped
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: Skipped, no plugin claims these extensions
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_8``.
-
-
 .. _example_plugin_ingest_test_2_9:
 
 An unrecognised file gains no metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-2.9 An unrecognised file gains no metadata
 
 **Command:**
 
@@ -248,8 +136,6 @@ An unrecognised file gains no metadata
 --from attaches the source's metadata to the target
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-2.10 --from attaches the source's metadata to the target
-
 **Get metadata:**
 
 .. code-block:: console
@@ -263,25 +149,10 @@ An unrecognised file gains no metadata
 --from leaves the source itself untouched
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-2.11 --from leaves the source itself untouched
-
 **Command:**
 
 .. code-block:: console
 
    $ fae repo/source.tlog get; echo "exit=$?"
    exit=3
-
-
-.. _example_plugin_ingest_test_2_12:
-
-Ingested keys reach the completion cache
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_file\_contains repo/.fae/fae-cache.keys: temperature
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_12``.
 

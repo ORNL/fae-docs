@@ -22,8 +22,6 @@ must handle these without excessive delay or resource consumption.
 Large dir - first file
 ~~~~~~~~~~~~~~~~~~~~~~
 
-15.1a Large dir - first file
-
 **Get metadata:**
 
 .. code-block:: console
@@ -36,8 +34,6 @@ Large dir - first file
 
 Large dir - middle file
 ~~~~~~~~~~~~~~~~~~~~~~~
-
-15.1b Large dir - middle file
 
 **Get metadata:**
 
@@ -52,8 +48,6 @@ Large dir - middle file
 Large dir - last file
 ~~~~~~~~~~~~~~~~~~~~~
 
-15.1c Large dir - last file
-
 **Get metadata:**
 
 .. code-block:: console
@@ -66,8 +60,6 @@ Large dir - last file
 
 Large dir - source file 1 cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-15.1d Large dir - source file 1 cleaned
 
 **Command:**
 
@@ -82,8 +74,6 @@ Large dir - source file 1 cleaned
 Large dir - source file 5 cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-15.1e Large dir - source file 5 cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -96,8 +86,6 @@ Large dir - source file 5 cleaned
 
 Large dir - source file 10 cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-15.1f Large dir - source file 10 cleaned
 
 **Command:**
 

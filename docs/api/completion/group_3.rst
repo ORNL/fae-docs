@@ -28,7 +28,20 @@ missing, which is why the parent's own key is checked in the same breath.
 The write actually landed (guard)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Checked: test\_output\_contains: raven
+Writing to a child from the parent puts the document in the child
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae ./private_child/secret_file.txt set 'classified.codename="raven"'
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae ./private_child/secret_file.txt get classified.codename
+   "raven"
 
 .. admonition:: Test Status
    :class: tip
@@ -36,51 +49,18 @@ Checked: test\_output\_contains: raven
    ✓ This example is verified by test ``test_3_0``.
 
 
-.. _example_completion_test_3_1:
-
-The child records the key it was given
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_file\_contains private\_child/.fae/fae-cache.keys: classified.codename
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_3_1``.
-
-
-.. _example_completion_test_3_2:
-
-The parent does NOT record a private child's key
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_file\_not\_contains .fae/fae-cache.keys: classified.codename
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_3_2``.
-
-
-.. _example_completion_test_3_3:
-
-The parent still records its own key (positive control)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_file\_contains .fae/fae-cache.keys: parentkey
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_3_3``.
-
-
 .. _example_completion_test_3_4:
 
 A recorded child keeps its own keys
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Checked: test\_file\_contains open\_child/.fae/fae-cache.keys: shipping.carrier
+A child the parent may name is still its own repository
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae ./open_child/child_file.txt set 'shipping.carrier="post"'
 
 .. admonition:: Test Status
    :class: tip
@@ -88,41 +68,21 @@ Checked: test\_file\_contains open\_child/.fae/fae-cache.keys: shipping.carrier
    ✓ This example is verified by test ``test_3_4``.
 
 
-.. _example_completion_test_3_5:
-
-The parent does NOT record a recorded child's key
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_file\_not\_contains .fae/fae-cache.keys: shipping.carrier
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_3_5``.
-
-
 .. _example_completion_test_3_6:
 
 A key set inside the child stays there
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Checked: test\_file\_contains private\_child/.fae/fae-cache.keys: operation.name
+Running from inside a child must not push its vocabulary upward
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae ./secret_file.txt set 'operation.name="thunder"'
 
 .. admonition:: Test Status
    :class: tip
 
    ✓ This example is verified by test ``test_3_6``.
-
-
-.. _example_completion_test_3_7:
-
-A key set inside the child does not reach the parent
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_file\_not\_contains .fae/fae-cache.keys: operation.name
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_3_7``.
 

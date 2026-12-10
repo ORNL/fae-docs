@@ -1,3 +1,5 @@
+A plan that claims directories runs without a traceback.
+
 .. code-block:: console
 
    $ cd 'repo' && fae . -r ingest --plan 'plans/example2.toml'; echo "exit=$?"

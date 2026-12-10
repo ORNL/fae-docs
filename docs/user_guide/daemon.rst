@@ -116,6 +116,7 @@ Treat it accordingly. If metadata must not be lost, check with
 machine or while the daemon was stopped.
 
 .. _move-matching:
+.. _how-moves-are-matched:
 
 How Moves Are Matched
 ^^^^^^^^^^^^^^^^^^^^^
@@ -361,6 +362,8 @@ The daemon's lock file and log are kept in your global state directory (see
 
 Troubleshooting
 ---------------
+
+.. _metadata-did-not-follow:
 
 Metadata Did Not Follow a Moved File
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

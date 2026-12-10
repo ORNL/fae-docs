@@ -1,3 +1,5 @@
+l has one element; l[4]=z puts z at index 4 and null at 1, 2 and 3
+
 .. code-block:: console
 
    $ fae padded.txt set 'l=["a"]'

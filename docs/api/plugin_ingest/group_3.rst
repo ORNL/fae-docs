@@ -13,45 +13,6 @@ nothing handles, naming a plugin that is not installed, and a plugin that
 runs and dies.
 
 
-.. _example_plugin_ingest_test_3_1:
-
-A failing plugin is reported against its file
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: crash.bad
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_3_1``.
-
-
-.. _example_plugin_ingest_test_3_2:
-
-The failing plugin is named
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: fae\_badplug
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_3_2``.
-
-
-.. _example_plugin_ingest_test_3_3:
-
-The plugin's own message is shown
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: boom
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_3_3``.
-
-
 .. _example_plugin_ingest_test_3_4:
 
 Plugin failure

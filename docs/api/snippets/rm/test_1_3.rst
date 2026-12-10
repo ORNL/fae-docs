@@ -1,3 +1,5 @@
+Remove an element from the middle of an array
+
 .. code-block:: console
 
    $ fae fruits.txt set '.colors=["red", "green", "blue"]'

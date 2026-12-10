@@ -25,8 +25,6 @@ rather than individual files.
 Empty folder - metadata exists before move
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.1a Empty folder - metadata exists before move
-
 **Command:**
 
 .. code-block:: console
@@ -42,8 +40,6 @@ Empty folder - metadata exists before move
 
 Empty folder - metadata moved to destination
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.1b Empty folder - metadata moved to destination
 
 **Command:**
 
@@ -61,8 +57,6 @@ Empty folder - metadata moved to destination
 Empty folder - folder\_type preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.1c Empty folder - folder\_type preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -75,8 +69,6 @@ Empty folder - folder\_type preserved
 
 Empty folder - created\_by preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.1d Empty folder - created\_by preserved
 
 **Get metadata:**
 
@@ -91,8 +83,6 @@ Empty folder - created\_by preserved
 Empty folder - metadata removed from source
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.1e Empty folder - metadata removed from source
-
 **Command:**
 
 .. code-block:: console
@@ -105,8 +95,6 @@ Empty folder - metadata removed from source
 
 Folder+files - folder metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.2a Folder+files - folder metadata moved
 
 **Command:**
 
@@ -124,8 +112,6 @@ Folder+files - folder metadata moved
 Folder+files - folder\_id preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.2b Folder+files - folder\_id preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -138,8 +124,6 @@ Folder+files - folder\_id preserved
 
 Folder+files - child1 metadata preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.2c Folder+files - child1 metadata preserved
 
 **Get metadata:**
 
@@ -154,8 +138,6 @@ Folder+files - child1 metadata preserved
 Folder+files - child2 metadata preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.2d Folder+files - child2 metadata preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -168,8 +150,6 @@ Folder+files - child2 metadata preserved
 
 Folder+files - folder source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.2e Folder+files - folder source cleaned
 
 **Command:**
 
@@ -184,8 +164,6 @@ Folder+files - folder source cleaned
 Nested folders - root folder depth
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.3a Nested folders - root folder depth
-
 **Get metadata:**
 
 .. code-block:: console
@@ -198,8 +176,6 @@ Nested folders - root folder depth
 
 Nested folders - root folder name
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.3b Nested folders - root folder name
 
 **Get metadata:**
 
@@ -214,8 +190,6 @@ Nested folders - root folder name
 Nested folders - level1 depth
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.3c Nested folders - level1 depth
-
 **Get metadata:**
 
 .. code-block:: console
@@ -228,8 +202,6 @@ Nested folders - level1 depth
 
 Nested folders - level1 name
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.3d Nested folders - level1 name
 
 **Get metadata:**
 
@@ -244,8 +216,6 @@ Nested folders - level1 name
 Nested folders - level2 depth
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.3e Nested folders - level2 depth
-
 **Get metadata:**
 
 .. code-block:: console
@@ -258,8 +228,6 @@ Nested folders - level2 depth
 
 Nested folders - level2 name
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.3f Nested folders - level2 name
 
 **Get metadata:**
 
@@ -274,8 +242,6 @@ Nested folders - level2 name
 Nested folders - deep file metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.3g Nested folders - deep file metadata
-
 **Get metadata:**
 
 .. code-block:: console
@@ -288,8 +254,6 @@ Nested folders - deep file metadata
 
 Chain folder move A->B
 ~~~~~~~~~~~~~~~~~~~~~~
-
-23.4a Chain folder move A->B
 
 **Command:**
 
@@ -307,8 +271,6 @@ Chain folder move A->B
 Chain folder move B->C
 ~~~~~~~~~~~~~~~~~~~~~~
 
-23.4b Chain folder move B->C
-
 **Command:**
 
 .. code-block:: console
@@ -325,8 +287,6 @@ Chain folder move B->C
 Chain folder - origin preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.4c Chain folder - origin preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -339,8 +299,6 @@ Chain folder - origin preserved
 
 Folder to deep location - metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.5a Folder to deep location - metadata moved
 
 **Command:**
 
@@ -357,8 +315,6 @@ Folder to deep location - metadata moved
 Folder to deep location - value preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.5b Folder to deep location - value preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -371,8 +327,6 @@ Folder to deep location - value preserved
 
 Folder+content - folder metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.6a Folder+content - folder metadata
 
 **Get metadata:**
 
@@ -387,8 +341,6 @@ Folder+content - folder metadata
 Folder+content - file\_count
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.6b Folder+content - file\_count
-
 **Get metadata:**
 
 .. code-block:: console
@@ -401,8 +353,6 @@ Folder+content - file\_count
 
 Folder+content - text file metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.6c Folder+content - text file metadata
 
 **Get metadata:**
 
@@ -417,8 +367,6 @@ Folder+content - text file metadata
 Folder+content - json file metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.6d Folder+content - json file metadata
-
 **Get metadata:**
 
 .. code-block:: console
@@ -427,20 +375,10 @@ Folder+content - json file metadata
    "json"
 
 
-.. _example_mv_test_23_6e:
-
-Folder+content - file content preserved
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.6e Folder+content - file content preserved
-
-
 .. _example_mv_test_23_7a:
 
 Folder with spaces - metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.7a Folder with spaces - metadata moved
 
 **Command:**
 
@@ -457,8 +395,6 @@ Folder with spaces - metadata moved
 Folder with spaces - value preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.7b Folder with spaces - value preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -471,8 +407,6 @@ Folder with spaces - value preserved
 
 Hidden folder - metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.8a Hidden folder - metadata moved
 
 **Command:**
 
@@ -490,8 +424,6 @@ Hidden folder - metadata moved
 Hidden folder - hidden value
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.8b Hidden folder - hidden value
-
 **Get metadata:**
 
 .. code-block:: console
@@ -504,8 +436,6 @@ Hidden folder - hidden value
 
 Internal folder move - metadata preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.9a Internal folder move - metadata preserved
 
 **Command:**
 
@@ -522,8 +452,6 @@ Internal folder move - metadata preserved
 Internal folder move - value correct
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.9b Internal folder move - value correct
-
 **Get metadata:**
 
 .. code-block:: console
@@ -537,8 +465,6 @@ Internal folder move - value correct
 Internal folder move - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.9c Internal folder move - source cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -551,8 +477,6 @@ Internal folder move - source cleaned
 
 Folder rename - metadata preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-23.10a Folder rename - metadata preserved
 
 **Command:**
 
@@ -569,8 +493,6 @@ Folder rename - metadata preserved
 Folder rename - old name has no metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-23.10b Folder rename - old name has no metadata
-
 **Command:**
 
 .. code-block:: console
@@ -584,17 +506,10 @@ Folder rename - old name has no metadata
 Daemon alive after folder metadata operations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Check the daemon is running
-
 **Command:**
 
 .. code-block:: console
 
    $ fae daemon status
-   HEALTHY pid=4133311 version=3.7.2 global_state=~/.fae-global
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_23_11``.
+   HEALTHY pid=12345 version=3.7.2 global_state=~/.fae-global
 

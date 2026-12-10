@@ -1,3 +1,5 @@
+Will remove an item from the end of the array.
+
 .. code-block:: console
 
    $ fae fruits.txt set '.items=["a", "b", "c", "d"]'

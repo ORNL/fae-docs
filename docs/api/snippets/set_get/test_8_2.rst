@@ -1,3 +1,5 @@
+Access deeply nested object
+
 .. code-block:: console
 
    $ fae "nested.txt" get "user.address"

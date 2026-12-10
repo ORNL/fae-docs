@@ -76,6 +76,11 @@ def parse_commands_file(filepath: Path) -> dict:
             result['test_id'] = match.group(1)
             result['title'] = match.group(2)
 
+        # "#~" lines are written by the test library (result message,
+        # "Checked: ...", helper comments), not by a test author: never prose.
+        elif line.startswith('#~'):
+            continue
+
         elif line.startswith('#') and not result['description'] and result['title']:
             desc = line.lstrip('# ').strip()
             if desc and not desc.startswith('Result:') and desc not in ('Set metadata', 'Get metadata'):
@@ -216,6 +221,21 @@ def deduplicate_output_pairs(output_pairs: list[dict]) -> list[dict]:
     return list(seen_commands.values())
 
 
+# `fae` as a command word: at the start, or after whitespace, ; & | or (.
+# `fae-daemon` counts; `fae_x` and `fae-foo` do not.
+_FAE_CMD = re.compile(r'(^|[\s;&|(])fae(-daemon)?(\s|$)')
+
+# Tests left out of the documentation because they show no fae command.
+omitted_tests = 0
+
+
+def shows_fae_command(output_pairs: list[dict]) -> bool:
+    """True when a test shows at least one fae command, which is what makes
+    an example worth publishing. A value check with no command, or a test
+    whose only commands are plain shell, documents nothing about fae."""
+    return any(_FAE_CMD.search(pair['command']) for pair in output_pairs)
+
+
 def format_command_block(pair: dict) -> list[str]:
     """Format a single command/output pair as RST."""
     rst_lines = []
@@ -251,7 +271,13 @@ def generate_test_snippet(test_dir: Path, category: str, output_dir: Path) -> Op
     if output_file.exists():
         output_pairs = parse_output_file(output_file)
 
+    if not shows_fae_command(output_pairs):
+        return None
+
     rst_lines = []
+
+    if test_info['description']:
+        rst_lines.extend([rst_escape(test_info['description']), ""])
 
     unique_pairs = deduplicate_output_pairs(output_pairs)
 
@@ -278,6 +304,11 @@ def generate_test_rst(test_dir: Path, category: str) -> Optional[str]:
     output_pairs = []
     if output_file.exists():
         output_pairs = parse_output_file(output_file)
+
+    if not shows_fae_command(output_pairs):
+        global omitted_tests
+        omitted_tests += 1
+        return None
 
     test_name = test_dir.name
     anchor = f"example_{category}_{test_name}"
@@ -382,11 +413,17 @@ def generate_group_rst(group_dir: Path, category: str, group_num: str) -> Option
         formatted_desc = format_description_for_rst(rst_escape(description))
         rst_lines.extend([formatted_desc, "", ""])
 
+    shown = 0
     for test_dir in test_dirs:
         test_rst = generate_test_rst(test_dir, category)
         if test_rst:
+            shown += 1
             rst_lines.append(test_rst)
             rst_lines.append("")
+
+    # Every test in the group was left out: there is no page to link to.
+    if not shown:
+        return None
 
     return '\n'.join(rst_lines)
 
@@ -470,13 +507,24 @@ def main():
         snippets_dir = snippets_base_dir / category
         snippets_dir.mkdir(parents=True, exist_ok=True)
 
+        # A skipped group has no command records. Keep its previously captured
+        # examples, visibly marked, so guide includes do not become broken.
+        skipped = {d.name for d in group_dirs
+                   if not list(d.glob('test_*/commands.sh'))
+                   and (category_output_dir / f'group_{d.name}.rst').exists()}
+
         # Start the category FRESH: a test or group removed from the suite
         # must not leave its page behind. Only generated files are removed;
         # precursor_index.rst is hand-written and index.rst is rebuilt below.
         for stale in list(category_output_dir.glob('group_*.rst')) + list(
             snippets_dir.glob('*.rst')
         ):
-            stale.unlink()
+            if stale.parent == category_output_dir:
+                group = stale.stem.removeprefix('group_')
+            else:
+                group = stale.stem.removeprefix('test_').split('_')[0]
+            if group not in skipped:
+                stale.unlink()
 
         group_nums = []
         category_snippets = 0
@@ -488,6 +536,18 @@ def main():
             group_metadata = parse_metadata_file(group_dir / 'group_metadata.json')
             group_title_from_txt, _ = parse_group_description(group_dir / 'group_description.txt')
             group_title = group_metadata.get('name') or group_title_from_txt or f"Group {group_num}"
+
+            if group_num in skipped:
+                group_file = category_output_dir / f'group_{group_num}.rst'
+                content = group_file.read_text()
+                notice = ('.. note::\n\n   This group was skipped in the latest suite run. '
+                          'These are previously captured results.\n\n')
+                if notice not in content:
+                    title_end = content.index('\n\n', content.index('\n\n') + 2)
+                    content = content[:title_end + 2] + notice + content[title_end + 2:]
+                    group_file.write_text(content)
+                group_nums.append((group_num, group_title))
+                continue
 
             # Generate group page
             group_rst = generate_group_rst(group_dir, category, group_num)
@@ -532,18 +592,6 @@ def main():
             categories_processed.append(category)
 
 
-    #if categories_processed:
-    #    main_index = generate_main_index(categories_processed)
-    #    main_index_file = output_dir / "index.rst"
-    #    main_index_file.write_text(main_index)
-    #    print(f"Generated: {main_index_file}")
-
-    print(f"\nProcessed {len(categories_processed)} categories")
-    print(f"Generated {total_snippets} includable snippets")
-
-
-if __name__ == '__main__':
-    main()
     appendix_dir = output_dir.parent / 'appendix'
     appendix_dir.mkdir(exist_ok=True)
     entries = []
@@ -563,3 +611,16 @@ if __name__ == '__main__':
         'The guide and reference use excerpts from these records to explain individual features.\n\n'
         '.. toctree::\n   :maxdepth: 2\n\n' + '\n'.join(entries) + '\n')
 
+    #if categories_processed:
+    #    main_index = generate_main_index(categories_processed)
+    #    main_index_file = output_dir / "index.rst"
+    #    main_index_file.write_text(main_index)
+    #    print(f"Generated: {main_index_file}")
+
+    print(f"\nProcessed {len(categories_processed)} categories")
+    print(f"Generated {total_snippets} includable snippets")
+    print(f"Omitted {omitted_tests} tests that show no fae command")
+
+
+if __name__ == '__main__':
+    main()

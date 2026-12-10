@@ -1,3 +1,5 @@
+jq semantics: += is not add-to-set, duplicates are kept
+
 .. code-block:: console
 
    $ fae "append.txt" set 'tags+=c'

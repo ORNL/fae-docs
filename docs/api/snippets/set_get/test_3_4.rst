@@ -1,3 +1,5 @@
+Set boolean with capitalized False
+
 .. code-block:: console
 
    $ fae "booleans.txt" set 'disabled=False'

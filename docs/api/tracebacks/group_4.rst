@@ -3,7 +3,7 @@
 Runtime Boundary Traceback Regressions
 ======================================
 
-Filesystem, working-directory, completion, setup, and import failures must be
+Filesystem, completion, setup, and import failures must be
 contained by the command-line boundary.
 
 
@@ -62,73 +62,6 @@ A disappearing directory during status must be reported without FileNotFoundErro
    :class: tip
 
    ✓ This example is verified by test ``test_T30``.
-
-
-.. _example_tracebacks_test_T32:
-
-Deleted current working directory
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Repository lookup from an unlinked cwd must not expose os.getcwd failure.
-
-**Command:**
-
-.. code-block:: console
-
-   $ d=$(mktemp -d 'deleted-cwd-parent/cwd.XXXXXX') && cd "$d" && rmdir "$d" && fae status; echo "exit=$?"
-   ERROR The current working directory no longer exists.
-     No such file or directory
-     Something deleted the directory this shell is in.
-     `cd` somewhere that exists and run the command again.
-   exit=1
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_T32``.
-
-
-.. _example_tracebacks_test_T33:
-
-Malformed argcomplete environment
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Completion parser selection must reject an invalid COMP\_POINT without traceback.
-
-**Command:**
-
-.. code-block:: console
-
-   $ _ARGCOMPLETE=1 COMP_LINE='fae ' COMP_POINT=not-an-integer fae; echo "exit=$?"
-   status 
-   cache 
-   share 
-   subrepo 
-   init 
-   setup 
-   plugin 
-   version 
-   daemon 
-   mapping 
-   --help 
-   --recursive 
-   -h 
-   -r 
-   docs/
-   run_all_tests.sh 
-   test_01_action_tracebacks.sh 
-   test_02_persisted_state_tracebacks.sh 
-   test_03_plugin_tracebacks.sh 
-   test_04_runtime_tracebacks.sh 
-   test_05_daemon_tracebacks.sh 
-   test_common.sh 
-   traceback_test/
-   exit=0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_T33``.
 
 
 .. _example_tracebacks_test_T35:

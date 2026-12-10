@@ -1,3 +1,5 @@
+Preserve spaces in string values
+
 .. code-block:: console
 
    $ fae "whitespace.txt" set 'padded="  spaces  "'

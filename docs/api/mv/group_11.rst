@@ -22,8 +22,6 @@ handle paths of any reasonable length.
 Deep nesting destination
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-11.1a Deep nesting destination
-
 **Command:**
 
 .. code-block:: console
@@ -39,8 +37,6 @@ Deep nesting destination
 Deep nesting value correct
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-11.1b Deep nesting value correct
-
 **Get metadata:**
 
 .. code-block:: console
@@ -54,8 +50,6 @@ Deep nesting value correct
 Deep nesting - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-11.1c Deep nesting - source cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -68,8 +62,6 @@ Deep nesting - source cleaned
 
 From deep nesting
 ~~~~~~~~~~~~~~~~~
-
-11.2a From deep nesting
 
 **Command:**
 
@@ -86,8 +78,6 @@ From deep nesting
 From deep nesting value
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-11.2b From deep nesting value
-
 **Get metadata:**
 
 .. code-block:: console
@@ -100,8 +90,6 @@ From deep nesting value
 
 From deep nesting - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-11.2c From deep nesting - source cleaned
 
 **Command:**
 

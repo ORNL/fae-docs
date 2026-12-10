@@ -1,3 +1,5 @@
+Verify metadata is findable with files present
+
 .. code-block:: console
 
    $ fae persist_test_dir/*.txt find 'project=="alpha"'

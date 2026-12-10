@@ -1,3 +1,5 @@
+The output must not contain a Python traceback
+
 .. code-block:: console
 
    $ cd 'repo' && fae ./* edit 2>&1

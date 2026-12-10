@@ -1,3 +1,5 @@
+Plugin installation must report corrupt JSON without leaking serializer internals.
+
 .. code-block:: console
 
    $ cd 'state' && fae plugin install 'broken-plugin'; echo "exit=$?"

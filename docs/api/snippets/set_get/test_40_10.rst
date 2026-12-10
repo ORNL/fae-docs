@@ -1,3 +1,5 @@
+A piped directory is recursed, exactly as if it were typed
+
 .. code-block:: console
 
    $ printf 'stdin/deep\n' | fae - -r set rr=1

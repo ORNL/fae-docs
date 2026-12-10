@@ -22,19 +22,12 @@ to restart the daemon due to unusual file operations.
 Daemon survives move-then-delete
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Check the daemon is running
-
 **Command:**
 
 .. code-block:: console
 
    $ fae daemon status
-   HEALTHY pid=4133311 version=3.7.2 global_state=~/.fae-global
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_12_1``.
+   HEALTHY pid=12345 version=3.7.2 global_state=~/.fae-global
 
 
 .. _example_mv_test_12_2:
@@ -42,27 +35,18 @@ Check the daemon is running
 Daemon handles move to non-repo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Check the daemon is running
-
 **Command:**
 
 .. code-block:: console
 
    $ fae daemon status
-   HEALTHY pid=4133311 version=3.7.2 global_state=~/.fae-global
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_12_2``.
+   HEALTHY pid=12345 version=3.7.2 global_state=~/.fae-global
 
 
 .. _example_mv_test_12_2b:
 
 Move to non-repo - source metadata becomes orphaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-12.2b Move to non-repo - source metadata becomes orphaned
 
 **Command:**
 
@@ -79,27 +63,18 @@ Move to non-repo - source metadata becomes orphaned
 Daemon handles move from non-repo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Check the daemon is running
-
 **Command:**
 
 .. code-block:: console
 
    $ fae daemon status
-   HEALTHY pid=4133311 version=3.7.2 global_state=~/.fae-global
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_12_3``.
+   HEALTHY pid=12345 version=3.7.2 global_state=~/.fae-global
 
 
 .. _example_mv_test_12_4:
 
 No metadata for file from outside
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-12.4 No metadata for file from outside
 
 **Command:**
 

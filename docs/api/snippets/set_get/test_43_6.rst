@@ -1,3 +1,5 @@
+chmod 644 makes the file readable by everyone, and the same set is accepted
+
 .. code-block:: console
 
    $ chmod 644 f

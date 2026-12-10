@@ -1,3 +1,5 @@
+Two untracked paths are both skipped and the command fails cleanly
+
 .. code-block:: console
 
    $ cd 'repo' && fae ./u1.txt ./u2.txt edit; echo "exit=$?"

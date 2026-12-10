@@ -21,8 +21,6 @@ This test group specifically validates the cleanup behavior.
 Source repo metadata cleaned up
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-13.1 Source repo metadata cleaned up
-
 **Command:**
 
 .. code-block:: console
@@ -35,8 +33,6 @@ Source repo metadata cleaned up
 
 Destination repo has metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-13.2 Destination repo has metadata
 
 **Command:**
 

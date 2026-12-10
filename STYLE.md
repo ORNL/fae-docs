@@ -63,7 +63,7 @@ fae <command> [subcommand] [options]
 | Use | Name |
 |---|---|
 | A personal repository | `/data/run7` |
-| A shared project space | `/project/phoenix`, group `avengers`, users Bob and Susan |
+| A shared project space | `/project/phoenix`, group `avengers`, users Bob and Sally |
 | A generic path in syntax or prose | `/path/to/project` |
 | Machine name in output | `<host>` |
 

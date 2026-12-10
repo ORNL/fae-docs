@@ -25,8 +25,6 @@ The daemon must handle burst workloads gracefully without data loss.
 Rapid moves - file 1
 ~~~~~~~~~~~~~~~~~~~~
 
-7.1a Rapid moves - file 1
-
 **Get metadata:**
 
 .. code-block:: console
@@ -39,8 +37,6 @@ Rapid moves - file 1
 
 Rapid moves - file 2
 ~~~~~~~~~~~~~~~~~~~~
-
-7.1b Rapid moves - file 2
 
 **Get metadata:**
 
@@ -55,8 +51,6 @@ Rapid moves - file 2
 Rapid moves - file 3
 ~~~~~~~~~~~~~~~~~~~~
 
-7.1c Rapid moves - file 3
-
 **Get metadata:**
 
 .. code-block:: console
@@ -69,8 +63,6 @@ Rapid moves - file 3
 
 Rapid moves - source file 1 cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-7.1d Rapid moves - source file 1 cleaned
 
 **Command:**
 
@@ -85,8 +77,6 @@ Rapid moves - source file 1 cleaned
 Rapid moves - source file 2 cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-7.1e Rapid moves - source file 2 cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -100,8 +90,6 @@ Rapid moves - source file 2 cleaned
 Rapid moves - source file 3 cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-7.1f Rapid moves - source file 3 cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -114,8 +102,6 @@ Rapid moves - source file 3 cleaned
 
 Rapid bouncing file
 ~~~~~~~~~~~~~~~~~~~
-
-7.2 Rapid bouncing file
 
 **Command:**
 
@@ -132,8 +118,6 @@ Rapid bouncing file
 Rapid bounce - REPO\_B cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-7.2a Rapid bounce - REPO\_B cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -147,8 +131,6 @@ Rapid bounce - REPO\_B cleaned
 Rapid bounce - REPO\_C cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-7.2b Rapid bounce - REPO\_C cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -161,8 +143,6 @@ Rapid bounce - REPO\_C cleaned
 
 Rapid bounce - metadata followed the file home
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-7.2c Rapid bounce - metadata followed the file home
 
 **Get metadata:**
 

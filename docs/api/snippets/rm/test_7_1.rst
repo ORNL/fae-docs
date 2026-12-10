@@ -1,3 +1,5 @@
+Attempting to remove a key that doesn't exist should fail
+
 .. code-block:: console
 
    $ fae fruits.txt set '.name="apple"'

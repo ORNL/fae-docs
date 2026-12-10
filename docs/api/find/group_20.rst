@@ -129,16 +129,3 @@ Language metadata persists after directory deletion
 
    ✓ This example is verified by test ``test_20_6``.
 
-
-.. _example_find_test_20_7:
-
-rm -r removes the metadata of a deleted directory
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-project\_a is gone: its four files' metadata goes, project\_b keeps its own
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_20_7``.
-

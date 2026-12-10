@@ -1,3 +1,5 @@
+Find must report corrupt per-file metadata without leaking MetadataJSONException.
+
 .. code-block:: console
 
    $ cd 'find_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./file2.txt find 'name == "banana"'; echo "exit=$?"

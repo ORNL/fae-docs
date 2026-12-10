@@ -15,25 +15,10 @@ The plan file is an ordinary file wherever it lives, its own tree included.
 A refused plan exits non-zero and writes nothing; a dry run exits zero.
 
 
-.. _example_plugin_ingest_test_18_1:
-
-... every piped path
-~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: site/y\_dd.csv using fae\_csv
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_1``.
-
-
 .. _example_plugin_ingest_test_18_1a:
 
 ... and carries the plugin's keys
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-18.1a ... and carries the plugin's keys
 
 **Get metadata:**
 
@@ -43,38 +28,10 @@ Checked: test\_output\_contains: site/y\_dd.csv using fae\_csv
    "2"
 
 
-.. _example_plugin_ingest_test_18_1b:
-
-... from the plugin the plan named
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: fae\_csv 0.1.0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_1b``.
-
-
-.. _example_plugin_ingest_test_18_2:
-
-... and the way out
-~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: \\-\\-force
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_2``.
-
-
 .. _example_plugin_ingest_test_18_2a:
 
 The file keeps the first plugin's document
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-18.2a The file keeps the first plugin's document
 
 **Get metadata:**
 
@@ -84,25 +41,10 @@ The file keeps the first plugin's document
    "test-plugin"
 
 
-.. _example_plugin_ingest_test_18_2b:
-
-The file the plan did not re-route is up to date
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: Up to date, nothing written: 1 file (fae\_csv)
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_2b``.
-
-
 .. _example_plugin_ingest_test_18_2c:
 
 ... so the document is now its
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-18.2c ... so the document is now its
 
 **Get metadata:**
 
@@ -112,64 +54,10 @@ Checked: test\_output\_contains: Up to date, nothing written: 1 file (fae\_csv)
    "essdive-dd"
 
 
-.. _example_plugin_ingest_test_18_2d:
-
-... and its provenance names it
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: fae\_essdive\_dd 0.1.0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_2d``.
-
-
-.. _example_plugin_ingest_test_18_2e:
-
-... with nothing refused
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_not\_contains: ERROR
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_2e``.
-
-
-.. _example_plugin_ingest_test_18_3:
-
-The plugin is upgraded across a major version
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: 1.0.0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_3``.
-
-
-.. _example_plugin_ingest_test_18_3a:
-
-... and the way out
-~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: \\-\\-upgrade
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_3a``.
-
-
 .. _example_plugin_ingest_test_18_3b:
 
 ... exiting non-zero when nothing else was ingested
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Run, expecting exit code 1
 
 **Command:**
 
@@ -182,18 +70,11 @@ Run, expecting exit code 1
    ERROR nothing was ingested: all 1 file(s) failed.
    exit=1
 
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_3b``.
-
 
 .. _example_plugin_ingest_test_18_3c:
 
 The refused file keeps its metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-18.3c The refused file keeps its metadata
 
 **Get metadata:**
 
@@ -203,64 +84,10 @@ The refused file keeps its metadata
    "1"
 
 
-.. _example_plugin_ingest_test_18_3d:
-
-... and recording the new version
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: fae\_csv 1.0.0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_3d``.
-
-
-.. _example_plugin_ingest_test_18_4:
-
-Without the plan, the plugin's own dir\_rules do not claim the directory
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_not\_contains: fae\_sub
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_4``.
-
-
-.. _example_plugin_ingest_test_18_4a:
-
-... as a claim
-~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: rule 1, claims the directory
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_4a``.
-
-
-.. _example_plugin_ingest_test_18_4b:
-
-... the directory included
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: pkgs/p1  <-  fae\_sub
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_4b``.
-
-
 .. _example_plugin_ingest_test_18_4c:
 
 ... every file beneath it
 ~~~~~~~~~~~~~~~~~~~~~~~~~
-
-18.4c ... every file beneath it
 
 **Get metadata:**
 
@@ -270,51 +97,10 @@ Checked: test\_output\_contains: pkgs/p1  <-  fae\_sub
    "txt"
 
 
-.. _example_plugin_ingest_test_18_4d:
-
-... each written by the subtree plugin
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: fae\_sub 0.1.0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_4d``.
-
-
-.. _example_plugin_ingest_test_18_5:
-
-... that no rule decides
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: no rule
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_5``.
-
-
-.. _example_plugin_ingest_test_18_5a:
-
-The real run counts the plans among the extensions nothing claims
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: .toml
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_5a``.
-
-
 .. _example_plugin_ingest_test_18_5b:
 
 ... and writes nothing on them
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-18.5b ... and writes nothing on them
 
 **Command:**
 
@@ -328,8 +114,6 @@ Checked: test\_output\_contains: .toml
 
 A dry run exits 0
 ~~~~~~~~~~~~~~~~~
-
-Run, expecting exit code 0
 
 **Command:**
 
@@ -368,18 +152,11 @@ Run, expecting exit code 0
      .txt             1 file
    exit=0
 
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_6``.
-
 
 .. _example_plugin_ingest_test_18_6a:
 
 A run that ingests or finds everything up to date exits 0
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Run, expecting exit code 0
 
 **Command:**
 
@@ -395,18 +172,11 @@ Run, expecting exit code 0
      .txt             1 file
    exit=0
 
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_6a``.
-
 
 .. _example_plugin_ingest_test_18_6b:
 
 A plan file that does not exist exits 1
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Run, expecting exit code 1
 
 **Command:**
 
@@ -416,18 +186,11 @@ Run, expecting exit code 1
    ERROR repo/plans/missing.toml: cannot be read: No such file or directory
    exit=1
 
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_6b``.
-
 
 .. _example_plugin_ingest_test_18_6c:
 
 A plan with an unknown key exits 1
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Run, expecting exit code 1
 
 **Command:**
 
@@ -437,18 +200,11 @@ Run, expecting exit code 1
    ERROR repo/plans/bad.toml:4: rule 1: unknown key 'matches'
    exit=1
 
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_6c``.
-
 
 .. _example_plugin_ingest_test_18_6d:
 
 --plan beside --use exits 1
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Run, expecting exit code 1
 
 **Command:**
 
@@ -457,37 +213,6 @@ Run, expecting exit code 1
    $ fae site/x.csv ingest --plan plans/dd.toml --use fae_csv; echo "exit=$?"
    ERROR --plan cannot be combined with --use: the plan says which plugin runs where.
    exit=1
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_6d``.
-
-
-.. _example_plugin_ingest_test_18_7:
-
-... and the patterns are anchored there
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: repo/site:
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_7``.
-
-
-.. _example_plugin_ingest_test_18_7a:
-
-... so the rows are relative to it
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: rule 1
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_18_7a``.
 
 
 .. _example_plugin_ingest_test_18_8:

@@ -1,3 +1,5 @@
+Remove string element from array containing mixed types
+
 .. code-block:: console
 
    $ fae fruits.txt set '.mixed=[1, "two", true, null]'

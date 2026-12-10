@@ -12,5 +12,4 @@ Edit
    ../api/edit/group_2
    ../api/edit/group_3
    ../api/edit/group_4
-   ../api/edit/group_5
    ../api/edit/group_6

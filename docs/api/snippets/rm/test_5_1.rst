@@ -1,3 +1,5 @@
+Remove element from array that is deeply nested in object hierarchy
+
 .. code-block:: console
 
    $ fae nested.txt set '.config.settings.themes=["dark", "light", "auto"]'

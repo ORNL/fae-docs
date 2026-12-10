@@ -1,3 +1,5 @@
+Complex queries work on orphaned metadata
+
 .. code-block:: console
 
    $ fae "persist_test_dir" -r find 'project=="alpha" and priority>1'

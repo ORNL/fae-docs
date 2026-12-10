@@ -1,3 +1,5 @@
+A plan with scopes runs without a traceback.
+
 .. code-block:: console
 
    $ cd 'repo' && fae . -r ingest --plan 'plans/example3.toml'; echo "exit=$?"

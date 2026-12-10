@@ -1,3 +1,5 @@
+Set and retrieve a single-element array
+
 .. code-block:: console
 
    $ fae "arrays.txt" set 'single=["only"]'

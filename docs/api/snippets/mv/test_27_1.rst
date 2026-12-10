@@ -1,3 +1,5 @@
+results.csv has metadata; new\_data.csv, with new contents, is moved over it; get shows the old metadata
+
 .. code-block:: console
 
    $ echo "run 1 results" > results.csv

@@ -1,3 +1,5 @@
+Missing required manifest fields must be returned as a concise configuration error.
+
 .. code-block:: console
 
    $ cd 'state' && fae plugin install 'bad-manifest-plugin'; echo "exit=$?"

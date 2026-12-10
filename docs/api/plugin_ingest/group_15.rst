@@ -17,51 +17,10 @@ declares neither is invoked exactly as today. \`fae <path> ingest --use P
 --param NAME=VALUE --input NAME=PATH\` supplies them from the command line.
 
 
-.. _example_plugin_ingest_test_15_1:
-
-... and is listed
-~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: fae\_args
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_15_1``.
-
-
-.. _example_plugin_ingest_test_15_1a:
-
-... saying why
-~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: enum
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_15_1a``.
-
-
-.. _example_plugin_ingest_test_15_1b:
-
-An inputs entry with an unknown key is refused
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: requried
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_15_1b``.
-
-
 .. _example_plugin_ingest_test_15_2:
 
 ... and an input as an absolute path
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-15.2 ... and an input as an absolute path
 
 **Get metadata:**
 
@@ -76,8 +35,6 @@ Checked: test\_output\_contains: requried
 ... and nothing is written
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-15.3 ... and nothing is written
-
 **Command:**
 
 .. code-block:: console
@@ -90,8 +47,6 @@ Checked: test\_output\_contains: requried
 
 ... and nothing is written
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-15.3a ... and nothing is written
 
 **Command:**
 
@@ -106,8 +61,6 @@ Checked: test\_output\_contains: requried
 ... and nothing is written
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-15.3b ... and nothing is written
-
 **Command:**
 
 .. code-block:: console
@@ -121,8 +74,6 @@ Checked: test\_output\_contains: requried
 ... and nothing is written
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-15.3c ... and nothing is written
-
 **Command:**
 
 .. code-block:: console
@@ -131,25 +82,10 @@ Checked: test\_output\_contains: requried
    exit=3
 
 
-.. _example_plugin_ingest_test_15_3d:
-
-A required parameter not supplied is refused
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: needs parameter 'dem'
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_15_3d``.
-
-
 .. _example_plugin_ingest_test_15_4:
 
 ... and nothing is written
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-15.4 ... and nothing is written
 
 **Command:**
 
@@ -164,8 +100,6 @@ Checked: test\_output\_contains: needs parameter 'dem'
 Without flags it runs exactly as before
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-15.4a Without flags it runs exactly as before
-
 **Get metadata:**
 
 .. code-block:: console
@@ -174,38 +108,10 @@ Without flags it runs exactly as before
    "1"
 
 
-.. _example_plugin_ingest_test_15_5:
-
---param without --use is refused
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: \\-\\-use
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_15_5``.
-
-
-.. _example_plugin_ingest_test_15_5a:
-
---param beside --plan is refused
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: \\-\\-plan
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_15_5a``.
-
-
 .. _example_plugin_ingest_test_15_6:
 
 ... and the input
 ~~~~~~~~~~~~~~~~~
-
-15.6 ... and the input
 
 **Get metadata:**
 
@@ -219,8 +125,6 @@ Checked: test\_output\_contains: \\-\\-plan
 
 ... and nothing is written
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-15.7 ... and nothing is written
 
 **Command:**
 

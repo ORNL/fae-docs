@@ -23,8 +23,6 @@ attempt to trigger timing-sensitive code paths.
 Race condition - file has metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-10.1 Race condition - file has metadata
-
 **Command:**
 
 .. code-block:: console
@@ -41,8 +39,6 @@ Race condition - file has metadata
 Race condition - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-10.1b Race condition - source cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -56,17 +52,10 @@ Race condition - source cleaned
 Daemon survives race condition
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Check the daemon is running
-
 **Command:**
 
 .. code-block:: console
 
    $ fae daemon status
-   HEALTHY pid=4133311 version=3.7.2 global_state=~/.fae-global
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_10_2``.
+   HEALTHY pid=12345 version=3.7.2 global_state=~/.fae-global
 

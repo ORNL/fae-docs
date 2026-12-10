@@ -24,8 +24,6 @@ DESIGN DECISIONS:
 The target keeps its metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-26.1a The target keeps its metadata
-
 **Get metadata:**
 
 .. code-block:: console
@@ -39,29 +37,20 @@ The target keeps its metadata
 The moved link has none
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-26.1b The moved link has none
-
 **Command:**
 
 .. code-block:: console
 
    $ fae repo_a/s2.txt get; echo "exit=$?"
    ERROR repo_a/s2.txt is a symbolic link to t.txt; fae keeps no metadata on links. Name the file it points to instead: repo_a/t.txt
+   fae mapping get: repo_a/s2.txt is not tracked in this repository. (exit=1)
    exit=1
-
-**Set metadata:**
-
-.. code-block:: console
-
-   $ fae u.txt set u=1; ln -s u.txt su.txt; mv u.txt ../repo_b/
 
 
 .. _example_mv_test_26_2a:
 
 The target's metadata arrives
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-26.2a The target's metadata arrives
 
 **Get metadata:**
 
@@ -76,8 +65,6 @@ The target's metadata arrives
 The source path is clean
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-26.2b The source path is clean
-
 **Command:**
 
 .. code-block:: console
@@ -91,29 +78,20 @@ The source path is clean
 The dangling link has none
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-26.2c The dangling link has none
-
 **Command:**
 
 .. code-block:: console
 
    $ fae repo_a/su.txt get; echo "exit=$?"
    ERROR repo_a/su.txt is a symbolic link to u.txt; fae keeps no metadata on links. Name the file it points to instead: repo_a/u.txt
+   fae mapping get: repo_a/su.txt is not tracked in this repository. (exit=1)
    exit=1
-
-**Set metadata:**
-
-.. code-block:: console
-
-   $ fae v.txt set v=1; ln v.txt hv.txt; rm v.txt (within the window)
 
 
 .. _example_mv_test_26_3:
 
 The surviving name carries it
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-26.3 The surviving name carries it
 
 **Get metadata:**
 
@@ -122,19 +100,11 @@ The surviving name carries it
    $ fae repo_a/hv.txt get v
    1
 
-**Set metadata:**
-
-.. code-block:: console
-
-   $ fae w.txt set w=1; ln w.txt hw.txt; (12 s); rm w.txt
-
 
 .. _example_mv_test_26_4a:
 
 The old link does not inherit it
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-26.4a The old link does not inherit it
 
 **Command:**
 
@@ -144,31 +114,10 @@ The old link does not inherit it
    exit=3
 
 
-.. _example_mv_test_26_4b:
-
-fae status reports the removed name's metadata
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The metadata stays with w.txt, which status offers as orphaned
-
-**Set metadata:**
-
-.. code-block:: console
-
-   $ fae dd/z.txt set z=1; ln -s dd ddl; rm ddl
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_26_4b``.
-
-
 .. _example_mv_test_26_5:
 
 The directory's file keeps its metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-26.5 The directory's file keeps its metadata
 
 **Get metadata:**
 
@@ -178,35 +127,15 @@ The directory's file keeps its metadata
    1
 
 
-.. _example_mv_test_26_6:
-
-The daemon logged no failure
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Creating, moving and removing links produces no daemon error
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_26_6``.
-
-
 .. _example_mv_test_26_7:
 
 Daemon alive after link operations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Check the daemon is running
 
 **Command:**
 
 .. code-block:: console
 
    $ fae daemon status
-   HEALTHY pid=4133311 version=3.7.2 global_state=~/.fae-global
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_26_7``.
+   HEALTHY pid=12345 version=3.7.2 global_state=~/.fae-global
 

@@ -1,3 +1,5 @@
+Run at a prompt with nothing piped in, fae - get does not sit waiting for input: it says how - is used and exits 1
+
 .. code-block:: console
 
    $ fae - get status; echo "exit=$?"

@@ -16,6 +16,5 @@ Rm
    ../api/rm/group_6
    ../api/rm/group_7
    ../api/rm/group_8
-   ../api/rm/group_9
    ../api/rm/group_10
    ../api/rm/group_11

@@ -1,3 +1,5 @@
+A refused parameter is a sentence, never a traceback.
+
 .. code-block:: console
 
    $ cd 'repo' && fae a.arg ingest --use fae_args --param dem=foo --input geoid_grid=grids/g.tif; echo "exit=$?"

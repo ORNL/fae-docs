@@ -1,3 +1,5 @@
+The path is tracked and present, so status counts it and reports no problem
+
 .. code-block:: console
 
    $ fae status

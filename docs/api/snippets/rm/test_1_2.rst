@@ -1,3 +1,5 @@
+Remove the last element from an array using its index
+
 .. code-block:: console
 
    $ fae fruits.txt set '.colors=["red", "green", "blue"]'

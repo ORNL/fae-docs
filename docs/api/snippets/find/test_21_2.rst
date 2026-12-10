@@ -1,3 +1,5 @@
+Find files within specific depth range
+
 .. code-block:: console
 
    $ fae "deep_nest_test" -r find 'depth>=3 and depth<=4'

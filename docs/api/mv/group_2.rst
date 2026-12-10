@@ -18,20 +18,10 @@ The daemon's job is to preserve existing metadata, not to create metadata
 where none existed. This keeps the system lightweight and predictable.
 
 
-.. _example_mv_test_2_1:
-
-File without metadata moves successfully
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-2.1 File without metadata moves successfully
-
-
 .. _example_mv_test_2_2:
 
 No phantom metadata created
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-2.2 No phantom metadata created
 
 **Command:**
 

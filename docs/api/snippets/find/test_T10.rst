@@ -1,3 +1,5 @@
+Find must translate a missing repository instead of leaking MetadataPathMapException.
+
 .. code-block:: console
 
    $ cd '<find-outside>' && FAE_DAEMON_AUTOSTART=0 fae ./outside.txt find 'foo == 1'; echo "exit=$?"

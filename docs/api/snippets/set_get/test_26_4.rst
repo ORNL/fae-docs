@@ -1,3 +1,5 @@
+Combine metadata from two files into one
+
 .. code-block:: console
 
    $ fae pipe_merge1.txt set '{"from_file1": "data1"}'

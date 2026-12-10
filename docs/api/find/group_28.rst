@@ -25,6 +25,15 @@ find reports partial results
 
 find keeps searching past a damaged shard and exits 65 (partial results)
 
+**Find files:**
+
+.. code-block:: console
+
+   $ fae . find 'x==1'; echo "exit=$?"
+   ERROR .fae/metadata/user/00000000.json: malformed JSON, Expecting property name enclosed in double quotes at line 8, column 47
+   WARNING 3 file(s) skipped, contain formatting errors or invalid metadata (run `fae status` to see which)
+   exit=65
+
 .. admonition:: Test Status
    :class: tip
 
@@ -38,6 +47,14 @@ find names the damaged shard once
 
 One ERROR for the one damaged file, naming it and the position -- not one per document in it
 
+**Find files:**
+
+.. code-block:: console
+
+   $ fae . find 'x==1' 2>&1
+   ERROR .fae/metadata/user/00000000.json: malformed JSON, Expecting property name enclosed in double quotes at line 8, column 47
+   WARNING 3 file(s) skipped, contain formatting errors or invalid metadata (run `fae status` to see which)
+
 .. admonition:: Test Status
    :class: tip
 
@@ -50,6 +67,14 @@ the skipped count still follows
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The warning counting skipped files is unchanged
+
+**Find files:**
+
+.. code-block:: console
+
+   $ fae . find 'x==1' 2>&1
+   ERROR .fae/metadata/user/00000000.json: malformed JSON, Expecting property name enclosed in double quotes at line 8, column 47
+   WARNING 3 file(s) skipped, contain formatting errors or invalid metadata (run `fae status` to see which)
 
 .. admonition:: Test Status
    :class: tip

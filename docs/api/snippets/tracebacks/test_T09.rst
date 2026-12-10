@@ -1,3 +1,5 @@
+A nonexistent local plugin path must not leak PluginManagerRuntimeException.
+
 .. code-block:: console
 
    $ cd 'state' && fae plugin install ./does-not-exist; echo "exit=$?"

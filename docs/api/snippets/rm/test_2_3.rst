@@ -1,3 +1,5 @@
+Remove a top-level key that contains nested children
+
 .. code-block:: console
 
    $ fae nested.txt set '.config.debug=true'

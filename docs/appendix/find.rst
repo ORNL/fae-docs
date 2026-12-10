@@ -36,7 +36,6 @@ Find
    ../api/find/group_27
    ../api/find/group_28
    ../api/find/group_29
-   ../api/find/group_30
    ../api/find/group_31
    ../api/find/group_32
    ../api/find/group_33

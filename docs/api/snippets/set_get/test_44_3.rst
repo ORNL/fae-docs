@@ -1,3 +1,5 @@
+An indexed element is found through the cache, as it is without it
+
 .. code-block:: console
 
    $ FAE_FIND_CACHE=0 fae './*' get '.arr[0]'

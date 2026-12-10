@@ -1,3 +1,5 @@
+Set string containing newline character
+
 .. code-block:: console
 
    $ fae "whitespace.txt" set 'multiline="line1\nline2"'

@@ -1,3 +1,5 @@
+A directory without a plugin.json must be refused without a traceback.
+
 .. code-block:: console
 
    $ cd 'repo' && fae plugin install 'plugin_src/not-a-plugin'; echo "exit=$?"

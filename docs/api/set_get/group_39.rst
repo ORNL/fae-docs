@@ -42,19 +42,6 @@ Each file in the damaged shard is reported naming the shard and where the parser
    ✓ This example is verified by test ``test_39_1``.
 
 
-.. _example_set_get_test_39_2:
-
-get reports every file and continues
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-All three files share the shard, so all three are reported; the command finishes
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_39_2``.
-
-
 .. _example_set_get_test_39_3:
 
 set refuses without a traceback

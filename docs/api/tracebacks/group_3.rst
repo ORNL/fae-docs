@@ -20,6 +20,8 @@ A failing pip subprocess must be summarized without CalledProcessError.
 
    $ cd 'plugins' && fae plugin install 'requirements-plugin'; echo "exit=$?"
    WARNING: Requirement '/definitely/missing-package.whl' looks like a filename, but the file does not exist
+   [notice] A new release of pip is available: 25.0.1 -> 26.3
+   [notice] To update, run: python -m pip install --upgrade pip
    ERROR: missing-package.whl is not a valid wheel filename.
    ERROR Installing the dependencies for bad_requirements failed (pip exited 1).
      requirements: <global-root>/.fae-global/plugins/src/ed6bde01b30722fcecac5017b16b904635a073d099e6eae56c39e49abfba4298/requirements.txt
@@ -45,9 +47,9 @@ A Requests failure after server discovery must be translated to a CLI error.
 
 .. code-block:: console
 
-   $ cd 'plugins' && fae plugin install 'http://127.0.0.1:33043/plugin.zip'; echo "exit=$?"
+   $ cd 'plugins' && fae plugin install 'http://127.0.0.1:42505/plugin.zip'; echo "exit=$?"
    ERROR Failed to connect to the URL: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
-     source: http://127.0.0.1:33043/plugin.zip
+     source: http://127.0.0.1:42505/plugin.zip
      Nothing was installed. The server accepted the connection and then dropped it, so this may be worth retrying.
    exit=1
 
@@ -76,17 +78,4 @@ A special file in a plugin package must not leak shutil.SpecialFileError.
    :class: tip
 
    ✓ This example is verified by test ``test_T28``.
-
-
-.. _example_tracebacks_test_T28a:
-
-The plugin package holds a special file
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Precondition for T28: without the socket the copy cannot fail
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_T28a``.
 

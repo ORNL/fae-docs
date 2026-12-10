@@ -21,7 +21,24 @@ DESIGN DECISIONS:
 A piped path is ingested
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Checked: test\_output\_contains: 300
+Paths on standard input are ingested like typed ones
+
+**Command:**
+
+.. code-block:: console
+
+   $ printf 'a.tlog\nb.tlog\n' | fae - ingest
+   2 files matched for ingestion; 2 parallel ingestion workers; execution mode: one-shot.
+   Files and Directories Ingested:
+   - repo/a.tlog using fae_testplug plugin
+   - repo/b.tlog using fae_testplug plugin
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae ./a.tlog get temperature
+   "300"
 
 .. admonition:: Test Status
    :class: tip
@@ -34,7 +51,14 @@ Checked: test\_output\_contains: 300
 Every piped path is ingested
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Checked: test\_output\_contains: 310
+The second path of the same list was ingested too
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae ./b.tlog get temperature
+   "310"
 
 .. admonition:: Test Status
    :class: tip
@@ -47,7 +71,16 @@ Checked: test\_output\_contains: 310
 An unclaimed piped path is reported
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Checked: test\_output\_contains: no plugin claims these extensions
+A path no plugin claims is named in the 'no plugin claims' summary
+
+**Command:**
+
+.. code-block:: console
+
+   $ printf './notes.txt\n' | fae - ingest
+   0 files matched for ingestion; 0 parallel ingestion workers; execution mode: one-shot.
+   Skipped, no plugin claims these extensions:
+     .txt             1 file
 
 .. admonition:: Test Status
    :class: tip
@@ -62,6 +95,24 @@ A piped path is reported exactly like a typed one
 
 The output of ingest is the same whether the path was typed or piped
 
+**Command:**
+
+.. code-block:: console
+
+   $ fae ./notes.txt ingest
+   0 files matched for ingestion; 0 parallel ingestion workers; execution mode: one-shot.
+   Skipped, no plugin claims these extensions:
+     .txt             1 file
+
+**Command:**
+
+.. code-block:: console
+
+   $ printf './notes.txt\n' | fae - ingest
+   0 files matched for ingestion; 0 parallel ingestion workers; execution mode: one-shot.
+   Skipped, no plugin claims these extensions:
+     .txt             1 file
+
 .. admonition:: Test Status
    :class: tip
 
@@ -73,7 +124,15 @@ The output of ingest is the same whether the path was typed or piped
 No piped paths is a warning
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Checked: test\_output\_contains: no paths on standard input; nothing to do
+Nothing on standard input: a warning, nothing ingested
+
+**Command:**
+
+.. code-block:: console
+
+   $ printf '' | fae - ingest; echo "exit=$?"
+   WARNING no paths on standard input; nothing to do
+   exit=0
 
 .. admonition:: Test Status
    :class: tip
@@ -86,7 +145,15 @@ Checked: test\_output\_contains: no paths on standard input; nothing to do
 No piped paths exits 0
 ~~~~~~~~~~~~~~~~~~~~~~
 
-Checked: test\_output\_contains: exit=0
+The warning is not a failure
+
+**Command:**
+
+.. code-block:: console
+
+   $ printf '' | fae - ingest; echo "exit=$?"
+   WARNING no paths on standard input; nothing to do
+   exit=0
 
 .. admonition:: Test Status
    :class: tip

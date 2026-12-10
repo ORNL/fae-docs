@@ -22,8 +22,6 @@ and focus on real files. This avoids infinite loops and confusion.
 Real file metadata moved
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-16.1 Real file metadata moved
-
 **Command:**
 
 .. code-block:: console
@@ -39,8 +37,6 @@ Real file metadata moved
 Symlink scenario - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-16.1b Symlink scenario - source cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -54,17 +50,10 @@ Symlink scenario - source cleaned
 Daemon handles symlink scenarios
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Check the daemon is running
-
 **Command:**
 
 .. code-block:: console
 
    $ fae daemon status
-   HEALTHY pid=4133311 version=3.7.2 global_state=~/.fae-global
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_16_2``.
+   HEALTHY pid=12345 version=3.7.2 global_state=~/.fae-global
 

@@ -66,22 +66,3 @@ Exit 1, with where the parser stopped and the file the fault is likely in
 
    ✓ This example is verified by test ``test_4_2``.
 
-
-.. _example_edit_test_4_3:
-
-The editor is never opened
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-There is no document to hand it
-
-**Command:**
-
-.. code-block:: console
-
-   $ true
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_4_3``.
-

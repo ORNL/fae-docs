@@ -14,25 +14,10 @@ only under relative\_to\_from, where the resolved path must stay inside the
 repository.
 
 
-.. _example_plugin_ingest_test_14_1:
-
-A to relative to from resolves beside the path read
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: to runs/r1/out/x.dat
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_1``.
-
-
 .. _example_plugin_ingest_test_14_1a:
 
 ... and the real run adds the cfg's metadata to the dat
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-14.1a ... and the real run adds the cfg's metadata to the dat
 
 **Get metadata:**
 
@@ -47,8 +32,6 @@ Checked: test\_output\_contains: to runs/r1/out/x.dat
 ... in every directory the pattern reaches
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-14.1b ... in every directory the pattern reaches
-
 **Get metadata:**
 
 .. code-block:: console
@@ -57,142 +40,10 @@ Checked: test\_output\_contains: to runs/r1/out/x.dat
    "y"
 
 
-.. _example_plugin_ingest_test_14_2:
-
-... by the rule
-~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: rule 1
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_2``.
-
-
-.. _example_plugin_ingest_test_14_2a:
-
-The same rule relative to the cwd does not match from there
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: automatic
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_2a``.
-
-
-.. _example_plugin_ingest_test_14_3:
-
-... naming the line
-~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: notype.toml:6
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_3``.
-
-
-.. _example_plugin_ingest_test_14_3a:
-
-... listing the vocabulary
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: relative\_to\_project\_root
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_3a``.
-
-
-.. _example_plugin_ingest_test_14_3b:
-
-... naming the line
-~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: fromfrom.toml:5
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_3b``.
-
-
-.. _example_plugin_ingest_test_14_3c:
-
-... naming the line
-~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: scopetop.toml:5
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_3c``.
-
-
-.. _example_plugin_ingest_test_14_4:
-
-... naming the line
-~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: slash.toml:4
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_4``.
-
-
-.. _example_plugin_ingest_test_14_4a:
-
-... naming the line
-~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: dotdot.toml:6
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_4a``.
-
-
-.. _example_plugin_ingest_test_14_4b:
-
-A leading ./ is refused
-~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: ./
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_4b``.
-
-
-.. _example_plugin_ingest_test_14_5:
-
-... naming the source
-~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: runs/r1/in/x.cfg
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_5``.
-
-
 .. _example_plugin_ingest_test_14_6:
 
 ... for every source
 ~~~~~~~~~~~~~~~~~~~~
-
-14.6 ... for every source
 
 **Get metadata:**
 
@@ -200,45 +51,6 @@ Checked: test\_output\_contains: runs/r1/in/x.cfg
 
    $ fae repo/collected/y.dat get origin
    "y"
-
-
-.. _example_plugin_ingest_test_14_7:
-
-... and its rule resolves to against the scope
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: runs/r2/out/y.dat
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_7``.
-
-
-.. _example_plugin_ingest_test_14_8:
-
-The dry run resolves the sidecar
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: to runs/r1/out/x.dat
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_8``.
-
-
-.. _example_plugin_ingest_test_14_8a:
-
-Worker processes resolve the same as the inline run
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal:   runs/r1/in/x.cfg   fae\_cfg  automatic
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_14_8a``.
 
 
 .. _example_plugin_ingest_test_14_9:

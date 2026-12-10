@@ -1,3 +1,5 @@
+get keeps its existing answer to 'nothing found'
+
 .. code-block:: console
 
    $ printf '' | fae - get k; echo "exit=$?"

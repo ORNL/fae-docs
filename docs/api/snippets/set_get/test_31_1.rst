@@ -1,3 +1,5 @@
+Complete workflow: read JSON file, modify, save to metadata
+
 .. code-block:: console
 
    $ echo '{"version": 1, "status": "draft"}' > draft.json

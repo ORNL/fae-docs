@@ -1,3 +1,5 @@
+Move file to repo B
+
 .. code-block:: console
 
    $ fae repo_a/file1.txt get

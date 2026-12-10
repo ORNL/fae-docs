@@ -1,3 +1,5 @@
+Several sources without many are an error, never a traceback.
+
 .. code-block:: console
 
    $ cd 'repo' && fae A/run9 B/run9 -r ingest --plan 'plans/one.toml'; echo "exit=$?"

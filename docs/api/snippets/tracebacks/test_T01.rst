@@ -1,3 +1,5 @@
+Private-repository share status is a successful inspection command.
+
 .. code-block:: console
 
    $ cd 'actions' && fae share status; echo "exit=$?"

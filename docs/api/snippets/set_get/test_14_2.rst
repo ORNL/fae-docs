@@ -1,3 +1,5 @@
+Set string containing tab character
+
 .. code-block:: console
 
    $ fae "whitespace.txt" set 'tabbed="hello\tworld"'

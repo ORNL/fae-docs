@@ -14,155 +14,10 @@ run, in the stored metadata, in the report, on a second run, and when the
 metadata is queried back with \`fae find\`.
 
 
-.. _example_plugin_ingest_test_17_1:
-
-... by rule 1
-~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: rule 1
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_1``.
-
-
-.. _example_plugin_ingest_test_17_1a:
-
-... by rule 2
-~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: rule 2
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_1a``.
-
-
-.. _example_plugin_ingest_test_17_1b:
-
-... by rule 3
-~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: rule 3
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_1b``.
-
-
-.. _example_plugin_ingest_test_17_1c:
-
-... and its input
-~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: geoid\_grid=grids/g2018u0.tif
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_1c``.
-
-
-.. _example_plugin_ingest_test_17_1d:
-
-The .las inside the claim is never offered, though fae\_las claims .las
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_not\_contains: scan.las
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_1d``.
-
-
-.. _example_plugin_ingest_test_17_1e:
-
-... naming the rule the claim overrode
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: rule 1
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_1e``.
-
-
-.. _example_plugin_ingest_test_17_1f:
-
-... and goes to the plugin that claims .info
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: fae\_info
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_1f``.
-
-
-.. _example_plugin_ingest_test_17_1g:
-
-... for out/a.dat in the scope
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: to runs/r7/out/a.dat
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_1g``.
-
-
-.. _example_plugin_ingest_test_17_1h:
-
-... read by the plugin that claims .cfg
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: fae\_cfg
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_1h``.
-
-
-.. _example_plugin_ingest_test_17_1i:
-
-... of a.cfg
-~~~~~~~~~~~~
-
-Checked: test\_output\_contains: from runs/r7/in/a.cfg
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_1i``.
-
-
-.. _example_plugin_ingest_test_17_1j:
-
-b.dat, with no in/b.cfg, is read on its own
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: no plugin
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_1j``.
-
-
 .. _example_plugin_ingest_test_17_1k:
 
 The dry run writes nothing
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-17.1k The dry run writes nothing
 
 **Command:**
 
@@ -172,38 +27,10 @@ The dry run writes nothing
    exit=3
 
 
-.. _example_plugin_ingest_test_17_2:
-
-... from fae\_csv
-~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: fae\_csv 0.1.0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_2``.
-
-
-.. _example_plugin_ingest_test_17_2a:
-
-... from fae\_essdive\_dd alone
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: fae\_essdive\_dd 0.1.0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_2a``.
-
-
 .. _example_plugin_ingest_test_17_2b:
 
 .\_plots.csv has nothing
 ~~~~~~~~~~~~~~~~~~~~~~~~
-
-17.2b .\_plots.csv has nothing
 
 **Command:**
 
@@ -218,8 +45,6 @@ Checked: test\_string\_equal: fae\_essdive\_dd 0.1.0
 ... and handed the geoid grid as an absolute path
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-17.2c ... and handed the geoid grid as an absolute path
-
 **Get metadata:**
 
 .. code-block:: console
@@ -232,8 +57,6 @@ Checked: test\_string\_equal: fae\_essdive\_dd 0.1.0
 
 ... nor the package's own csv
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-17.2d ... nor the package's own csv
 
 **Command:**
 
@@ -248,8 +71,6 @@ Checked: test\_string\_equal: fae\_essdive\_dd 0.1.0
 run.info was ingested automatically
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-17.2e run.info was ingested automatically
-
 **Get metadata:**
 
 .. code-block:: console
@@ -258,25 +79,10 @@ run.info was ingested automatically
    "7"
 
 
-.. _example_plugin_ingest_test_17_2f:
-
-... written by fae\_cfg and never read on its own
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: fae\_cfg 0.1.0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_2f``.
-
-
 .. _example_plugin_ingest_test_17_2g:
 
 a.cfg also carries its own metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-17.2g a.cfg also carries its own metadata
 
 **Get metadata:**
 
@@ -291,8 +97,6 @@ a.cfg also carries its own metadata
 b.dat, which nothing adds to and nothing claims, has nothing
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-17.2h b.dat, which nothing adds to and nothing claims, has nothing
-
 **Command:**
 
 .. code-block:: console
@@ -301,129 +105,10 @@ b.dat, which nothing adds to and nothing claims, has nothing
    exit=3
 
 
-.. _example_plugin_ingest_test_17_3:
-
-The report counts what the plan skipped, per rule
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: Skipped by the plan: 1 path (rule 3)
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_3``.
-
-
-.. _example_plugin_ingest_test_17_3a:
-
-... lists b.dat among the extensions no plugin claims
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: .dat
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_3a``.
-
-
-.. _example_plugin_ingest_test_17_3b:
-
-... and never mentions the shadowed scan.las
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_not\_contains: scan.las
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_3b``.
-
-
-.. _example_plugin_ingest_test_17_4:
-
-A second run of the same plan finds everything up to date
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: Up to date, nothing written
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_4``.
-
-
-.. _example_plugin_ingest_test_17_4a:
-
-... and the repository is byte-for-byte unchanged
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: 9a1122f74c3352d3de499443d1c979a609e595cf3cf8abad0be9a3d72cd38293  ./.gitignore
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_4a``.
-
-
-.. _example_plugin_ingest_test_17_5:
-
-find locates the package by the parameter it was run with
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: PaintRock\_UAS
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_5``.
-
-
-.. _example_plugin_ingest_test_17_5a:
-
-... and the source it was read from
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: runs/r7/in/a.cfg
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_5a``.
-
-
-.. _example_plugin_ingest_test_17_5b:
-
-... and not the shadowed scan.las
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_not\_contains: scan.las
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_5b``.
-
-
-.. _example_plugin_ingest_test_17_6:
-
-... naming the version that is there
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: 0.1.0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_6``.
-
-
 .. _example_plugin_ingest_test_17_6a:
 
 ... and nothing at all was written
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-17.6a ... and nothing at all was written
 
 **Command:**
 
@@ -431,32 +116,6 @@ Checked: test\_output\_contains: 0.1.0
 
    $ fae repo/site1/other_dd.csv get; echo "exit=$?"
    exit=3
-
-
-.. _example_plugin_ingest_test_17_7:
-
-The dry run routes through every kind of rule
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: scope 1 rule 1
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_7``.
-
-
-.. _example_plugin_ingest_test_17_7a:
-
-Worker processes route the whole plan the same as the inline run
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal:   PaintRock\_UAS                        fae\_ess\_uas     rule 4 (contains), claims the directory; dem=uav; geoid\_grid=grids/g2018u0.tif
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_7a``.
 
 
 .. _example_plugin_ingest_test_17_8:

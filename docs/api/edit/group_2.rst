@@ -45,32 +45,6 @@ tracked1, untracked, tracked2: the editor gets tracked1 then tracked2
    ✓ This example is verified by test ``test_2_1``.
 
 
-.. _example_edit_test_2_1a:
-
-editor opened the two tracked documents in order
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_editor\_opened tracked1.txt tracked2.txt
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_1a``.
-
-
-.. _example_edit_test_2_1b:
-
-untracked.txt was not added to the mapping
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_not\_mapped repo untracked.txt
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_1b``.
-
-
 .. _example_edit_test_2_1c:
 
 The skip is a WARNING naming the path
@@ -110,45 +84,6 @@ A glob over a mixed directory edits only the tracked files
    :class: tip
 
    ✓ This example is verified by test ``test_2_2``.
-
-
-.. _example_edit_test_2_2a:
-
-editor opened exactly the tracked documents
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_editor\_opened tracked1.txt tracked2.txt
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_2a``.
-
-
-.. _example_edit_test_2_2b:
-
-untracked.txt still not tracked
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_not\_mapped repo untracked.txt
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_2b``.
-
-
-.. _example_edit_test_2_2c:
-
-child still not tracked
-~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_not\_mapped repo child
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_2c``.
 
 
 .. _example_edit_test_2_2d:
@@ -195,45 +130,6 @@ Two untracked paths are both skipped and the command fails cleanly
    ✓ This example is verified by test ``test_2_3``.
 
 
-.. _example_edit_test_2_3a:
-
-the editor was never launched
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_editor\_not\_launched
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_3a``.
-
-
-.. _example_edit_test_2_3b:
-
-u1.txt not added
-~~~~~~~~~~~~~~~~
-
-Checked: test\_not\_mapped repo u1.txt
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_3b``.
-
-
-.. _example_edit_test_2_3c:
-
-u2.txt not added
-~~~~~~~~~~~~~~~~
-
-Checked: test\_not\_mapped repo u2.txt
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_3c``.
-
-
 .. _example_edit_test_2_4:
 
 Nested repository root among others is skipped
@@ -252,19 +148,6 @@ tracked1 and child: the editor gets tracked1 only
    :class: tip
 
    ✓ This example is verified by test ``test_2_4``.
-
-
-.. _example_edit_test_2_4a:
-
-editor opened tracked1 only
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_editor\_opened tracked1.txt
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_2_4a``.
 
 
 .. _example_edit_test_2_4b:
@@ -292,8 +175,6 @@ stderr says child is not tracked, not that it is a repository root
 tracked1's metadata is unchanged
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-2.5 tracked1's metadata is unchanged
-
 **Get metadata:**
 
 .. code-block:: console
@@ -306,8 +187,6 @@ tracked1's metadata is unchanged
 
 tracked2's metadata is unchanged
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-2.5a tracked2's metadata is unchanged
 
 **Get metadata:**
 

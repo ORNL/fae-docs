@@ -1,3 +1,5 @@
+Use parentheses to group OR: (red OR blue) AND large
+
 .. code-block:: console
 
    $ fae precedence_test_dir/*.txt find '(color=="red" or color=="blue") and size=="large"'

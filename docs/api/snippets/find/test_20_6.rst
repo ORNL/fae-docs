@@ -1,3 +1,5 @@
+Language metadata persists after directory deletion
+
 .. code-block:: console
 
    $ fae "dir_persist_test" -r find 'language=="python"'

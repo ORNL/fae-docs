@@ -1,3 +1,5 @@
+The message names the requirement and the alternatives
+
 .. code-block:: console
 
    $ fae "notobject.txt" set '[1, 2]' 2>&1

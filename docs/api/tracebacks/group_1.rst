@@ -310,19 +310,6 @@ An unmatched --from input must be a warning, not PluginManagerInferenceRuntimeEx
    ✓ This example is verified by test ``test_T25``.
 
 
-.. _example_tracebacks_test_T25b:
-
-Unmatched --from input is warned about
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The warning names the input no plugin matched
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_T25b``.
-
-
 .. _example_tracebacks_test_T31:
 
 Editor exec-format failure

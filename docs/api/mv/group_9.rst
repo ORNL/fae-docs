@@ -24,8 +24,6 @@ assumptions about 'normal' file patterns.
 Long metadata value preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-9.1 Long metadata value preserved
-
 **Command:**
 
 .. code-block:: console
@@ -41,8 +39,6 @@ Long metadata value preserved
 Long metadata - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-9.1b Long metadata - source cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -55,8 +51,6 @@ Long metadata - source cleaned
 
 Many keys - first key
 ~~~~~~~~~~~~~~~~~~~~~
-
-9.2a Many keys - first key
 
 **Get metadata:**
 
@@ -71,8 +65,6 @@ Many keys - first key
 Many keys - last key
 ~~~~~~~~~~~~~~~~~~~~
 
-9.2b Many keys - last key
-
 **Get metadata:**
 
 .. code-block:: console
@@ -86,8 +78,6 @@ Many keys - last key
 Many keys - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-9.2c Many keys - source cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -100,8 +90,6 @@ Many keys - source cleaned
 
 Unicode metadata preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-9.3 Unicode metadata preserved
 
 **Command:**
 
@@ -119,8 +107,6 @@ Unicode metadata preserved
 Unicode metadata - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-9.3b Unicode metadata - source cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -133,8 +119,6 @@ Unicode metadata - source cleaned
 
 Hidden file metadata
 ~~~~~~~~~~~~~~~~~~~~
-
-9.4 Hidden file metadata
 
 **Command:**
 
@@ -151,8 +135,6 @@ Hidden file metadata
 Hidden file - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-9.4b Hidden file - source cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -165,8 +147,6 @@ Hidden file - source cleaned
 
 Filename with spaces
 ~~~~~~~~~~~~~~~~~~~~
-
-9.5 Filename with spaces
 
 **Command:**
 
@@ -183,8 +163,6 @@ Filename with spaces
 Filename with spaces - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-9.5b Filename with spaces - source cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -197,8 +175,6 @@ Filename with spaces - source cleaned
 
 Filename with special chars
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-9.6 Filename with special chars
 
 **Command:**
 
@@ -214,8 +190,6 @@ Filename with special chars
 
 Special chars filename - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-9.6b Special chars filename - source cleaned
 
 **Command:**
 

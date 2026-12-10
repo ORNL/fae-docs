@@ -1,3 +1,5 @@
+Find files at deepest nesting levels
+
 .. code-block:: console
 
    $ fae "deep_nest_test" -r find 'category=="deep"'

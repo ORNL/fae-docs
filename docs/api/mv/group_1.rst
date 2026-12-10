@@ -53,7 +53,7 @@ Move a file with metadata from repo A to repo B
 Metadata exists in source repo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1.1a Metadata exists in source repo
+Move file to repo B
 
 **Command:**
 
@@ -77,8 +77,6 @@ Metadata exists in source repo
 Metadata exists in destination repo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1.1b Metadata exists in destination repo
-
 **Command:**
 
 .. code-block:: console
@@ -95,8 +93,6 @@ Metadata exists in destination repo
 Metadata value preserved (name)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1.1c Metadata value preserved (name)
-
 **Get metadata:**
 
 .. code-block:: console
@@ -110,8 +106,6 @@ Metadata value preserved (name)
 Metadata value preserved (value)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1.1d Metadata value preserved (value)
-
 **Get metadata:**
 
 .. code-block:: console
@@ -119,18 +113,11 @@ Metadata value preserved (value)
    $ fae repo_b/file1.txt get value
    42
 
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_1_1d``.
-
 
 .. _example_mv_test_1_2:
 
 Metadata removed from source location
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-1.2 Metadata removed from source location
 
 **Command:**
 
@@ -144,8 +131,6 @@ Metadata removed from source location
 
 Metadata moves back to original repo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-1.3a Metadata moves back to original repo
 
 **Command:**
 
@@ -163,8 +148,6 @@ Metadata moves back to original repo
 Metadata still intact after round-trip
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1.3b Metadata still intact after round-trip
-
 **Get metadata:**
 
 .. code-block:: console
@@ -177,8 +160,6 @@ Metadata still intact after round-trip
 
 Metadata removed from REPO\_B after round-trip
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-1.3c Metadata removed from REPO\_B after round-trip
 
 **Command:**
 

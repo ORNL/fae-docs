@@ -1,3 +1,5 @@
+Update nested property without affecting siblings
+
 .. code-block:: console
 
    $ fae "nested_update.txt" set 'parent.child1="ONE"'

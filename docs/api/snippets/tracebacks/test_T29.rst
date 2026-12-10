@@ -1,3 +1,5 @@
+Non-permission OSError subclasses must not escape setup.
+
 .. code-block:: console
 
    $ FAE_GLOBAL_STATE_ROOT='<global-root>-parent-file' fae setup; echo "exit=$?"

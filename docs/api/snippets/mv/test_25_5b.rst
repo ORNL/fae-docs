@@ -1,3 +1,5 @@
+Link and remove the original together: a move
+
 .. code-block:: console
 
    $ fae repo_a/h2.txt get; echo "exit=$?"

@@ -231,6 +231,13 @@ With no argument, ``build``, ``status`` and ``clear`` act on both caches.
 Setting ``find_cache.enabled`` to ``false`` (or ``FAE_FIND_CACHE=0``) stops
 ``find`` from using the cache.
 
+The find cache checks mapping and metadata changes, including renames or
+newly tracked files immediately after a build on filesystems with coarse
+timestamps. Concurrent changes can leave a completed build stale; check
+``fae cache status find`` and rebuild after writers finish. Caches made with
+an incompatible storage format are not reused; the JSON metadata remains
+the source for searches.
+
 Subcommands
 ^^^^^^^^^^^
 

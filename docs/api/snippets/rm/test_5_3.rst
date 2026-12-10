@@ -1,3 +1,5 @@
+Removing one key should not affect sibling keys
+
 .. code-block:: console
 
    $ fae nested.txt set '.user.profile.name="John"'

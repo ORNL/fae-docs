@@ -1,3 +1,5 @@
+fae stdin/c.txt - set uses both the typed path and the piped one
+
 .. code-block:: console
 
    $ printf 'stdin/d.txt\n' | fae stdin/c.txt - set mix=1

@@ -1,3 +1,5 @@
+rm a removes a and leaves b
+
 .. code-block:: console
 
    $ fae data.txt set 'a=1'

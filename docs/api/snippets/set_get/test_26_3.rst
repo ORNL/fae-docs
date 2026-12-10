@@ -1,3 +1,5 @@
+Get, transform, and set back to same file
+
 .. code-block:: console
 
    $ fae pipe_round_trip.txt set '{"value": 10}'

@@ -24,8 +24,6 @@ directory contents and transfer multiple metadata entries atomically.
 Directory move - file metadata preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-3.1a Directory move - file metadata preserved
-
 **Command:**
 
 .. code-block:: console
@@ -41,8 +39,6 @@ Directory move - file metadata preserved
 Directory move - value correct
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-3.1b Directory move - value correct
-
 **Get metadata:**
 
 .. code-block:: console
@@ -55,8 +51,6 @@ Directory move - value correct
 
 Source metadata cleaned - move\_dir/inside.txt
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-3.1c Source metadata cleaned - move\_dir/inside.txt
 
 **Command:**
 
@@ -71,8 +65,6 @@ Source metadata cleaned - move\_dir/inside.txt
 Multiple files - file\_a metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-3.2a Multiple files - file\_a metadata
-
 **Get metadata:**
 
 .. code-block:: console
@@ -85,8 +77,6 @@ Multiple files - file\_a metadata
 
 Multiple files - file\_b metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-3.2b Multiple files - file\_b metadata
 
 **Get metadata:**
 
@@ -101,8 +91,6 @@ Multiple files - file\_b metadata
 Multiple files - file\_c metadata
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-3.2c Multiple files - file\_c metadata
-
 **Get metadata:**
 
 .. code-block:: console
@@ -115,8 +103,6 @@ Multiple files - file\_c metadata
 
 Source cleaned - multi\_dir/file\_a
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-3.2d Source cleaned - multi\_dir/file\_a
 
 **Command:**
 
@@ -131,8 +117,6 @@ Source cleaned - multi\_dir/file\_a
 Source cleaned - multi\_dir/file\_b
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-3.2e Source cleaned - multi\_dir/file\_b
-
 **Command:**
 
 .. code-block:: console
@@ -145,8 +129,6 @@ Source cleaned - multi\_dir/file\_b
 
 Source cleaned - multi\_dir/file\_c
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-3.2f Source cleaned - multi\_dir/file\_c
 
 **Command:**
 
@@ -161,8 +143,6 @@ Source cleaned - multi\_dir/file\_c
 Nested dir - top level
 ~~~~~~~~~~~~~~~~~~~~~~
 
-3.3a Nested dir - top level
-
 **Get metadata:**
 
 .. code-block:: console
@@ -175,8 +155,6 @@ Nested dir - top level
 
 Nested dir - mid level
 ~~~~~~~~~~~~~~~~~~~~~~
-
-3.3b Nested dir - mid level
 
 **Get metadata:**
 
@@ -191,8 +169,6 @@ Nested dir - mid level
 Nested dir - deep level
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-3.3c Nested dir - deep level
-
 **Get metadata:**
 
 .. code-block:: console
@@ -205,8 +181,6 @@ Nested dir - deep level
 
 Source cleaned - nested/top.txt
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-3.3d Source cleaned - nested/top.txt
 
 **Command:**
 
@@ -221,8 +195,6 @@ Source cleaned - nested/top.txt
 Source cleaned - nested/level1/mid.txt
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-3.3e Source cleaned - nested/level1/mid.txt
-
 **Command:**
 
 .. code-block:: console
@@ -235,8 +207,6 @@ Source cleaned - nested/level1/mid.txt
 
 Source cleaned - nested/level1/level2/deep.txt
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-3.3f Source cleaned - nested/level1/level2/deep.txt
 
 **Command:**
 

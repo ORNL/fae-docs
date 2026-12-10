@@ -1,3 +1,5 @@
+tags[3]=d on three elements makes four
+
 .. code-block:: console
 
    $ fae "lists.txt" set 'tags[3]=d'

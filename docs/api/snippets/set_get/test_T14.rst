@@ -1,3 +1,5 @@
+Setting metadata on a FIFO must report unsupported input without a traceback.
+
 .. code-block:: console
 
    $ cd 'case-fifo' && FAE_DAEMON_AUTOSTART=0 fae ./unusual-target set 'kind=fifo'; echo "exit=$?"

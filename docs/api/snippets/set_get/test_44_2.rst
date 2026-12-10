@@ -1,3 +1,5 @@
+Control: a key naming the array itself is found through the cache
+
 .. code-block:: console
 
    $ FAE_FIND_CACHE=0 fae './*' get '.arr'

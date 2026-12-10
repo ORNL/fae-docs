@@ -1,3 +1,5 @@
+Pipe a JSON file into set with cat, setting several keys at once
+
 .. code-block:: console
 
    $ echo '{"batch": true, "items": ["one", "two", "three"], "count": 3}' > batch.json

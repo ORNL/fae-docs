@@ -1,3 +1,5 @@
+people[0].roles+=admin appends inside an object in a list
+
 .. code-block:: console
 
    $ fae "append.txt" set 'people=[{"name": "A", "roles": ["dev"]}]' && fae "append.txt" set 'people[0].roles+=admin'

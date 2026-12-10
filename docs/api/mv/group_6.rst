@@ -24,8 +24,6 @@ about data corruption during file moves.
 Nested metadata - user.name
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-6.1a Nested metadata - user.name
-
 **Get metadata:**
 
 .. code-block:: console
@@ -38,8 +36,6 @@ Nested metadata - user.name
 
 Nested metadata - user.email
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-6.1b Nested metadata - user.email
 
 **Get metadata:**
 
@@ -54,8 +50,6 @@ Nested metadata - user.email
 Nested metadata - preferences
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-6.1c Nested metadata - preferences
-
 **Get metadata:**
 
 .. code-block:: console
@@ -68,8 +62,6 @@ Nested metadata - preferences
 
 Nested metadata - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-6.1d Nested metadata - source cleaned
 
 **Command:**
 
@@ -84,8 +76,6 @@ Nested metadata - source cleaned
 Special chars - message
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-6.2a Special chars - message
-
 **Get metadata:**
 
 .. code-block:: console
@@ -98,8 +88,6 @@ Special chars - message
 
 Special chars - path
 ~~~~~~~~~~~~~~~~~~~~
-
-6.2b Special chars - path
 
 **Get metadata:**
 
@@ -114,8 +102,6 @@ Special chars - path
 Special chars - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-6.2c Special chars - source cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -128,8 +114,6 @@ Special chars - source cleaned
 
 Numeric - integer
 ~~~~~~~~~~~~~~~~~
-
-6.3a Numeric - integer
 
 **Get metadata:**
 
@@ -144,8 +128,6 @@ Numeric - integer
 Numeric - float
 ~~~~~~~~~~~~~~~
 
-6.3b Numeric - float
-
 **Get metadata:**
 
 .. code-block:: console
@@ -158,8 +140,6 @@ Numeric - float
 
 Boolean - true
 ~~~~~~~~~~~~~~
-
-6.3c Boolean - true
 
 **Get metadata:**
 
@@ -174,8 +154,6 @@ Boolean - true
 Boolean - false
 ~~~~~~~~~~~~~~~
 
-6.3d Boolean - false
-
 **Get metadata:**
 
 .. code-block:: console
@@ -188,8 +166,6 @@ Boolean - false
 
 Numeric/boolean - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-6.3e Numeric/boolean - source cleaned
 
 **Command:**
 

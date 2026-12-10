@@ -1,3 +1,5 @@
+Several unmapped paths and nothing else is a clean refusal.
+
 .. code-block:: console
 
    $ cd 'actions' && FAE_REPO_EDITOR=/bin/true fae ./u1.txt ./u2.txt edit; echo "exit=$?"

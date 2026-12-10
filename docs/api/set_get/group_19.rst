@@ -43,19 +43,6 @@ Set and retrieve a 1000-character string
    ✓ This example is verified by test ``test_19_1``.
 
 
-.. _example_set_get_test_19_2:
-
-Many keys (50)
-~~~~~~~~~~~~~~
-
-Set 50 different keys and retrieve one
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_19_2``.
-
-
 .. _example_set_get_test_19_3:
 
 Deep nesting (10 levels)
@@ -80,17 +67,4 @@ Create and access 10-level deep nesting
    :class: tip
 
    ✓ This example is verified by test ``test_19_3``.
-
-
-.. _example_set_get_test_19_4:
-
-Large array (100 elements)
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Set and access element in 100-element array
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_19_4``.
 

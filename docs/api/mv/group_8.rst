@@ -19,20 +19,10 @@ These scenarios are common in real usage: users often have project folders
 with a mix of tracked and untracked files.
 
 
-.. _example_mv_test_8_1:
-
-Empty directory move successful
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-8.1 Empty directory move successful
-
-
 .. _example_mv_test_8_2a:
 
 Partial metadata - file with meta
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-8.2a Partial metadata - file with meta
 
 **Command:**
 
@@ -49,8 +39,6 @@ Partial metadata - file with meta
 Partial metadata - file without meta
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-8.2b Partial metadata - file without meta
-
 **Command:**
 
 .. code-block:: console
@@ -63,8 +51,6 @@ Partial metadata - file without meta
 
 Partial metadata - source with\_meta cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-8.2c Partial metadata - source with\_meta cleaned
 
 **Command:**
 

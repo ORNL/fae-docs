@@ -1,3 +1,5 @@
+Retrieve complete nested object hierarchy
+
 .. code-block:: console
 
    $ fae "nested.txt" get "a"

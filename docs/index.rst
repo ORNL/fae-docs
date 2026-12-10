@@ -1,5 +1,5 @@
-FAE Documentation
-=================
+POSIX File Metadata (FAE)
+=========================
 
 **FAE** (File Attribute Extensions) is a lightweight, Python-based command-line tool and background service for local metadata management on POSIX filesystems.
 
@@ -62,7 +62,7 @@ FAE complements *Constellation* (data publishing), covering the ingestion and lo
    user_guide/roadmap
 
 Indices and tables
-==================
+------------------
 
 * :ref:`genindex`
 * :ref:`search`

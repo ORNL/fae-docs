@@ -11,51 +11,10 @@ is added to the target. Without \`many\`, several sources adding to one
 target are an error, saying how to allow them.
 
 
-.. _example_plugin_ingest_test_13_1:
-
-... of the three logs, foo\_10 before foo\_2
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: from A/run7/foo\_1.txt, A/run7/foo\_10.txt, A/run7/foo\_2.txt
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_13_1``.
-
-
-.. _example_plugin_ingest_test_13_1a:
-
-Each log is read for the summary
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: to B/run7/summary.txt
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_13_1a``.
-
-
-.. _example_plugin_ingest_test_13_2:
-
-The merged document is exactly example 5's
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Nested values combine; title, set by all three, keeps the last in lexical order.
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_13_2``.
-
-
 .. _example_plugin_ingest_test_13_2a:
 
 A summary nothing adds to is read on its own
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-13.2a A summary nothing adds to is read on its own
 
 **Get metadata:**
 
@@ -65,25 +24,10 @@ A summary nothing adds to is read on its own
    "summary itself"
 
 
-.. _example_plugin_ingest_test_13_3:
-
-... that names the fix
-~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: many = true
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_13_3``.
-
-
 .. _example_plugin_ingest_test_13_3a:
 
 ... and the target gets nothing
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-13.3a ... and the target gets nothing
 
 **Command:**
 
@@ -98,66 +42,12 @@ Checked: test\_output\_contains: many = true
 With foo\_02 first, foo\_10 is last and its title wins
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-13.4 With foo\_02 first, foo\_10 is last and its title wins
-
 **Get metadata:**
 
 .. code-block:: console
 
    $ fae repo/B/run7/summary.txt get text.title
    "Run 7 (rerun)"
-
-
-.. _example_plugin_ingest_test_13_5:
-
-... naming the line
-~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: noto.toml:5
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_13_5``.
-
-
-.. _example_plugin_ingest_test_13_5a:
-
-... naming the line
-~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: notbool.toml:8
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_13_5a``.
-
-
-.. _example_plugin_ingest_test_13_6:
-
-The dry run lists the sources
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: foo\_10.txt
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_13_6``.
-
-
-.. _example_plugin_ingest_test_13_6a:
-
-Worker processes resolve the same as the inline run
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal:   A/run7/foo\_1.txt    fae\_text  automatic
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_13_6a``.
 
 
 .. _example_plugin_ingest_test_13_7:

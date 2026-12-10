@@ -78,8 +78,6 @@ Find must report corrupt per-file metadata without leaking MetadataJSONException
 Corrupt metadata reports partial results
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Run, expecting exit code 65
-
 **Find files:**
 
 .. code-block:: console
@@ -87,18 +85,11 @@ Run, expecting exit code 65
    $ cd 'find_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./file2.txt find 'name == "banana"' 2>/dev/null; echo "exit=$?"
    exit=65
 
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_T19F-code``.
-
 
 .. _example_find_test_T19F-ok:
 
 A healthy search still exits 0
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Run, expecting exit code 0
 
 **Find files:**
 
@@ -107,22 +98,4 @@ Run, expecting exit code 0
    $ cd 'find_test_dir' && FAE_DAEMON_AUTOSTART=0 fae ./file1.txt find 'name == "apple"' 2>/dev/null; echo "exit=$?"
    file1.txt
    exit=0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_T19F-ok``.
-
-
-.. _example_find_test_T19F-warn:
-
-Corrupt metadata is named on stderr
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: skipped
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_T19F-warn``.
 

@@ -1,3 +1,5 @@
+Init must report corrupt global JSON without leaking JsonSerializerException.
+
 .. code-block:: console
 
    $ cd 'registry-repo' && FAE_GLOBAL_STATE_ROOT='corrupt-global' FAE_DAEMON_AUTOSTART=0 fae init; echo "exit=$?"

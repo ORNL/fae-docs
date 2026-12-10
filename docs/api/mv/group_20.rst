@@ -22,8 +22,6 @@ uses the 'closest .fae ancestor' rule to determine ownership.
 Move from nested repo
 ~~~~~~~~~~~~~~~~~~~~~
 
-20.1 Move from nested repo
-
 **Command:**
 
 .. code-block:: console
@@ -39,8 +37,6 @@ Move from nested repo
 Nested repo - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-20.1b Nested repo - source cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -54,17 +50,10 @@ Nested repo - source cleaned
 Daemon handles nested repos
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Check the daemon is running
-
 **Command:**
 
 .. code-block:: console
 
    $ fae daemon status
-   HEALTHY pid=4133311 version=3.7.2 global_state=~/.fae-global
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_20_2``.
+   HEALTHY pid=12345 version=3.7.2 global_state=~/.fae-global
 

@@ -50,32 +50,6 @@ fae ./new.txt edit registers new.txt and opens its document
    ✓ This example is verified by test ``test_1_1``.
 
 
-.. _example_edit_test_1_1a:
-
-new.txt is now in the mapping
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_mapped repo new.txt
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_1_1a``.
-
-
-.. _example_edit_test_1_1b:
-
-the editor was handed a scratch file for new.txt
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_editor\_opened new.txt
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_1_1b``.
-
-
 .. _example_edit_test_1_2:
 
 Created document is empty
@@ -141,27 +115,12 @@ An editor that writes a document leaves it as the file's metadata
 saved value is readable with get
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1.4a saved value is readable with get
-
 **Get metadata:**
 
 .. code-block:: console
 
    $ fae other.txt get created
    true
-
-
-.. _example_edit_test_1_4b:
-
-a merged edit leaves no scratch file behind
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_no\_scratch\_left
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_1_4b``.
 
 
 .. _example_edit_test_1_5:
@@ -184,32 +143,6 @@ Directories are trackable; a lone directory is registered and opened
    ✓ This example is verified by test ``test_1_5``.
 
 
-.. _example_edit_test_1_5a:
-
-newdir is now in the mapping
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_mapped repo newdir
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_1_5a``.
-
-
-.. _example_edit_test_1_5b:
-
-the editor was handed a scratch file for newdir
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_editor\_opened newdir
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_1_5b``.
-
-
 .. _example_edit_test_1_6:
 
 Nested repository root is edited in its parent
@@ -228,45 +161,6 @@ A nested root is an ordinary entry in the repository that contains it
    :class: tip
 
    ✓ This example is verified by test ``test_1_6``.
-
-
-.. _example_edit_test_1_6a:
-
-the editor was handed a scratch file for child
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_editor\_opened child
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_1_6a``.
-
-
-.. _example_edit_test_1_6b:
-
-child is in the parent's mapping
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_mapped repo child
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_1_6b``.
-
-
-.. _example_edit_test_1_6c:
-
-child is not in its own mapping
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_not\_mapped child .
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_1_6c``.
 
 
 .. _example_edit_test_1_7:
@@ -288,17 +182,4 @@ The outermost root has nowhere to go; naming it fails cleanly
    :class: tip
 
    ✓ This example is verified by test ``test_1_7``.
-
-
-.. _example_edit_test_1_7a:
-
-the editor was never launched
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_editor\_not\_launched
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_1_7a``.
 

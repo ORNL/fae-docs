@@ -1,3 +1,5 @@
+A missing plugin path must be refused without a traceback.
+
 .. code-block:: console
 
    $ cd 'repo' && fae plugin install 'plugin_src/no-such-directory'; echo "exit=$?"

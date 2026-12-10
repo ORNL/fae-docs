@@ -1,3 +1,5 @@
+Remove false value from array of booleans
+
 .. code-block:: console
 
    $ fae fruits.txt set '.flags=[true, false, true]'

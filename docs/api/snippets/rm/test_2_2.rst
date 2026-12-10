@@ -1,3 +1,5 @@
+Remove an entire nested object branch
+
 .. code-block:: console
 
    $ fae nested.txt set '.x.y.z="deep"'

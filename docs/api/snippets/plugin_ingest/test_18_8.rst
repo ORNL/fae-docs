@@ -1,3 +1,5 @@
+Paths piped to a plan run without a traceback.
+
 .. code-block:: console
 
    $ cd 'repo' && printf 'site/x.csv\n' | fae - ingest --plan plans/dd.toml; echo "exit=$?"

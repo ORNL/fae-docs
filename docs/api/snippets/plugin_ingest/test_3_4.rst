@@ -1,3 +1,5 @@
+A plugin that exits nonzero must be reported without a traceback.
+
 .. code-block:: console
 
    $ cd 'repo' && fae ./crash.bad ingest; echo "exit=$?"

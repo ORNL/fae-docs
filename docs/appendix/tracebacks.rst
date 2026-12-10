@@ -12,4 +12,3 @@ Tracebacks
    ../api/tracebacks/group_2
    ../api/tracebacks/group_3
    ../api/tracebacks/group_4
-   ../api/tracebacks/group_5

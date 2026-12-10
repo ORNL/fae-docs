@@ -22,7 +22,25 @@ all work correctly.
 Relative path with ./
 ~~~~~~~~~~~~~~~~~~~~~
 
-19.1 Relative path with ./
+A file named with ./ is set and read back
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae "./relative_test.txt" set 'relative=true'
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae "./relative_test.txt" get relative
+   true
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_19_1``.
 
 
 .. _example_mv_test_19_2:
@@ -30,5 +48,23 @@ Relative path with ./
 Parent directory reference ../
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-19.2 Parent directory reference ../
+Set through ../target.txt from a child directory, read from the parent
+
+**Set metadata:**
+
+.. code-block:: console
+
+   $ fae "../target.txt" set 'parent_ref=true'
+
+**Get metadata:**
+
+.. code-block:: console
+
+   $ fae target.txt get parent_ref
+   true
+
+.. admonition:: Test Status
+   :class: tip
+
+   ✓ This example is verified by test ``test_19_2``.
 

@@ -23,8 +23,6 @@ assume any particular topology or ordering of repositories.
 Chain move A->B
 ~~~~~~~~~~~~~~~
 
-4.1a Chain move A->B
-
 **Command:**
 
 .. code-block:: console
@@ -41,8 +39,6 @@ Chain move A->B
 Chain A->B - source A cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-4.1a2 Chain A->B - source A cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -55,8 +51,6 @@ Chain A->B - source A cleaned
 
 Chain move B->C
 ~~~~~~~~~~~~~~~
-
-4.1b Chain move B->C
 
 **Command:**
 
@@ -74,8 +68,6 @@ Chain move B->C
 Origin preserved through chain
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-4.1c Origin preserved through chain
-
 **Get metadata:**
 
 .. code-block:: console
@@ -89,8 +81,6 @@ Origin preserved through chain
 Chain B->C - source B cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-4.1d Chain B->C - source B cleaned
-
 **Command:**
 
 .. code-block:: console
@@ -103,8 +93,6 @@ Chain B->C - source B cleaned
 
 Direct move A->C
 ~~~~~~~~~~~~~~~~
-
-4.2a Direct move A->C
 
 **Command:**
 
@@ -121,8 +109,6 @@ Direct move A->C
 Direct move value preserved
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-4.2b Direct move value preserved
-
 **Get metadata:**
 
 .. code-block:: console
@@ -135,8 +121,6 @@ Direct move value preserved
 
 Direct A->C - source A cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-4.2c Direct A->C - source A cleaned
 
 **Command:**
 

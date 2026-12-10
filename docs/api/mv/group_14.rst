@@ -23,8 +23,6 @@ Automatically copying metadata would create unexpected coupling.
 Original file keeps metadata after copy
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-14.1a Original file keeps metadata after copy
-
 **Command:**
 
 .. code-block:: console
@@ -39,8 +37,6 @@ Original file keeps metadata after copy
 
 Copied file has no metadata (copy != move)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-14.1b Copied file has no metadata (copy != move)
 
 **Command:**
 

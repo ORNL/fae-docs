@@ -36,29 +36,3 @@ Set metadata recursively on the directory tree
 
    ✓ This example is verified by test ``test_38_1``.
 
-
-.. _example_set_get_test_38_2:
-
-Recursive get reads all mapped descendants
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Get recursively returns metadata for every nested file
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_38_2``.
-
-
-.. _example_set_get_test_38_3:
-
-Recursive rm removes the key from every mapped descendant
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-\`fae <dir> -r rm recursive\` takes the key off the whole tree; with nothing left, \`fae <dir> -r get\` finds nothing
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_38_3``.
-

@@ -1,3 +1,5 @@
+Find all source files across project directories
+
 .. code-block:: console
 
    $ fae "dir_persist_test" -r find 'type=="source"'

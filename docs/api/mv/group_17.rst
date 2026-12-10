@@ -22,8 +22,6 @@ the metadata should also be replaced to maintain consistency.
 Overwrite - source metadata wins
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-17.1 Overwrite - source metadata wins
-
 **Get metadata:**
 
 .. code-block:: console
@@ -36,8 +34,6 @@ Overwrite - source metadata wins
 
 Overwrite - source repo A cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-17.1b Overwrite - source repo A cleaned
 
 **Command:**
 
@@ -52,17 +48,10 @@ Overwrite - source repo A cleaned
 Daemon handles overwrite
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Check the daemon is running
-
 **Command:**
 
 .. code-block:: console
 
    $ fae daemon status
-   HEALTHY pid=4133311 version=3.7.2 global_state=~/.fae-global
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_17_2``.
+   HEALTHY pid=12345 version=3.7.2 global_state=~/.fae-global
 

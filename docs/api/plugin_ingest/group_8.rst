@@ -19,64 +19,10 @@ taking every slot makes sense -- and a plugin uses at most its share, one
 native thread per worker.
 
 
-.. _example_plugin_ingest_test_8_1:
-
-A parallel subtree plugin installs
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: Installed plugin fae\_parallel
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_8_1``.
-
-
-.. _example_plugin_ingest_test_8_1a:
-
-parallel without output: subtree is refused
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: parallel
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_8_1a``.
-
-
-.. _example_plugin_ingest_test_8_1b:
-
-... naming what it needs
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: subtree
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_8_1b``.
-
-
-.. _example_plugin_ingest_test_8_1c:
-
-... and is not installed
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_not\_contains: fae\_badparallel
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_8_1c``.
-
-
 .. _example_plugin_ingest_test_8_2:
 
 A parallel plugin is handed the whole budget
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-8.2 A parallel plugin is handed the whole budget
 
 **Get metadata:**
 
@@ -91,8 +37,6 @@ A parallel plugin is handed the whole budget
 An ordinary subtree plugin is handed one worker
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-8.3 An ordinary subtree plugin is handed one worker
-
 **Get metadata:**
 
 .. code-block:: console
@@ -106,53 +50,12 @@ An ordinary subtree plugin is handed one worker
 An ordinary document plugin is handed one worker
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-8.4 An ordinary document plugin is handed one worker
-
 **Get metadata:**
 
 .. code-block:: console
 
    $ fae repo/doc get workers
    "1"
-
-
-.. _example_plugin_ingest_test_8_5:
-
-Two parallel runs never overlap
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: 0
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_8_5``.
-
-
-.. _example_plugin_ingest_test_8_5a:
-
-... and both ran
-~~~~~~~~~~~~~~~~
-
-Checked: test\_string\_equal: 2
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_8_5a``.
-
-
-.. _example_plugin_ingest_test_8_6:
-
-The announcement says how many run alone
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_output\_contains: 2 datasets run alone with FAE\_PLUGIN\_WORKERS=2
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_8_6``.
 
 
 .. _example_plugin_ingest_test_8_7:

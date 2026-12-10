@@ -1,3 +1,5 @@
+Everyone can read .fae, so set refuses a file that is not readable by everyone, and exits 78
+
 .. code-block:: console
 
    $ chmod 600 f

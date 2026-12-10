@@ -1,3 +1,5 @@
+Add element to array at new index
+
 .. code-block:: console
 
    $ fae "array_index.txt" set 'items[5]="f"'

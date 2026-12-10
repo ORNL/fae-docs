@@ -18,20 +18,10 @@ Users often work in subdirectories. The fae CLI and daemon must handle
 this transparently.
 
 
-.. _example_mv_test_18_1:
-
-Set/get from subdirectory
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-18.1 Set/get from subdirectory
-
-
 .. _example_mv_test_18_2:
 
 Subdirectory file metadata moves
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-18.2 Subdirectory file metadata moves
 
 **Command:**
 
@@ -47,8 +37,6 @@ Subdirectory file metadata moves
 
 Subdirectory file - source cleaned
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-18.2b Subdirectory file - source cleaned
 
 **Command:**
 

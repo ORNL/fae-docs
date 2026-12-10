@@ -1,3 +1,5 @@
+Remove an entire object from an array of objects
+
 .. code-block:: console
 
    $ fae arrays.txt set '.users=[{"name": "Alice"}, {"name": "Bob"}, {"name": "Charlie"}]'

@@ -53,27 +53,12 @@ An editor that saved broken JSON must not have it land
 the document is untouched
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-3.1a the document is untouched
-
 **Get metadata:**
 
 .. code-block:: console
 
    $ fae bad.txt get keep
    "me"
-
-
-.. _example_edit_test_3_1b:
-
-the user's work is kept in its scratch file
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_scratch\_kept bad.txt unclosed
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_3_1b``.
 
 
 .. _example_edit_test_3_2:
@@ -102,8 +87,6 @@ A JSON value that is not an object is refused
 
 the document is still untouched
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-3.2a the document is still untouched
 
 **Get metadata:**
 
@@ -141,27 +124,12 @@ Somebody else wrote the document while the editor was open
 the other writer's value is the one that stands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-3.3a the other writer's value is the one that stands
-
 **Get metadata:**
 
 .. code-block:: console
 
    $ fae raced.txt get theirs
    "yes"
-
-
-.. _example_edit_test_3_3b:
-
-the refused edit is kept in its scratch file
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_scratch\_kept raced.txt mine
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_3_3b``.
 
 
 .. _example_edit_test_3_3c:
@@ -211,27 +179,12 @@ With no terminal to ask at, --force is how the user says overwrite it
 the edit is what stands
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-3.4a the edit is what stands
-
 **Get metadata:**
 
 .. code-block:: console
 
    $ fae forced.txt get mine
    "yes"
-
-
-.. _example_edit_test_3_4b:
-
-a forced edit still cleans up after itself
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Checked: test\_no\_scratch\_left
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_3_4b``.
 
 
 .. _example_edit_test_3_5:

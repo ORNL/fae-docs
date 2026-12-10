@@ -142,16 +142,3 @@ Numeric queries work on orphaned metadata
 
    ✓ This example is verified by test ``test_19_7``.
 
-
-.. _example_find_test_19_8:
-
-rm -r removes orphaned metadata
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Both files are gone; rm -r -y on their directory removes what was kept for them
-
-.. admonition:: Test Status
-   :class: tip
-
-   ✓ This example is verified by test ``test_19_8``.
-

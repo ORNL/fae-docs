@@ -1,3 +1,5 @@
+Use hyphen in key name (requires quotes)
+
 .. code-block:: console
 
    $ fae "special_keys.txt" set '{ "last-name": "Doe" }'

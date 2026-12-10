@@ -1,3 +1,5 @@
+Several sources adding to one target are an error, never a traceback.
+
 .. code-block:: console
 
    $ cd 'repo' && fae . -r ingest --plan 'plans/several.toml'; echo "exit=$?"
