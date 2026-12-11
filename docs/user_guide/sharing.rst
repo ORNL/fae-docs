@@ -1,7 +1,7 @@
 Sharing a Repository With a Group
 =================================
 
-A FAE repository is private by default, unless ``fae init`` runs in a
+A FAE repository is unshared by default, unless ``fae init`` runs in a
 directory an administrator has prepared for sharing (see
 `Sharing at fae init`_). ``fae share`` makes that decision explicit and
 durable: it records which POSIX group a repository belongs to, applies the
@@ -17,7 +17,7 @@ Full syntax, options, exit codes and the modes applied: :ref:`cmd-fae-share`.
 Why a Command Is Needed
 -----------------------
 
-A private repository's ``.fae`` directory is owner-only (``0700``), so
+An unshared repository's ``.fae`` directory is owner-only (``0700``), so
 nobody else can reach anything inside it. To share one, every file inside
 ``.fae`` must stay readable and writable by the group, whoever wrote it last.
 Without a recorded policy, the group and modes of those files would depend
@@ -40,7 +40,7 @@ by that group. Everyone on the project reads and writes data there.
 FAE is designed for that layout. When ``fae init`` runs in a directory that
 has both the setgid bit and group write, the repository is shared with that
 directory's group from the start, and every member of the group can use it.
-A directory without both bits gives a private repository, which other users
+A directory without both bits gives an unshared repository, which other users
 cannot write to. For using a shared repository across many nodes, see
 :doc:`hpc`.
 
@@ -71,24 +71,24 @@ The Sharing Policy
 
 A policy is one of two things:
 
-**private**
+**unshared**
    Only the user who owns the repository can use it. What enforces this is
    the mode of the ``.fae`` directory itself: ``0700``, owner only. ``fae
-   init`` sets it whenever it records a private policy, whatever the user's
-   umask, and ``fae share set --private`` sets it on an existing repository.
+   init`` sets it whenever it records an unshared policy, whatever the user's
+   umask, and ``fae share set --unshared`` sets it on an existing repository.
    Because nobody else can enter ``.fae``, nobody else can read the paths,
    hashes or metadata inside it, and nobody else can write to it.
 
-   A private policy does **not** assign a group. FAE never changes the group
-   of a private ``.fae``: it keeps whatever group the system gave it when it
-   was created, and ``share set --private`` leaves the group as it was. So if
+   An unshared policy does **not** assign a group. FAE never changes the group
+   of an unshared ``.fae``: it keeps whatever group the system gave it when it
+   was created, and ``share set --unshared`` leaves the group as it was. So if
    Bob runs ``fae init`` in a plain directory of his own, ``.fae`` belongs to
    Bob and his own group. If he runs it in a setgid project directory
    *without* group write, ``.fae`` may carry the project group, but mode
    ``0700`` still keeps every group member out. In both cases the group has
-   no effect while the repository is private.
+   no effect while the repository is unshared.
 
-   Inside ``.fae``, FAE keeps no particular modes for a private repository;
+   Inside ``.fae``, FAE keeps no particular modes for an unshared repository;
    new files get modes from the writing user's umask. They are reachable
    only through the owner-only ``.fae`` directory.
 
@@ -188,7 +188,7 @@ group, and nothing in the repository changes:
 In a ``2775`` repository, outsiders can read the metadata; only writing is
 refused with ``77``.
 
-**Bob takes the repository private.** ``fae share set --private`` makes
+**Bob stops sharing the repository.** ``fae share set --unshared`` makes
 ``.fae`` owner-only (``0700``) so only Bob can enter it. The group on ``.fae``
 stays ``avengers``; it is the mode that shuts Susan out, and she can no longer
 read the metadata. She gets the same ``77`` error as an outsider, which says
@@ -197,8 +197,8 @@ that has stopped being shared. Re-sharing restores her access:
 
 .. code-block:: console
 
-   bob$ fae share set --private
-   susan$ fae ./a.txt get          # fails: the repository is private
+   bob$ fae share set --unshared
+   susan$ fae ./a.txt get          # fails: the repository is unshared
    bob$ fae share set avengers
    susan$ fae ./a.txt get          # works again
 
@@ -232,7 +232,7 @@ makes no changes.
 reach the metadata, with ``(CONFLICT)`` when the two disagree. ``tree`` says
 whether the on-disk modes conform. ``exposed`` lists tracked files the group
 cannot read, whose metadata is therefore readable by more people than the
-files themselves; widen those files' permissions or go private to repair it.
+files themselves; widen those files' permissions or stop sharing to repair it.
 
 Sharing With a Group
 ^^^^^^^^^^^^^^^^^^^^
@@ -259,7 +259,7 @@ administrator prepared rather than imposing its own choice:
   directory, FAE uses the conservative default: directories ``2770`` and
   files ``0660``. The example above is this case.
 
-Inside a private repository, FAE keeps a file's mode when it rewrites the
+Inside an unshared repository, FAE keeps a file's mode when it rewrites the
 file; only new files and directories take their mode from the writer's umask.
 
 Files take the directory mode without the setgid and execute bits. The setgid
@@ -293,7 +293,7 @@ both the setgid bit and group write, using the root's group and mode as
 described above. Both are required: group write alone (``0775``) is a common
 accidental mode, and setgid alone is inherited by every subdirectory of a
 shared parent, so either alone would share repositories nobody meant to
-share. Any other root starts private.
+share. Any other root starts unshared.
 
 .. include:: ../api/snippets/set_get/test_43_1.rst
 
@@ -303,7 +303,7 @@ To share a project area from the start, prepare its directory (group, setgid,
 group write) before running ``fae init``.
 
 A directory with setgid but **without** group write (``2750``) gives a
-private repository: ``.fae`` keeps the directory's group but is owner-only,
+unshared repository: ``.fae`` keeps the directory's group but is owner-only,
 and the files FAE creates inside it get your own primary group.
 
 Repairing Drift
@@ -331,7 +331,7 @@ it on a conforming tree is a no op.
    $ fae share set
    tree:    <n> entries repaired
 
-In a private repository, the same command closes anything left open to the
+In an unshared repository, the same command closes anything left open to the
 group instead (``tree:    N closed to the group``).
 
 Stopping Sharing
@@ -339,18 +339,18 @@ Stopping Sharing
 
 .. code-block:: console
 
-   $ fae share set --private --yes
-   policy:  private
+   $ fae share set --unshared --yes
+   policy:  unshared
    tree:    <n> closed to the group
 
-Recording a private policy only stops FAE from *maintaining* group modes. It
-does not by itself remove the access already granted, so ``set --private`` also
+Recording an unshared policy only stops FAE from *maintaining* group modes. It
+does not by itself remove the access already granted, so ``set --unshared`` also
 closes the tree on disk: directories become ``0700`` and files become
 ``0600``.
 
 .. note::
 
-   ``set --private`` clamps existing entries to ``0700`` and ``0600``, which may
+   ``set --unshared`` clamps existing entries to ``0700`` and ``0600``, which may
    be stricter than the modes the repository had before it was ever shared.
    New files created afterwards revert to umask derived modes, so the tree is
    not guaranteed to be internally uniform after this operation.
@@ -365,7 +365,7 @@ After Copying or Cloning a Repository
 
 The sharing policy is not committed, and git preserves neither group
 ownership nor setgid bits, so a fresh clone or copy is **not** shared with
-the group. It is not necessarily private either: git creates the files with
+the group. It is not necessarily closed to other users either: git creates the files with
 your umask, so with a common umask such as ``022`` the clone's ``.fae`` can
 be read by everyone on the machine. ``fae share status`` reports this:
 
@@ -375,12 +375,12 @@ be read by everyone on the machine. ``fae share status`` reports this:
    $ fae share status
 
    Share policy
-       declared     private
+       declared     unshared
        effective    everyone (CONFLICT)
        .fae mode    0755
        consequence  anyone on this machine can read every key and value in this repository
        to repair    make the filesystem match the record:
-                        fae share set --private
+                        fae share set --unshared
                     or make the record match the filesystem:
                         fae share set --adopt
        tree         <n> entries are readable beyond you
@@ -390,7 +390,7 @@ be read by everyone on the machine. ``fae share status`` reports this:
                     ... and <n> more
        exposed      none
 
-Decide straight away: ``fae share set --private`` to keep it to yourself, or
+Decide straight away: ``fae share set --unshared`` to keep it to yourself, or
 ``fae share set avengers`` to share it with the group. See also
 :ref:`versioning-with-git`.
 
@@ -451,7 +451,7 @@ When a directory is what blocks the group, the message also names it:
        * give the group '<group>' access to the path:
            chmod g+rx /path/to/project/d2710
        * stop sharing this repository:
-           fae share set --private
+           fae share set --unshared
 
 For a file that belongs to a different group, the suggested ``chmod g+r``
 does not help, because the group bits apply to that other group: change the
@@ -470,10 +470,10 @@ repository, ``78`` means the repository would expose this file. Reading with
 The check uses who can actually read ``.fae`` on disk, not the recorded
 policy. A clone whose ``.fae`` is readable by everyone (see
 `After copying or cloning a repository`_) refuses files that are not, even
-though its policy says private.
+though its policy says unshared.
 
 **Sharing can expose files recorded earlier.** A file given metadata while
-the repository was private can be one the group cannot read. ``fae share set
+the repository was unshared can be one the group cannot read. ``fae share set
 <group>`` does not warn about it; ``fae share status`` lists such files under
 ``exposed``:
 
@@ -488,7 +488,7 @@ the repository was private can be one the group cannot read. ``fae share set
                     secret.txt  (file not readable)
                     hid/f.txt  (directory not traversable)
                     their metadata is readable by more people than they are
-       to repair    widen the paths above, or fae share set --private
+       to repair    widen the paths above, or fae share set --unshared
 
 Entries Owned by Other Users
 ----------------------------
@@ -529,7 +529,7 @@ exists on this system, or the ``.fae`` tree no longer belongs to that group.
 Both happen routinely when a repository is carried to another machine or
 restored from backup.
 
-In either case FAE treats the repository as private for the purposes of
+In either case FAE treats the repository as unshared for the purposes of
 writing, so ordinary operations keep working rather than failing on every
 file. ``fae share status`` reports the divergence:
 
@@ -541,7 +541,7 @@ file. ``fae share status`` reports the divergence:
        .fae mode    2770
        consequence  every member of the group '<group>' can read every key and value in this repository
                     group 'nosuchgroup' does not exist on this system
-                    fae is treating this repository as private until this is repaired
+                    fae is treating this repository as unshared until this is repaired
 
 A plain ``fae share set`` does **not** repair it; it refuses, exits ``1``,
 and says what to run. When the recorded group does not exist:
@@ -559,7 +559,7 @@ When the group exists but ``.fae`` belongs to another group:
    to re-establish:  fae share set <group>
 
 Record the policy again with ``fae share set <group>`` (an existing group),
-``fae share set --private``, or ``fae share set --adopt``. When the recorded
+``fae share set --unshared``, or ``fae share set --adopt``. When the recorded
 group no longer exists, the status suggestion to run ``fae share set`` with
 that group fails too; choose an existing group.
 
@@ -570,7 +570,7 @@ A Command Fails With Exit Code 77
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``77`` means *you* are not allowed in this repository: you are not a member
-of the group it is shared with, or the repository has been made private by
+of the group it is shared with, or the repository has been made unshared by
 its owner (see the Bob and Susan example above). Retrying does not help; ask
 to be added to the group, or ask the owner to share the repository again.
 
@@ -578,7 +578,7 @@ to be added to the group, or ask the owner to share the repository again.
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``78`` means recording the file would expose it to people who cannot read
-it. Widen the file's permissions or group, or make the repository private;
+it. Widen the file's permissions or group, or make the repository unshared;
 see `Files the Group Cannot Read`_.
 
 See Also

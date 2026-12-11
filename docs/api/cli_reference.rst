@@ -66,7 +66,7 @@ cases they should handle differently.
    * - ``78``
      - Recording this file would expose it to people who cannot read it.
      - Change the file's permissions or group, or make the repository
-       private. See :doc:`../user_guide/sharing`.
+       unshared. See :doc:`../user_guide/sharing`.
 
 Commands
 --------

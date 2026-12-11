@@ -200,7 +200,7 @@ runs ``fae share set`` once.
 **Copies and clones are not shared.** The sharing policy is stored per
 machine and is not committed to git, and a clone's files get your umask. Run
 ``fae share set <group>`` in a fresh clone or copy to share it, or ``fae
-share set --private`` to keep it to yourself (see :ref:`versioning-with-git`).
+share set --unshared`` to keep it to yourself (see :ref:`versioning-with-git`).
 
 **Every member runs fae init once.** The list of repositories a daemon
 watches is per user, so each member of the group runs ``fae init`` in the

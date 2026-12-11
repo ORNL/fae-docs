@@ -40,10 +40,10 @@ repository, which may be shared. Without ``--register`` it prints a note:
    $ cd /project/phoenix/analysis
    $ fae init
    INFO /project/phoenix/analysis is inside /project/phoenix and is not recorded in it.
-     Searches from the parent span it only with --private; 'fae subrepo add /project/phoenix/analysis' records it.
+     Searches from the parent span it only with --unregistered; 'fae subrepo add /project/phoenix/analysis' records it.
 
 To record it, use ``--register``. The subrepository must be readable by
-everyone who can read the parent (see `Private Subrepositories Are Never
+everyone who can read the parent (see `Unshared Subrepositories Are Never
 Advertised`_): in a shared parent, share the subrepository first, or give its
 directory the parent's mode (for example ``chmod 2770 analysis``) before
 ``fae init``:
@@ -82,7 +82,7 @@ records it:
                  POSIX                         FAE
        PATH      MODE        AUDIENCE          DECLARED          REGISTERED
        analysis  drwxrws---  shared(avengers)  shared(avengers)  registered
-       nested2   drwx------  private           private           unregistered
+       nested2   drwx------  unshared          unshared          unregistered
        scratch   -           missing           -                 registered
 
 It lists subrepositories that are present but unrecorded (``nested2``), and
@@ -106,18 +106,18 @@ Searching From a Parent
    top.txt
    analysis/a.txt
 
-A subrepository that is not recorded is left out. ``--private`` also
-includes your own unrecorded subrepositories, found by walking the
+A subrepository that is not recorded is left out. ``--unregistered`` also
+includes your own unregistered subrepositories, found by walking the
 directories below the search root:
 
 .. code-block:: console
 
-   $ fae . -r find --private '.stage == "final"'
+   $ fae . -r find --unregistered '.stage == "final"'
    top.txt
    analysis/a.txt
    scratch/s.txt
 
-Without ``--private``, everyone who searches the same checkout gets the same
+Without ``--unregistered``, everyone who searches the same checkout gets the same
 answer. A search started inside a subrepository never reaches up into its
 parent.
 
@@ -135,7 +135,7 @@ Not every command treats subrepositories the same way:
      - Unrecorded subrepository
    * - ``find``, ``get``
      - included
-     - left out (``find --private`` includes it)
+     - left out (``find --unregistered`` includes it)
    * - ``rm``, ``ingest``
      - left out
      - left out
@@ -150,13 +150,13 @@ Not every command treats subrepositories the same way:
    into a subrepository, so ``fae . -r rm`` from the parent does not undo it;
    run ``rm`` inside each subrepository.
 
-Private Subrepositories Are Never Advertised
---------------------------------------------
+Unshared Subrepositories Are Never Advertised
+---------------------------------------------
 
 Recording a subrepository writes its path into the parent, where everyone
 who can read the parent sees it. So a subrepository whose ``.fae`` is
 readable by **fewer** people than its parent's is not recorded there. (When
-both are private, recording works.)
+both are unshared, recording works.)
 
 ``fae subrepo add`` refuses with exit code ``78``:
 
@@ -176,7 +176,7 @@ both are private, recording works.)
      Recording it would publish this path to people who cannot open it. Share this repository first, or leave it unrecorded.
 
 The refusal leaves no trace of the child in the parent. Such a subrepository
-still works normally; search it from the parent with ``--private``.
+still works normally; search it from the parent with ``--unregistered``.
 
 For the same reason, ``fae share set <group>`` on a parent refuses, with exit
 code ``78``, while it records a subrepository the new group could not open,
@@ -253,9 +253,9 @@ Searches From the Parent Miss a Subrepository
 
 A search from the parent includes only the subrepositories it records.
 Check with ``fae subrepo ls``: an ``unregistered`` subrepository is left out
-unless you add ``--private``, and is recorded with ``fae subrepo add`` (see
+unless you add ``--unregistered``, and is recorded with ``fae subrepo add`` (see
 `Recording a Subrepository`_). A subrepository that fewer people can read than
-the parent is never recorded (see `Private Subrepositories Are Never
+the parent is never recorded (see `Unshared Subrepositories Are Never
 Advertised`_).
 
 See Also

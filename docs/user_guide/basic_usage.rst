@@ -428,7 +428,7 @@ A file actually named ``-`` is written ``./-``.
 Sharing a Repository
 --------------------
 
-By default a repository is private: only its owner can use it. To let a
+By default a repository is unshared: only its owner can use it. To let a
 POSIX group use it, record a sharing policy with
 ``fae share set <group>``, and check it with ``fae share status``.
 

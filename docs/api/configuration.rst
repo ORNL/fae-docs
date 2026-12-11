@@ -321,7 +321,7 @@ registry, ``subrepo.json``, ``config.json`` and each plugin's own files.
    creates the clone's files with your umask, so with a common umask such as
    ``022`` the clone's ``.fae`` is readable by everyone on the machine.
    ``fae share status`` reports this as a conflict. Run
-   ``fae share set --private`` to keep it to yourself, or
+   ``fae share set --unshared`` to keep it to yourself, or
    ``fae share set <group>`` to share it. See :doc:`../user_guide/sharing`.
 2. **Approve and build the plugins** before ingesting. Plugins are committed,
    but your approval of them and their Python environments are kept in your

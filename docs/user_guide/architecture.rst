@@ -199,7 +199,7 @@ file that only the group can read is refused too, and the suggested fix is
 
 .. include:: ../api/snippets/set_get/test_43_5.rst
 
-The other fix, ``fae share set --private``, stops sharing the repository
+The other fix, ``fae share set --unshared``, stops sharing the repository
 altogether. A file can also simply be kept outside the repository. Files
 created inside a shared repository belong to its group automatically, because
 the directories are setgid.

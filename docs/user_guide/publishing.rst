@@ -164,7 +164,7 @@ Share Status Reports a Conflict After Downloading
 
 The downloaded files have your own permissions, so ``fae share status`` may
 report that the record and the files disagree. Decide who should read your
-copy with ``fae share set --private`` or ``fae share set <group>`` (see
+copy with ``fae share set --unshared`` or ``fae share set <group>`` (see
 :doc:`sharing`).
 
 See Also

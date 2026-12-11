@@ -145,7 +145,7 @@ Options
      - Effect
    * - ``--register``
      - Also record the new repository in the enclosing one, so searches from
-       the parent include it without ``--private``. Refused, with a warning,
+       the parent include it without ``--unregistered``. Refused, with a warning,
        for a repository fewer people can read than the parent.
 
 Exit Status
@@ -263,7 +263,7 @@ fae share
 ---------
 
 Records which POSIX group a repository is shared with, or that it is
-private, and applies that policy to the whole ``.fae`` tree.
+unshared, and applies that policy to the whole ``.fae`` tree.
 
 Syntax
 ^^^^^^
@@ -273,7 +273,7 @@ Syntax
    $ fae share status
    $ fae share set [--yes]
    $ fae share set <group> [--yes]
-   $ fae share set --private [--yes]
+   $ fae share set --unshared [--yes]
    $ fae share set --adopt
 
 Subcommands
@@ -292,7 +292,7 @@ Subcommands
      - Re-apply the recorded policy, repairing entries that have drifted.
    * - ``set <group>``
      - Share with ``<group>``: record it and apply it across ``.fae``.
-   * - ``set --private``
+   * - ``set --unshared``
      - Stop sharing, and close the tree on disk.
    * - ``set --adopt``
      - Record the permissions already on ``.fae`` as the policy, changing
@@ -317,7 +317,7 @@ particular order:
 
 .. code-block:: text
 
-   fae share set --private will change these permissions:
+   fae share set --unshared will change these permissions:
                     2770 -> 0700  .fae
                     0660 -> 0600  .fae/.gitignore
                     0660 -> 0600  .fae/fae-cache.keys
@@ -354,11 +354,11 @@ The modes ``fae share`` applies under ``.fae``:
      - recorded modes
      - recorded modes
      - never re-decided
-   * - Private, on disk
+   * - Unshared, on disk
      - ``0700``
      - ``0600``
-     - applied by ``share set --private``
-   * - Private, new files
+     - applied by ``share set --unshared``
+   * - Unshared, new files
      - umask derived
      - umask derived
      - FAE maintains no mode
