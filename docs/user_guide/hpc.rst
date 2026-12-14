@@ -30,17 +30,20 @@ use. Where user crontabs are not allowed, setup warns and carries on; rely on
 lazy start or the job-script pattern below.
 
 **Lazy start.** ``fae <path> set``, ``get``, ``rm``, ``edit``, ``find`` and
-``ingest``, and ``fae init``, start a daemon if none is running on the node,
+``ingest``, and ``fae init``, start a daemon if none is running on the node
+(``fae <path> mv`` does not: it needs none),
 or replace one running an older version. If that fails, the command prints a
 warning and still runs. ``fae status`` never starts one. To turn lazy start
-off everywhere, set it in your user config file, which every node shares
-through your home directory:
+off everywhere, run ``fae setup --no-daemon``. It records the choice in your
+user config file, which every node shares through your home directory:
 
 .. code-block:: json
 
    {"daemon": {"autostart": false}}
 
-or set ``FAE_DAEMON_AUTOSTART=0`` in the environment. See :doc:`daemon`.
+The crontab entry it removes is per node, so run it on each node where an
+earlier setup added one. ``FAE_DAEMON_AUTOSTART=0`` in the environment turns
+lazy start off without recording anything. See :doc:`daemon`.
 
 **In batch jobs.** Start the daemon at the beginning of a job that moves
 files, and stop it at the end. ``fae daemon start`` is safe to call when a
@@ -55,6 +58,23 @@ daemon is already running: it leaves a healthy, current daemon alone.
    cd /project/phoenix
    mv raw/run_042.h5 processed/
    fae daemon stop           # optional: stop it when the job ends
+
+.. note::
+
+   **Unverified example.** It needs a batch scheduler, which could not be run here.
+
+**Without a daemon.** ``fae <path> mv <dest>`` moves a file and its metadata
+in one command and needs no daemon, so a job can move tracked files without
+starting one. It does not start a daemon either, and if one happens to be
+running on the node the two do not interfere: whichever gets there first
+moves the metadata and the other leaves it alone. See :doc:`basic_usage`.
+
+.. code-block:: bash
+
+   #!/bin/bash
+   #SBATCH ...
+   cd /project/phoenix
+   fae raw/run_042.h5 mv processed/
 
 .. note::
 

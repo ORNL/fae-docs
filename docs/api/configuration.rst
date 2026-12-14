@@ -57,7 +57,9 @@ Config Files
    ``FAE_GLOBAL_STATE_ROOT``. FAE ignores it, with a warning, if another user
    owns it or can write to it.
 
-FAE only reads these files; create and edit them yourself. A value FAE cannot
+Create and edit these files yourself. FAE writes to one only when you ask:
+``fae setup --daemon`` and ``fae setup --no-daemon`` set ``daemon.autostart``
+in your user file, keeping everything else in it. A value FAE cannot
 use (the wrong type, an unknown key, a key not allowed in that file, or a file
 that is not valid JSON) is reported once and ignored, and the next source in
 the order applies. A bad setting never stops a command.

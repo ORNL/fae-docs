@@ -96,21 +96,30 @@ systems with several login nodes.
    Even if you never run ``fae setup``, the daemon is started automatically
    by the first command that uses metadata (``fae <path> set``, ``get``,
    ``find``, and so on) and by ``fae init``. If you do not want the daemon,
-   turn it off in your user config file, ``~/.fae-global/config.json``:
+   run setup with ``--no-daemon``:
+
+   .. code-block:: console
+
+      $ fae setup --no-daemon
+
+   That records the choice in your user config file,
+   ``~/.fae-global/config.json``:
 
    .. code-block:: json
 
       {"daemon": {"autostart": false}}
 
-   or with the environment variable ``FAE_DAEMON_AUTOSTART=0``, which takes
-   precedence over the file. With the daemon turned off, no command starts it,
+   ``fae setup --daemon`` turns it back on. You can also edit the file
+   yourself, or set the environment variable ``FAE_DAEMON_AUTOSTART=0``,
+   which takes precedence over the file. With the daemon turned off, no command starts it,
    and ``fae setup`` does only steps 1 and 2. Stop a daemon that is already
    running with ``fae daemon stop``. See :doc:`../api/configuration`.
 
-   Turning the daemon off does not undo an earlier ``fae setup``, which may
-   have added an entry to your crontab that starts the daemon when the
-   machine boots. Run ``fae setup`` again: it lists any such entry, which you
-   can then remove with ``crontab -e``.
+   An earlier ``fae setup`` may have added an entry to your crontab that
+   starts the daemon when the machine boots. ``fae setup --no-daemon``
+   removes it. If you turned the daemon off by editing the file or with the
+   environment variable instead, run ``fae setup`` again: it lists any such
+   entry, which you can then remove with ``crontab -e``.
 
 Verify Installation
 -------------------

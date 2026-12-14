@@ -109,7 +109,9 @@ reacts to filesystem events, so it works with whatever tool moved the file:
 ``mv``, ``git mv``, a file manager, or a script. You do not need a special FAE
 command to reorganise data, and FAE does not need to wrap the tools you
 already use. That is the advantage of the approach. The cost is that FAE only
-sees moves that a daemon observes as they happen.
+sees moves that a daemon observes as they happen. Where that cannot be relied
+on, ``fae <path> mv <dest>`` moves the file and its metadata itself, with or
+without a daemon (see :doc:`basic_usage`).
 
 Treat it accordingly. If metadata must not be lost, check with
 ``fae status`` after reorganising data, especially after work done on another
@@ -194,18 +196,35 @@ never start the daemon.
 Turning the Daemon Off
 ^^^^^^^^^^^^^^^^^^^^^^
 
-Set ``daemon.autostart`` to ``false`` in your user config file,
-``~/.fae-global/config.json``:
+Run ``fae setup --no-daemon``. It sets ``daemon.autostart`` to ``false`` in
+your user config file, ``~/.fae-global/config.json``, removes the ``@reboot``
+entry an earlier setup added to your crontab, and says what it did:
+
+.. code-block:: text
+
+   INFO daemon.autostart is now off in /home/you/.fae-global/config.json: no daemon was started, and no fae command will start one.
+     `fae daemon start` starts one by hand; `fae setup --daemon` turns it back on.
+     Removed the fae @reboot launcher from your crontab:
+       @reboot /path/to/venv/bin/fae-daemon
+     A daemon is still running on this node; `fae daemon stop` stops it.
+
+The rest of your config file and your other cron jobs are left as they were.
+``fae setup --daemon`` reverses it: the setting goes back to ``true``, and
+the crontab entry and the daemon come back.
+
+You can also make the setting yourself, without the flag:
 
 .. code-block:: json
 
    {"daemon": {"autostart": false}}
 
-or set ``FAE_DAEMON_AUTOSTART=0``, which takes precedence over the file. The
+or set ``FAE_DAEMON_AUTOSTART=0``, which takes precedence over the file (if
+the variable disagrees with the flag you give setup, setup says so). The
 setting can only be made in your user file, not in a repository's
 ``.fae/config.json`` (see :doc:`../api/configuration`). With it off, no command
 starts the daemon, and ``fae setup`` neither starts it nor adds a crontab
-entry. Setup says so, and lists any entry left by an earlier setup:
+entry. Without ``--no-daemon``, setup does not change your crontab at all: it
+lists any entry left by an earlier setup for you to remove:
 
 .. code-block:: text
 

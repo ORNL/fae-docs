@@ -70,17 +70,35 @@ Syntax
 
 .. code-block:: console
 
-   $ fae setup
+   $ fae setup [--daemon | --no-daemon]
 
 It creates your global state directory, adds a tab-completion line to
 ``~/.bashrc`` or ``~/.zshrc``, and, unless ``daemon.autostart`` is off,
 installs one ``@reboot`` crontab entry and starts the daemon (or replaces one
 running an older version). Safe to run again.
 
+Options
+^^^^^^^
+
+``--no-daemon``
+   Set ``daemon.autostart`` to ``false`` in your user config file. No daemon
+   is started, by this command or by later ones, and a FAE ``@reboot`` entry
+   in your crontab is removed. A daemon that is already running is left
+   running.
+
+``--daemon``
+   Set ``daemon.autostart`` to ``true`` in your user config file, then
+   install the crontab entry and start the daemon.
+
+The two cannot be combined. Without either, the setting is left as it is.
+
 Exit Status
 ^^^^^^^^^^^
 
-``0``; problems with crontab are warnings.
+``0``; problems with crontab are warnings. ``1`` if ``--daemon`` or
+``--no-daemon`` is given and your user config file exists but cannot be
+changed safely (it is not valid JSON, or other users can write to it); the
+file is left as it was. ``2`` for a usage error.
 
 Explained In
 ^^^^^^^^^^^^
