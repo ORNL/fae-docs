@@ -19,22 +19,22 @@ Requirements
 Installation From PyPI
 ----------------------
 
-The package is published as ``fae-olcf``; the command it installs is ``fae``.
+The package is published as ``fae-metadata``; the command it installs is ``fae``.
 
 .. code-block:: console
 
    $ python3 -m venv ~/fae-venv
    $ source ~/fae-venv/bin/activate
-   $ pip install fae-olcf
+   $ pip install fae-metadata
 
 .. note::
 
-   **Unverified example.** ``fae-olcf`` is not on the public PyPI index, so this could not be
+   **Unverified example.** ``fae-metadata`` is not on the public PyPI index, so this could not be
    run here; use the package index your site provides.
 
-Install FAE into its own virtual environment. The package pins exact versions
-of its dependencies, so installing it into an environment you use for other
-work can upgrade or downgrade packages that environment already has.
+Install FAE into its own virtual environment. FAE runs a background daemon
+and keeps its dependencies installed alongside it, so a dedicated environment
+keeps upgrades of your other work from changing what FAE runs with.
 
 Installation From Source
 ------------------------
@@ -45,12 +45,11 @@ This is not the recommended approach.
 
    $ git clone https://code.ornl.gov/dlsw/fae/fae.git
    $ cd fae
-   $ bazel build :fae
-   $ python3 -m pip install ./bazel-bin/fae_olcf-<version>-py3-none-any.whl
+   $ python3 -m pip install build
+   $ python3 -m build --outdir dist .
+   $ python3 -m pip install ./dist/fae_metadata-<version>-py3-none-any.whl
 
-Replace ``<version>`` with the version you built. ``bazel-bin`` keeps the
-wheels from earlier builds, so name the file explicitly rather than using a
-wildcard.
+Replace ``<version>`` with the version you built.
 
 .. note::
 

@@ -321,10 +321,9 @@ Limitations
 
 * **FAE does not detect a mount whose locks are node-local**, and does not
   warn (see `Locking Across Nodes`_).
-* **Parallel filesystems.** FAE has been tested and confirmed working on OLCF
-  Data Transfer Nodes (DTNs), including cross-repository moves between Lustre
-  filesystems and DTN local storage. GPFS has not been tested. If you
-  encounter issues on GPFS or other parallel filesystems, please report them.
+* **Parallel filesystems.** FAE has been tested on Lustre and NFS (see
+  `What Has Been Tested`_). GPFS has not been tested. If you encounter
+  issues on GPFS or other parallel filesystems, please report them.
 * **Moves are followed only on a node where your daemon is running** (see
   `One Daemon per User per Node`_).
 

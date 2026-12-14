@@ -178,8 +178,8 @@ key, add an existence test:
    $ fae . -r find '.status and .status != "failed"'
 
 Selecting paths that *lack* a key ("not tagged yet") cannot be expressed in
-a query. :doc:`../../user_guide/publishing` shows how to list them by
-comparing ``get`` and ``find`` output.
+a query. List them by comparing ``get`` and ``find`` output: every tracked
+path from ``fae . -r get --paths``, minus the paths ``find '.key'`` returns.
 
 Key Access Notation
 ^^^^^^^^^^^^^^^^^^^

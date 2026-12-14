@@ -29,7 +29,7 @@ Support for W3C PROV-O provenance modeling, enabling FAE to capture and express 
 - Record input/output relationships between datasets
 - Export provenance graphs compatible with other PROV-compliant tools
 
-This feature is designed to better support reproducibility requirements in AI workflows and integrate with the broader OLCF data management ecosystem.
+This feature is designed to better support reproducibility requirements in AI workflows.
 
 Schema Validation
 -----------------
@@ -41,11 +41,10 @@ Support for defining and validating metadata schemas, ensuring consistency acros
 - Required field enforcement
 - Type validation for metadata values
 
-This will be particularly valuable for collaborative projects and datasets intended for publication on Constellation.
+This will be particularly valuable for collaborative projects and datasets intended for publication.
 
 See Also
 --------
 
 * :doc:`about`: the project and its goals
 * :doc:`daemon`: how moves are matched today
-* :doc:`publishing`: publishing datasets on Constellation

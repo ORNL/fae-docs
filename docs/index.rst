@@ -10,8 +10,6 @@ Developed at the Oak Ridge Leadership Computing Facility (OLCF), FAE addresses c
 * **Plugin architecture** for domain-specific metadata ingestion
 * **Sophisticated query capabilities** for metadata search
 
-FAE complements *Constellation* (data publishing), covering the ingestion and local management stages that come before publication.
-
 .. toctree::
    :maxdepth: 2
    :caption: About
@@ -40,7 +38,6 @@ FAE complements *Constellation* (data publishing), covering the ingestion and lo
    user_guide/sharing
    user_guide/subrepos
    user_guide/hpc
-   user_guide/publishing
 
 .. toctree::
    :maxdepth: 2

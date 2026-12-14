@@ -157,7 +157,7 @@ See Also
   that order, at the end. Leave out the first two if empty; `See Also` is
   always present. A local test coverage appendix, if needed, follows See Also.
 - The full skeleton applies to the task pages (basic_usage, daemon, sharing,
-  subrepos, completion, status, custom_plugins, hpc, publishing). Other
+  subrepos, completion, status, custom_plugins, hpc). Other
   guide pages (about, installation, quickstart, concepts, architecture,
   ingest_plans, roadmap) have the lead, the pointer and `See Also`.
 - No "This section covers..." or "This page explains...".
