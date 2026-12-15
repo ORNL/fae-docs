@@ -3,12 +3,18 @@
 This repository contains the Sphinx documentation for FAE (File Attribute Extensions),
 a command-line tool for local metadata management on POSIX filesystems developed at OLCF.
 
+**Read the documentation: <https://ornl.github.io/fae-docs>**
+
 ## New release
 
 A new release of the documentation will require making changes to the
 release and version qualifiers in docs/conf.py.
 
 ## Building the Documentation
+
+The rendered documentation is published at <https://ornl.github.io/fae-docs>
+and is rebuilt on every push to `main` (see `.github/workflows/pages.yml`).
+The steps below build it locally.
 
 ### Prerequisites
 
