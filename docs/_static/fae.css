@@ -29,8 +29,65 @@
 /* Hover / focus */
 .wy-menu-vertical a:hover,
 .wy-menu-vertical a:focus {
-  color: #55A5D9;
+  color: var(--fae-gold);
   background-color: #111;
+}
+
+/* Section captions in the sidebar (theme default is blue) */
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+  color: var(--fae-gold-soft);
+}
+
+/* Expanded sub-levels: the theme paints these light gray / blue-gray */
+.wy-menu-vertical li.current,
+.wy-menu-vertical li.toctree-l1.current > a,
+.wy-menu-vertical li.toctree-l2.current,
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l3.current,
+.wy-menu-vertical li.toctree-l3.current > a,
+.wy-menu-vertical li.toctree-l4.current,
+.wy-menu-vertical li.toctree-l4.current > a {
+  background-color: var(--fae-dark);
+}
+
+.wy-menu-vertical li.toctree-l2 a,
+.wy-menu-vertical li.toctree-l3 a,
+.wy-menu-vertical li.toctree-l4 a {
+  color: var(--fae-gray);
+}
+
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l3.current > a,
+.wy-menu-vertical li.toctree-l4.current > a {
+  color: var(--fae-gold);
+}
+
+.wy-menu-vertical li.current a {
+  border-right: none;
+}
+
+.wy-menu-vertical li.current > a {
+  border-right: 3px solid var(--fae-gold);
+}
+
+/* Narrow windows: the theme switches to a top bar that is default blue */
+.wy-nav-top,
+.wy-nav-top a,
+.wy-nav-top i {
+  background: var(--fae-black);
+  color: var(--fae-gold);
+}
+
+/* Sidebar version label under the logo, and nav expand arrows */
+.wy-side-nav-search .version,
+.wy-side-nav-search > div.version {
+  color: var(--fae-gray);
+}
+
+.wy-menu-vertical li.current > a button.toctree-expand,
+.wy-menu-vertical li button.toctree-expand {
+  color: var(--fae-gray);
 }
 
 /* Active / current page + expanded parents */
@@ -86,6 +143,17 @@ body {
 
 .wy-nav-content {
   max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Page backgrounds: the theme uses #fcfcfc / #edf0f2 around the content */
+.wy-nav-content-wrap,
+.wy-nav-content {
+  background: #FFFFFF;
+}
+
+.wy-body-for-nav {
+  background: #FFFFFF;
 }
 
 /* Content area links */
