@@ -197,13 +197,8 @@ that has stopped being shared. Re-sharing restores her access:
 
 .. code-block:: console
 
-<<<<<<< HEAD
-   bob$ fae share set --private
-   sally$ fae ./a.txt get          # fails: the repository is private
-=======
    bob$ fae share set --unshared
-   susan$ fae ./a.txt get          # fails: the repository is unshared
->>>>>>> 9c7500e0d34a7f0849e23ad3b9b88e64226d4677
+   sally$ fae ./a.txt get          # fails: the repository is unshared
    bob$ fae share set avengers
    sally$ fae ./a.txt get          # works again
 
@@ -617,13 +612,8 @@ A Command Fails With Exit Code 77
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``77`` means *you* are not allowed in this repository: you are not a member
-<<<<<<< HEAD
-of the group it is shared with, or the repository has been made private by
-its owner (see the Bob and Sally example above). Retrying does not help; ask
-=======
 of the group it is shared with, or the repository has been made unshared by
-its owner (see the Bob and Susan example above). Retrying does not help; ask
->>>>>>> 9c7500e0d34a7f0849e23ad3b9b88e64226d4677
+its owner (see the Bob and Sally example above). Retrying does not help; ask
 to be added to the group, or ask the owner to share the repository again.
 
 ``set`` Fails With Exit Code 78

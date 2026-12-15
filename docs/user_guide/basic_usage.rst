@@ -16,14 +16,8 @@ Every metadata command has the same shape: the paths come first, then any
 
    $ fae <path>... [-r] <action> [arguments]
 
-<<<<<<< HEAD
-With any of these commands, ``-r`` (recursive) must come **before** the command
-name; see
-=======
-The actions are ``set``, ``get``, ``rm``, ``mv``, ``edit``, ``find`` and
-``ingest``.
-``-r`` (recursive) must come **before** the action; see
->>>>>>> 9c7500e0d34a7f0849e23ad3b9b88e64226d4677
+With any of these commands, ``-r`` (recursive) must come **before** the action;
+see
 `Where find looks`_.
 
 .. note::
