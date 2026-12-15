@@ -7,13 +7,15 @@
 :root {
   --fae-gold: #F5C542;
   --fae-gold-soft: #E0B63A;
-  --fae-gold-dark: #B8860B;      /* Readable on white */
-  --fae-gold-darker: #996F00;    /* Hover state on white */
+  --fae-gold-dark: #8A6100;      /* 5.5:1 on white (WCAG AA text) */
+  --fae-gold-darker: #6B4B00;    /* Hover state, 8:1 on white */
   --fae-black: #0D0D0D;
   --fae-dark: #262626;
   --fae-gray: #919191;           /* Higher contrast gray for nav links */
   --fae-light-gray: #E0E0E0;
   --fae-lighter-gray: #DBDBDB;
+  --fae-text-muted: #595959;     /* 7:1 on white */
+  --fae-warn: #C0392B;           /* 5.4:1 on white */
 }
 
 /* ============================================================
@@ -116,7 +118,7 @@
 /* Sidebar search input */
 .wy-side-nav-search input[type="text"] {
   border-radius: 6px;
-  border: 1px solid var(--fae-gold-dark);
+  border: 1px solid var(--fae-gold-soft);
   background: #111;
   color: #FFFFFF;
 }
@@ -172,6 +174,26 @@ body {
   color: var(--fae-gold-dark);
 }
 
+/* Links must not rely on color alone (WCAG 1.4.1) */
+.rst-content a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--fae-gold-dark);
+  outline-offset: 2px;
+}
+
+.wy-nav-side a:focus-visible,
+.wy-nav-top a:focus-visible,
+.wy-side-nav-search input:focus-visible {
+  outline-color: var(--fae-gold);
+}
+
 /* TOC / inline links in content */
 .rst-content .toctree-wrapper a,
 .rst-content .contents a {
@@ -224,9 +246,17 @@ pre {
   border-radius: 6px;
 }
 
-/* Inline code */
-.rst-content code {
+/* Inline code. The theme colors literals red (#e74c3c, only 4:1 on
+   charcoal) with a more specific selector, so match its specificity. */
+.rst-content code,
+.rst-content code.literal,
+.rst-content tt.literal,
+.rst-content code.xref,
+.rst-content tt.xref,
+.rst-content a code,
+.rst-content a tt {
   background: var(--fae-dark);
+  border: 1px solid var(--fae-dark);
   border-radius: 4px;
   padding: 2px 4px;
   color: var(--code-text);
@@ -350,12 +380,43 @@ pre {
    Admonitions
    ============================================================ */
 
-.rst-content .note {
-  border-left: 4px solid var(--fae-gold);
+/* The theme's title bars are white text on light blue/orange/red
+   (about 2:1). Use one dark bar with light text, and carry the type in the
+   border and the title text instead. */
+.rst-content .admonition-title,
+.rst-content .note .admonition-title,
+.rst-content .warning .admonition-title,
+.rst-content .important .admonition-title,
+.rst-content .tip .admonition-title,
+.rst-content .caution .admonition-title,
+.rst-content .danger .admonition-title,
+.rst-content .error .admonition-title,
+.rst-content .attention .admonition-title,
+.rst-content .hint .admonition-title,
+.rst-content .seealso .admonition-title,
+.rst-content .admonition .admonition-title {
+  background: var(--fae-dark);
+  color: #FFFFFF;
 }
 
-.rst-content .warning {
-  border-left: 4px solid #E5533D;
+.rst-content .admonition-title::before {
+  color: var(--fae-gold);
+}
+
+.rst-content .note,
+.rst-content .important,
+.rst-content .tip,
+.rst-content .hint,
+.rst-content .seealso {
+  border-left: 4px solid var(--fae-gold-dark);   /* 5.5:1; gold itself is 1.6:1 */
+}
+
+.rst-content .warning,
+.rst-content .caution,
+.rst-content .danger,
+.rst-content .error,
+.rst-content .attention {
+  border-left: 4px solid var(--fae-warn);
 }
 
 /* ============================================================
@@ -363,5 +424,5 @@ pre {
    ============================================================ */
 
 footer {
-  color: #888;
+  color: var(--fae-text-muted);
 }
