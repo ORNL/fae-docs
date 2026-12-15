@@ -403,6 +403,14 @@ pre {
   color: var(--fae-gold);
 }
 
+/* The theme paints important/tip/hint mint (#dbfaf4), which clashes with the
+   gold/black palette. Pale canary instead: body text 9.4:1, links 5.0:1. */
+.rst-content .important,
+.rst-content .tip,
+.rst-content .hint {
+  background: #FFF6B3;
+}
+
 .rst-content .note,
 .rst-content .important,
 .rst-content .tip,
