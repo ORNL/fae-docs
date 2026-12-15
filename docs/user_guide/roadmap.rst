@@ -29,7 +29,7 @@ Support for W3C PROV-O provenance modeling, enabling FAE to capture and express 
 - Record input/output relationships between datasets
 - Export provenance graphs compatible with other PROV-compliant tools
 
-This feature is designed to better support reproducibility requirements in AI workflows.
+This feature is designed to better support reproducibility requirements in Super Intelligence (SI) workflows.
 
 Schema Validation
 -----------------
