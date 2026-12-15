@@ -37,7 +37,7 @@ def _fae_version_from_tests():
 
 # -- Project information -----------------------------------------------------
 project = 'FAE'
-copyright = 'Oak Ridge National Laboratory'
+copyright = 'UT Battelle, LLC'
 author = 'OLCF Data Management Team'
 release = _fae_version_from_tests()
 version = '.'.join(release.split('.')[:2])
