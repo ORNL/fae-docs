@@ -426,3 +426,74 @@ pre {
 footer {
   color: var(--fae-text-muted);
 }
+
+/* ============================================================
+   Sidebar states (WCAG AA)
+   The theme repaints hover/active/current rows with light grays
+   (#d6d6d6, #c9c9c9, #bdbdbd, #fcfcfc) and blue (#2980b9), using selectors
+   more specific than the rules above, so gold text landed on light gray
+   (1.1:1). These rules set the text and background together for every state.
+   Ratios: default 9.8, on expanded 8.8, hover 7.8, current 9.3, current+hover 7.0.
+   ============================================================ */
+
+/* Default links, at every depth, including inside an expanded section */
+.wy-nav-side .wy-menu-vertical a,
+.wy-nav-side .wy-menu-vertical li a,
+.wy-nav-side .wy-menu-vertical li.current a,
+.wy-nav-side .wy-menu-vertical li ul li a {
+  color: #B8B8B8 !important;
+  background-color: transparent;
+}
+
+/* Expanded section background */
+.wy-nav-side .wy-menu-vertical li.current,
+.wy-nav-side .wy-menu-vertical li.current > ul,
+.wy-nav-side .wy-menu-vertical li.current li {
+  background-color: #1A1A1A !important;
+}
+
+/* Hover, keyboard focus and press: same on every row */
+.wy-nav-side .wy-menu-vertical a:hover,
+.wy-nav-side .wy-menu-vertical a:focus,
+.wy-nav-side .wy-menu-vertical a:active,
+.wy-nav-side .wy-menu-vertical li a:hover,
+.wy-nav-side .wy-menu-vertical li.current a:hover,
+.wy-nav-side .wy-menu-vertical li.current > a:hover,
+.wy-nav-side .wy-menu-vertical li.toctree-l2.current > a:hover,
+.wy-nav-side .wy-menu-vertical li.toctree-l3.current > a:hover,
+.wy-nav-side .wy-menu-vertical li.toctree-l4.current > a:hover {
+  color: #FFFFFF !important;
+  background-color: #333333 !important;
+}
+
+/* Current page and the parents of it */
+.wy-nav-side .wy-menu-vertical li.current > a,
+.wy-nav-side .wy-menu-vertical li.toctree-l1.current > a,
+.wy-nav-side .wy-menu-vertical li.toctree-l2.current > a,
+.wy-nav-side .wy-menu-vertical li.toctree-l3.current > a,
+.wy-nav-side .wy-menu-vertical li.toctree-l4.current > a,
+.wy-nav-side .wy-menu-vertical li.on a {
+  color: var(--fae-gold) !important;
+  background-color: var(--fae-dark) !important;
+  border-right: 3px solid var(--fae-gold);
+}
+
+/* Current page while hovered: stay dark, keep the gold text */
+.wy-nav-side .wy-menu-vertical li.current > a:hover,
+.wy-nav-side .wy-menu-vertical li.toctree-l1.current > a:hover,
+.wy-nav-side .wy-menu-vertical li.toctree-l2.current > a:hover,
+.wy-nav-side .wy-menu-vertical li.toctree-l3.current > a:hover,
+.wy-nav-side .wy-menu-vertical li.toctree-l4.current > a:hover {
+  color: var(--fae-gold) !important;
+  background-color: #3A3A3A !important;
+}
+
+/* Expand/collapse arrows (the theme uses #4d4d4d, 1.8:1 on charcoal) */
+.wy-nav-side .wy-menu-vertical li button.toctree-expand,
+.wy-nav-side .wy-menu-vertical li.current > a button.toctree-expand,
+.wy-nav-side .wy-menu-vertical li.toctree-l2 button.toctree-expand,
+.wy-nav-side .wy-menu-vertical li.toctree-l3 button.toctree-expand,
+.wy-nav-side .wy-menu-vertical a:hover button.toctree-expand,
+.wy-nav-side .wy-menu-vertical li.current > a:hover button.toctree-expand {
+  color: inherit !important;
+}
