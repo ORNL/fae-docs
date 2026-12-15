@@ -442,7 +442,8 @@ footer {
 .wy-nav-side .wy-menu-vertical li.current a,
 .wy-nav-side .wy-menu-vertical li ul li a {
   color: #B8B8B8 !important;
-  background-color: transparent;
+  /* The theme paints l3/l4 links under an expanded parent #c9c9c9 / #bdbdbd */
+  background-color: transparent !important;
 }
 
 /* Expanded section background */
