@@ -23,7 +23,7 @@ What It Reports
        /path/to/project
 
    Sharing
-       declared   private
+       declared   unshared
        effective  you only           in sync
 
    Daemon Service Health (<host>)
@@ -220,7 +220,7 @@ the file and position for each file they could not read, ``find`` names the
 damaged file once before saying how many files it skipped, and a command that
 cannot continue prints the same explanation as above. A damaged
 ``.fae/local.json`` is named by every command, which then treats the
-repository as private. Once the damage is repaired, the report clears on the
+repository as unshared. Once the damage is repaired, the report clears on the
 next check.
 
 Limitations

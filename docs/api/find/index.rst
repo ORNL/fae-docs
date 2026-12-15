@@ -13,7 +13,7 @@ Syntax
 
 .. code-block:: console
 
-   $ fae <path>... [-r] find [--private] '<query>'
+   $ fae <path>... [-r] find [--unregistered] '<query>'
    $ fae - find '<query>'
 
 **Where it looks.** Without ``-r``, ``find`` tests only the paths you give.
@@ -41,8 +41,9 @@ Options
 
    * - Option
      - Effect
-   * - ``--private``
-     - Also search subrepositories only you can read. Without it, the
+   * - ``--unregistered``
+     - Also search your own subrepositories that are not registered
+       with the parent. Without it, the
        results are the ones anyone with this checkout would get (see
        :doc:`../../user_guide/subrepos`).
 

@@ -16,8 +16,14 @@ Every metadata command has the same shape: the paths come first, then any
 
    $ fae <path>... [-r] <action> [arguments]
 
+<<<<<<< HEAD
 With any of these commands, ``-r`` (recursive) must come **before** the command
 name; see
+=======
+The actions are ``set``, ``get``, ``rm``, ``mv``, ``edit``, ``find`` and
+``ingest``.
+``-r`` (recursive) must come **before** the action; see
+>>>>>>> 9c7500e0d34a7f0849e23ad3b9b88e64226d4677
 `Where find looks`_.
 
 .. note::
@@ -225,6 +231,64 @@ error:
 
 ``rm`` also removes list elements by index; see :doc:`../api/rm/index` for
 the details.
+
+Moving Files
+------------
+
+``fae <path> mv <dest>`` moves a file or directory and carries its metadata
+across in the same command:
+
+.. code-block:: console
+
+   $ fae input.nw mv input_v2.nw
+   $ fae a.h5 b.h5 mv archive/
+   $ fae run7 mv finished/run7
+
+``<dest>`` is read as ``mv`` reads it: an existing directory receives the
+paths under their own names, and several paths need one. A directory takes
+the metadata of every tracked path below it along. ``mv`` prints nothing when
+it succeeds.
+
+It needs no daemon and starts none, and it is safe when one is running (see
+:doc:`daemon`). Use it wherever you cannot tell whether a daemon is watching.
+
+``mv`` refuses, and moves nothing, when:
+
+* ``<dest>`` exists as a file. Pass ``-f`` to overwrite it; the moved file's
+  metadata then replaces the destination's.
+* ``<dest>`` is a directory that is not empty.
+* ``<dest>`` is outside every FAE repository, because the metadata could not
+  follow. Moves between FAE repositories, subrepositories included, are
+  supported.
+* the path is a FAE repository or contains one.
+* the path is a symbolic link, or is reached through one.
+* one of the paths is inside another of the paths being moved.
+
+Every path is checked before any is moved. Once moving has begun, a path that
+cannot be moved (permission denied, for example) does not stop the others:
+the rest are moved with their metadata, each failure is reported, and the
+exit status is ``1``.
+
+Many paths in one command are moved together, and each metadata file is
+written once for the whole command. Moving a long list with one
+``fae - mv <dir>`` is much cheaper than running ``fae mv`` once per path.
+
+**After a plain mv.** If the file was already moved while no daemon was
+running, name the old and the new path. Only the metadata is moved:
+
+.. code-block:: console
+
+   $ mv a.txt b.txt
+   $ fae a.txt mv b.txt
+
+FAE checks that ``b.txt`` is the file the metadata describes, by its identity
+on the filesystem or else by its content, and refuses when it cannot tell.
+``-f`` takes your word for it.
+
+.. note::
+
+   **Unverified examples.** These are covered by FAE's unit tests, not yet by
+   the tested snippets the rest of this guide uses.
 
 Editing Metadata
 ----------------
@@ -508,7 +572,7 @@ A file actually named ``-`` is written ``./-``.
 Sharing a Repository
 --------------------
 
-By default a repository is private: only its owner can use it. To let a
+By default a repository is unshared: only its owner can use it. To let a
 POSIX group use it, record a sharing policy with
 ``fae share set <group>``, and check it with ``fae share status``.
 

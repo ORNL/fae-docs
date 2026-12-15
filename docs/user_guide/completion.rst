@@ -60,7 +60,7 @@ What Completes Where
      - The query, piece by piece: a key or ``(``, then an operator, then a
        value, then ``and``, ``or`` or ``)``.
    * - ``fae <path> <command> -``
-     - That command's flags, for example ``--private`` for ``find`` and
+     - That command's flags, for example ``--unregistered`` for ``find`` and
        ``--force``, ``--use`` or ``--dry-run`` for ``ingest``.
    * - ``fae cache``, ``fae share``, ``fae subrepo``, ...
      - Their subcommands and options, for example ``build``, ``status`` and
@@ -253,8 +253,8 @@ current directory, not the one named on the command line. ``cd`` into a
 repository before completing in it.
 
 From a parent repository, keys from its recorded subrepositories are offered
-too (see :doc:`subrepos`). Adding ``--private`` to ``find`` also includes
-your own unrecorded subrepositories. A subrepository's keys are recorded only
+too (see :doc:`subrepos`). Adding ``--unregistered`` to ``find`` also includes
+your own unregistered subrepositories. A subrepository's keys are recorded only
 in that subrepository, so they never show up in a parent that does not
 record it.
 

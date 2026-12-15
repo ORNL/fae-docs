@@ -70,17 +70,35 @@ Syntax
 
 .. code-block:: console
 
-   $ fae setup
+   $ fae setup [--daemon | --no-daemon]
 
 It creates your global state directory, adds a tab-completion line to
 ``~/.bashrc`` or ``~/.zshrc``, and, unless ``daemon.autostart`` is off,
 installs one ``@reboot`` crontab entry and starts the daemon (or replaces one
 running an older version). Safe to run again.
 
+Options
+^^^^^^^
+
+``--no-daemon``
+   Set ``daemon.autostart`` to ``false`` in your user config file. No daemon
+   is started, by this command or by later ones, and a FAE ``@reboot`` entry
+   in your crontab is removed. A daemon that is already running is left
+   running.
+
+``--daemon``
+   Set ``daemon.autostart`` to ``true`` in your user config file, then
+   install the crontab entry and start the daemon.
+
+The two cannot be combined. Without either, the setting is left as it is.
+
 Exit Status
 ^^^^^^^^^^^
 
-``0``; problems with crontab are warnings.
+``0``; problems with crontab are warnings. ``1`` if ``--daemon`` or
+``--no-daemon`` is given and your user config file exists but cannot be
+changed safely (it is not valid JSON, or other users can write to it); the
+file is left as it was. ``2`` for a usage error.
 
 Explained In
 ^^^^^^^^^^^^
@@ -145,7 +163,7 @@ Options
      - Effect
    * - ``--register``
      - Also record the new repository in the enclosing one, so searches from
-       the parent include it without ``--private``. Refused, with a warning,
+       the parent include it without ``--unregistered``. Refused, with a warning,
        for a repository fewer people can read than the parent.
 
 Exit Status
@@ -270,7 +288,7 @@ fae share
 ---------
 
 Records which POSIX group a repository is shared with, or that it is
-private, and applies that policy to the whole ``.fae`` tree.
+unshared, and applies that policy to the whole ``.fae`` tree.
 
 Syntax
 ^^^^^^
@@ -280,7 +298,7 @@ Syntax
    $ fae share status
    $ fae share set [--yes]
    $ fae share set <group> [--yes]
-   $ fae share set --private [--yes]
+   $ fae share set --unshared [--yes]
    $ fae share set --adopt
 
 Subcommands
@@ -299,7 +317,7 @@ Subcommands
      - Re-apply the recorded policy, repairing entries that have drifted.
    * - ``set <group>``
      - Share with ``<group>``: record it and apply it across ``.fae``.
-   * - ``set --private``
+   * - ``set --unshared``
      - Stop sharing, and close the tree on disk.
    * - ``set --adopt``
      - Record the permissions already on ``.fae`` as the policy, changing
@@ -324,7 +342,7 @@ particular order:
 
 .. code-block:: text
 
-   fae share set --private will change these permissions:
+   fae share set --unshared will change these permissions:
                     2770 -> 0700  .fae
                     0660 -> 0600  .fae/.gitignore
                     0660 -> 0600  .fae/fae-cache.keys
@@ -361,11 +379,11 @@ The modes ``fae share`` applies under ``.fae``:
      - recorded modes
      - recorded modes
      - never re-decided
-   * - Private, on disk
+   * - Unshared, on disk
      - ``0700``
      - ``0600``
-     - applied by ``share set --private``
-   * - Private, new files
+     - applied by ``share set --unshared``
+   * - Unshared, new files
      - umask derived
      - umask derived
      - FAE maintains no mode

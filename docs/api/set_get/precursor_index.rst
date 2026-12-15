@@ -243,7 +243,7 @@ Syntax
 
 .. code-block:: console
 
-   $ fae <path>... [-r] get [-a] [-v] [-p | --no-paths] [--private] ['KEY']
+   $ fae <path>... [-r] get [-a] [-v] [-p | --no-paths] [--unregistered] ['KEY']
    $ fae - get ['KEY']
 
 Options
@@ -264,8 +264,9 @@ Options
      - Key each document by its path, even for a single path.
    * - ``--no-paths``
      - Never key by path.
-   * - ``--private``
-     - With ``-r``, also search subrepositories only you can read (see
+   * - ``--unregistered``
+     - With ``-r``, also search your own subrepositories that are not
+       registered with the parent (see
        :doc:`../../user_guide/subrepos`).
 
 There is no ``--json`` option: the output is always JSON. On a terminal it

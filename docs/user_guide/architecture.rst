@@ -249,6 +249,7 @@ suggested fix is ``chmod a+r``:
 
 .. include:: ../api/snippets/set_get/test_43_5.rst
 
+<<<<<<< HEAD
 The other option, ``fae share set --private``, stops sharing the repository.
 A file can also be kept outside the repository. Files created inside a shared
 repository belong to its group automatically, because the directories are
@@ -259,6 +260,12 @@ setgid.
    FAE is not a security tool. Its permission handling is a consistency check
    that follows the filesystem's permissions and catches common
    misconfiguration.
+=======
+The other fix, ``fae share set --unshared``, stops sharing the repository
+altogether. A file can also simply be kept outside the repository. Files
+created inside a shared repository belong to its group automatically, because
+the directories are setgid.
+>>>>>>> 9c7500e0d34a7f0849e23ad3b9b88e64226d4677
 
 See :doc:`sharing` for setting up and changing a sharing policy.
 
