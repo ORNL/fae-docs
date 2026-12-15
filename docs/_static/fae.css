@@ -425,6 +425,7 @@ pre {
 .rst-content .error,
 .rst-content .attention {
   border-left: 4px solid var(--fae-warn);
+  background: #FFE4E6;   /* pale rose, replacing the theme's peach. Text 10.5:1, links 4.6:1 */
 }
 
 /* ============================================================
