@@ -20,31 +20,10 @@ What the Daemon Does
 --------------------
 
 Metadata belongs to a file's path. Without the daemon, moving a file leaves
-its metadata at the old path:
+its metadata at the old path. ``fae status`` reports it as orphaned, and
+suggests where the file may have gone:
 
-.. code-block:: console
-
-   $ fae data.csv set 'author="Jane"'
-   $ mv data.csv results/data.csv
-   $ fae results/data.csv get author; echo "exit=$?"
-   exit=3
-
-``fae status`` reports the metadata left behind as orphaned, and suggests
-where the file may have gone:
-
-.. code-block:: console
-
-   $ fae status
-   ...
-   Daemon Service Health (<host>)
-       STOPPED
-
-   Metadata
-       1 tracked, 0 present, 1 orphaned
-   ...
-   Orphaned Metadata Detected
-       data.csv
-           possible move:  results/data.csv  (identical content)
+.. include:: ../api/snippets/mv/test_30_9.rst
 
 With the daemon running, the same move carries the metadata to the new path.
 Here a file in ``repo_a`` is renamed:
@@ -100,6 +79,10 @@ What It Does Not Follow
 
 When the daemon cannot follow a move, it records the reason only in its log.
 Nothing tells you at the time; ``fae status`` shows the orphan afterwards.
+
+``fae <path> mv <dest>`` does not depend on the daemon: it also works while
+none is running, on any machine, and for hard-linked files. It refuses a move
+to a directory outside every repository.
 
 Best Effort, by Design
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -218,14 +201,9 @@ daemon is running first: they start one if none is, and replace one that is
 out of date. This is silent when it works; if it fails, the command prints a
 warning and carries on without the daemon:
 
-.. code-block:: text
+.. include:: ../api/snippets/mv/test_31_1.rst
 
-   WARNING unable to ensure fae daemon is running: <reason>
-
-.. note::
-
-   **Unverified example.** The wording of this warning is confirmed in the
-   FAE source, but it could not be reproduced in a run.
+`The Daemon Will Not Start`_ says what to do in this case.
 
 Replacing an out-of-date daemon stops it first, which can add up to about 30
 seconds to that one command. ``fae status`` and the other repository commands
@@ -373,7 +351,7 @@ and the other cluster considerations are covered in :doc:`hpc`.
 **Use one global state directory per machine.** A daemon serves one global
 state directory, and FAE is designed to run only one daemon of yours on a
 machine. If you use several state directories (``FAE_GLOBAL_STATE_ROOT``), a
-daemon for one may refuse to start while a daemon for another is running (see
+daemon for one refuses to start while a daemon for another is running (see
 `The Daemon Will Not Start`_).
 
 The daemon's lock file and log are kept in your global state directory (see
@@ -391,11 +369,11 @@ If the daemon was not running when files were moved, renamed or edited:
 
 * **Moved files are orphaned.** ``fae status`` lists them and, when a
   file with identical content exists in the repository, names it as a
-  possible move. To restore the metadata, move the file back to the path the
+  possible move. To move the metadata to the file's new path, run
+  ``fae <old path> mv <new path>`` (see :doc:`../api/mv/index`). To restore
+  it where it was instead, move the file back to the path the
   metadata was recorded at. The metadata applies again at once, with or
-  without a daemon. There is no command that moves orphaned metadata to a
-  file's new path; set it there again, and remove the orphan with
-  ``fae <old path> rm``.
+  without a daemon.
 * **Stored hashes are out of date** for files edited meanwhile, and an
   out-of-date hash can stop a later move being recognised. ``fae status
   --rehash`` brings every hash up to date (see :doc:`status`).
@@ -411,17 +389,18 @@ The Daemon Will Not Start
 
 If you use several global state directories (``FAE_GLOBAL_STATE_ROOT``), a
 daemon for one refuses to start while a daemon for another is running, and
-``fae daemon start`` reports only:
+names the one that is. Here ``<other-state>`` stands for its directory:
 
-.. code-block:: text
+.. include:: ../api/snippets/mv/test_31_2.rst
 
-   ERROR Daemon exited with code 1 before becoming healthy.
+Use that daemon by setting ``FAE_GLOBAL_STATE_ROOT`` as the message says, or
+replace it with ``fae daemon restart``. Moves in the repositories it was
+watching are then no longer followed:
 
-The reason is in the daemon log of the state directory you were starting it
-for (see :ref:`daemon-files`): ``a fae daemon is already running against a
-different global state directory``, with the process ID and directory of the
-one running. Stop that daemon first, using its own state directory:
-``FAE_GLOBAL_STATE_ROOT=<its root> fae daemon stop``.
+.. include:: ../api/snippets/mv/test_31_3.rst
+
+If a daemon does not start for another reason, look in the daemon log (see
+:ref:`daemon-files`).
 
 ``fae daemon status`` showing ``UNKNOWN`` means FAE cannot read the process
 table; see the platform notes under :ref:`cmd-fae-daemon`.
@@ -444,4 +423,4 @@ See Also
 * :doc:`status`: finding orphaned metadata and out-of-date hashes
 * :doc:`hpc`: daemons on login nodes and in batch jobs
 * :ref:`daemon-files`: the daemon's lock file and log
-* :doc:`../api/mv/index`: tested examples of moves
+* :doc:`../api/mv/index`: moving files and their metadata with ``fae <path> mv``

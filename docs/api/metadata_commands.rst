@@ -14,7 +14,8 @@ Syntax
    $ fae - <action> [arguments]
 
 ``-r`` (``--recursive``) applies the action to everything under each
-directory, and must come before the action. ``-`` reads the paths from
+directory, and must come before the action. ``mv`` does not take it: a
+directory always moves with everything in it. ``-`` reads the paths from
 standard input, one per line, for every action except ``edit`` (see
 :ref:`pipelines`).
 
@@ -30,6 +31,8 @@ standard input, one per line, for every action except ``edit`` (see
      - Print the metadata, or one key
    * - :doc:`rm <rm/index>`
      - Remove one key, or all of a path's metadata
+   * - :doc:`mv <mv/index>`
+     - Move a file or directory, and its metadata with it
    * - :doc:`edit <edit/index>`
      - Edit the metadata in your editor
    * - :doc:`find <find/index>`
@@ -37,8 +40,8 @@ standard input, one per line, for every action except ``edit`` (see
    * - :doc:`ingest <ingest/index>`
      - Run a plugin and store the metadata it extracts
 
-Moving files with ``mv`` and tab completion are not actions, but each has a
-page here: :doc:`mv/index` and :doc:`completion/index`.
+Tab completion is not an action, but has a page here:
+:doc:`completion/index`.
 
 .. toctree::
    :maxdepth: 2

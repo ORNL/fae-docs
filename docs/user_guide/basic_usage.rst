@@ -1,10 +1,10 @@
 Basic Usage
 ===========
 
-FAE keeps metadata about your files as JSON documents, and six commands work
-with it: ``set``, ``get``, ``rm``, ``edit``, ``find`` and ``ingest``. Together
-they let you add, read, remove, edit, search and extract metadata, and this
-page shows each in use.
+FAE keeps metadata about your files as JSON documents, and seven commands work
+with it: ``set``, ``get``, ``rm``, ``mv``, ``edit``, ``find`` and ``ingest``.
+Together they let you add, read, remove, move, edit, search and extract
+metadata, and this page shows each in use.
 
 Full syntax and options: :doc:`../api/metadata_commands`. New to FAE? Start
 with :doc:`quickstart`.
@@ -16,7 +16,8 @@ Every metadata command has the same shape: the paths come first, then any
 
    $ fae <path>... [-r] <action> [arguments]
 
-With any of these commands, ``-r`` (recursive) must come **before** the action;
+With any of these commands except ``mv``, which does not take it, ``-r``
+(recursive) must come **before** the action;
 see
 `Where find looks`_.
 
@@ -230,27 +231,31 @@ Moving Files
 ------------
 
 ``fae <path> mv <dest>`` moves a file or directory and carries its metadata
-across in the same command:
+across in the same command. It prints nothing when it succeeds:
 
-.. code-block:: console
-
-   $ fae input.nw mv input_v2.nw
-   $ fae a.h5 b.h5 mv archive/
-   $ fae run7 mv finished/run7
+.. include:: ../api/snippets/mv/test_30_1.rst
 
 ``<dest>`` is read as ``mv`` reads it: an existing directory receives the
-paths under their own names, and several paths need one. A directory takes
-the metadata of every tracked path below it along. ``mv`` prints nothing when
-it succeeds.
+paths under their own names, and several paths need one:
+
+.. include:: ../api/snippets/mv/test_30_2.rst
+
+A directory takes the metadata of every tracked path below it along:
+
+.. include:: ../api/snippets/mv/test_30_4.rst
 
 It needs no daemon and starts none, and it is safe when one is running (see
-:doc:`daemon`). Use it wherever you cannot tell whether a daemon is watching.
+:doc:`daemon`). Use it wherever you cannot tell whether a daemon is watching
+such as on multi node hpc systems.
 
 ``mv`` refuses, and moves nothing, when:
 
 * ``<dest>`` exists as a file. Pass ``-f`` to overwrite it; the moved file's
-  metadata then replaces the destination's.
-* ``<dest>`` is a directory that is not empty.
+  metadata then replaces the destination's. If the moved file has no
+  metadata, the destination keeps its own, and FAE warns that it may not
+  describe the new contents.
+* the path would replace a directory that is not empty, such as one of the
+  same name inside ``<dest>``.
 * ``<dest>`` is outside every FAE repository, because the metadata could not
   follow. Moves between FAE repositories, subrepositories included, are
   supported.
@@ -265,24 +270,18 @@ exit status is ``1``.
 
 Many paths in one command are moved together, and each metadata file is
 written once for the whole command. Moving a long list with one
-``fae - mv <dir>`` is much cheaper than running ``fae mv`` once per path.
+``fae - mv <dir>`` is much cheaper than running ``fae <path> mv`` once per path.
 
 **After a plain mv.** If the file was already moved while no daemon was
 running, name the old and the new path. Only the metadata is moved:
 
-.. code-block:: console
+.. include:: ../api/snippets/mv/test_30_10.rst
 
-   $ mv a.txt b.txt
-   $ fae a.txt mv b.txt
-
-FAE checks that ``b.txt`` is the file the metadata describes, by its identity
+FAE checks that the new path is the file the metadata describes, by its identity
 on the filesystem or else by its content, and refuses when it cannot tell.
 ``-f`` takes your word for it.
 
-.. note::
-
-   **Unverified examples.** These are covered by FAE's unit tests, not yet by
-   the tested snippets the rest of this guide uses.
+Full syntax and options: :doc:`../api/mv/index`.
 
 Editing Metadata
 ----------------
@@ -448,8 +447,8 @@ If you need only the files that exist, check the results before using them.
 Using fae in Pipelines
 ----------------------
 
-Every file action except ``edit`` (that is ``get``, ``set``, ``rm``, ``find``
-and ``ingest``) can read its paths from standard input. Write ``-`` where the
+Every file action except ``edit`` (that is ``get``, ``set``, ``rm``, ``mv``,
+``find`` and ``ingest``) can read its paths from standard input. Write ``-`` where the
 path goes:
 
 .. include:: ../api/snippets/set_get/test_40_1.rst
@@ -486,7 +485,7 @@ terminal, so it cannot also take its paths from a pipe. It says so and exits
 .. include:: ../api/snippets/edit/test_6_4.rst
 
 **If no paths arrive**, for example because ``find`` matched nothing, there is
-nothing to do: ``set``, ``rm``, ``find`` and ``ingest`` print a warning and
+nothing to do: ``set``, ``rm``, ``mv``, ``find`` and ``ingest`` print a warning and
 exit ``0``:
 
 .. include:: ../api/snippets/set_get/test_40_7.rst

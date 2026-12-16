@@ -43,11 +43,11 @@ What Completes Where
        the files and directories here.
    * - ``fae -`` and a space
      - The commands that read paths from standard input: ``set``, ``get``,
-       ``rm``, ``find``, ``ingest`` (see :ref:`pipelines`), plus flags and
+       ``rm``, ``mv``, ``find``, ``ingest`` (see :ref:`pipelines`), plus flags and
        more paths. ``edit`` is not offered.
    * - ``fae <path>``
-     - What you can do to it: ``set``, ``get``, ``rm``, ``edit``, ``find``,
-       ``ingest``, plus flags and more paths.
+     - What you can do to it: ``set``, ``get``, ``rm``, ``mv``, ``edit``,
+       ``find``, ``ingest``, plus flags and more paths.
    * - ``fae <path> get`` / ``rm``
      - Metadata keys.
    * - ``fae <path> set``
@@ -56,6 +56,8 @@ What Completes Where
        document from a file.
    * - ``fae <path> set <key>+=``
      - The values found in that list.
+   * - ``fae <path> mv``
+     - The files and directories here, for the destination.
    * - ``fae <path> find``
      - The query, piece by piece: a key or ``(``, then an operator, then a
        value, then ``and``, ``or`` or ``)``.

@@ -1,0 +1,23 @@
+results.csv is a copy that was then edited: neither the original file nor its content
+
+.. code-block:: console
+
+   $ fae data.csv set 'author="Jane"'
+
+.. code-block:: console
+
+   $ cp data.csv results.csv
+
+.. code-block:: console
+
+   $ echo '1,2' >> results.csv
+
+.. code-block:: console
+
+   $ rm data.csv
+
+.. code-block:: console
+
+   $ fae data.csv mv results.csv; echo "exit=$?"
+   ERROR data.csv does not exist, and fae cannot tell that results.csv is what its metadata describes (not matched: results.csv). Nothing was moved; use -f if it is.
+   exit=1

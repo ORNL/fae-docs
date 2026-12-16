@@ -20,7 +20,7 @@ These options are available for all commands:
 Reading Paths From Standard Input
 ---------------------------------
 
-``get``, ``set``, ``rm``, ``find`` and ``ingest`` accept ``-`` in place of a
+``get``, ``set``, ``rm``, ``mv``, ``find`` and ``ingest`` accept ``-`` in place of a
 path: the paths are then read from standard input, one per line, so the output
 of ``fae <path> find`` can be piped into them. See :ref:`pipelines`.
 

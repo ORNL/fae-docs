@@ -203,8 +203,8 @@ Between Options and Exit Status come any topic sections the command needs
 (and `Subcommands` before Options for a command that has them, such as
 `fae plugin`). A link to the final Test Case Appendix follows. A page covering two commands
 (`set` and `get`) has one `-` section per command and the sections above as
-`^` subsections. Pages for things that are not a fae action (`mv`,
-completion, tracebacks) replace Syntax and Options with `How It Works`.
+`^` subsections. Pages for things that are not a fae action
+(completion, tracebacks) replace Syntax and Options with `How It Works`.
 
 ### Repository command section (`docs/api/repository_commands.rst`)
 

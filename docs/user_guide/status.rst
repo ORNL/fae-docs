@@ -184,8 +184,15 @@ Each orphan is followed by one of:
 * ``<part> damaged (<reason>) — cannot match by content``: the orphan's
   stored record is unreadable (see `Metadata Is Reported as Damaged`_).
 
-To restore orphaned metadata, move the file back to the path the metadata was
-recorded at; see :doc:`daemon` for what else can be done.
+If the file was moved, give its metadata the new path, using the paths
+``fae status`` printed. Only the metadata is moved:
+
+.. include:: ../api/snippets/mv/test_30_10.rst
+
+FAE checks that the new path is the same file, and refuses when it cannot
+tell; see :doc:`../api/mv/index`. Moving the file back to the path the metadata
+was recorded at also restores it. If the file is gone for good, discard the
+metadata with ``fae <old path> rm``.
 
 Metadata Is Reported as Damaged
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

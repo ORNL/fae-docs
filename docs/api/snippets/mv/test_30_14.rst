@@ -1,0 +1,24 @@
+locked is a read-only directory, so a.dat cannot leave it; b.dat is moved with its metadata
+
+.. code-block:: console
+
+   $ fae locked/a.dat set 'n=1'
+
+.. code-block:: console
+
+   $ fae b.dat set 'n=2'
+
+.. code-block:: console
+
+   $ chmod a-w locked
+
+.. code-block:: console
+
+   $ fae locked/a.dat b.dat mv archive/; echo "exit=$?"
+   ERROR locked/a.dat could not be moved to archive/a.dat: Permission denied.
+   exit=1
+
+.. code-block:: console
+
+   $ fae archive/b.dat get n
+   2

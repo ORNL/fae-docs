@@ -1,0 +1,7 @@
+archive already holds a batch directory with a file in it
+
+.. code-block:: console
+
+   $ fae batch mv archive/; echo "exit=$?"
+   ERROR archive/batch is a directory that is not empty.
+   exit=1

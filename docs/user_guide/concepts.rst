@@ -36,7 +36,8 @@ data.
 - Metadata does not travel with files copied outside a FAE repository unless
   the .fae directory goes with them
 - Orphaned metadata can occur if files are moved on a machine where your daemon
-  isn't running, or moved outside the repository (detected by ``fae status``)
+  isn't running, or moved outside the repository (detected by ``fae status``).
+  Moving them with ``fae <path> mv <dest>`` avoids this
 - find searches only stored metadata, so it can return paths of files that have
   been deleted or were never downloaded
 - Safe concurrent writes from several nodes require a filesystem whose locks
@@ -133,8 +134,9 @@ context:
 **For stationary files and directories:** Identification is based on relative
 path within the FAE repository.
 
-**For moved files and directories:** The background daemon, when it is
-running, recognises an item at its new path and carries its metadata across,
+**For moved files and directories:** ``fae <path> mv <dest>`` moves the
+metadata itself. After a move made with any other tool, the background
+daemon, when it is running, recognises an item at its new path and carries its metadata across,
 including the metadata of everything inside a moved directory. See
 :ref:`how-moves-are-matched` for the rules.
 
@@ -153,7 +155,7 @@ data and never changes your metadata).
 Background Daemon
 -----------------
 
-The background daemon is optional. FAE's core features (setting, viewing, editing, removing, searching, and ingesting metadata) work without it. When it is running, it watches your repositories, carries a file's metadata along when the file is moved with an ordinary ``mv``, and keeps stored content hashes current.
+The background daemon is optional. FAE's core features (setting, viewing, editing, removing, searching, and ingesting metadata, and moving files with ``fae <path> mv``) work without it. When it is running, it watches your repositories, carries a file's metadata along when the file is moved with an ordinary ``mv``, and keeps stored content hashes current.
 
 ``fae setup`` starts the daemon, and FAE commands start it when it is not running, unless the ``daemon.autostart`` setting is turned off. Use ``fae status`` to detect orphaned metadata and check daemon health (``fae daemon status`` gives more detail).
 

@@ -1,0 +1,7 @@
+scratch is in no FAE repository, so the metadata could not follow
+
+.. code-block:: console
+
+   $ fae results.csv mv ../scratch/; echo "exit=$?"
+   ERROR scratch/results.csv is outside every fae repository, so the metadata of results.csv could not follow it. Nothing was moved. Use mv to move it without its metadata (`fae results.csv rm` first if the metadata should not be left behind).
+   exit=1

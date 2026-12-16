@@ -27,10 +27,14 @@ What follows from that:
 When Metadata Follows a File
 ----------------------------
 
-Files and directories are moved with ordinary tools such as ``mv`` or ``git
-mv``; there is no special FAE move command.
+There are two ways to move a file or directory and keep its metadata:
 
-FAE metadata moves with the file or directory when all of the following are
+* ``fae <path> mv <dest>`` moves both in one command. It needs no daemon. See
+  :doc:`../api/mv/index`.
+* Ordinary tools such as ``mv`` or ``git mv`` move the file, and the FAE
+  daemon, if it is running, moves the metadata.
+
+With an ordinary tool, the metadata follows when all of the following are
 true:
 
 * the FAE daemon is running on the machine where the move happens;
@@ -42,17 +46,18 @@ within a repository, moves from one repository to another, including into and
 out of nested repositories, and directory moves, including the metadata for
 everything inside the directory.
 
-This is a **best-effort convenience, not a guarantee**. Because the daemon
-reacts to filesystem events rather than wrapping a command, it works with
+Following ordinary moves is a **best-effort convenience, not a
+guarantee**. Because the daemon reacts to filesystem events rather than wrapping a command, it works with
 any tool that moves files, but it only sees moves that happen while it is
 running on that machine. Each user runs their own daemon on each machine. See
 :doc:`daemon` for why it works this way and how to run it on a cluster, and
 :ref:`move-matching` for how a moved file is recognised.
 
-If a file is moved somewhere FAE does not track, such as a directory outside
-any repository, its metadata stays recorded at the old path. ``fae status``
+If a file is moved with an ordinary tool somewhere FAE does not track, such
+as a directory outside any repository, its metadata stays recorded at the old path. ``fae status``
 reports such metadata as *orphaned* and, where it can, names a file with
-identical content as a possible match (see :doc:`status`).
+identical content as a possible match (see :doc:`status`). ``fae <path> mv``
+refuses such a move instead.
 
 When you move a file onto an existing tracked file, the moved file's
 metadata replaces the metadata at the destination.
@@ -61,22 +66,7 @@ If the file you move has **no** metadata, the destination keeps its own.
 Metadata belongs to the path, and the path still exists, so nothing tells FAE
 the contents are now different:
 
-.. code-block:: console
-
-   $ echo "run 1 results" > results.csv
-   $ fae results.csv set 'run="run1"'
-   $ fae results.csv set 'status="validated"'
-
-   $ echo "run 2 results" > new_data.csv       # no metadata
-   $ mv new_data.csv results.csv
-
-   $ cat results.csv
-   run 2 results
-   $ fae results.csv get
-   {
-       "run": "run1",
-       "status": "validated"
-   }
+.. include:: ../api/snippets/mv/test_27_1.rst
 
 ``results.csv`` now holds run 2's data with run 1's metadata, and
 ``fae status`` reports nothing wrong, because the tracked path is present:

@@ -1,0 +1,18 @@
+The file has already moved; naming its old and new paths moves the metadata
+
+.. code-block:: console
+
+   $ fae data.csv set 'author="Jane"'
+
+.. code-block:: console
+
+   $ mv data.csv results/data.csv
+
+.. code-block:: console
+
+   $ fae data.csv mv results/data.csv
+
+.. code-block:: console
+
+   $ fae results/data.csv get author
+   "Jane"
