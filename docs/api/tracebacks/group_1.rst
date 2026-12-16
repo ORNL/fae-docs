@@ -11,7 +11,7 @@ Direct share, edit, and ingest commands must never print a Python traceback.
 Share status
 ~~~~~~~~~~~~
 
-Private-repository share status is a successful inspection command.
+Unshared-repository share status is a successful inspection command.
 
 **Command:**
 
@@ -19,7 +19,7 @@ Private-repository share status is a successful inspection command.
 
    $ cd 'actions' && fae share status; echo "exit=$?"
    Share policy
-       declared     private
+       declared     unshared
        effective    you only (in sync)
        tree         unreachable behind an owner-only .fae
        exposed      none
@@ -36,14 +36,14 @@ Private-repository share status is a successful inspection command.
 Share set (bare)
 ~~~~~~~~~~~~~~~~
 
-Enforcing a private policy converges the tree without a traceback.
+Enforcing an unshared policy converges the tree without a traceback.
 
 **Command:**
 
 .. code-block:: console
 
    $ cd 'actions' && fae share set; echo "exit=$?"
-   policy:  private
+   policy:  unshared
    tree:    29 closed to the group
    exit=0
 

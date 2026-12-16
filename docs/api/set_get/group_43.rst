@@ -90,7 +90,7 @@ With the repository shared, set refuses to record metadata for a file only its o
        * give the group '<group>' access to the file:
            chmod g+r f
        * stop sharing this repository:
-           fae share set --private
+           fae share set --unshared
    exit=78
 
 .. admonition:: Test Status
@@ -199,7 +199,7 @@ Everyone can read .fae, so set refuses a file that is not readable by everyone, 
        * give everyone access to the file:
            chmod a+r f
        * stop sharing this repository:
-           fae share set --private
+           fae share set --unshared
    exit=78
 
 .. admonition:: Test Status

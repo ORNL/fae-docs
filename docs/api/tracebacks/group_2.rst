@@ -76,7 +76,7 @@ Status must validate mapping shape before attempting dictionary operations.
    Repository
        mapping-shape
    Sharing
-       declared   private
+       declared   unshared
        effective  you only           in sync
    Daemon Service Health (<host>)
        STOPPED

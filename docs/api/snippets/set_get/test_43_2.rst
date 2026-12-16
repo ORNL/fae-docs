@@ -18,5 +18,5 @@ With the repository shared, set refuses to record metadata for a file only its o
        * give the group '<group>' access to the file:
            chmod g+r f
        * stop sharing this repository:
-           fae share set --private
+           fae share set --unshared
    exit=78

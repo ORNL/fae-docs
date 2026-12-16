@@ -6,7 +6,7 @@ The path is tracked and present, so status counts it and reports no problem
    Repository
        overwrite_test
    Sharing
-       declared   private
+       declared   unshared
        effective  you only           in sync
    Daemon Service Health (<host>)
        STOPPED

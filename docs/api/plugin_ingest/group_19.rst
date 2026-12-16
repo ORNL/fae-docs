@@ -3,10 +3,6 @@
 Quickstart
 ==========
 
-.. note::
-
-   This group was skipped in the latest suite run. These are previously captured results.
-
 The Quickstart walk-through, run as written: fae init; author,
 conditions.temperature and tags set on water.nw and read back; the NWChem
 plugin (fae\_nwchem) installed from a local copy and listed; water.nw
@@ -342,7 +338,7 @@ Where it is, how it is shared, the daemon, and the two tracked files
    Repository
        <project>
    Sharing
-       declared   private
+       declared   unshared
        effective  you only           in sync
    Daemon Service Health (<host>)
        STOPPED

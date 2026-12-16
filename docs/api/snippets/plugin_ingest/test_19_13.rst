@@ -6,7 +6,7 @@ Where it is, how it is shared, the daemon, and the two tracked files
    Repository
        <project>
    Sharing
-       declared   private
+       declared   unshared
        effective  you only           in sync
    Daemon Service Health (<host>)
        STOPPED

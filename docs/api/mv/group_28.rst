@@ -63,7 +63,7 @@ a.txt changed while no daemon was running; --rehash hashes both tracked files an
    Repository
        rehash_test
    Sharing
-       declared   private
+       declared   unshared
        effective  you only           in sync
    Daemon Service Health (<host>)
        STOPPED
@@ -95,7 +95,7 @@ Every record is up to date now
    Repository
        rehash_test
    Sharing
-       declared   private
+       declared   unshared
        effective  you only           in sync
    Daemon Service Health (<host>)
        STOPPED

@@ -14,7 +14,7 @@ DESIGN DECISIONS:
 - With -r: the named path and everything below it are searched
 - The -r flag mirrors familiar Unix tools (grep -r, find)
 - A recursive search from a parent also spans the subrepositories it has
-  recorded (--private adds your own unrecorded ones)
+  recorded (--unregistered adds your own unregistered ones)
 
 - Output paths are relative to the directory fae was run from
 - Recursive search can start from any directory, not just the repo root

@@ -8,7 +8,7 @@ A disappearing directory during status must be reported without FileNotFoundErro
    Repository
        scan-race
    Sharing
-       declared   private
+       declared   unshared
        effective  you only           in sync
    Daemon Service Health (<host>)
        STOPPED
